@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!--Meta-->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <meta name="google" content="notranslate">
+    <!--OG Details-->
+    <meta property="og:title" content="Special40"/>
+    <meta property="og:image" content="">
+    <meta property="og:description" content="Special40">
+    <!--SEO-->
+    <title>Special40</title>
+    <meta name="description" content="Pravasitax">
+    {% block title %}
+    {% endblock %}
+    <!--Tab & Favicon-->
+    <meta name="theme-color" content="#fffff">
+    <meta name="msapplication-navbutton-color" content="#fffff">
+    <meta name="apple-mobile-web-app-status-bar-style" content="#fffff">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/common/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/common/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/common/favicon/favicon-16x16.png">
+    <link rel="manifest" href="/assets/images/common/favicon/site.webmanifest">
+    <!--CSS-->
+    {% block css %}
+    {% endblock %}
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css"/>
+    <link rel="stylesheet" type="text/css" href="/css/dashboard.css?ver={{ ver }}"/>
+    <link rel="stylesheet" type="text/css" href="/css/iconset.css?ver={{ ver }}"/>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+</head>
+<body>
+<main class="dashboardMainContainer">
+    {% block navigation %}{% endblock %}
+    {% block mainContainer %}{% endblock %}
+    {% include 'components/common.twig' %}
+    {% if exportMap %}
+        <section class="partialDataUpdatePopup" export_data_section>
+            <div class="popupWindow" download_row>
+                <div class="popupClose  popupCloseIcon" click="{
+                        action: hide_modal,
+                        target: [export_data_section] ,
+                        speed: 500,
+                }"><i class="fi fi-rr-cross"></i>
+                </div>
+                <h3 class="title" style="margin:0;margin-top: 1.5rem">Download as Excel</h3>
+                <p class="m0">Select fields for download</p>
+                <label style="padding: 10px 0;    margin: 0; margin-top: .5rem;display: flex;justify-content: center;"
+                       class="mdDiv" for="excelColumnCounter-selecte-all"><input
+                            id="excelColumnCounter-selecte-all" type="checkbox" export_to_excel_select_all>Select
+                    All</label>
+                <form class="formDiv exportLists">
+                    {% set excelColumnCounter = 1 %}
+                    {% for key, head in exportMap %}
+                        <label style="padding: 10px 0;
+    margin: 0;" class="mdDiv" for="excelColumnCounter-{{ excelColumnCounter }}"><input id="excelColumnCounter-{{ excelColumnCounter }}" type="checkbox" export_to_excel_checkbox value="{{ key }}">{{ head }}</label>
+                        {% set excelColumnCounter = excelColumnCounter + 1 %}
+                    {% endfor %}
+                </form>
+                <div class="btnDiv">
+                    <a class="popupClose outlinedBtn xlBtn" click="{
+                            action: hide_modal,
+                            target: [export_data_section] ,
+                            speed: 500,
+                    }">Cancel</a>
+                    <a class="exportBtn filledBtn xlBtn" export_to_excel_button>Download</a>
+                </div>
+            </div>
+            <div class="popupWindowClose"></div>
+        </section>
+    {% endif %}
+</main>
+<style>
+
+    #searchAndFilterApplied{
+        display: flex;
+        margin-top: 1rem;
+        background-color: white;
+    }
+    #searchAndFilterApplied span{
+        margin: 5px;
+        padding: 5px 8px;
+        font-size: 12px;
+        border: 1px solid #686161;
+        border-radius: 2rem;
+        display: flex;
+        align-content: center;
+        align-items: center;
+    }
+    #searchAndFilterApplied span i{
+        background-color: #c18d04;
+        font-size: 11px;
+        padding: 5px 8px;
+        border-radius: 2em;
+        margin-right: -5px;
+        margin-left: 5px;
+        color:white
+    }
+    .dataCardSection{
+        flex-wrap: wrap;
+    }
+
+</style>
+<script>
+    const userList = JSON.parse(`{{ common.userList|json_encode|raw }}`);
+    const baseURL = "{{ baseurl }}";
+</script>
+<script type="text/javascript" src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script type="text/javascript" src="https://code.jquery.com/ui/1.10.4/jquery-ui.js"></script>
+<script type="text/javascript" src="https://code.jquery.com/jquery-migrate-3.0.0.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.7.7/axios.min.js"
+        integrity="sha512-DdX/YwF5e41Ok+AI81HI8f5/5UsoxCVT9GKYZRIzpLxb8Twz4ZwPPX+jQMwMhNQ9b5+zDEefc+dcvQoPWGNZ3g=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/momentjs/latest/moment.min.js"></script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script type="module" src="https://unpkg.com/@dotlottie/player-component@2.3.0/dist/dotlottie-player.mjs"></script>
+<script type="module" src="/node_modules/@dotlottie/player-component/dist/dotlottie-player.mjs"></script>
+<script type="text/javascript" src="/js/library/utilities.js?ver={{ ver }}"></script>
+<script type="text/javascript" src="/js/library/eventHandler.js?ver={{ ver }}"></script>
+<script type="text/javascript" src="/js/library/form/handler.js?ver={{ ver }}"></script>
+<script type="text/javascript" src="/js/library/form/utilities.js?ver={{ ver }}"></script>
+<script type="text/javascript" src="/js/library/form/validation.js?ver={{ ver }}"></script>
+<script type="text/javascript" src="/js/library/ajax/handler.js?ver={{ ver }}"></script>
+<script type="text/javascript" src="/js/library/ajax/returnDataHandler.js?ver={{ ver }}"></script>
+<script type="text/javascript" src="/js/library/plugins/popup.js?ver={{ ver }}"></script>
+<script type="text/javascript" src="/js/library/plugins/rowGenerator.js?ver={{ ver }}"></script>
+<script type="text/javascript" src="/js/library/plugins/dragScroll.js?ver={{ ver }}"></script>
+<script type="text/javascript" src="/js/library/plugins/selector.js?ver={{ ver }}"></script>
+<script type="text/javascript" src="/js/library/dashboard/menuHeaderFooter.js?ver={{ ver }}"></script>
+<script type="text/javascript" src="/js/library/dashboard/list.js?ver={{ ver }}"></script>
+<script type="text/javascript" src="/js/library/plugins/dropdown.js?ver={{ ver }}"></script>
+<script type="text/javascript" src="/js/library/plugins/sliders.js?ver={{ ver }}"></script>
+{% block script %} {% endblock %}
+</body>
+</html>

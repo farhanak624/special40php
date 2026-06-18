@@ -1,0 +1,120 @@
+{% extends "/pages/dashboard-base.twig" %}
+{% set selectedItem = _id %}
+{% set changeStatusURL="/feedbacks/changeStatus" %}
+{% block css %}
+{% endblock %}
+{% block dashboard %}
+    <section id="" class="viewDataPage" update_feedback>
+        <nav class="viewDataNavSection" readonly>
+            <div class="backBtn" page_go_back_button>
+                <i class="fi fi-rr-angle-left"></i>
+            </div>
+            <div class="detailsDiv">
+                <a class="showChangeStatusModal" click="{
+                        action: show_modal,
+                        target: #changeStatusModal ,
+                        init_data: { item_id:{{ _id }},title: {{ name }},active_status:{{ status_text }}},
+                        speed: 500,
+                }" status="{{ status }}" status_color="{{ statusColorCodes[status_text] }}"> {{ status_text|replace({'_':" "}) }}</a>
+            </div>
+            {% if "edit" in common.user.privileges['feedbacks'] %}
+                <div class="moreBtn" view_page_edit_time_hide_section>
+                    <i class="moreIcon fi fi-rr-menu-dots"></i>
+                    <div class="btnMenuDiv">
+                        <div class="btnMenu">
+                            <a class="showChangeStatusModal" click="{
+                                  action: show_modal,
+                                  target: #changeStatusModal ,
+                                  init_data: { item_id:{{ _id }},title: {{ name }},active_status:{{ status_text }}},
+                                  speed: 500,
+                            }"><i class="fi fi-rr-label"></i>Change Status</a>
+                            <a class="editViewPopup" enable_editing_in_view_page><i class="fi fi-rr-label"></i>Edit</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="btnDiv" style="display: none" view_page_edit_time_show_section>
+                    {#<button class="saveViewDataPopupEdit" click="{
+                            action: ajax_action,
+                            method: update,
+                            url:/feedbacks/update,
+                            input_fields_identifier: update_input,
+                            form_container: [update_lead],
+                            success_function: reloadPage,
+                            success_message: Feedback Updated Successfully,
+                            item_id:{{ _id }},
+                     }">Save
+                    </button>#}
+                    <a class="cancelViewDataPopupEdit" disable_editing_in_view_page>Cancel</a>
+                </div>
+            {% endif %}
+        </nav>
+        <div class="viewDataDetailsSection">
+            <form class="mainDetails" readonly="" editable_section>
+                <div class="content">
+                    <div class="titleInput xlDiv" input_container>
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Special40 Faculty</label>
+                        <textarea id="{{ id }}" name="name" placeholder="Special40 Faculty" required=""  class="inputElem">{{ special40_faculty }}</textarea>
+                        <p class="messageBox"></p>
+                    </div>
+                </div>
+                <div class="horizontalInputDiv">
+                    <div class="inputDiv xlDiv" input_container>
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Special40 Syllabus</label>
+                        <textarea id="{{ id }}" name="name" placeholder="Special40 Syllabus" required="" class="inputElem">{{ special40_syllabus }}</textarea>
+                            <p class="messageBox"></p>
+                    </div>
+                    <div class="inputDiv xlDiv" input_container>
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Special40 Classroom & Facilities</label>
+                        <textarea id="{{ id }}" name="name" placeholder="Special40 Classroom & Facilities" required=""  class="inputElem">{{ special40_classroom_facilities }}</textarea>
+                            <p class=" messageBox"></p>
+                    </div>
+
+                    <div class="inputDiv xlDiv" input_container>
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Special40 Trainings</label>
+                        <textarea id="{{ id }}" name="name" placeholder="Special40 Trainings" required=""  class="inputElem">{{ special40_trainings }}</textarea>
+                        <p class="messageBox"></p>
+                    </div>
+                    <div class="inputDiv xlDiv" input_container>
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}"> Special40 Fintax Camp</label>
+                        <textarea id="{{ id }}" name="name" placeholder="Special40 Fintax Camp" required=""  class="inputElem">{{ special40_fintax_camp }}</textarea>
+                        <p class="messageBox"></p>
+                    </div>
+                    <div class="inputDiv xlDiv" input_container>
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Batch</label>
+                        <input type="text" id="{{ id }}" name="batch" placeholder="Batch" required class="inputElem" value="{{ batches[batch_id].batch_name|upper }}">
+                        <p class=" messageBox"></p>
+                    </div>
+                </div>
+            </form>
+            <form action="" id="viewAdditionalDetails">
+                <nav id="viewAdditionalDetailsNav">
+                    <div class="slideNavTab"
+                         style="--tab-width-mobile: 33.33%;--tab-width-web: 33.33%">
+
+                        <a onclick="tabBar('#viewAdditionalDetails', 0, event)" class=" tabMenu">History</a>
+                        <span class="tabMenuBorder"></span>
+                    </div>
+                </nav>
+                <div class="tabBarWrapper">
+
+                    <div class="tabBarSlide">
+                        {% include 'components/module/log.twig' %}
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="popupClose popupCloseBg"></div>
+    </section>
+    {% if "edit" in common.user.privileges['feedbacks'] %}
+        {% include '/components/popup/change-status.twig' %}
+    {% endif %}
+    {% include '/components/module/follow-up-popups.twig' %}
+{% endblock %}
+{% block script %}
+{% endblock %}

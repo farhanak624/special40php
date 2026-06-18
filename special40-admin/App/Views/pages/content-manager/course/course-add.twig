@@ -1,0 +1,936 @@
+{% extends "pages/dashboard-base.twig" %}
+{% set baseurl="/course-manager" %}
+{% set changeStatusURL = "/course-manager/change-status" %}
+{% block css %}
+
+    <link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet"/>
+<style>
+    @media (min-width: 1024px) {
+        #courseDetailsView #primaryDetails, #courseDetailsView #curriculumDetails {
+            overflow-y: unset !important;
+        }
+    }
+</style>
+{% endblock %}
+{% block dashboard %}
+    <button type="button" class="btn btn-primary" id="showCourseDetails" style="padding: .5rem 1rem;
+  background-color: antiquewhite;
+  margin: 10px;">Show Course Details</button>
+    <form id="courseDetailsView" style="display: block">
+        <section id="primaryDetails" style="transform: translateX(-180%);height:0">
+            <h2 class="heading">Course Details</h2>
+            <div class="inputDiv xlDiv" input_container>
+                {% set Cid = uniqueId() %}
+                <label for="{{ Cid }}">Course ID</label>
+                <input type="text" id="{{ Cid }}" placeholder="" required="" course="id"
+                       value="{{ id }}">
+                <p class="messageBox"></p>
+            </div>
+            <div class="inputDiv xlDiv" input_container>
+                {% set id = uniqueId() %}
+                <label for="{{ id }}">Course Name</label>
+                <input type="text" id="{{ id }}" placeholder="" required="" course="course_name"
+                       value="{{ course_name }}">
+                <p class="messageBox"></p>
+            </div>
+            <div class="inputDiv xlDiv" input_container>
+                {% set id = uniqueId() %}
+                <label for="{{ id }}">Duration In Text</label>
+                <input type="text" id="{{ id }}" placeholder="" required="" course="duration" value="{{ duration }}">
+                <p class="messageBox"></p>
+            </div>
+            <div class="inputDiv xlDiv" input_container>
+                {% set id = uniqueId() %}
+                <label for="{{ id }}">Total Days (For live Online)</label>
+                <input type="text" id="{{ id }}" name="total_days" placeholder="" required
+                       course="total_days" value="{{ total_days }}">
+                <p class="messageBox"></p>
+            </div>
+            <div class="inputDiv mdDiv" input_container>
+                {% set id = uniqueId() %}
+                <label for="{{ id }}">Mode</label>
+                <select name="" id="{{ id }}" course="mode" value="{{ mode }}">
+                    <option value="">Select</option>
+                    <option value="online">Online</option>
+                    <option value="offline">Offline</option>
+                </select>
+                <p class="messageBox"></p>
+            </div>
+            <div class="inputDiv mdDiv" input_container>
+                {% set id = uniqueId() %}
+                <label for="{{ id }}">Type</label>
+                <select name="" id="{{ id }}" course="type" value="{{ type }}">
+                    <option value="">Select</option>
+                    <option value="recorded">Recorded</option>
+                    <option value="live">Live</option>
+                </select>
+                <p class="messageBox"></p>
+            </div>
+            <div class="inputTable xlDiv" input_container>
+                {% set id = uniqueId() %}
+                <label for="{{ id }}">Display Fee</label>
+                <input type="text" value="{{ display_price }}" placeholder="0" data-type="float"
+                       course="display_price" id="{{ id }}">
+            </div>
+            <div class="inputTable xlDiv" input_container>
+                {% set id = uniqueId() %}
+                <label for="{{ id }}">Course Fee</label>
+                <input type="text" value="{{ price }}" placeholder="0" data-type="float"
+                       course="price" id="{{ id }}">
+            </div>
+            <h4 style="width: 100%">Payment Schedule</h4>
+            {% if installment_schedule != "" %}
+                {% set increment = 1 %}
+                {% for key,value in installment_schedule %}
+                    <p>{{ increment|ordinal_suffix }}</p>
+                    <div class="inputDiv xlDiv" input_container>
+                        {% set id = uniqueId() %}
+                        <label class="mainDetailsLabel" for="{{ id }}">Amount</label>
+                        <input type="text" id="{{ id }}" name="amount" object="installment_schedule"
+                               course="{{ increment|number_to_words }}" value="{{ value }}" >
+                        <p class="messageBox"></p>
+                    </div>
+                    {% set increment = increment + 1 %}
+                {% endfor %}
+            {% else %}
+                {% for increment in range(1,3) %}
+                    <p>{{ increment|ordinal_suffix }}</p>
+                    <div class="inputDiv xlDiv" input_container>
+                        {% set id = uniqueId() %}
+                        <label class="mainDetailsLabel" for="{{ id }}">Amount</label>
+                        <input type="text" id="{{ id }}" name="amount" object="installment_schedule"
+                               course="{{ increment|number_to_words }}" >
+                        <p class="messageBox"></p>
+                    </div>
+                    {% set increment = increment + 1 %}
+                {% endfor %}
+            {% endif %}
+            <div class="inputDiv mdDiv" input_container>
+                {% set id = uniqueId() %}
+                <label for="{{ id }}">One Time Payment Discount Percentage</label>
+                <input type="text" id="{{ id }}" placeholder="" course="one_time_payment"
+                       value="{{ one_time_payment }}"/>
+                <p class="messageBox"></p>
+            </div>
+            <div class="inputDiv mdDiv" input_container>
+                {% set id = uniqueId() %}
+                <label for="{{ id }}">Precedence Number</label>
+                <input type="text" id="{{ id }}" placeholder="Select Precedence Number" course="precedence_number"
+                       value="{{ precedence_number }}"/>
+                <p class="messageBox"></p>
+            </div>
+
+            <div class="inputDiv xlDiv" input_container>
+
+                {% set id = uniqueId() %}
+                <label for="c{{ id }}">Course overview</label>
+                <div id="c{{ id }}" class="xlDiv" style="min-height: 500px;padding-bottom: 4rem;"
+                     quill="overview"></div>
+                <p class="messageBox"></p>
+            </div>
+           {# <div class="inputDiv xlDiv" input_container>
+                {% set id = uniqueId() %}
+                <label for="c{{ id }}">Course certifications</label>
+
+                <div id="c{{ id }}" class="xlDiv" style="min-height: 500px;padding-bottom: 4rem;"
+                     quill="certifications"></div>
+                <p class="messageBox"></p>
+            </div>
+            <div class="inputDiv xlDiv" input_container>
+                {% set id = uniqueId() %}
+                <label for="c{{ id }}">General instructions for candidates</label>
+                <div id="c{{ id }}" class="xlDiv" style="min-height: 500px;padding-bottom: 4rem;"
+                     quill="instructions"></div>
+                <p class="messageBox"></p>
+            </div>
+            <div class="inputDiv xlDiv" input_container>
+                {% set id = uniqueId() %}
+                <label for="c{{ id }}">Course Summary</label>
+                <div id="c{{ id }}" class="xlDiv" style="min-height: 500px;padding-bottom: 4rem;"
+                     quill="summary"></div>
+                <p class="messageBox"></p>
+            </div>#}
+
+            <div class="uploadInput xlDiv" input_container>
+                <label for="courseThumbnailFile">thumbnail image </label>
+                {% if thumbnail_url %}
+                    <img src="{{ thumbnail_url.url }}" alt="" style="width:100px;height:auto;"/>
+                {% endif %}
+                <input type="file" id="courseThumbnailFile" placeholder="Paste URL here">
+                <p class="messageBox"></p>
+            </div>
+            <div class="inputDiv xlDiv" input_container>
+                {% set id = uniqueId() %}
+                <label for="{{ id }}">Introduction video URL (Iframe link)</label>
+                <textarea id="{{ id }}" placeholder="Paste URL here"
+                          course="introduction_video_url">{{ introduction_video_url }}</textarea>
+                <p class="messageBox"></p>
+            </div>
+            <a class="uploadInput xlDiv" input_container>
+                <label for="courseBrochure">Brochure</label>
+                {% if brochure %}
+                    <a href="{{ brochure.url }}" alt="" class="mdBtn Btn2" target="_blank">View Brochure</a>
+                {% endif %}
+                <input type="file" id="courseBrochure" placeholder="">
+                <p class="messageBox"></p>
+            </a>
+            {% if course %}
+                <button class="updateCourseBtn btn1 lgBtn">Update</button>
+            {% else %}
+                <button class="publishCourseBtn btn1 lgBtn">Save</button>
+            {% endif %}
+        </section>
+        {% if course %}
+            <section id="curriculumDetails" >
+                <h2 class="heading">Curriculum Details</h2>
+                <ul class="curriculumForm ">
+                    {% for module in modules %}
+                        <li class="modulesForm dropList">
+                            <div class="dropBox" moduleId="{{ module.id }}">
+                                <input type="text" id="moduleName" placeholder="Enter Module Name" module="name"
+                                       value="{{ module.name }}">
+                                {% for unit in module.units %}
+
+                                <div class="chapterTitleDiv" unitId="{{ unit.id }}" >
+                                    <input type="text" id="chapter_title"
+                                           unit="title" value="{{ unit.title }}" style="width: 21.5rem;" disabled>
+                                </div>
+
+                                {% endfor %}
+                                <div class="arrowBtn moduleBtn" style="opacity: 0;">
+                                    <i class="dropAdd fi fi-rr-angle-double-small-down"></i>
+                                    <i class="dropRemove fi fi-rr-angle-double-small-up"></i>
+                                </div>
+                                <div class="updateModule" moduleId="{{ module.id }}" data-tooltip="Update Module">
+                                    <i class="fi fi-rr-check"></i>
+                                </div>
+                                <div class="deleteBtn deleteModule" moduleId="{{ module.id }}"
+                                     data-tooltip="Delete Module">
+                                    <i class="fi fi-rr-trash"></i>
+                                </div>
+                            </div>
+                            <div class="modulesList dropContent">
+                                <!---Chapter-->
+                                {% for unit in module.units %}
+                                    <section class="chapterList" unitId="{{ unit.id }}">
+                                        <div class="chapterTitleDiv">
+                                            <input type="text" id="chapter_title" placeholder="Enter Unit Title"
+                                                   unit="title" value="{{ unit.title }}">
+                                            <div class="btnDiv">
+                                                <a class="editChapterBtn" data-tooltip="Edit Unit"><i
+                                                            class="fi fi-rr-pencil"></i></a>
+                                                <a class="updateChapterBtn saveUnit" unitId="{{ unit.id }}"
+                                                   moduleId="{{ module.id }}" data-tooltip="Update"><i
+                                                            class="fi fi-rr-check"></i></a>
+                                                <a class="deleteBtn deleteUnit" moduleId="{{ module.id }}"
+                                                   unitId="{{ unit.id }}" data-tooltip="Delete Unit">
+                                                    <i class="fi fi-rr-trash"></i></a>
+                                            </div>
+                                        </div>
+                                        <div class="chapterDetails">
+                                            {#{% if type == "live" %}
+                                                <div class="inputDiv xlDiv" input_container>
+                                                    {% set id = uniqueId() %}
+                                                    <label for="{{ id }}">Zoom Link</label>
+                                                    <input type="text" id="{{ id }}" placeholder="Paste Zoom link here."
+                                                           unit="zoom_url" value="{{ unit.zoom_url }}">
+                                                    <p class="messageBox"></p>
+                                                </div>
+                                                <div class="inputDiv xlDiv" input_container>
+                                                    {% set id = uniqueId() %}
+                                                    <label for="{{ id }}">Session Date and time</label>
+                                                    <input type="datetime-local" id="{{ id }}" unit="session_date_time"
+                                                           value="{{ unit.session_date_time }}">
+                                                    <p class="messageBox"></p>
+                                                </div>
+                                            {% endif %}#}
+                                            <div class="inputDiv xlDiv" input_container>
+                                                {% set id = uniqueId() %}
+                                                <label for="{{ id }}">Video Link</label>
+                                                <input type="text" id="{{ id }}" placeholder="Paste video URL here."
+                                                       unit="video_url" value="{{ unit.video_url }}">
+                                                <p class="messageBox"></p>
+                                            </div>
+                                            <div class="inputDiv xlDiv" input_container>
+                                                {% set id = uniqueId() %}
+                                                <label for="{{ id }}">Description</label>
+                                                <textarea name="" id="{{ id }}" cols="30" rows="10"
+                                                          placeholder="Write description about the chapter"
+                                                          unit="description">{{ unit.description }}</textarea>
+                                                <p class="messageBox"></p>
+                                            </div>
+                                            {% if unit.downloadable %}
+                                                <h5 class="subTitle">Templates</h5>
+                                                <ul class="documentsListDiv">
+                                                    {% for file in unit.downloadable %}
+                                                        <li class="documentList">
+                                                            <p class="documentTitle">{{ file.title }}</p>
+                                                            <a class="downloadDocumentBtn" href="{{ file.url }}"
+                                                               data-tooltip="Download"><i class="fi fi-rr-download" style="color: grey;font-size: .8rem"></i></a>
+                                                            <a class="deleteDocumentBtn" type="downloadable"
+                                                               course="{{ course }}" moduleId="{{ module.id }}"
+                                                               unitId="{{ unit.id }}" file="{{ file.id }}"
+                                                               data-tooltip="Delete"><i class="fi fi-rr-trash" style="color: red;font-size: .8rem"></i></a>
+                                                        </li>
+                                                    {% endfor %}
+                                                </ul>
+                                            {% endif %}
+                                            {% if unit.study_materials %}
+                                                <h5 style="margin-bottom: .5rem">Study Materials</h5>
+                                                <ul class="documentsListDiv">
+                                                    {% for file in unit.study_materials %}
+                                                        <li class="documentList">
+                                                            <p class="documentTitle">{{ file.title }}</p>
+                                                            <a class="downloadDocumentBtn" href="{{ file.url }}"
+                                                               data-tooltip="Download"><i class="fi fi-rr-download" style="color: grey;font-size: .8rem"></i></a>
+                                                            <a class="deleteDocumentBtn" type="study_material"
+                                                               course="{{ course }}" moduleId="{{ module.id }}"
+                                                               unitId="{{ unit.id }}" file="{{ file.id }}"
+                                                               data-tooltip="Delete"><i class="fi fi-rr-trash" style="color: red;font-size: .8rem"></i></a>
+                                                        </li>
+                                                    {% endfor %}
+                                                </ul>
+                                            {% endif %}
+                                            <div class="documentsUploadBox xlDiv" style="display: block">
+                                                <div class="documentupload xlDiv">
+                                                    <div class="inputDiv xlDiv" input_container>
+                                                        {% set id = uniqueId() %}
+                                                        <label for="{{ id }}">Document Title</label>
+                                                        <div class="inputBox">
+
+                                                            <select style="width:150px" id="{{ id }}"
+                                                                    documentUploadFileType>
+                                                                <option value="study_materials">Study Material</option>
+                                                            </select>
+                                                            <input type="text" id="documentUploadFileTitle"
+                                                                   documentUploadFileTitle
+                                                                   placeholder="Enter study material name">
+                                                        </div>
+                                                        <p class="messageBox"></p>
+                                                    </div>
+                                                    <div class="inputBox">
+                                                        <div class="inputDiv xlDiv" input_container>
+                                                            {% set id = uniqueId() %}
+                                                            <input type="file" id="{{ id }}" documentUploadFileInput
+                                                                   label="Click here to upload Study Material" placeholder="">
+                                                            <p class="messageBox"></p>
+                                                        </div>
+                                                        <button class="documentUploadBtn outlinedBtn xlBtn downloadableButton"
+                                                                course="{{ course }}" moduleId="{{ module.id }}"
+                                                                unitId="{{ unit.id }}">Upload
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!--Add Exams-->
+                                            <div class="addExamDiv">
+                                                <h5 class="subTitle">Exam</h5>
+                                                <ul class="questionAnswerList">
+                                                    {% for item in unit.exam %}
+                                                        <li style="padding:.5rem 0; border-bottom: 1px solid #ccc">
+                                                            <a class="deleteQuestionBtn" style="display:inline-block;float:right;font-size:.8rem" type="" course="{{ course }}"
+                                                               moduleId="{{ module.id }}" unitId="{{ unit.id }}"
+                                                               questionId="{{ item.id }}" data-tooltip="Delete"><i
+                                                                        class="fi fi-rr-trash" style="color:red"></i></a>
+                                                            <h5 class="questionTitle">{{ item.question }}</h5>
+                                                            {% if item.question_sub_img %}
+                                                                <img src="{{ item.question_sub_img }}" alt="Question Image"
+                                                                     style="max-width: 50%;margin: 10px auto auto; margin-top: 10px; margin-right: auto; margin-bottom: auto;margin-left: auto;height: auto;">
+                                                            {% endif %}
+                                                            <ol style="margin-top: .5rem">
+                                                                <li class="rightAnswer" style="color:#597563">Answer : {{ item.answer }}</li>
+                                                                <li>Option 1 : {{ item.opt1 }}</li>
+                                                                <li>Option 2 : {{ item.opt2 }}</li>
+                                                                {% if item.opt3 != '' %}
+                                                                    <li>Option 3 : {{ item.opt3 }}</li>
+                                                                {% endif %}
+                                                            </ol>
+                                                        </li>
+                                                    {% endfor %}
+                                                </ul>
+                                                <h5 class="subTitle" style="margin-top: 1rem">Add Question</h5>
+                                                <div class="examDiv">
+                                                    <div class="examList">
+                                                        <div class="inputDiv" input_container>
+                                                            {% set id = uniqueId() %}
+                                                            <label for="{{ id }}">Question</label>
+                                                            <textarea name="" id="{{ id }}" exam="question"></textarea>
+                                                            <p class="messageBox"></p>
+                                                        </div>
+                                                        <input class="answer" type="text" placeholder="Right answer"
+                                                               exam="answer">
+                                                        <input class="option" type="text" placeholder="Option 1"
+                                                               exam="opt1">
+                                                        <input class="option" type="text" placeholder="Option 2"
+                                                               exam="opt2">
+                                                        <input class="option" type="text" placeholder="Option 3"
+                                                               exam="opt3">
+                                                    </div>
+                                                    <a class="addQuestion outlinedBtn xsBtn" course="{{ course }}"
+                                                       moduleId="{{ module.id }}" unitId="{{ unit.id }}" style="margin-top: .5rem;"
+                                                    >Save</a>
+                                                </div>
+                                            </div>
+                                            {# <div class="unitMenuList">
+                                        <a class="addDocumentBtn">Add Study Material <i class="fi fi-rr-plus"></i></a>
+                                    </div> #}
+                                        </div>
+                                    </section>
+                                {% endfor %}
+                                <section class="chapterList" moduleId="{{ module.id }}">
+                                    <div class="chapterTitleDiv">
+                                        <input type="text" id="{{ id }}" placeholder="Enter New Unit Title"
+                                               newunit="title">
+                                        <div class="btnDiv">
+                                            <a class="editChapterBtn"><i class="fi fi-rr-pencil"></i></a>
+                                        </div>
+                                    </div>
+                                    <div class="chapterDetails">
+                                        {#{% if type == "live" %}
+                                            <div class="inputDiv xlDiv" input_container>
+                                                {% set id = uniqueId() %}
+                                                <label for="{{ id }}">Zoom Link</label>
+                                                <input type="text" id="{{ id }}" placeholder="Paste Zoom link here."
+                                                       unit="zoom_url" value="{{ unit.zoom_url }}">
+                                                <p class="messageBox"></p>
+                                            </div>
+                                            <div class="inputDiv xlDiv" input_container>
+                                                {% set id = uniqueId() %}
+                                                <label for="{{ id }}">Session Date and time</label>
+                                                <input type="datetime-local" id="{{ id }}" unit="session_date_time"
+                                                       value="{{ unit.session_date_time }}">
+                                                <p class="messageBox"></p>
+                                            </div>
+                                        {% endif %}#}
+                                        <div class="inputDiv xlDiv" input_container>
+                                            {% set id = uniqueId() %}
+                                            <label for="{{ id }}">Video Link</label>
+                                            <input type="text" id="{{ id }}" placeholder="Paste video URL here."
+                                                   newunit="video_url">
+                                            <p class="messageBox"></p>
+                                        </div>
+                                        <div class="inputDiv xlDiv" input_container>
+                                            {% set id = uniqueId() %}
+                                            <label for="{{ id }}">Description</label>
+                                            <textarea name="" id="{{ id }}" cols="30" rows="10"
+                                                      placeholder="Write description about the chapter"
+                                                      newunit="description"></textarea>
+                                            <p class="messageBox"></p>
+                                        </div>
+                                        <div class="btnDiv">
+                                            <a class="saveChapterBtn saveUnit outlinedBtn mdBtn"
+                                               moduleId="{{ module.id }}">Save Unit</a>
+                                        </div>
+                                        <!--Upload Documents-->
+                                    </div>
+                                </section>
+                            </div>
+                        </li>
+                    {% endfor %}
+                    <li>
+                        <div class="addModuleumForm">
+                            <input type="text" id="moduleName" placeholder="Enter New Module Title" module="name">
+                            <a class="saveModule filledBtn">Add Module <i class="fi fi-rr-plus"></i></a>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+        {% endif %}
+    </form>
+{% endblock %}
+{% block script %}
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.5.1/highlight.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
+    <script>
+        let course = "{{ course }}";
+        {% autoescape false %}
+        let courseData = {
+            'overview': `{{ overview }}`,
+        };
+        {% endautoescape %}
+        let module = "";
+        let unit = "";
+        let quill = {};
+        $("[quill]").each(function (index, element) {
+            let quilName = $(element).attr("quill");
+            let id = $(element).attr("id");
+            quill[quilName] = new Quill('#' + id, {
+                theme: 'snow',
+                clipboard: {
+                    matchVisual: false
+                }
+            });
+        });
+        {% if course %}
+        $.each(courseData, function (key, value) {
+            /* let html = $('<textarea />').html(value).text();*/
+            /* quill[key].setContents(JSON.parse(value));*/
+            quill[key].clipboard.dangerouslyPasteHTML(value);
+        });
+        {% endif %}
+
+        function quillData() {
+            //console.log(data)
+            let data = {};
+            $.each(quill, function (key, quillElem) {
+                let hasText = !!quillElem.getLength();
+                if (hasText) {
+                    let val = quillElem.getSemanticHTML();
+                    data[key] = val;
+                    console.log(key, JSON.stringify(val));
+                }
+            })
+            return data;
+        }
+
+        $(".saveModule").on("click", function (e) {
+            e.preventDefault();
+            let data = getFormData('[module]', 'module');
+            axios({
+                method: "post",
+                url: baseURL + "/modules/create",
+                data: {
+                    data: data,
+                    course: course
+                },
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            }).then(function (response) {
+                processAjaxReturnData(response.data, {
+                    success(id) {
+                        module = id;
+                        notify("Success", "Success", "Module Created!");
+                        setTimeout(function () {
+                            location.href = baseURL + "/view?course=" + course;
+                        }, 2000);
+                    }
+                });
+            }).catch(function (response) {
+                console.log(response);
+            });
+            console.log(data);
+        });
+        $(".updateModule").on("click", function (e) {
+            e.preventDefault();
+            let moduleId = $(this).attr("moduleId");
+            let data = getFormData('[moduleId="' + moduleId + '"] [module]', 'module');
+            axios({
+                method: "post",
+                url: baseURL + "/modules/update",
+                data: {
+                    data: data,
+                    course: course,
+                    module: moduleId
+                },
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            }).then(function (response) {
+                processAjaxReturnData(response.data, {
+                    success(id) {
+                        module = id;
+                        notify("Success", "Success", "Module Created!");
+                        setTimeout(function () {
+                            location.href = baseURL + "/view?course=" + course;
+                        }, 2000);
+                    }
+                });
+            }).catch(function (response) {
+                console.log(response);
+            });
+            console.log(data);
+        });
+        $(".saveChapterBtn").on("click", function (e) {
+            e.preventDefault();
+            let elem = $(this);
+            let module = elem.attr("moduleId");
+            let data = getFormData('[moduleId="' + module + '"] [newunit]', 'newunit');
+
+            console.log(data);
+            axios({
+                method: "post",
+                url: baseURL + "/unit/create",
+                data: {
+                    data: data,
+                    course: course,
+                    module: module
+                },
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            }).then(function (response) {
+                processAjaxReturnData(response.data, {
+                    success(id) {
+                        unit = id;
+                        notify("Success", "Success", "Unit Created!");
+                        setTimeout(function () {
+                            location.href = baseURL + "/view?course=" + course;
+                        }, 1000);
+                    }
+                });
+            }).catch(function (response) {
+                console.log(response);
+            });
+        });
+
+        $(".updateChapterBtn").on("click", function (e) {
+            e.preventDefault();
+            let elem = $(this);
+            let unit = elem.attr("unitId");
+            console.log(unit);
+            let module = elem.attr("moduleId");
+            let data = getFormData('[unitId="' + unit + '"] [unit]', 'unit');
+            axios({
+                method: "post",
+                url: baseURL + "/unit/update",
+                data: {
+                    data: JSON.stringify(data),
+                    course: course,
+                    module: module,
+                    unit: unit
+                },
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            }).then(function (response) {
+                processAjaxReturnData(response.data, {
+                    success(id) {
+                        unit = id;
+                        notify("Success", "Success", "Module Created!");
+                        setTimeout(function () {
+                            location.href = baseURL + "/view?course=" + course;
+                        }, 1000);
+                    }
+                });
+            }).catch(function (response) {
+                console.log(response);
+            });
+        });
+
+        $(".addQuestion").on("click", function (e) {
+            e.preventDefault();
+            let unit = $(this).attr("unitId");
+            let data = getFormData('[unitId="' + unit + '"] [exam]', 'exam');
+            data['course'] = course;
+            data['unit'] = unit;
+            data['module'] = $(this).attr("moduleId");
+            let elem = $(this);
+            axios({
+                method: "post",
+                url: baseURL + "/unit/addQuestion",
+                data: data,
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            }).then(function (response) {
+                processAjaxReturnData(response.data, {
+                    success(id) {
+                        unit = id;
+                        notify("Success", "Success", "Question Created!");
+                        setTimeout(function () {
+                            location.href = baseURL + "/view?course=" + course;
+                        }, 1000);
+                    }
+                });
+            }).catch(function (response) {
+                console.log(response);
+            });
+        });
+        $(".deleteQuestionBtn").on("click", function (e) {
+            e.preventDefault();
+            let unit = $(this).attr("unitId");
+            let data = getFormData('[unitId="' + unit + '"] [exam]', 'exam');
+            data['course'] = course;
+            data['unit'] = unit;
+            data['module'] = $(this).attr("moduleId");
+            data['question'] = $(this).attr("questionId");
+            let elem = $(this);
+            axios({
+                method: "post",
+                url: baseURL + "/unit/deleteQuestion",
+                data: data,
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            }).then(function (response) {
+                processAjaxReturnData(response.data, {
+                    success(id) {
+                        unit = id;
+                        notify("Success", "Success", "Question Deleted!");
+                        setTimeout(function () {
+                            location.href = baseURL + "/view?course=" + course;
+                        }, 1000);
+                    }
+                });
+            }).catch(function (response) {
+                console.log(response);
+            });
+        });
+
+        $(".publishCourseBtn").on("click", function (e) {
+            e.preventDefault();
+            let data = quillData()
+            let courseData = getFormData('[course]', 'course');
+            $.each(courseData, function (key, value) {
+                data[key] = value;
+            });
+            let formData = new FormData();
+            formData.append('data', JSON.stringify(data));
+            formData.append('thumbnail', $("#courseThumbnailFile")[0].files[0]);
+            formData.append('brochure', $("#courseBrochure")[0].files[0]);
+            //console.log(JSON.stringify(data));
+            //data = JSON.stringify(data);
+            axios({
+                method: "post",
+                url: baseURL + "/create",
+                data: formData,
+                headers: {
+                    'Content-Type': 'MultiPart/Form-Data',
+                }
+            }).then(function (response) {
+                processAjaxReturnData(response.data, {
+                    success(data) {
+                        course = data.data;
+                        notify("Success", "Success", "Course Created!");
+                        setTimeout(function () {
+                            location.href = baseURL + "/view?course=" + course;
+                        }, 1000);
+                    }
+                });
+            }).catch(function (response) {
+                console.log(response);
+            });
+            console.log(data);
+        });
+
+        $(".updateCourseBtn").on("click", function (e) {
+            e.preventDefault();
+            let data = quillData();
+            console.log(data);
+            let courseData = getFormData('#primaryDetails [course]', 'course');
+            $.each(courseData, function (key, value) {
+                data[key] = value;
+                console.log(data);
+            });
+            let formData = new FormData();
+            formData.append('data', JSON.stringify(data));
+            formData.append('course', course);
+            let thumbnailFile = $("#courseThumbnailFile")[0].files[0];
+            if (thumbnailFile) {
+                formData.append('thumbnail', thumbnailFile);
+            }
+            let brochureFile = $("#courseBrochure")[0].files[0];
+            if (brochureFile) {
+                formData.append('brochure', brochureFile);
+            }
+
+            //console.log(JSON.stringify(data));
+            //data = JSON.stringify(data);
+            axios({
+                method: "post",
+                url: baseURL + "/update",
+                data: formData,
+                headers: {
+                    'Content-Type': 'MultiPart/Form-Data',
+                }
+            }).then(function (response) {
+                processAjaxReturnData(response.data, {
+                    success(id) {
+                        notify("Success", "Success", "Course Updated!");
+                        setTimeout(function () {
+                            location.href = baseURL + "/view?course=" + course;
+                        }, 1000);
+                    }
+                });
+            }).catch(function (response) {
+                console.log(response);
+            });
+            console.log(data);
+        });
+
+        $(".documentUploadBtn").on("click", function (e) {
+            e.preventDefault();
+            let formData = new FormData();
+            let elem = $(this);
+            let url = baseURL + "/unit/uploadStudyMaterial";
+
+            let parentDiv = elem.closest(".documentsUploadBox");
+            let title = parentDiv.find("[documentUploadFileTitle]").val();
+            let file = parentDiv.find("[documentUploadFileInput]")[0].files[0];
+            let type = parentDiv.find("[documentUploadFileType]").val();
+            if (type == "downloadable") {
+                url = baseURL + "/unit/uploadDownloadable";
+            }
+            formData.append("file", file);
+            formData.append("course", course);
+            formData.append("unit", elem.attr("unitId"));
+            formData.append("module", elem.attr("moduleId"));
+            formData.append("title", title);
+            console.log(title);
+            axios({
+                method: "post",
+                url: url,
+                data: formData,
+                headers: {
+                    'Content-Type': 'multipart/form-data'
+                }
+            }).then(function (response) {
+                processAjaxReturnData(response.data, {
+                    success(id) {
+                        notify("Success", "Success", "File Uploaded!");
+                        setTimeout(function () {
+                            location.href = baseURL + "/view?course=" + course;
+                        }, 1000);
+                    }
+                });
+            }).catch(function (response) {
+                console.log(response);
+            });
+        });
+
+        $(".deleteDocumentBtn").on("click", function (e) {
+            e.preventDefault();
+            let formData = new FormData();
+            let elem = $(this);
+            let type = elem.attr("type");
+            let url = baseURL + "/unit/deleteStudyMaterial";
+
+            if (type == "downloadable") { 
+                url = baseURL + "/unit/deleteDownloadable";
+            }
+            formData.append("file", elem.attr("file"));
+            formData.append("course", course);
+            formData.append("unit", elem.attr("unitId"));
+            formData.append("module", elem.attr("moduleId"));
+            affirm("Warning!", "Do you really want to delete this module this is an irrecoverable process", function (e) {
+                e.preventDefault();
+                axios({
+                    method: "post",
+                    url: url,
+                    data: formData,
+                    headers: {
+                        'Content-Type': 'multipart/form-data'
+                    }
+                }).then(function (response) {
+                    processAjaxReturnData(response.data, {
+                        success(id) {
+                            notify("Success", "Success", "File Deleted!");
+                            setTimeout(function () {
+                                location.href = baseURL + "/view?course=" + course;
+                            }, 1000);
+                        }
+                    });
+                }).catch(function (response) {
+                    console.log(response);
+                });
+            });
+        });
+
+        $(".deleteModule").on('click', function (e) {
+            e.preventDefault();
+            let elem = $(this);
+            let module = elem.attr("moduleId");
+            affirm("Warning!", "Do you really want to delete this module this is a irrecoverable process", function (e) {
+                e.preventDefault();
+                axios({
+                    method: "post",
+                    url: baseURL + "/modules/delete",
+                    data: {
+                        module: module,
+                        course: course
+                    }
+                }).then(function (response) {
+                    processAjaxReturnData(response.data, {
+                        success(id) {
+                            notify("Success", "Success", "Module deleted!");
+                            setTimeout(function () {
+                                location.href = baseURL + "/view?course=" + course;
+                            }, 1000);
+                        }
+                    });
+                }).catch(function (response) {
+                    console.log(response);
+                });
+            });
+        })
+        $(".deleteUnit").on('click', function (e) {
+            e.preventDefault();
+            let elem = $(this);
+            let module = elem.attr("moduleId");
+            let unit = elem.attr("unitId");
+            affirm("Warning!", "Do you really want to delete this module this is a irrecoverable process", function (e) {
+                e.preventDefault();
+                axios({
+                    method: "post",
+                    url: baseURL + "/unit/delete",
+                    data: {
+                        module: module,
+                        course: course,
+                        unit: unit
+                    }
+                }).then(function (response) {
+                    processAjaxReturnData(response.data, {
+                        success(id) {
+                            notify("Success", "Success", "Module deleted!");
+                            setTimeout(function () {
+                                location.href = baseURL + "/view?course=" + course;
+                            }, 1000);
+                        }
+                    });
+                }).catch(function (response) {
+                    console.log(response);
+                });
+            });
+        })
+
+        /*Curriculum Dropdown Function*/
+        $(document).ready(function () {
+            $(".moduleBtn").on('click', function (e) {
+                e.preventDefault();
+                $(".modulesList").slideUp(300);
+                var dropButton = $(this);
+                if (dropButton.find(".dropAdd").is(":hidden")) {
+                    dropButton.find(".dropRemove").hide();
+                    dropButton.find(".dropAdd").show();
+                } else {
+                    $(".dropAdd").show();
+                    $(".dropRemove").hide();
+                    dropButton.closest(".modulesForm").find(".modulesList").slideDown(300);
+                    dropButton.find(".dropRemove").show();
+                    dropButton.find(".dropAdd").hide();
+                }
+            });
+        });
+
+        $(document).ready(function () {
+            $(".addDocumentBtn").on('click', function (e) {
+                e.preventDefault();
+                $(".documentsUploadBox").show();
+            });
+        });
+
+
+        $('.editChapterBtn').click(function () {
+            var elem = $(this);
+            $(".chapterDetails").slideUp();
+            elem.closest(".chapterList").find(".chapterDetails").slideDown();
+        });
+        $("#showCourseDetails").on("click", function (e) {
+            e.preventDefault();
+
+            if($(this).text() === "Show Course Details"){
+                $("#primaryDetails").css("transform", "translateX(0%)");
+                $("#primaryDetails").css("height", "auto");
+                $("#curriculumDetails").css("transform", "translateX(180%)");
+                $("#curriculumDetails").css("height", "auto");
+                $(this).text("Hide Course Details");
+            }else{
+                $("#primaryDetails").css("transform", "translateX(-180%)");
+                $("#primaryDetails").css("height", "0");
+                $("#curriculumDetails").css("transform", "translateX(0%)");
+                $(this).text("Show Course Details");
+            }
+        });
+    </script>
+{% endblock %}

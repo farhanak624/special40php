@@ -1,0 +1,373 @@
+{% extends "/pages/dashboard-base.twig" %}
+{% set baseurl="/online-students" %}
+{% block dashboard %}
+    <header class="header">
+        <a page_go_back_button class="backBtn"><i class="fi fi-rr-angle-small-left"></i></a>
+        <h2 class="title">Online Students</h2>
+        <nav class="menu">
+
+            {% if "online-students" in common.user.privileges["course-manager"] %}
+                <a id="printExcel" data-tooltip="Print as Excel" click="{
+                            action: show_modal,
+                            target: [export_data_section] ,
+                            speed: 500,
+                }" class="filledBtn lgBtn"><i class="m0 fi fi-rr-download"></i></a>
+            {% endif %}
+        </nav>
+    </header>
+    <section class="dataSection">
+        <nav class="dataNavSection">
+            <!--Data Filter-->
+            <form class="dataFilter">
+                <div class="popupWindow">
+                    <div class="searchDiv">
+                        <div class="searchBar">
+                            <selector id="searchKey" search_key placeholder="Select">
+                                <selected>
+                                    <items>
+                                        <item></item>
+                                    </items>
+                                </selected>
+                                <options>
+                                    <item selected_item value="name"> Name</item>
+                                    <item value="email"> Email</item>
+                                    <item value="contact_number"> Mobile</item>
+                                </options>
+                            </selector>
+                            <input type="search" id="searchValue" search_value placeholder="Search..."
+                                   aria-controls="dataTable">
+                            <button id="searchButton" search_button>
+                                <i class="fi fi-rr-search"></i>
+                            </button>
+                        </div>
+                        <div class="searchResult" data-label="Recent Searches"></div>
+                    </div>
+                    <div class="filterPopup">
+                        <div class="inputDiv">
+                            <label for="StatusFilter">Status</label>
+                            <selector name="StatusFilter" id="StatusFilter" filter="status" placeholder="Select Status">
+                                <selected>
+                                    <items></items>
+                                </selected>
+                                <options>
+                                    {% for status,code in statusList %}
+                                        <item value="{{ status }}">{{ status|title }}</item>
+                                    {% endfor %}
+                                </options>
+                            </selector>
+                            <p class="messageBox"></p>
+                        </div>
+                        <div class="inputDiv">
+                            <label for="StatusFilter">Batch ID</label>
+                            <selector name="StatusFilter" id="StatusFilter" filter="batch_id"
+                                      placeholder="Select Batch ID">
+                                <selected>
+                                    <items></items>
+                                </selected>
+                                <options>
+                                    <search>
+                                        <input type="text" placeholder="Search" class="searchInput"
+                                               selector_search_input>
+                                        <span class="icon"><i class="fas fa-search"></i></span>
+                                    </search>
+                                    {% for batch in batches %}
+                                        <item value="{{ batch.id }}">{{ batch.id|title }}</item>
+                                    {% endfor %}
+                                </options>
+                            </selector>
+                            <p class="messageBox"></p>
+                        </div>
+                        <div class="inputDiv">
+                            <label for="handler">Course</label>
+                            <selector class="profileInput" id="course" filter="certificate_details.course"
+                                      placeholder="Select Course"
+                                      hover_drop_down>
+                                <selected>
+                                    <items></items>
+                                </selected>
+                                <options>
+                                    <item value="afm_gulf_online">AFM Gulf</item>
+                                    <item value="afm_india">AFM India</item>
+                                </options>
+                            </selector>
+                            <p class="messageBox"></p>
+                        </div>
+                        <div class="inputDiv">
+                            <label for="handler"> Date</label>
+                            <selector filter="created_at" custom_date_popup_header_data=" Date"
+                                      placeholder="Select Date Period" date_filter>
+                                <selected>
+                                    <items></items>
+                                </selected>
+                                <options>
+                                    <item value="today">Today</item>
+                                    <item value="yesterday">Yesterday</item>
+                                    <item value="current_week">Current Week</item>
+                                    <item value="previous_week">Previous Week</item>
+                                    <item value="current_month">Current Month</item>
+                                    <item value="previous_month">Previous Month</item>
+                                    <item value="previous_3_months">Previous 3 Months</item>
+                                    <item value="previous_6_months">Previous 6 Months</item>
+                                    <item value="current_year">Current Year</item>
+                                    <item value="previous_year">Previous Year</item>
+                                    <item value="current_financial_year">Current Financial Year</item>
+                                    <item value="previous_financial_year">Previous Financial Year</item>
+                                    <item value="custom">Custom</item>
+                                </options>
+                            </selector>
+                        </div>
+                        <div class="btnDiv">
+                            <a id="cancelFilterBtn">Cancel</a>
+                            <a id="applyFilterBtn" apply_filter_button>Apply</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="popupWindowClose"></div>
+            </form>
+            <!--Sort Section-->
+            <div class="sortSection">
+                <a href="/online-students" class="activeSortMenu">All</a>
+                <a href="/online-students" m_filter="status" m_filter_value="non-registered">Non-Registered</a>
+                <a href="/online-students" m_filter="status" m_filter_value="active">Active</a>
+                <a href="/online-students" m_filter="status" m_filter_value="suspended">Suspended</a>
+                <a href="/online-students" m_filter="status" m_filter_value="deleted">Deleted</a>
+            </div>
+            <!--Data Tab Menu-->
+            <div class="dataTabMenu">
+                <div class="filterBtn"><i class="icon fi fi-rr-settings-sliders"></i></div>
+                <div class="switchViewBtn">
+                    <i class="icon fi fi-rr-eye"></i>
+                    <section class="moreOptionView">
+                        <div class="popupWindow">
+                            <a view_switch="table">
+                                <i class="fi fi-rr-radio-button"></i>
+                                Table View
+                            </a>
+                            <a view_switch="card">
+                                <i class="fi fi-rr-cards-blank"></i>
+                                Card View
+                            </a>
+                        </div>
+                        <div class="popupWindowClose" view_popup_close></div>
+                    </section>
+                </div>
+            </div>
+        </nav>
+        <div class="dataListDiv">
+            <div id="searchAndFilterApplied"></div>
+            <div class="tableDiv" view_section="table" drag_scroll>
+                <table id="commonTables">
+                    <tr>
+                        {#                        <th class="hidden"></th> #}
+                        <th class="checkBoxTD tableMenu">
+                            <p>No</p>
+                            <input id="allSelector" type="checkbox" class="selectAllCheckBox">
+                            <div class="moreBtn">
+                                <i class="moreIcon fi fi-rr-list-check"></i>
+                                <div class="btnMenuDiv">
+                                    <div class="btnMenu">
+                                        <label> <input type="checkbox" column_show_hide_checkBox checked="checked"
+                                                       index="2">
+                                            Date</label>
+                                        <label><input type="checkbox" column_show_hide_checkBox checked="checked"
+                                                      index="3">
+                                            Name</label>
+                                        <label><input type="checkbox" column_show_hide_checkBox checked="checked"
+                                                      index="4">
+                                            Mobile</label>
+                                        <label><input type="checkbox" column_show_hide_checkBox checked="checked"
+                                                      index="5">
+                                            Email</label>
+                                        <label><input type="checkbox" column_show_hide_checkBox checked="checked"
+                                                      index="6">
+                                            Course</label>
+                                        <label><input type="checkbox" column_show_hide_checkBox checked="checked"
+                                                      index="7">
+                                            Last Updated Date</label>
+                                        <label><input type="checkbox" column_show_hide_checkBox checked="checked"
+                                                                         index="8">
+                                            Status</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </th>
+                        <th width="sm"><p>Date</p></th>
+                        <th width="md"><p> Name</p></th>
+                        <th width="md"><p> Mobile</p></th>
+                        <th width="lg"><p> Email</p></th>
+                        <th width="md"><p> Course</p></th>
+                        <th width="md"><p> Last Updated Date</p></th>
+                        <th width="sm" align="center"><p>Status</p></th>
+                    </tr>
+                    {% set i = 1 %}
+                    {% for item in data %}
+                        {% set certificateData = item.certificate_details and item.certificate_details.name and item.certificate_details.dob and item.certificate_details.fathers_name and item.certificate_details.mothers_name and item.certificate_details.contact_number and item.certificate_details.email and item.certificate_details.postal_address and item.certificate_details.declaration and item.certificate_details.aadhaar and item.certificate_details.sslc and item.certificate_details.plus_two and item.certificate_details.graduation and item.certificate_details.photo %}
+                        {% set highlightStyle = "" %}
+                        {% set break = false %}
+                        {% if certificateData %}
+                            {% set highlightStyle = 'background-color: #ddf4dd;' %}
+                            {% set break = true %}
+                        {% endif %}
+                        <tr row="{{ item._id }}" style="{{ highlightStyle }}">
+                            {#   <td class="viewBtn"> </td> #}
+                            <td class="tableMenu">
+                                <p>{{ i }}</p>
+                                <input id="" type="checkbox" class="rowCheckBox">
+                                <div class="moreBtn">
+                                    <i class="moreIcon fi fi-rr-menu-dots-vertical"></i>
+                                    <div class="btnMenuDiv">
+                                        <div class="btnMenu">
+                                            <a href="/online-students/view?id={{ item._id }}" target="_blank">
+                                                <i class="fi fi-rr-comment"></i>View Details</a>
+                                            {#   {% if "edit" in common.user.privileges['online-students'] %}
+                                                <a class="showChangeStatusModal" click="{
+                                                        action: show_modal,
+                                                        target: #changeStatusModal ,
+                                                        init_data: { item_id:{{ item._id }},title: {{ item.name }},active_status:{{ item.status_text }}},
+                                                        speed: 500,
+                                                }"><i class="fi fi-rr-label"></i>Change Status</a>
+                                            {% endif %} #}
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <p class="dateText">{{ item.created_at }}</p>
+                            </td>
+                            <td>
+                                {% if item.certificate_details.name %}
+                                    <p class="name">{{ item.certificate_details.name }}</p>
+                                {% else %}
+                                    <p class="name">{{ item.name }}</p>
+                                {% endif %}
+                            </td>
+                            <td class="contactActionList">
+                                {% if item.certificate_details.contact_number %}
+                                    <div class="contactList">
+                                        <a href="tel:{{ item.certificate_details.contact_number }}"
+                                           class="phone">{{ item.certificate_details.contact_number }}</a>
+                                        <a class="contactCopy"
+                                           data_copy="{{ item.certificate_details.contact_number }}">
+                                            <i class="fi fi-rr-copy-alt"></i>
+                                        </a>
+                                    </div>
+                                {% else %}
+                                    <div class="contactList">
+                                        <a href="tel:{{ item.contact_number }}"
+                                           class="phone">{{ item.contact_number }}</a>
+                                        <a class="contactCopy" data_copy="{{ item.contact_number }}">
+                                            <i class="fi fi-rr-copy-alt"></i>
+                                        </a>
+                                    </div>
+                                {% endif %}
+
+                            </td>
+                            <td class="contactActionList">
+                                <div class="contactList">
+                                    <a href="mailto:{{ item.certificate_details.email }}"
+                                       class="email">{{ item.certificate_details.email }}</a>
+                                    <a class="contactCopy" data_copy="{{ item.certificate_details.email }}">
+                                        <i class="fi fi-rr-copy-alt"></i>
+                                    </a>
+                                </div>
+                            </td>
+                            <td>
+                                <p>{{ item.certificate_details.course|upper|replace({'_': ' '}) }}</p></td>
+                            <td>
+                                {% if item.last_updated_at %}
+                                    {{ item.last_updated_at.toDateTime()|date('d M y', 'Asia/Kolkata') }}
+                                {% endif %}
+                            </td>
+                            <td>
+                                <a class="showChangeStatusModal" status="{{ item.status_text }}"
+                                   status_color="{{ statusColorCodes[item.status_text] }}"> {{ item.status_text|replace({'_':" "}) }}</a>
+                            </td>
+                        </tr>
+                        {% set i = i+1 %}
+                    {% endfor %}
+                </table>
+            </div>
+            <div class="dataCardSection" view_section="card">
+                {% for item in data %}
+                    {% set certificateData = item.certificate_details and item.certificate_details.name and item.certificate_details.dob and item.certificate_details.fathers_name and item.certificate_details.mothers_name and item.certificate_details.contact_number and item.certificate_details.email and item.certificate_details.postal_address and item.certificate_details.declaration and item.certificate_details.aadhaar and item.certificate_details.sslc and item.certificate_details.plus_two and item.certificate_details.graduation and item.certificate_details.photo %}
+                    {% set highlightStyle = "" %}
+                    {% set break = false %}
+                    {% if certificateData %}
+                        {% set highlightStyle = 'background-color: #ddf4dd;' %}
+                        {% set break = true %}
+                    {% endif %}
+                    <div class="dataCard" style="{{ highlightStyle }}">
+                        {#                        <a href="/online-students/view?id={{ item._id }}" target="_blank" class="viewBtn"></a> #}
+                        <div class="cardMenu">
+                            <input type="checkbox" class="rowCheckBox"/>
+                            <a class="showChangeStatusModal" status="{{ item.status_text }}"
+                               status_color="{{ statusColorCodes[item.status_text] }}"> {{ item.status_text|replace({'_':" "}) }}</a>
+                            <nav class="moreOptions">
+                                <i class="cardMenuMoreIcon fi fi-rr-menu-dots"></i>
+                                <i class="cardMenuCloseIcon fi-rr-cross-small"></i>
+                                <div class="optionsDiv">
+                                    <div class="options">
+                                        <a href="/online-students/view?id={{ item._id }}" target="_blank">
+                                            <i class="fi fi-rr-comment"></i>View Details</a>
+                                        {# {% if "edit" in common.user.privileges['online-students'] %}
+                                            <a class="showChangeStatusModal" click="{
+                                                    action: show_modal,
+                                                    target: #changeStatusModal ,
+                                                    init_data: { item_id:{{ item._id }},title: {{ item.name }},active_status:{{ item.status_text }}},
+                                                    speed: 500,
+                                            }"><i class="fi fi-rr-label"></i>Change Status</a>
+                                        {% endif %} #}
+                                    </div>
+                                </div>
+                            </nav>
+                        </div>
+                        <div class="content">
+                            {% if item.certificate_details.name %}
+                                <h4 class="name">{{ item.certificate_details.name }}</h4>
+                            {% else %}
+                                <h4 class="name">{{ item.name }}</h4>
+                            {% endif %}
+                            <p class="dateText">{{ item.created_at }}</p>
+                            <div class="contactActionList">
+                                {% if item.certificate_details.contact_number %}
+                                    <div class="contactList">
+                                        <a href="tel:{{ item.certificate_details.contact_number }}"
+                                           class="phone">{{ item.certificate_details.contact_number }}</a>
+                                        <a class="contactCopy"
+                                           data_copy="{{ item.certificate_details.contact_number }}">
+                                            <i class="fi fi-rr-copy-alt"></i>
+                                        </a>
+                                    </div>
+                                {% else %}
+                                    <div class="contactList">
+                                        <a href="tel:{{ item.contact_number }}"
+                                           class="phone">{{ item.contact_number }}</a>
+                                        <a class="contactCopy" data_copy="{{ item.contact_number }}">
+                                            <i class="fi fi-rr-copy-alt"></i>
+                                        </a>
+                                    </div>
+                                {% endif %}
+                                <div class="contactList">
+                                    <a href="mailto:{{ item.certificate_details.email }}"
+                                       class="email">{{ item.certificate_details.email }}</a>
+                                    <a class="contactCopy" data_copy="{{ item.certificate_details.email }}">
+                                        <i class="fi fi-rr-copy-alt"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            <p>Course: {{ item.certificate_details.course|upper|replace({'_':" "}) }}</p>
+                            {% if item.last_updated_at %}
+                                <p>Last Updated Date :</p>
+                                {{ item.last_updated_at.toDateTime()|date('d M y', 'Asia/Kolkata') }}
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+
+            {% include 'components/module/data-empty-message.twig' %}
+        </div>
+        {% include '/components/module/pagination.twig' %}
+    </section>
+
+{% endblock %}

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <!--Meta-->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta content="charset=utf-8"/>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+
+    {% block meta %} {% endblock %}
+    <!--Favicon-->
+    <link rel="apple-touch-icon" sizes="180x180" href="/in/images/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/in/images/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/in/images/favicon/favicon-16x16.png">
+    <link rel="manifest" href="/in/images/favicon/site.webmanifest">
+    <!--Tab Color-->
+    <meta name="theme-color" content="#ffffff">
+    <meta name="msapplication-navbutton-color" content="#ffffff">
+    <meta name="apple-mobile-web-app-status-bar-style" content="#ffffff">
+    <!--css-->
+    {% block css %} {% endblock %}
+    <link rel="stylesheet" href="/css/style1.css?ver={{ ver }}"/>
+    <link rel="stylesheet" href="/css/iconset.css?ver={{ ver }}"/>
+
+
+</head>
+
+<body>
+<!--Main Container-->
+<style>
+   /* body .headerSection .navSection .navContainer .subMenuContainer .card .card .image{
+        background-color: var(--color2);
+    }
+    body .headerSection .navSection .navContainer .subMenuContainer .card .card:hover .image .arrow{
+        background-color: var(--color2);
+    }*/
+</style>
+<main id="dashboardMainContainer">
+
+    <!--Dashboard-->
+    <div id="dashboardSection">
+        <!--Header-->
+        <header class="headerSection">
+            <div class="navigation" style="min-height: 60px">
+                <a href="/" class="logo" area-label="Special40">
+                    <img src="https://res.cloudinary.com/capitaire/image/upload/v1737542443/realtors/website/Asset_1_1_khqxi2.png"
+                         alt="">
+                </a>
+                <nav class="navSection">
+                    <ul class="navContainer">
+                        <li class="navMenu">
+                            <a href="/course/afm_india" class="mainMenu">AFM INDIA</a>
+                        </li>
+                            {# <li class="navMenu">
+                            <a class="mainMenu">Courses <i class="fi fi-rr-angle-double-small-down"></i></a>
+                            <style>
+                                @media (min-width: 1024px) {
+                                    .navSection{
+                                        overflow: unset !important;
+                                    }
+                                }
+                                @media (min-width: 1024px) {
+                                    .subMenuContainer{
+                                        width:auto !important;
+                                        position: absolute !important;
+                                    }
+                                }
+                                .subMenuContainer .subMenu a{
+                                    color: var(--color1);
+                                }
+                                .subMenuContainer .subMenu a span{
+                                    color: #ca893e !important;
+                                    font-size:13px !important;
+                                }
+
+                                @media (min-width: 1024px) {
+                                    .subMenuContainer .subMenu a:hover{
+                                        color: #a71f1f !important;
+                                    }
+                                }
+                                @media (min-width: 1024px) {
+                                    .subMenuContainer .subMenu{
+                                        width:auto !important;
+                                        min-width: 470px !important;
+                                    }
+                                }
+                                body .headerSection .navSection .navContainer .subMenuContainer .list a::after {
+                                    content: "\e07e" !important;
+                                }
+                            </style>
+                            <div class="subMenuContainer" >
+
+                                <div class="subMenu list" >
+                                    <a href="/course/afm_india"
+                                       class="card">
+                                        AFM INDIA
+                                    </a>
+                                    <a href="/course/afm_gulf_online" class="card">
+                                        AFM GULF
+                                    </a>
+                                    <a href="/course/uae_zoho_accounting" class="card">
+                                        ZOHO and UAE ACCOUNTING  
+                                    </a>
+                                    <a class="card">
+                                        AFM PLUS <span>(COMING SOON)</span>
+                                    </a>
+
+                                </div>
+                            </div>
+                        </li>#}
+                        <li class="navMenu">
+                            <a href="/about" class="mainMenu">About Us</a>
+                        </li>
+
+                        <li class="navMenu">
+                            <a href="/gallery" class="mainMenu">Gallery</a>
+                        </li>
+                        <li class="navMenu">
+                            <a href="/contact" class="mainMenu">Contact</a>
+                        </li>
+                    </ul>
+                </nav>
+                {# <nav class="navbar">
+                    <a class="actionBtn filledBtn lgBtn">Enroll Now</a>
+                </nav> #}
+
+                <style>
+                    .avatar {
+                        color: white;
+                        font-weight: bold;
+                        font-size: 20px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        text-transform: uppercase;
+                        user-select: none;
+                    }
+
+                    body .headerSection .profileHeader {
+                        margin-left: auto;
+                    }
+                </style>
+                <div class="profileHeader" style="margin-right:1rem">
+                    <div class="profileDetails">
+                        <div class="avatar" id="userAvatar"></div>
+                        Hi, {{ common.user.name }}
+                    </div>
+                    <div class="profileMenu">
+                        <a href="/user/purchased-courses"><i class="fi fi-rr-users-class"></i>My Courses</a>
+                        <a href="/user/profile"><i class="fi fi-rr-user"></i>My Profile</a>
+                        <a href="/authentication/logout"><i class="fi fi-rr-sign-out-alt"></i>Logout</a>
+                    </div>
+                </div>
+                {# <div class="navIcon">
+                    <svg xmlns="http://www.w3.org/2000/svg " viewBox="0 0 200 200">
+                        <g>
+                            <path d="M72 82.286h28.75 "/>
+                            <path
+                                    d="M100.75 103.714l72.482-.143c.043 39.398-32.284 71.434-72.16 71.434-39.878 0-72.204-32.036-72.204-71.554"/>
+                            <path d="M72 125.143h28.75 "/>
+                            <path
+                                    d="M100.75 103.714l-71.908-.143c.026-39.638 32.352-71.674 72.23-71.674 39.876 0 72.203 32.036 72.203 71.554"/>
+                            <path d="M100.75 82.286h28.75 "/>
+                            <path d="M100.75 125.143h28.75 "/>
+                        </g>
+                    </svg>
+                </div> #}
+            </div>
+        </header>
+
+        {% block dashboard %}
+        {% endblock %}
+    </div>
+    {% include '/components/common.twig' %}
+    <style>
+        .activeTabMenu {
+            color: #54a8ff !important;
+        }
+
+        .infoAlertPopup .alertPopupDiv, .infoPopup .alertPopupDiv, .warningAlertPopup .alertPopupDiv, .warningPopup .alertPopupDiv, .successAlertPopup .alertPopupDiv, .successPopup .alertPopupDiv, .errorAlertPopup .alertPopupDiv, .alertPopup .alertPopupDiv {
+            padding-left: 1rem;
+            padding-right: 1rem;
+            max-width: 600px;
+        }
+    </style>
+    <!---Js-->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.js"
+            integrity="sha512-K/oyQtMXpxI4+K0W7H25UopjM8pzq0yrVdFdG21Fh5dBe91I40pDd9A4lzNlHPHBIP2cwZuoxaUSX0GJSObvGA=="
+            crossorigin="anonymous"
+            referrerpolicy="no-referrer"></script>
+    <script type="text/javascript" src="/js/library/utilities.js?ver={{ ver }}"></script>
+    <script type="text/javascript" src="/js/library/eventHandler.js?ver={{ ver }}"></script>
+    <script type="text/javascript" src="/js/library/form/handler.js?ver={{ ver }}"></script>
+    <script type="text/javascript" src="/js/library/form/utilities.js?ver={{ ver }}"></script>
+    <script type="text/javascript" src="/js/library/form/validation.js?ver={{ ver }}"></script>
+    <script type="text/javascript" src="/js/library/ajax/handler.js?ver={{ ver }}"></script>
+    <script type="text/javascript" src="/js/library/ajax/returnDataHandler.js?ver={{ ver }}"></script>
+    <script type="text/javascript" src="/js/library/plugins/popup.js?ver={{ ver }}"></script>
+    <script type="text/javascript" src="/js/library/plugins/rowGenerator.js?ver={{ ver }}"></script>
+    <script type="text/javascript" src="/js/library/plugins/selector.js?ver={{ ver }}"></script>
+    {# <script type="text/javascript" src="/js/library/dashboard/menuHeaderFooter.js?ver={{ ver }}"></script> #}
+    {# <script type="text/javascript" src="/js/library/dashboard/list.js?ver={{ ver }}"></script> #}
+    <script type="text/javascript" src="/js/library/plugins/dropdown.js?ver={{ ver }}"></script>
+    {# <script type="text/javascript" src="/js/library/plugins/popup.js?ver={{ ver }}"></script> #}
+    <script type="text/javascript" src="/js/library/plugins/sliders.js?ver={{ ver }}"></script>
+    <script async src="https://www.instagram.com/embed.js"></script>
+    <script>
+
+
+        function uploadDataClick(event) {
+            event.preventDefault();
+            event.stopPropagation();
+            $("#documentUploader").click();
+        }
+
+
+        $('.examBtn').click(function () {
+            $("#popupFormSection").addClass("popupFormSectionIntro");
+            $("body").addClass("bodyIntro");
+        });
+        $('.popupClose').click(function () {
+            $("#popupFormSection").removeClass("popupFormSectionIntro");
+            $("body").removeClass("bodyIntro");
+        });
+        $('.timeSlotInput').on('click', function () {
+            let parentDiv = $(this).closest('.inputDiv');
+            parentDiv.find('.timeslot_1').text($(this).attr('data-label'));
+            parentDiv.find('.timeslot_2').text($(this).attr('data-label2'));
+        });
+        $('.flatpickrDateInput').flatpickr({
+            "disable": [
+                function (date) {
+                    return (date.getDay() === 0);
+                }
+            ],
+            "minDate": "today"
+        });
+
+        function getRandomColor() {
+            const colors = [
+                "#FF6B6B", "#6BCB77", "#4D96FF", "#FFC75F",
+                "#C34A36", "#3B3B98", "#3C91E6", "#E23E57"
+            ];
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+
+        function setAvatar(name, elementSelector) {
+            console.log("letter")
+            const letter = name.trim().charAt(0).toUpperCase();
+
+            const element = $(elementSelector);
+            element.text(letter);
+            element.css('background-color', getRandomColor())
+        }
+
+        setAvatar("{{ common.user.name }}", "#userAvatar");
+    </script>
+
+
+    {% block script %}{% endblock %}
+</main>
+</body>
+
+
+</html>

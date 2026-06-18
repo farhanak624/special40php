@@ -1,0 +1,307 @@
+{% extends "/pages/dashboard-base.twig" %}
+{% block css %}
+    <link rel="stylesheet" href="/css/style.css?ver={{ ver }}"/>
+    <link rel="stylesheet" href="/css/main.css?ver={{ ver }}"/>
+    <link rel="stylesheet" href="/css/form.css?ver={{ ver }}"/>
+    <link rel="stylesheet" href="/css/index.css?ver={{ ver }}"/>
+    <link rel="stylesheet" href="/images/common/iconset/css/regular_rounded.css"/>
+{% endblock %}
+{% block dashboard %}
+
+    <div id="printView" class=" sectionPaddingTop" style="margin-bottom:2rem">
+        <div class="print-header">Special40 Student Agreement</div>
+        <style>
+            header, footer, .bannerSection {
+                display: none !important;
+            }
+
+            .horizontalContainer .horizontalContent {
+                display: flex;
+                align-items: center;
+                margin-bottom: 10px;
+            }
+
+            .horizontalContent label {
+                min-width: 250px
+            }
+
+            .horizontalContent p, .horizontalContent label {
+                margin-top: 0;
+                font-size: 1rem;
+                color: black;
+                font-weight: 400;
+            }
+
+            .print-btn {
+                position: fixed;
+                top: 10px;
+                right: 10px;
+                z-index: 1000;
+                padding: 10px 15px;
+                border-radius: 9px;
+                text-decoration: none;
+                font-size: 14px;
+            }
+
+            .print-btn i {
+                margin-left: 5px;
+                font-size: 16px;
+            }
+
+            @media (max-width: 768px) {
+                .print-btn {
+                    top: 5px;
+                    right: 5px;
+                    padding: 8px 12px;
+                    font-size: 12px;
+                }
+            }
+
+            @page {
+                size: A4;
+               margin: 10mm;
+            }
+
+            #printView {
+                width: 190mm;
+                background: white;
+                margin: 0 auto;
+                display: block;
+                margin-top:50px;
+            }
+
+
+            .page-break {
+                page-break-before: always;
+                margin-top:50px !important;
+            }
+
+
+            .avoid-break {
+                page-break-inside: avoid;
+            }
+
+            .print-header {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                text-align: center;
+                font-size: 16px;
+                font-weight: bold;
+                padding: 5mm;
+                background: white;
+                border-bottom: 1px solid black;
+                height:40px;
+            }
+        </style>
+        <nav class="menu">
+            <a id="printReport" class="filledBtn lgBtn print-btn">Download<i class="m0 fi fi-rr-download"
+                                                                             style="padding: 0; font-size: 16px;"></i></a>
+        </nav>
+        <div class="xlDiv section">
+            <div class="content">
+                <div style="text-align: center">
+                    <div class="avatarView inputDiv"
+                         style="margin: 0 auto; width: 150px; height: 150px; border-radius: var(--inputRadius);border: 2px solid #6d6d6d; margin-bottom: 2rem;background: #e7edff;">
+                        <img id="avatartImagePreview" class="imageUploadPreview" src="{{ documents.photo }}"
+                             alt="your image" image_upload_preview=""
+                             style=" width: 100%; height: 100%; object-fit: cover;object-position: top center;">
+                    </div>
+                </div>
+                <div class="horizontalContainer">
+                    <div class="xlDiv horizontalContent">
+                        <label>Full name (as on Aadhaar) </label>
+                        <p>: {{ name }}</p>
+                    </div>
+                    <div class="xlDiv horizontalContent">
+                        <label>Email</label>
+                        <p>: {{ email }}</p>
+                    </div>
+                    <div class="xlDiv horizontalContent">
+
+                        <label>Phone Number</label>
+                        <p>: {{ contact_number }}</p>
+                    </div>
+                    <div class="xlDiv horizontalContent">
+                        <label>Date of Birth</label>
+                        <p>: {{ dob|date('d-m-Y') }}</p>
+                    </div>
+                    <div class="xlDiv horizontalContent">
+                        {% set id = uniqueId() %}
+                        <label>Permanent Address</label>
+                        <p>: {{ permanent_address }}</p>
+                    </div>
+                    <div class="xlDiv horizontalContent">
+
+                        <label>Parent name
+                        </label>
+                        <p>: {{ parent_name }}</p>
+                    </div>
+                    <div class="xlDiv horizontalContent">
+
+                        <label>Aadhaar number</label>
+                        <p>: {{ aadhaar_number }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="inputDiv xlDiv">
+                <ul style="font-family: sans-serif; list-style-type: none; padding: 0;">
+
+                    <li style="font-family: sans-serif; margin-bottom: 8px;">This agreement (“Agreement”) is made on
+                        (<span class="currentDate"></span>), between CAPITAIRE, operating the Special 40 AFM Program
+                        (“{{ course|upper|replace({'_':" "}) }}”), and ({{ name }}), hereinafter referred to as the
+                        “Student”.
+                    </li>
+                    <li style="font-family: sans-serif; margin-bottom: 8px;"> By signing this Agreement, the Student
+                        acknowledges and agrees to the following terms and conditions:
+                    </li>
+
+                 {#   <li style="font-family: sans-serif; margin-bottom: 8px;margin-top: 18px"><strong
+                                style="font-family: sans-serif;">1. Code of Conduct</strong></li>#}
+
+                    <li style="font-family: sans-serif; margin-bottom: 8px;"> The Student agrees to abide by the
+                        following professional and ethical standards while enrolled in the Program:
+                    </li>
+                    <li style="font-family: sans-serif; margin-bottom: 8px;"> a) Attendance & Participation – The
+                        Student must attend all scheduled classes, assessments, and training sessions, actively
+                        engaging in the learning process.
+                    </li>
+                    <li style="font-family: sans-serif; margin-bottom: 8px;"> b) Professional Behaviour – The
+                        Student must maintain professionalism, discipline, and respect towards faculty, peers, and
+                        staff. Any misconduct, disruptive behaviour, or violation of rules may result in
+                        disciplinary action, including dismissal from the Program.
+                    </li>
+                    <li style="font-family: sans-serif; margin-bottom: 8px;"> c) Integrity & Academic Honesty – The
+                        Student shall not engage in plagiarism, cheating, or any form of dishonest conduct during
+                        the Program.
+                    </li>
+                    <li style="font-family: sans-serif; margin-bottom: 8px;" > d) Use of Program
+                        Resources – The
+                        Student must use all provided materials, software, and resources responsibly and shall not
+                        reproduce, distribute, or misuse them without authorization.
+                    </li> 
+                    <li style="font-family: sans-serif; margin-bottom: 8px;" class="page-break"> e) Non-Discrimination & Harassment –
+                        The Program maintains a zero-tolerance policy toward discrimination, harassment, or bullying
+                        of any kind. Failure to adhere to this Code of Conduct may result in the withdrawal of
+                        placement assistance privileges, suspension, or removal from the Program without a refund.
+                    </li>
+
+              {#      <li style="font-family: sans-serif; margin-bottom: 8px;margin-top:24px"><strong
+                                style="font-family: sans-serif;">2. Media Consent & Usage Rights</strong></li>#}
+
+                    <li style="font-family: sans-serif; margin-bottom: 8px;"> f) The Student grants the Program
+                        permission to capture and use photographs, videos, and other media featuring them, taken
+                        during the course.
+                    </li>
+                    <li style="font-family: sans-serif; margin-bottom: 8px;"> g) These materials may be used for
+                        marketing, social media, promotional content, and educational purposes, without any
+                        compensation to the Student.
+                    </li>
+                    <li style="font-family: sans-serif; margin-bottom: 8px;"> h) The Student acknowledges that the
+                        Program retains the right to use and repurpose these materials indefinitely, even after the
+                        Student completes or discontinues the Program.
+                    </li>
+                    <li style="font-family: sans-serif; margin-bottom: 8px;"> i) The Student waives any right to
+                        inspect, approve, or request the removal of media where their likeness appears.
+                    </li>
+
+                  {#  <li style="font-family: sans-serif; margin-bottom: 8px; margin-top: 18px"><strong
+                                style="font-family: sans-serif;">3. Placement Assistance</strong></li>#}
+
+                    <li style="font-family: sans-serif; margin-bottom: 8px;"> j) The Program provides placement
+                        assistance, including interview opportunities, resume guidance, and career support. However,
+                        the Student understands that securing a job offer is solely dependent on their performance,
+                        skills, and interview outcomes.
+                    </li>
+                    <li style="font-family: sans-serif; margin-bottom: 8px;"> k) The Program will inform the Student
+                        about relevant job opportunities and interviews. It is the Student’s responsibility to
+                        express interest, apply, attend interviews, and perform as required by potential employers.
+                    </li>
+                    <li style="font-family: sans-serif; margin-bottom: 8px;"> l) The Program does not guarantee a
+                        job placement, salary package, or specific employment terms.
+                    </li>
+
+              {#      <li style="font-family: sans-serif; margin-bottom: 8px; margin-top: 18px"><strong
+                                style="font-family: sans-serif;">4. General Terms</strong></li>#}
+
+                    <li style="font-family: sans-serif; margin-bottom: 8px;"> m) This Agreement is valid throughout
+                        the Student’s participation in the Program and extends to all related placement assistance
+                        activities.
+                    </li>
+                    <li style="font-family: sans-serif; margin-bottom: 8px;"> n) The Program reserves the right to
+                        modify its curriculum, placement process, media usage policies, and conduct regulations.
+                    </li>
+                    <li style="font-family: sans-serif; margin-bottom: 8px;"> By signing below, the Student confirms
+                        they have read, understood, and agree to abide by the terms of this Agreement.
+                </ul>
+
+                <div class="footerBox" style="margin-top: 18px">
+                    <ul>
+                        <li><strong>Student Name</strong><span>: {{ name }}</span></li>
+                        <li><strong>Signature</strong><span>: </span></li>
+                        <li><strong>Date</strong><span class="currentDate">: </span></li>
+                    </ul>
+                    <ul>
+                        <li><strong>Authorized Representative (Program)</strong></li>
+                        <li><strong>Name</strong><span>: </span></li>
+                        <li><strong>Designation</strong><span>: </span></li>
+                        <li><strong>Signature</strong><span>: </span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <style>
+
+        .footerBox {
+            width: 100%;
+            display: flex;
+            justify-content: space-between
+        }
+
+        .footerBox ul {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .footerBox ul li {
+            display: flex;
+            gap: 0 10px;
+            width: 100%;
+        }
+
+        .footerBox ul li strong {
+            min-width: 120px;
+        }
+
+        .footerBox ul li span {
+            flex: 1;
+            border-bottom: 2px dashed var(--borderGray);
+        }
+    </style>
+{% endblock %}
+{% block script %}
+    <script src="/js/library/plugins/printThis.js?ver={{ ver }}"></script>
+
+    <script>
+        document.title = "Special40 student agreement";
+        $(document).ready(function () {
+            let today = new Date();
+            let formattedDate = today.getDate() + ' ' +
+                today.toLocaleString('en-US', {month: 'long'}) + ' ' +
+                today.getFullYear();
+            $(".currentDate").text(formattedDate);
+            $("#printReport").click(function () {
+                $("#printReport").hide();
+                $(".textSlider").hide();
+                $("#printView").printThis({
+                    importCSS: true,
+                });
+                // window.print();
+            });
+        });
+    </script>
+{% endblock %}

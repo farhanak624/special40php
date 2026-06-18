@@ -1,0 +1,1063 @@
+@use "../base/common/variables"as *;
+@use "../base/function/functions"as *;
+@use "../base/function/breakpoints"as *;
+@use "../base/common/common"as *;
+@use "../base/common/form"as *;
+@use "../base/common/table"as *;
+@use "../base/common/status"as *;
+@use "../base/common/popup"as *;
+@use "../base/common/components"as *;
+@use "../components/authentication"as *;
+@use "../components/header"as *;
+@use "home"as *;
+
+//Section Padding - Horizontal//
+@mixin section {
+  width: 100%;
+  height: auto;
+  clear: both;
+  padding-left: $baseline;
+  padding-right: $baseline;
+
+  @include media-sm {
+    padding-left: $s3;
+    padding-right: $s3;
+  }
+
+  @include media-md {
+    padding-left: $smSpacing;
+    padding-right: $smSpacing;
+  }
+
+  @include media-lg {
+    padding-left: $mdSpacing;
+    padding-right: $mdSpacing;
+  }
+
+  @include media-xl {
+    padding-left: $xxlSpacing;
+    padding-right: $xxlSpacing;
+  }
+
+  @include media-xxl {
+    padding-left: $xxlSpacing;
+    padding-right: $xxlSpacing;
+  }
+}
+
+.section {
+  @include section;
+}
+
+@mixin innerSection {
+  width: 100%;
+  margin: 0 auto;
+}
+
+.innerSection {
+  @include innerSection;
+}
+
+//Section Padding - Vertical//
+@mixin sectionPadding {
+  padding-bottom: $s3;
+  padding-top: $s3;
+
+  @include media-sm {
+    padding-bottom: $xsSpacing;
+    padding-top: $xsSpacing;
+  }
+
+  @include media-lg {
+    padding-bottom: $smSpacing;
+    padding-top: $smSpacing;
+  }
+
+  @include media-xxl {
+    padding-bottom: $mdSpacing;
+    padding-top: $mdSpacing;
+  }
+}
+
+.sectionPadding {
+  @include sectionPadding;
+}
+
+@mixin sectionPaddingTop {
+  padding-top: $s3;
+
+  @include media-sm {
+    padding-top: $xsSpacing;
+  }
+
+  @include media-lg {
+    padding-top: $smSpacing;
+  }
+
+  @include media-xxl {
+    padding-top: $mdSpacing;
+  }
+}
+
+.sectionPaddingTop {
+  @include sectionPaddingTop;
+}
+
+@mixin sectionPaddingBottom {
+  padding-bottom: $s3;
+
+  @include media-sm {
+    padding-bottom: $xsSpacing;
+  }
+
+  @include media-lg {
+    padding-bottom: $smSpacing;
+  }
+
+  @include media-xxl {
+    padding-bottom: $mdSpacing;
+  }
+}
+
+.sectionPaddingBottom {
+  @include sectionPaddingBottom;
+}
+
+body {
+  color: $black;
+  background-color: $white;
+
+  //Usage : If the header is fixed, every page should have a top margin//
+  .pageTopSpace {
+    padding-top: 3rem;
+
+    @include media-lg {
+      padding-top: 3rem;
+    }
+  }
+
+  #mainContainer {
+    width: 100%;
+    max-width: $containerMaxWidth;
+    min-height: 100vh;
+    margin: 0 auto;
+    background-color: $white;
+
+
+    //Header//
+    .headerSection {
+      @include header-style-3;
+
+      .logoDiv {
+        display: flex;
+        align-items: center;
+
+        .logo {
+          padding-right: 10px;
+
+          @include media-sm {
+            padding-right: $baseline;
+          }
+        }
+
+        p {
+          margin: 0;
+          padding: $baseline 0;
+          font-family: $fontFamily1;
+          font-weight: 600;
+          letter-spacing: 1px;
+          padding-left: 10px;
+          border-left: 1px solid #ffffff6e;
+
+          @include media-sm {
+            padding-left: $baseline;
+          }
+        }
+      }
+
+    }
+
+
+    #chatDivOnScroll {
+      display: flex;
+      position: fixed;
+      bottom: 2rem;
+      right: 2.5%;
+      width: 3rem;
+      height: 3rem;
+      z-index: 999;
+      border-radius: 100%;
+      box-shadow: 0px 12px 24px 1px rgba(0, 0, 0, 0.25);
+      transition: all .3s;
+      transform: translate(none);
+      animation-name: chatDiv;
+      animation-duration: 3s;
+      animation-iteration-count: infinite;
+      animation-timing-function: ease-in-out;
+
+      #chatScroll {
+        width: 100%;
+        margin: auto;
+      }
+    }
+
+    @keyframes chatDiv {
+      0% {
+        -webkit-transform: none;
+        transform: none;
+      }
+
+      50% {
+        -webkit-transform: scale(1.2);
+        transform: scale(1.2);
+      }
+
+      100% {
+        -webkit-transform: none;
+        transform: none;
+      }
+    }
+
+    //Footer Section//
+    footer {
+      padding: 0 1rem;
+      background-color: $white;
+
+      @include media-lg {
+        @include sectionPaddingBottom;
+      }
+
+      .footerMain {
+        width: 100%;
+        @include innerSection;
+        text-align: center;
+
+        .heading {
+          font-family: $fontFamily1;
+          font-weight: 400;
+          color: $white;
+        }
+      }
+
+      .footerBottom {
+        width: 100%;
+        min-width: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding-top: $baseline;
+        padding-bottom: $baseline;
+        border-top: 1px solid $borderGray;
+
+        @include media-sm {
+          flex-direction: row;
+          justify-content: space-between;
+        }
+
+        p,
+        a {
+          margin: 0;
+          color: $darkGray;
+          font-size: $fontMob-1;
+          font-weight: 500;
+        }
+
+        .credit {
+          cursor: pointer;
+          transition: $transition1;
+
+          &:hover {
+            color: $color1;
+          }
+        }
+
+
+        .smLink {
+          display: flex;
+
+          a {
+            width: 30px;
+            height: 30px;
+            display: inline-block;
+            border-radius: 100%;
+            margin-left: .5rem;
+            border: 1px solid $borderGray;
+            padding: 5px;
+            transition: all .3s ease-in-out;
+            cursor: pointer;
+
+            &:hover {
+              border: 1px solid $color1;
+
+              img {}
+            }
+
+            img {
+              cursor: pointer;
+            }
+          }
+        }
+      }
+    }
+
+  }
+}
+
+//Usage : Create a common layout style for repeating layouts//
+
+//Headings//
+.heading {
+  color: $black;
+  font-weight: 700;
+}
+
+.subHeading {
+  color: $black;
+}
+
+.formActionBar {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  z-index: 200;
+
+  @include media-xl {
+    display: none;
+  }
+
+
+  .formAction {
+
+    @include btn1;
+    @include lgBtn;
+    background: $gradient2;
+    font-size: $font-5-5;
+    text-align: center;
+    white-space: nowrap;
+    height: 60px;
+    width: 100%;
+    border-radius: 5px 5px 0 0;
+    box-shadow: rgba(50, 50, 93, 0.25) 0px -30px 60px -12px, rgba(0, 0, 0, 0.3) 0px -18px 36px -18px;
+
+    &:hover {
+      color: $color1;
+      background-color: $white;
+      border: none;
+      border-top: 1px solid $color1;
+    }
+
+  }
+}
+
+
+.popupFormSectionIntro {
+  transform: none !important;
+  opacity: 1 !important;
+
+  .contactDetails {
+    transform: none !important;
+  }
+
+  #popupForm {
+    transform: none !important;
+  }
+}
+
+#popupFormSection {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  width: 100vw;
+  z-index: 996;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  opacity: 0;
+  transition: all .7s ease-in-out;
+  transform: translateY(100vh);
+  overflow-y: auto;
+  transition-delay: .3s;
+
+  @include media-lg {
+    overflow: hidden;
+    transition: none;
+    transition-delay: 1s;
+  }
+
+  .popupClose {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 100;
+    width: 9vh;
+    height: 9vh;
+    display: flex;
+    background-color: $lightGray;
+    cursor: pointer;
+    transition: $transition1;
+
+    @include media-lg {
+      position: fixed;
+      top: 50%;
+      right: unset;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 994;
+      background-color: $darkGray;
+      border-radius: 100%;
+      border: 1px solid $gray;
+
+    }
+
+    &:hover {
+      background-color: $black;
+
+      i,
+      img {
+        transform: rotate(90deg);
+      }
+    }
+
+    i,
+    img {
+      margin: auto;
+      color: $color1;
+      cursor: pointer;
+      transition: $transition1;
+    }
+  }
+
+  .contactDetails {
+    @include section;
+    @include sectionPadding;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: $white;
+    transition: $transition3;
+
+    @include media-lg {
+      width: 50%;
+      transform: none;
+      transform: translateX(-100%);
+      z-index: 993;
+    }
+
+    .details {
+      width: 100%;
+
+      .label {
+        color: $color1;
+        font-size: $fontMob-2;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+      }
+
+      .text {
+        font-weight: 400;
+        max-width: 350px;
+
+        @include media-lg {
+          max-width: 450px;
+          font-size: $font-5-2;
+        }
+      }
+    }
+  }
+
+  #popupForm {
+    padding: $s3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: $black;
+    text-align: center;
+    transition: $transition3;
+
+    @include media-sm {
+      padding: $xsSpacing
+    }
+
+    @include media-lg {
+      @include section;
+      @include sectionPadding;
+      width: 50%;
+      transform: none;
+      transform: translateX(100%);
+      z-index: 993;
+    }
+
+    p {
+      max-width: 410px;
+      font-size: $fontMob-2;
+      font-weight: 400;
+    }
+
+    .heading {
+      margin: 0 auto;
+      max-width: 700px;
+      color: $borderGray;
+      font-family: $fontFamily1;
+      font-weight: 400;
+
+      span {
+        font-weight: 500;
+        color: $white;
+      }
+    }
+
+    .formDiv {
+      margin: 0 auto;
+    }
+
+    select {
+      margin: auto;
+      margin-top: $xsSpacing;
+      max-width: 500px;
+      font-size: $font-5-5;
+    }
+
+    .optionList {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: $s3;
+
+      input[type=radio],
+      input[type=checkbox] {
+        width: auto;
+        height: auto;
+        border: 2px solid $borderGray;
+        background-color: $white;
+        border-radius: 5px;
+        margin: 0 .5rem;
+        margin-bottom: $baseline;
+        transition: $transition1;
+
+        &:hover {
+          &::after {
+            color: $color1;
+          }
+        }
+
+        &::after {
+          position: relative;
+          left: 0;
+          top: 0;
+          content: attr(data-name);
+          display: block;
+          width: 100%;
+          height: 100%;
+          color: $black;
+          font-family: $fontFamily;
+          font-size: $fontSmall;
+          font-weight: 500;
+          background-color: transparent;
+          border-radius: 0;
+          opacity: 1;
+          transform: none;
+          padding: .75rem $baseline;
+          transition: $transition1;
+
+          @include media-sm {
+            font-size: $fontMob-1;
+          }
+
+        }
+
+        &:checked {
+          border: 2px solid $color1;
+
+
+          &::after {
+            color: $color1;
+          }
+        }
+
+        &:focus {
+          box-shadow: 0 0 0 $color2;
+        }
+      }
+    }
+
+    .selectBox {
+      width: 100%;
+      max-width: 600px;
+      margin-top: $font-4;
+
+      @include media-sm {
+        margin-top: $font-2;
+      }
+
+      select {
+        color: $black;
+        font-size: $font-5;
+        font-weight: 600;
+        background-color: $white;
+
+        @include media-md {
+          font-size: $font-4;
+        }
+      }
+
+    }
+
+    .multiSelect {
+      width: 100%;
+      max-width: 600px;
+      margin-top: $font-4;
+
+      @include media-sm {
+        margin-top: $font-2;
+      }
+
+      select {
+        border-radius: $radius;
+        font-size: $baseline;
+      }
+
+      .select2-results__option--selectable {
+        background: $gradient2;
+      }
+    }
+
+    .btnDiv {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: $baseline;
+
+      #contactSubmit {
+        @include btn1;
+        @include lgBtn;
+        margin: 0;
+        background-color: $color1;
+
+        &:hover {
+          color: $white;
+          background-color: $color2;
+        }
+      }
+
+      a,
+      button {
+        white-space: nowrap;
+        width: 100%;
+        margin: 0 .5rem
+      }
+
+
+    }
+
+    .note {
+      margin: 0 auto;
+      margin-top: $xsSpacing;
+      color: $gray;
+      font-size: $fontSmall;
+
+      @include media-md {
+        margin-top: $lgSpacing;
+      }
+
+      span {
+        font-weight: 600;
+      }
+    }
+
+    .formDiv {
+      width: 100%;
+      max-width: 400px;
+      align-items: center;
+      justify-content: center;
+      margin-top: $font-4;
+
+      .heading {
+        margin-bottom: $baseline;
+      }
+
+      label {
+        color: $white;
+        font-weight: 300;
+        letter-spacing: .5px;
+        opacity: .8;
+      }
+
+      [type=date] {
+        font-size: $fontSmall;
+      }
+
+      input,
+      select,
+      textarea {
+        color: $white;
+        font-size: $font-5-5;
+        font-weight: 300;
+        letter-spacing: 1px;
+        padding: .75rem $baseline;
+        background-color: #ffffff15;
+        border: none;
+        border-radius: 5px;
+
+        &::placeholder {
+          color: $white;
+          font-weight: 300;
+          opacity: .5;
+        }
+      }
+
+      #contactSubmit {
+
+        span {
+          margin-left: $baseline;
+        }
+      }
+    }
+  }
+}
+
+.multiStepFormPopup {
+  @include responsive-popup-panel;
+
+  .popupWindow {
+    border-radius: $baseline;
+    padding: 0;
+    margin-top: 60px;
+    background-image: radial-gradient(circle, #ffd56f, #ffcf60, #ffc950, #ffc340, #ffbd2d, #ffbb26, #ffba1d, #ffb812, #ffbb1c, #ffbd23, #ffc02a, #ffc230);
+    border: 1px solid #ffd56f;
+
+    @include media-md {
+      width: 95%;
+      max-width: 900px;
+      min-height: 500px;
+
+    }
+
+    &::before,
+    &::after {
+      display: none;
+    }
+
+    .popupCloseIcon {
+      top: -60px;
+      left: 53%;
+      transform: translateX(-50%);
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: $borderGray;
+      background-color: rgba(0, 0, 0, 0.301);
+    }
+
+    .multiStepFormDiv {
+      height: 100%;
+      padding-top: $s3;
+      overflow: hidden;
+      border-radius: $baseline;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+
+      @include media-md {
+        padding: 0;
+        width: calc(100% - 200px);
+      }
+
+      @include media-xl {
+        width: calc(100% - 400px);
+      }
+    }
+
+    .bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: .075;
+      pointer-events: none
+    }
+
+    .formObject {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      display: none;
+
+      @include media-md {
+        display: block;
+        width: 400px;
+      }
+
+      @include media-xl {
+        width: 450px;
+      }
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 700px;
+        height: 700px;
+        border-radius: 100%;
+        background: rgb(255, 255, 255);
+        background: radial-gradient(circle, rgb(255, 241, 201) 0%, rgba(255, 255, 255, 0) 57%);
+      }
+    }
+
+    .slideNavTab {
+      --tab-highlight-color: white;
+      width: 90%;
+      max-width: 300px;
+      margin: 0 auto;
+      margin-top: $s3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
+
+
+      &:hover {
+        .tabMenu {
+          color: var(--black);
+
+          &::before {
+            background-color: transparent;
+          }
+        }
+
+        .activeTabMenu {
+          color: var(--white);
+
+          @include media-md {
+            color: var(--black);
+          }
+        }
+
+        .tabMenuBorder {
+          opacity: 1;
+          background-color: var(--tab-highlight-color);
+        }
+      }
+
+      .tabMenu {
+        width: var(--tab-width-mobile);
+        min-width: var(--tab-width-mobile);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: $black;
+        font-size: $baseline;
+        font-weight: 600;
+        white-space: nowrap;
+        padding: 13px 5px;
+        border-radius: $s3;
+        z-index: 1;
+        cursor: pointer;
+        transition: $transition1;
+
+        @include media-md {
+          font-size: $baseline;
+        }
+
+        &::before {
+          content: '';
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          width: 100%;
+          height: 94%;
+          border-radius: $xxlSpacing;
+          letter-spacing: 1px;
+          transform: translate(-50%, -50%);
+          border: 1px solid transparent;
+          z-index: -1;
+          transition: $transition1;
+        }
+
+        &:hover {
+          color: $color1;
+
+          ~.tabMenuBorder {
+            background-color: var(--tab-highlight-color);
+          }
+        }
+
+        &:active {
+          ~.tabMenuBorder {
+            background-color: var(--tab-highlight-color);
+            opacity: 1;
+            transition: all 250ms ease-out;
+          }
+        }
+
+        img {
+          width: 25px;
+        }
+
+        i {
+          top: 1px;
+          font-size: $fontMob-1;
+        }
+
+        i,
+        img {
+          margin-right: 10px;
+        }
+
+        @for $i from 1 through 6 {
+          &:nth-child(#{$i}) {
+            &.active {
+              ~.tabMenuBorder {
+                transform: translateX(#{($i - 1) * 100%});
+              }
+            }
+
+            &:hover,
+            &:focus,
+            &:active {
+
+              ~.tabMenuBorder,
+              ~.active~.tabMenuBorder {
+                transform: translateX(#{($i - 1) * 100%});
+              }
+            }
+          }
+        }
+      }
+
+      .activeTabMenu {
+        color: $black;
+        font-weight: 500;
+
+        &::before {
+          background-color: #ffffff83;
+        }
+
+        &:hover {
+          color: $color1;
+        }
+      }
+
+      .tabMenuBorder {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        height: 100%;
+        width: var(--tab-width-mobile);
+        min-width: var(--tab-width-mobile);
+        border: 0;
+        border-radius: $xxlSpacing;
+        background-color: var(--tab-highlight-color);
+        border: 1px solid transparent;
+        transition: all 375ms ease-out;
+        will-change: transform, background;
+        opacity: 0;
+      }
+    }
+
+    .tabBarWrapper {
+      min-height: calc(100% - 100px);
+      display: flex;
+      flex-wrap: nowrap;
+      transition: $transition2 !important;
+
+      .tabBarSlide {
+        width: 100%;
+        min-width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: $s4;
+
+        .options {
+          align-items: center;
+          --inputBorder: #eef0f77a;
+          --inputColor1: #fbfbff;
+          --inputColor2: #fde69b;
+          --inputColor3: #ffffff;
+          --inputColor4: #242424;
+          --inputColor5: #252525;
+
+          label {
+            font-size: $font-5-5;
+            font-weight: 600;
+            padding: .75rem $s3;
+          }
+
+          input {}
+        }
+
+        label {
+          font-family: $fontFamily1;
+        }
+
+        input,
+        textarea,
+        select {
+          color: $black;
+          font-family: $fontFamily1;
+          font-size: $baseline;
+          font-weight: 500;
+          padding: .5rem $baseline;
+          border: 1px solid #ffdb78;
+          border-radius: .75rem;
+          background: #ffffff3f;
+
+          &::placeholder {
+            color: $black;
+            font-size: $baseline;
+            font-weight: 300;
+          }
+        }
+
+        .btnDiv {
+          margin: 0 auto;
+          max-width: 300px;
+          gap: 5%;
+
+          a,
+          button {
+            flex: 1;
+            @include btn;
+            @include lgBtn;
+          }
+
+          .backBtn {
+            background-color: transparent;
+            border: 1px solid $white;
+            color: $white;
+          }
+
+          .nextBtn {
+            background-color: $white;
+            border: 1px solid $white;
+            color: $black;
+          }
+        }
+
+      }
+    }
+  }
+
+  button {
+    width: 100%;
+  }
+}

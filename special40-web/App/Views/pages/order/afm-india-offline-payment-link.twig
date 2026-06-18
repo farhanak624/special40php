@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Request | Special40</title>
+    <link rel="stylesheet" href="/css/style1.css?ver={{ ver }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #FAA73D;
+            --primary-dark: #E6952E;
+            --dark: #2C3E50;
+            --light: #F8F9FA;
+            --gray: #6C757D;
+            --border-radius: 12px;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .payment-container {
+            width: 100%;
+            max-width: 500px;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .logo-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .logo {
+            display: inline-block;
+            transition: var(--transition);
+        }
+
+        .logo:hover {
+            transform: scale(1.03);
+        }
+
+        .logo img {
+            height: 40px;
+            width: auto;
+        }
+
+        .payment-card {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .payment-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+        }
+
+        .greeting {
+            color: var(--dark);
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .customer-name {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .message {
+            color: var(--gray);
+            line-height: 1.6;
+            margin: 1.5rem 0;
+            font-size: 1.05rem;
+        }
+
+        .amount-container {
+            background: linear-gradient(135deg, #fff9f0 0%, #fef5e7 100%);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border: 1px solid rgba(250, 167, 61, 0.2);
+        }
+
+        .amount-label {
+            font-size: 0.95rem;
+            color: var(--gray);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .amount {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            line-height: 1;
+        }
+
+        .currency {
+            font-size: 2.5rem;
+            color: var(--primary);
+        }
+
+        .pay-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            text-decoration: none;
+            padding: 1.2rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 6px 20px rgba(250, 167, 61, 0.3);
+            margin-top: 1rem;
+        }
+
+        .pay-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(250, 167, 61, 0.4);
+            color: white;
+        }
+
+        .pay-button:active {
+            transform: translateY(-1px);
+        }
+
+        .secure-note {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: #28a745;
+            font-size: 0.9rem;
+            margin-top: 1.5rem;
+            opacity: 0.9;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 2.5rem;
+            color: var(--gray);
+            font-size: 0.85rem;
+            line-height: 1.5;
+            padding-top: 1.5rem;
+            border-top: 1px solid #eee;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 1rem;
+            }
+
+            .payment-card {
+                padding: 2rem 1.5rem;
+            }
+
+            .amount {
+                font-size: 2.2rem;
+            }
+
+            .greeting {
+                font-size: 1.6rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .payment-card {
+                padding: 1.8rem 1.2rem;
+            }
+
+            .logo img {
+                height: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="payment-container">
+    <div class="logo-header">
+        <a href="/" class="logo" aria-label="Special40">
+            <img src="https://res.cloudinary.com/capitaire/image/upload/v1737542443/realtors/website/Asset_1_1_khqxi2.png" alt="Special40 Logo">
+        </a>
+    </div>
+
+    <div class="payment-card">
+        <h1 class="greeting">Hi,</h1>
+
+        <p class="message">
+            Your secure payment link is ready. Click the button below to proceed with your payment.
+        </p>
+
+        <div class="amount-container">
+            <span class="amount-label">Payment Amount</span>
+            <div class="amount">
+                <span class="currency">₹</span>{{ amount }}
+            </div>
+        </div>
+
+        <a href="/payments/icici/payment-start?orderId={{ order }}&amount={{ amount }}&hash={{ hash }}"
+           class="pay-button">
+            <i class="fas fa-lock"></i>
+            <span>Pay Now</span>
+            <i class="fas fa-arrow-right"></i>
+        </a>
+
+        <div class="secure-note">
+            <i class="fas fa-shield-alt"></i>
+            <span>Secure & Encrypted Payment</span>
+        </div>
+
+        <p class="footer-note">
+            You will be redirected to our secure payment gateway.
+            <br>For assistance, please contact our support team.
+        </p>
+    </div>
+</div>
+
+<script>
+    // Add subtle interactive effects
+    document.addEventListener('DOMContentLoaded', function() {
+        const payButton = document.querySelector('.pay-button');
+
+        payButton.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-3px)';
+        });
+
+        payButton.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+        });
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,272 @@
+{% extends '/pages/base.twig' %}
+{% block navigation %}
+    <nav id="" class="sideBarNavigation" mouseover="{
+        action:add_class,
+        target:.sideBarNavigation,
+        add_class: sideBarNavigationIntro
+    }">
+        <div class="sideBar">
+            <!--Logo-->
+            <a href="/" class="logoDiv">
+                <img class="logoIcon" style="--logo-icon-width:30px"
+                     src="https://res.cloudinary.com/capitaire/image/upload/v1731564183/special40/7e47a020-a7e2-47c0-8406-c69ffec1d96a_ezlynw_1_sciw1w.jpg"
+                     alt="Logo Icon">
+                <img class="logo" style="--logo-width:200px;"
+                     src="https://res.cloudinary.com/capitaire/image/upload/c_scale,w_300/v1731563771/special40/7e47a020-a7e2-47c0-8406-c69ffec1d96a_ezlynw.jpg"
+                     alt="Logo">
+            </a>
+            <!--Menu-->
+            <ul class="menu">
+                <li class="menuList">
+                    <a class="menuLink" href="/">
+                        <i class="icon fi fi-rr-apps"></i>
+                        <p>Dashboard</p>
+                    </a>
+                </li>
+                {% if "leads" in common.user.privileges|keys %}
+                    <li class="menuList">
+                        <a class="menuLink" href="/leads">
+                            <i class="icon fi fi-rr-megaphone"></i>
+                            <p>Leads</p>
+                        </a>
+                    </li>
+                    <li class="menuList">
+                        <a class="menuLink" href="/leads/college-leads">
+                            <i class="icon fi fi-rr-school"></i>
+                            <p>College Leads</p>
+                        </a>
+                    </li>
+                    <li class="menuList">
+                        <a class="menuLink" href="/leads/workshop-leads">
+                            <i class="icon fi fi-rr-assign"></i>
+                            <p>Workshop Leads</p>
+                        </a>
+                    </li>
+                    <li class="menuList">
+                        <a class="menuLink" href="/leads/free-webinar-afm-gulf">
+                            <i class="icon fi fi-rr-lead"></i>
+                            <p>Free Webinar Leads</p>
+                        </a>
+                    </li>
+                {% endif %}
+
+                {% if "view-all" in common.user.privileges['course-manager']  or  "exam" in common.user.privileges['course-manager'] or "coupons" in common.user.privileges|keys %}
+                    <li class="menuList">
+                        <a class="menuLink">
+                            <i class="icon fi fi-rr-workshop"></i>
+                            <p>Course Manager</p>
+                            <i class="arrow fi fi-rr-angle-small-down"></i>
+                        </a>
+                        <div class="subMenu">
+                            {% if "view-all" in common.user.privileges['course-manager'] %}
+                                <a href="/course-manager">Courses</a>
+                            {% endif %}
+                            {% if "exam" in common.user.privileges['course-manager'] %}
+                                <a href="/course-manager/exam">Exams</a>
+                            {% endif %}
+                            {% if "coupons" in common.user.privileges|keys %}
+                                <a href="/coupons">Coupons</a>
+                            {% endif %}
+                        </div>
+                    </li>
+                {% endif %}
+
+                {% if "tests" in common.user.privileges|keys  or "test-results" in common.user.privileges|keys %}
+                    <li class="menuList">
+                        <a class="menuLink">
+                            <i class="icon fi fi-rr-quiz"></i>
+                            <p>Tests & Results</p>
+                            <i class="arrow fi fi-rr-angle-small-down"></i>
+                        </a>
+                        <div class="subMenu">
+                            {% if "tests" in common.user.privileges|keys %}
+                                <a href="/tests">Tests</a>
+                            {% endif %}
+                            {% if "test-results" in common.user.privileges|keys %}
+                                <a href="/test-results">Test Results</a>
+                            {% endif %}
+                        </div>
+                    </li>
+                {% endif %}
+                {% if "candidates" in common.user.privileges|keys %}
+                    <li class="menuList">
+                        <a class="menuLink" href="/candidates">
+                            <i class="icon fi fi-rr-graduation-cap"></i>
+                            <p>Candidates</p>
+                        </a>
+                    </li>
+                {% endif %}
+                {% if "students" in common.user.privileges|keys %}
+                    <li class="menuList">
+                        <a class="menuLink" href="/students">
+                            <i class="icon fi fi-rr-man-head"></i>
+                            <p>Students</p>
+                        </a>
+                    </li>
+                {% endif %}
+
+                {% if "batch" in common.user.privileges|keys %}
+                    <li class="menuList">
+                        <a class="menuLink" href="/batch">
+                            <i class="icon fi fi-rr-users-class"></i>
+                            <p>Batch</p>
+                        </a>
+                    </li>
+                {% endif %}
+                {# {% if "coupons" in common.user.privileges|keys %}
+                    <li class="menuList">
+                        <a class="menuLink" href="/coupons">
+                            <i class="icon fi fi-rr-ticket"></i>
+                            <p>Coupons</p>
+                        </a>
+                    </li>
+                {% endif %} #}
+                {% if "feedbacks" in common.user.privileges|keys %}
+                    <li class="menuList">
+                        <a class="menuLink">
+                            <i class="icon fi fi-rr-feedback"></i>
+                            <p>Feedbacks</p>
+                            <i class="arrow fi fi-rr-angle-small-down"></i>
+                        </a>
+                        <div class="subMenu">
+                            <a href="/feedbacks">Class Feedback</a>
+                            <a href="/placement-feedbacks">Placement Feedbacks</a>
+                        </div>
+                    </li>
+                {% endif %}
+                {% if "online-students" in common.user.privileges['course-manager'] %}
+                    <li class="menuList">
+                        <a class="menuLink" href="/online-students">
+                            <i class="icon fi fi-rr-lesson"></i>
+                            <p>Online Students</p>
+                        </a>
+                    </li>
+                {% endif %}
+                {% if "orders" in common.user.privileges|keys %}
+                    <li class="menuList">
+                        <a class="menuLink" href="/orders">
+                            <i class="icon fi fi-rr-cart-shopping-fast"></i>
+                            <p>Orders</p>
+                        </a>
+                    </li>
+                {% endif %}
+                {% if "payments" in common.user.privileges|keys %}
+                    <li class="menuList">
+                        <a class="menuLink" href="/payments">
+                            <i class="icon fi fi-rr-money-bills"></i>
+                            <p>Payments</p>
+                        </a>
+                    </li>
+                    <li class="menuList">
+                        <a class="menuLink" href="/payments/offline">
+                            <i class="icon fi fi-rr-money-bills"></i>
+                            <p>Offline Payments</p>
+                        </a>
+                    </li>
+                {% endif %}
+                {% if "quiz" in common.user.privileges|keys %}
+                    <li class="menuList">
+                        <a class="menuLink">
+                            <i class="icon fi fi-rr-quiz"></i>
+                            <p>Quiz & Leads</p>
+                            <i class="arrow fi fi-rr-angle-small-down"></i>
+                        </a>
+                        <div class="subMenu">
+                            {% if "quiz" in common.user.privileges|keys %}
+                                <a href="/quiz">Quiz</a>
+
+
+                                <a href="/quiz-leads">Quiz Leads</a>
+                            {% endif %}
+
+                        </div>
+                    </li>
+                {% endif %}
+                {% if "media-library" in common.user.privileges|keys %}
+                    <li class="menuList">
+                        <a class="menuLink" href="/media-library">
+                            <i class="icon fi fi-rr-gallery"></i>
+                            <p>Media Library</p>
+                        </a>
+                    </li>
+                {% endif %}
+                {% if "entrepreneurship-challenge" in common.user.privileges|keys %}
+                    <li class="menuList">
+                        <a class="menuLink">
+                            <i class="icon fi fi-rr-briefcase"></i>
+                            <p>Entrepreneurship Challenge</p>
+                            <i class="arrow fi fi-rr-angle-small-down"></i>
+                        </a>
+                        <div class="subMenu">
+                            <a href="/entrepreneurship-leads">Leads</a>
+                            <a href="/entrepreneurs">Entrepreneurs</a>
+                        </div>
+                    </li>
+                {% endif %}
+
+                {% if "user" in common.user.privileges|keys %}
+                    <li class="menuList">
+                        <a class="menuLink" href="/users">
+                            <i class="icon fi fi-rr-users"></i>
+                            <p>Users</p>
+                        </a>
+                    </li>
+                    <li class="menuList">
+                        <a class="menuLink" href="/settings">
+                            <i class="icon fi fi-rr-settings"></i>
+                            <p>Settings</p>
+                        </a>
+                    </li>
+                {% endif %}
+            </ul>
+            <!--User Nav & Logout-->
+            <div class="userNav">
+                <div class="menuList">
+                    <a class="menuLink profile">
+                        <div class="avatar">
+                            {% set url =   "/images/common/icons/user.png" %}
+                            {% if common.user.avatar %}
+                                {% set url = common.user.avatar %}
+                            {% endif %}
+                            <img src="{{ url }}" alt="Profile Image">
+                        </div>
+                        <div class="profileDetails">
+                            <h5 class="title">{{ common.user.name }}</h5>
+                            <p class="text">{{ common.user.department }}</p>
+                        </div>
+                        <i class="arrow fi fi-rr-angle-small-down"></i>
+                    </a>
+                    <div class="subMenu">
+                        <a href="/users/profile">My Profile</a>
+                        <a href="/users/change-password">Change Password</a>
+                    </div>
+                </div>
+                <a href="/authentication/logout" class="logout">
+                    <i class="icon fi fi-rr-power"></i>
+                    <p>Logout</p>
+                </a>
+            </div>
+        </div>
+        <!--Menu Icon-->
+        <div class="menuIcon">
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+        <div class="menuCloseBg"></div>
+    </nav>
+{% endblock %}
+{% block mainContainer %}
+    <section class="dashboardSection">
+        <!--Dashboard-->
+        {% block dashboard %}{% endblock %}
+        <!--Components-->
+        {% include '/components/common.twig' %}
+        {% include '/components/module/date-picker.twig' %}
+        {% include '/components/module/reports.twig' %}
+    </section>
+{% endblock %}
+{% block scripts %}
+{% endblock %}
+

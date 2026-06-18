@@ -1,0 +1,675 @@
+{% extends "/pages/user/base.twig" %}
+{% set baseurl="/user/purchased-courses" %}
+{% block meta %}
+{% endblock %}
+{% block css %}
+    <style>
+        .Link_module_link__05dd5324 {
+            display: none !important;
+        }
+
+        .SideDock_module_root__0918b45a button:not([data-vod-button="true"]) {
+            display: none !important;
+        }
+
+        :root {
+            --header-height: 80px;
+        }
+
+        body {
+            min-height: unset !important;
+        }
+
+        .courseManagementSection {
+            display: flex;
+            width: 100%;
+            height: auto;
+            margin: 0 auto;
+            margin-top: var(--header-height);
+            padding-left: clamp(var(--section-space-x), (clamp(100%, 100%, var(--container-max-width)) - var(--section-max-width)) / 2, 100%);
+            padding-right: clamp(var(--section-space-x), (clamp(100%, 100%, var(--container-max-width)) - var(--section-max-width)) / 2, 100%);
+            padding-top: var(--section-space-y);
+            background: var(--lightGray);
+            gap: 20px;
+        }
+
+        .courseNavigation {
+            height: calc(100vh - var(--header-height) - var(--section-space-y));
+            background: var(--white);
+            width: 350px;
+            box-shadow: rgba(0, 0, 0, .034) 0px 20px 25px -5px, rgba(0, 0, 0, .014) 0px 10px 10px -5px;
+            overflow: hidden;
+            border-radius: var(--radius);
+        }
+
+        .courseNavigation .details {
+            padding: 1.413rem;
+            padding-bottom: 2rem;
+            color: var(--white);
+            background: var(--color1);
+        }
+
+        .courseNavigation .details::before {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            z-index: 1;
+            width: 100%;
+            height: 5px;
+            background: #09636e;
+            background: linear-gradient(80deg, rgb(9, 99, 110) 1%, rgb(8, 174, 196) 57%, rgb(250, 167, 61) 97%);
+        }
+
+        .courseNavigation .dropDownDiv .dropList {
+            border-bottom: 1px solid var(--borderGray);
+        }
+
+        #zoomLink {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius);
+            border: 1px solid #93caff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: background 0.3s ease;
+            /*! width: 100%; */
+            margin-bottom: 10px;
+            width: 100%;
+            padding: .5rem;
+            gap: 20px
+        }
+
+        .module {
+            padding: 0 1rem;
+        }
+
+        .unitLink {
+            display: block;
+            padding: 1rem 0;
+            color: black;
+            font-weight: 600;
+            border-bottom: 1px solid var(--borderGray);
+        }
+
+        .courseDetailsContainer {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            padding: 1rem;
+            background: var(--white);
+            border-radius: var(--radius);
+            align-items: flex-start;
+            gap: 20px;
+            height: calc(100vh - var(--header-height) - var(--section-space-y));
+            overflow-y: scroll;
+        }
+
+        .downloadables {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: flex-start;
+            width: 100%;
+            padding: 1rem;
+            background-color: #D1E8C6;
+            border-radius: var(--radius);
+        }
+
+        .studyMaterials {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+
+        .studyMaterials li {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #f8f4f0;
+            border-radius: var(--radius);
+
+        }
+
+        .downloadMaterial {
+            color: var(--color1);
+            font-size: 1.2rem;
+        }
+
+        .mediaWrapper {
+            width: 100%;
+            margin-bottom: 1rem;
+        }
+
+        .media {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            border-radius: var(--radius);
+            background: #000;
+        {% if module %} border-bottom-left-radius: 0;
+            border-bottom-right-radius: 0{% endif %}
+        }
+
+        .media iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .videoNote {
+            width: 100%;
+            margin-top: 0;
+            padding: 1rem;
+            background-color: var(--color1);
+            border-radius: var(--radius);
+            color: white;
+            font-size: 0.95rem;
+            border-top-left-radius: 0;
+            border-top-right-radius: 0;
+            font-weight: 500;
+            line-height: 1.1;
+            text-align: center;
+        }
+
+        [mobile_details] {
+            display: none
+        }
+
+        @media (max-width: 1024px) {
+            .courseManagementSection {
+                flex-direction: column;
+                gap: 0
+            }
+
+            .courseNavigation {
+                width: 100%;
+                order: 1;
+                height: unset;
+                border-radius: unset
+            }
+
+            .courseDetailsContainer {
+                height: unset;
+                border-bottom-left-radius: unset;
+                border-bottom-right-radius: unset
+            }
+
+            .courseNavigation .details {
+                color: var(--black);
+                background: #b1b1b1;
+            }
+
+            .courseNavigation .details:before {
+                display: none
+            }
+
+            [pc_details] {
+                display: none
+            }
+
+            [mobile_details] {
+                display: block
+            }
+
+            #zoomLink {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            --header-height: 130px;
+        }
+
+        .formContainer .formWrapper .tabBarSlide {
+            overflow-y: auto;
+        }
+
+        [videouploadedBadge] {
+            font-size: 11px;
+            position: absolute;
+            top: 0;
+            right: 0;
+            padding: .25rem .5rem;
+            border: 1px solid var(--color2);
+            color: var(--color2);
+            border-radius: var(--radius);
+            display: inline-flex;
+            align-items: center;
+            gap: .25rem;
+        }
+        .viewLastVideoUploaded{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: .25rem 1rem;
+            background-color: var(--color1);
+            border-radius: var(--radius);
+            margin-top: 1rem;
+           /* border: 1px solid var(--color2);*/
+            font-size: .9rem;
+            font-weight: 500;
+            color: var(--white);
+            cursor: pointer;
+            transition: all .3s ease-in-out;
+            width:100%
+        }
+        .viewLastVideoUploaded:hover{
+            background-color: var(--color2);
+            color: var(--white);
+        }
+    </style>
+{% endblock %}
+{% block dashboard %}
+    <div class="courseManagementSection">
+        <style>
+            /* Hide all buttons inside the Vimeo sidebar if you somehow bypass iframe */
+            .SideDock_module_root__0918b45a button:not([data-vod-button="true"]),
+            .SideDock_module_root__0918b45a.SideDock_module_visible__0918b45a button {
+                display: none !important;
+            }
+
+            .SideDock_module_root__0918b45a button:not([data-vod-button="true"]) {
+                display: none !important;
+            }
+
+            .SideDock_module_root_0918b45a.SideDock_module_visible_0918b45a button {
+                display: none !important;
+            }
+        </style>
+        <aside class="courseNavigation">
+            <div class="details" pc_details>
+                <h5 class="title">{{ details.course_name }}</h5>
+                <p class="duration">{{ details.duration }}</p>
+            </div>
+            <div class="details" mobile_details>
+                <h5 class="title">Modules</h5>
+            </div>
+            {% set lastVideoUploadedData = {course:details._id , module:"",unit:"","id":purchased_course} %}
+            <ul class="" style="height: calc(100% - 100px); overflow-y: scroll;padding-bottom: 3rem;" course_modules>
+                {% for moduleItem in details.modules %}
+                    {% set currentDate = batch['course_schedule'][moduleItem.id]['date'] %}
+
+                    {# Combine background color conditions safely #}
+                    {% set bgColor = '' %}
+                    {% if course.progress['modules'][moduleItem.id]['units'][moduleItem.units[0].id]['exam_passed'] %}
+                        {% set bgColor = '#00f8c8' %}
+                    {% endif %}
+                    {% set scrollTo = "" %}
+                    {% if module == moduleItem.id %}
+                        {% set bgColor = '#FEDBBC' %}
+                        {% set scrollTo = "current_selected_module" %}
+                    {% endif %}
+                    <li class="module" style="background-color: {{ bgColor }}" {{ scrollTo }}>
+                        <a href="/user/purchased-courses/view?course={{ details._id }}&module={{ moduleItem.id }}&unit={{ moduleItem.units[0].id }}&id={{ purchased_course }}"
+                           class="unitLink">
+                            <div class="title">
+                                {# <p style="margin-top: 0; font-size: .8rem;">Module No. {{ loop.index }}</p> #}
+                                {% if course.course != "afm_gulf_online_b5" %}
+                                <p style="margin-top: 0; font-size: .9rem;">{{ currentDate|date("d M Y") }}</p>
+                                    {% else %}
+                                        <p style="margin-top: 0; font-size: .9rem;"> &nbsp; </p>
+
+                                {% endif %}
+                                <p style="margin-top: 0; font-weight: 600;">{{ moduleItem.units[0].title }}</p>
+                                {% if moduleItem.units[0].video_url %}
+                                    <span videouploadedBadge><i class="fi fi-rr-play-alt"></i> uploaded</span>
+                                    {% set lastVideoUploadedData = {course:details._id , module:moduleItem.id,unit:moduleItem.units[0].id,"id":purchased_course} %}
+                                {% endif %}
+                            </div>
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+
+        </aside>
+        <main class="courseDetailsContainer">
+            {% if course.course != "afm_gulf_online_b5" %}
+            {% set today = "now"|date("Y-m-d") %}
+            {% if batch.end_date|date("Y-m-d") >= today %}
+                <a href="/user/purchased-courses/class-room?course={{ details._id }}" target="_blank" id="zoomLink"
+                   style="
+      ">
+                    <img src="/images/Zoom-Logo.png" style="height: 50px;width:auto"/>
+                    <span style="flex:1">Next Class Starts on {{ next_class|date('d M Y') }}, {{ batch.start_time }}; Click to Join</span>
+                </a>
+            {% else %}
+                <div id="zoomLink" style="
+      ">
+                    <a class="filledBtn Btn " href="#" target="_blank"></a>
+                    <span style="flex:1;text-align: center;">Once you have passed all exams, your course certificate will be available for download here soon...</span>
+
+                </div>
+            {% endif %}
+            {% endif %}
+
+
+
+            {% if unitData is not empty and unitData is iterable %}
+                {% if unitData.video_url is defined and unitData.video_url %}
+                    {% set courseDate = batch['course_schedule'][module]['date']|date("Y-m-d") %}
+                    {% set expiryDate = courseDate|date_modify('+90 days') %}
+                    {% set today = "now"|date("Y-m-d") %}
+                    {% if expiryDate|date("Y-m-d") >= today %}
+                        {% if course.course != "afm_gulf_online_b5" %}
+                        <figure class="mediaWrapper">
+                            {{ unitData.video_url|raw }}
+                            <p class="videoNote">This video will be only available
+                                till {{ expiryDate|date('d M Y') }}</p>
+
+                        </figure>
+                            {% endif %}
+                    {% endif %}
+                {% endif %}
+
+                {% if common.user.email in ["paulseb71@gmail.com", "mubashirkk852@gmail.com"]
+                    or course.course == "afm_gulf_online_b5" %}
+                    <figure class="mediaWrapper">
+                    {{ unitData.video_url|raw }}
+                    <p class="videoNote">This video will be only available
+                        till {{ expiryDate|date('d M Y') }}</p>
+                </figure>
+                {% endif %}
+                <div class="description">
+                    {% if unitData.title is defined %}
+                        <h1 class="title" style="text-align: left;margin-top: 2rem;">{{ unitData.title }}</h1>
+                    {% endif %}
+                    {% if unitData.description is defined %}
+                        <p style="text-align: left;">{{ unitData.description }}</p>
+                    {% endif %}
+                </div>
+                {% set courseDate = batch['course_schedule'][module]['date'] %}
+                {% set today = "now"|date("Y-m-d") %}
+                {% if unitData.exam %}
+                    {% set bgColor = '#FFE3E2' %}
+                    {% set string = "This unit includes an exam you must complete. Give it your best shot!" %}
+                    {% if course.progress['modules'][module]['units'][unit]['exam_passed'] %}
+                        {% set bgColor = '#C0F8C0' %}
+                        {% set string = "You have successfully passed the exam and scored " ~ course.progress['modules'][module]['units'][unit]['exam_score'] ~ " out of " ~ unitData.exam|length ~ "." %}
+                    {% endif %}
+                    {% if course.progress['modules'][module]['units'][unit]['exam_score'] != unitData.exam|length %}
+                        {% set string = string ~ "You can retake the exam to improve your score" %}
+                    {% endif %}
+                    <div class="exam"
+                         style="width:100%;display:  flex;justify-content: space-between;align-items: center;padding: 1rem;background-color: {{ bgColor }};border-radius: var(--radius);gap: 20px">
+                        <h5 class="examNote" style="flex: 1">
+                            {{ string }}
+                        </h5>
+
+                        {% set tag = 'start_exam' %}
+                        {% if courseDate > today %}
+                            {% set tag = 'module_not_yet_started_exam' %}
+                        {% endif %}
+                        {% if course.progress['modules'][module]['units'][unit]['exam_score'] != unitData.exam|length %}
+                            <a href="#" class="examBtn xlBtn outlinedBtn" {{ tag }}
+                               style="color: var(--color1);background-color: var(--white);border:unset">
+                                Start Exam
+                            </a>
+                        {% endif %}
+                    </div>
+                {% endif %}
+                {% if unitData.study_materials %}
+                    <div class="downloadables">
+                        <h5>Download the study materials to prepare effectively</h5>
+                        <ul class="studyMaterials">
+                            {% for file in unitData.study_materials %}
+                                <li style="padding: .5rem;border-bottom: 1px solid var(--borderGray);display: flex;align-items: center;justify-content: space-between;gap:20px">
+
+                                    {% if courseDate > today %}
+                                        <span module_not_yet_started_downloadables>{{ file.title|title }}</span>
+                                        <span module_not_yet_started_downloadables><i class="fi fi-rr-down-to-line"
+                                                                                      style="font-size: .8rem;  color: rgb(84, 84, 83)"></i></span>
+                                    {% else %}
+                                        <a href="{{ file.url }}" class="downloadMaterial" target="_blank"
+                                           style="display: flex;align-items: center;justify-content: space-between;gap:20px">
+                                            <span>{{ file.title|title }}</span>
+                                            <i class="fi fi-rr-down-to-line"
+                                               style="font-size: .8rem;  color: rgb(84, 84, 83)"></i>
+                                        </a>
+                                    {% endif %}
+
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                {% endif %}
+            {% else %}
+
+
+                <figure class="media" style="width: 100% !important;height: calc(100% * 9 / 16);">
+                    {{ details.introduction_video_url|raw }}
+                </figure>
+            {% if course.course != "afm_gulf_online_b5" %}
+                <div class="viewLastVideoUploaded">
+                    {% if lastVideoUploadedData %}
+                        <a href="/user/purchased-courses/view?course={{ lastVideoUploadedData.course }}&module={{ lastVideoUploadedData.module }}&unit={{ lastVideoUploadedData.unit }}&id={{ lastVideoUploadedData.id }}" class="">
+                            <div class="title">
+                                View Last Class Video
+                            </div>
+                        </a>
+                    {% endif %}
+                </div>
+            {% endif %}
+            {% endif %}
+        </main>
+    </div>
+    <section class="examForm popup" style="z-index:300">
+        <div class="examFormClose popupClose"><i class="fi fi-rr-cross-small"></i></div>
+        <div class="formContainer">
+            <form id="popupForm" action="" method="post" class="formWrapper tabBarWrapper">
+                {% set i= 1 %}
+                {% set noOfQuestions = unitData.exam|length %}
+                {% for item in unitData.exam %}
+                    {% set inlineStyle= "" %}
+                    {% if item.question_sub_img %}
+                        {% set inlineStyle = "style=height:100vh" %}
+                    {% endif %}
+                    <div class="formDiv tabBarSlide" {{ inlineStyle }}>
+                        <div class="content">
+                            <h5 class="title" question="{{ item.question }}">{{ item.question }}</h5>
+                            {% if item.question_sub_img %}
+                                <img src="{{ item.question_sub_img }}" alt="Question Image"
+                                     style="max-width: 50%;margin: 10px auto auto; margin-top: 10px; margin-right: auto; margin-bottom: auto;margin-left: auto;height: auto;">
+                            {% endif %}
+                            <div class="inputDiv">
+                                {% for option in item.options %}
+                                    <label for="{{ option }}" style="white-space: wrap;">
+                                        <input data-name="{{ option }}" id="{{ option }}" type="radio"
+                                               name="answer-{{ i }}" value="{{ option }}"/>
+                                        {{ option|raw }}
+                                    </label>
+                                {% endfor %}
+                            </div>
+                            {% if i == noOfQuestions %}
+                                <div class="btnDiv">
+                                    {% if i > 1 %}
+                                        <a onclick="sideScrollCards('popupForm', 'tabBarSlide', 'prev');"
+                                           class="outlinedBtn lgBtn" style="border-radius: 0 !important;">Prev</a>
+                                    {% endif %}
+                                    <a id="submitExam" submit_exam class="filledBtn lgBtn"
+                                       data-purchased_course="{{ purchased_course }}" data-course="{{ details._id }}"
+                                       data-module="{{ module }}" data-unit="{{ unit }}"
+                                       style="border-radius: 0 !important;">Submit</a>
+                                </div>
+                            {% else %}
+                                <div class="btnDiv">
+                                    {% if i > 1 %}
+                                        <a onclick="sideScrollCards('popupForm', 'tabBarSlide', 'prev');"
+                                           class="outlinedBtn  lgBtn" style="border-radius: 0 !important;">Prev</a>
+                                    {% endif %}
+                                    <a onclick="sideScrollCards('popupForm', 'tabBarSlide', 'next');"
+                                       class="filledBtn lgBtn" style="border-radius: 0 !important;">Next</a>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% set i = i+1 %}
+                {% endfor %}
+                <div class="formDiv tabBarSlide" result_div>
+                </div>
+            </form>
+        </div>
+    </section>
+    <style>
+        .exam_passed {
+            color: #155724;
+            background-color: #e2fbe8;
+        }
+
+        .exam_failed {
+            color: #ea4332;
+            background-color: #f1bfbb;
+        }
+
+        .result-wrapper {
+            margin-top: 10px;
+            display: flex;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 2rem;
+            border-radius: var(--radius);
+            align-self: center;
+        }
+
+        .result-wrapper p {
+            color: #373434;
+            font-weight: 500;
+        }
+
+
+    </style>
+{% endblock %}
+{% block script %}
+    <script>
+        $("[start_exam]").on("click", function (e) {
+            e.preventDefault();
+            $(".examForm").addClass("popupShow");
+        });
+
+        $("[module_not_yet_started_exam]").on("click", function (e) {
+            e.preventDefault();
+            notify("warning", "Exam Not Available Yet", "You will be able to take this exam after the class.");
+        });
+        $("[module_not_yet_started_downloadables]").on("click", function (e) {
+            e.preventDefault();
+            notify("warning", "Downloads Not Available Yet", "You will be able to download this on the day of the class.");
+        });
+
+        const baseURL = "{{ baseurl }}";
+        $(document).ready(function () {
+            $("[submit_exam]").on("click", function (e) {
+                e.preventDefault();
+                const $submitBtn = $(this);
+                $submitBtn.hide();
+
+                const data = {
+                    purchased_course: $submitBtn.data("purchased_course"),
+                    course: $submitBtn.data("course"),
+                    module: $submitBtn.data("module"),
+                    unit: $submitBtn.data("unit")
+                };
+
+                const examData = {};
+                let allAnswered = true;
+
+                $(".tabBarSlide").each(function (index) {
+                    const $slide = $(this);
+                    if ($slide.attr("result_div") !== undefined) {
+                        return;
+                    }
+                    const questionText = $slide.find("[question]").attr("question");
+                    const selectedAnswer = $slide.find("input:checked").val();
+
+                    if (!selectedAnswer) {
+                        allAnswered = false;
+                        console.warn(`Question ${index + 1} is unanswered.`);
+                    }
+
+                    examData[questionText] = selectedAnswer || null;
+                });
+
+                if (!allAnswered) {
+                    alert("Please answer all questions before submitting.");
+                    $submitBtn.show();
+                    return;
+                }
+
+                data.data = JSON.stringify(examData);
+                console.log("Submitting exam data:", data);
+
+                $.ajax({
+                    url: baseURL + "/exam-valuation",
+                    type: "POST",
+                    data: data,
+                    success: function (response) {
+                        try {
+                            processAjaxReturnData(response, {
+                                success(result) {
+                                    const returnData = result['data'];
+                                    let message = "";
+                                    let className = "";
+                                    let countDown = 10;
+                                    if (returnData['passed'] === true) {
+                                        className = "exam_passed";
+                                        message = `Great job! You passed with a score of ${returnData['mark_scored']} out of ${returnData['total']}.`;
+                                    } else {
+                                        className = "exam_failed";
+                                        message = `Sorry! You failed the exam and scored ${returnData['mark_scored']} out of ${returnData['total']}.`;
+                                    }
+
+                                    const outputHtml = `<div class="result-wrapper ${className}">
+                                                            <h3>${message}</h3>
+                                                            <p>Refreshing the page in <span class="result_countdown">${countDown}</span> seconds...</p>
+                                                        </div>`;
+
+                                    $("[result_div]").html(outputHtml);
+                                    sideScrollCards('popupForm', 'tabBarSlide', 'next');
+                                    const countdownInterval = setInterval(() => {
+                                        countDown--;
+                                        $(".result_countdown").text(countDown);
+                                        if (countDown <= 0) {
+                                            clearInterval(countdownInterval);
+                                            location.reload();
+                                        }
+                                    }, 1000);
+                                }
+                            });
+
+                            /* setTimeout(() => location.reload(), 3000);*/
+                        } catch (err) {
+                            console.error("Error processing AJAX return:", err);
+                            alert("An unexpected error occurred. Please try again.");
+                            $submitBtn.show();
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        console.error("AJAX Error:", status, error);
+                        alert("Failed to submit exam. Please try again.");
+                        $submitBtn.show();
+                    }
+                });
+            });
+        });
+        $(function () {
+            var $ul = $("[course_modules]");
+            var $li = $("[current_selected_module]");
+
+            if ($ul.length && $li.length) {
+                $ul.animate({
+                    scrollTop: $li.position().top
+                }, 400); // tweak duration as needed
+            }
+        });
+    </script>
+{% endblock %}

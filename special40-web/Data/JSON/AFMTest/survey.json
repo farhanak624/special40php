@@ -1,0 +1,60 @@
+
+{
+  "questions": [
+    {
+      "id": "question1",
+      "question": "According to which concept the owners are considered to be different from the business?",
+      "options": [
+        { "text": "Accounting Period Concept", "marks": 1 },
+        { "text": "Business Entity Concept", "marks": 1 },
+        { "text": "Money Measurement Concept", "marks": 1 },
+        { "text": "Going Concern Concept", "marks": 1 }
+      ],
+      "image": "https://example.com/question1.jpg"
+    },
+    {
+      "id": "question2",
+      "question": "Which of the following is a liability?",
+      "options": [
+        { "text": "Furniture", "marks": 1 },
+        { "text": "Interest Received", "marks": 1 },
+        { "text": "Rent Payable", "marks": 1 },
+        { "text": "Closing Stock", "marks": 1 }
+      ],
+      "image": "https://example.com/question2.jpg"
+    },
+    {
+      "id": "question3",
+      "question": "Gross Profit is:",
+      "options": [
+        { "text": "Sales – Purchases", "marks": 1 },
+        { "text": "Cost of Goods Sold + Opening Stock", "marks": 1 },
+        { "text": "Sales – Cost of Goods Sold", "marks": 1 },
+        { "text": "Net Profit – Expenses", "marks": 1 }
+      ],
+      "image": "https://example.com/question3.jpg"
+    },
+    {
+      "id": "question4",
+      "question": "Computers Purchased for resale is",
+      "options": [
+        { "text": "Revenue Expenditure", "marks": 1 },
+        { "text": "Deferred Revenue Expenditure", "marks": 1 },
+        { "text": "Capital Expenditure", "marks": 1 },
+        { "text": "None of These", "marks": 1 }
+      ],
+      "image": "https://example.com/question4.jpg"
+    },
+    {
+      "id": "question5",
+      "question": "Which of the following transaction is not of financial character?",
+      "options": [
+        { "text": "Strike by Employees", "marks": 1 },
+        { "text": "Withdrawing of Money by Proprietor by Business", "marks": 1 },
+        { "text": "Purchase of Asset on Credit", "marks": 1 },
+        { "text": "Purchase of Asset for Cash", "marks": 1 }
+      ],
+      "image": "https://example.com/question5.jpg"
+    }
+  ]
+}

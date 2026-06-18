@@ -1,0 +1,438 @@
+{% extends "/pages/dashboard-base.twig" %}
+{% set selectedItem = _id %}
+{% set changeStatusURL="/candidates/changeStatus" %}
+{% block css %}
+{% endblock %}
+{% block dashboard %}
+    <section id="" class="viewDataPage" update_candidate>
+        <nav class="viewDataNavSection" readonly>
+            <div class="backBtn" page_go_back_button>
+                <i class="fi fi-rr-angle-left"></i>
+            </div>
+            <div class="detailsDiv">
+                <a class="showChangeStatusModal" click="{
+                        action: show_modal,
+                        target: #changeStatusModal ,
+                        init_data: { item_id:{{ _id }},title: {{ name }},active_status:{{ status_text }}},
+                        speed: 500,
+                }" status="{{ status }}"
+                   status_color="{{ statusColorCodes[status_text] }}"> {{ status_text|replace({'_':" "}) }}</a>
+            </div>
+            {% if "edit" in common.user.privileges['candidates'] %}
+                <div class="moreBtn" view_page_edit_time_hide_section>
+                    <i class="moreIcon fi fi-rr-menu-dots"></i>
+                    <div class="btnMenuDiv">
+                        <div class="btnMenu">
+                            <a class="showChangeStatusModal" click="{
+                                  action: show_modal,
+                                  target: #changeStatusModal ,
+                                  init_data: { item_id:{{ _id }},title: {{ name }},active_status:{{ status_text }}},
+                                  speed: 500,
+                            }"><i class="fi fi-rr-label"></i>Change Status</a>
+                            <a class="editViewPopup" enable_editing_in_view_page><i class="fi fi-rr-label"></i>Edit</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="btnDiv" style="display: none" view_page_edit_time_show_section>
+                    <button class="saveViewDataPopupEdit" click="{
+                            action: ajax_action,
+                            method: update,
+                            url:/candidates/update,
+                            input_fields_identifier: update_input,
+                            form_container: [update_candidate],
+                            success_function: reloadPage,
+                            success_message: Candidate Updated Successfully,
+                            item_id:{{ _id }},
+                     }">Save
+                    </button>
+                    <a class="cancelViewDataPopupEdit" disable_editing_in_view_page>Cancel</a>
+                </div>
+            {% endif %}
+        </nav>
+        <div class="viewDataDetailsSection">
+            <form class="mainDetails" readonly="" editable_section>
+                <div class="content">
+                    <div style="text-align: center">
+                        <label>Passport Size Photo <sup>*</sup></label>
+                        <div class="avatarView inputDiv" input_container=""
+                             style="margin: 0 auto; width: 200px; height: 200px; border-radius: var(--inputRadius);border: 2px dashed #2aabc3; margin-bottom: 2rem;background: #e7edff;">
+                            <img id="avatartImagePreview" class="imageUploadPreview" src="{{ documents.photo }}"
+                                 alt="your image" image_upload_preview=""
+                                 style=" width: 100%; height: 100%; object-fit: cover;object-position: top center;">
+                        </div>
+                    </div>
+                    <div class="titleInput xlDiv" input_container>
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Full name (as on Aadhaar) <sup>*</sup></label>
+                        <input type="text" id="{{ id }}" name="name" placeholder="" class="inputElem"
+                               disabled update_input="name" value="{{ name }}">
+                        <span class="messageBox"></span>
+                    </div>
+                </div>
+                <div class="horizontalInputDiv">
+                    <div class="inputDiv xlDiv" input_container>
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Email<sup>*</sup></label>
+                        <input type="email" id="{{ id }}" name="email" placeholder="" class="inputElem"
+                               disabled update_input="email" value="{{ email }}">
+                        <span class="messageBox"></span>
+                    </div>
+                    <div class="inputDiv xlDiv" input_container>
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Phone number <sup>*</sup></label>
+                        <input type="text" id="{{ id }}" name="contact_number" placeholder=""
+                               disabled class="inputElem" update_input="contact_number" value="{{ contact_number }}">
+                        <span class="messageBox"></span>
+                    </div>
+                    <div class="inputDiv xlDiv" input_container>
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Additional <br> phone number <sup>*</sup></label>
+                        <input type="text" id="{{ id }}" name="additional_contact_no" placeholder=""
+                               disabled class="inputElem" update_input="additional_contact_no"
+                               value="{{ additional_contact_no }}">
+                        <span class="messageBox"></span>
+                    </div>
+                    <div class="inputDiv xlDiv" input_container>
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Test</label>
+                        <input type="text" name="test_title" id="{{ id }}" value="{{ test_title }}"
+                               disabled>
+                        <p class="messageBox"></p>
+                    </div>
+                    <div class="inputDiv xlDiv" input_container>
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Test Mark </label>
+                        <input type="text" name="test_mark" id="{{ id }}" update_input="test_mark"
+                               value="{{ test_mark }}"
+                               disabled>
+                        <p class="messageBox"></p>
+                    </div>
+                    <div class="inputDiv xlDiv" input_container>
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Batch ID</label>
+                        <input type="text" name="batch_id" id="{{ id }}" value="{{ batch_id }}"
+                               disabled>
+                        <p class="messageBox"></p>
+                    </div>
+                    <div class="inputDiv xlDiv" input_container>
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Course </label>
+                        <selector id="{{ id }}" name="course" update_input="course" value="{{ course }}" required>
+                            <selected>
+                                <items>
+                                    <item>Choose </item>
+                                </items>
+                            </selected>
+                            <options>
+                                    <item value="afm_gulf">AFM Gulf </item>
+                                    <item value="afm_india">AFM India </item>
+                                <item value="afm_india_online">AFM India Online</item>
+                                <item value="afm_gulf_online">AFM Gulf Online</item>
+                            </options>
+                        </selector>
+                        <p class="messageBox"></p>
+                    </div>
+
+                </div>
+                <div id="viewDataTabContainer">
+                    <div class="viewDataTabNav">
+                        <a onclick="tabBar('#viewDataTabContainer', 0, event)" class="activeTabMenu tabMenu">Personal
+                            Details</a>
+                        <a onclick="tabBar('#viewDataTabContainer', 1, event)" class="tabMenu">Education</a>
+                        <a onclick="tabBar('#viewDataTabContainer', 2, event)" class="tabMenu">Experience</a>
+                        <a onclick="tabBar('#viewDataTabContainer', 3, event)" class="tabMenu">Additional</a>
+                        <a onclick="tabBar('#viewDataTabContainer', 4, event)" class="tabMenu">Payments</a>
+                    </div>
+                    <div class="tabBarWrapper">
+                        <div class="tabBarSlide surveyForm">
+                            <div class="inputDiv xlDiv" input_container>
+                                {% set id = uniqueId() %}
+                                <label for="{{ id }}">Gender <sup>*</sup></label>
+                                <select id="{{ id }}" disabled update_input="gender" value="{{ gender }}">
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Other</option>
+                                </select>
+                                <span class="messageBox"></span>
+                            </div>
+                            <div class="inputDiv xlDiv" input_container>
+                                {% set id = uniqueId() %}
+                                <label for="{{ id }}">Date of Birth <sup>*</sup></label>
+                                <input type="date" id="{{ id }}" name="dob" placeholder="" class="inputElem"
+                                       disabled update_input="dob" value="{{ dob }}">
+                                <span class="messageBox"></span>
+                            </div>
+                            <div class="inputDiv xlDiv" input_container>
+                                {% set id = uniqueId() %}
+                                <label for="{{ id }}">Permanent Address<sup>*</sup></label>
+                                <textarea id="{{ id }}" name="permanent_address" placeholder="" class="inputElem"
+                                          disabled update_input="permanent_address"> {{ permanent_address }}</textarea>
+                                <span class="messageBox"></span>
+                            </div>
+                            <div class="inputDiv xlDiv" input_container>
+                                {% set id = uniqueId() %}
+                                <label for="{{ id }}">Current Address<sup>*</sup></label>
+                                <textarea id="{{ id }}" name="current_address" placeholder="" class="inputElem"
+                                          disabled update_input="current_address">{{ current_address }}</textarea>
+                                <span class="messageBox"></span>
+                            </div>
+                            <div class="inputDiv xlDiv" input_container>
+                                {% set id = uniqueId() %}
+                                <label for="{{ id }}">Parent name <sup>*</sup>
+                                </label>
+                                <input type="text" id="{{ id }}" name="parent_name" placeholder="" class="inputElem"
+                                       disabled update_input="parent_name" value="{{ parent_name }}">
+                                <span class="messageBox"></span>
+                            </div>
+                            <div class="inputDiv xlDiv" input_container>
+                                {% set id = uniqueId() %}
+                                <label for="{{ id }}">Occupation <sup>*</sup>
+                                </label>
+                                <input type="text" id="{{ id }}" name="occupation" placeholder="" class="inputElem"
+                                       disabled update_input="occupation" value="{{ occupation }}">
+                                <span class="messageBox"></span>
+                            </div>
+                            <div class="inputDiv xlDiv" input_container>
+                                {% set id = uniqueId() %}
+                                <label for="{{ id }}">Aadhaar number <sup>*</sup></label>
+                                <input type="number" id="{{ id }}" name="aadhaar_number" placeholder=""
+                                       disabled class="inputElem" update_input="aadhaar_number"
+                                       value="{{ aadhaar_number }}">
+                                <span class="messageBox"></span>
+                            </div>
+
+                            <div class="inputDiv fileUpload xlDiv" input_container>
+                                {% set id = uniqueId() %}
+                                <label for="{{ id }}"> Aadhaar <sup>*</sup></label>
+                                <a href="{{ documents.aadhaar }}" target="_blank" class="xsBtn outlinedBtn">View</a>
+                                <span class="messageBox"></span>
+                            </div>
+                            <div class="inputDiv fileUpload xlDiv" input_container>
+                                {% set id = uniqueId() %}
+                                <label for="{{ id }}"> Graduation/Post-graduation Certificate <sup>*</sup>
+                                </label>
+                                <a href="{{ documents.graduation_certificate }}" target="_blank"
+                                   class="xsBtn outlinedBtn">View</a>
+                                <span class="messageBox"></span>
+                            </div>
+                            <div class="inputDiv fileUpload xlDiv" input_container>
+                                {% set id = uniqueId() %}
+                                <label for="{{ id }}"> Address Proof <sup>*</sup>
+                                </label>
+                                <a href="{{ documents.address_proof }}" target="_blank"
+                                   class="xsBtn outlinedBtn">View</a>
+                                <span class="messageBox"></span>
+                            </div>
+                        </div>
+                        <div class="tabBarSlide" readonly>
+                            <table class="inputTable" row_generator>
+
+                                <tr class="rowTitle">
+                                    <th width="xl">Level</th>
+                                    <th>Board/University</th>
+                                    <th width="sm">Percentage/GPA</th>
+                                    <th width="lg">Status</th>
+                                </tr>
+
+                                {% for education in education_details %}
+                                    <tr row_generator_row>
+                                        <td>
+                                            <select id="{{ id }}" array_of_objects="education_details"
+                                                    placeholder="Select"  value="{{ education.level }}">
+                                                <option value="10th_board_examination">10th Board Examination</option>
+                                                <option value="12th_board_examination">12th Board Examination</option>
+                                                <option value="bcom">B.com</option>
+                                                <option value="acca_cma">ACCA/CMA</option>
+                                                <option value="ca">CA</option>
+                                                <option value="bba">BBA</option>
+                                                <option value="mba">MBA</option>
+                                                <option value="others">Others</option>
+                                            </select>
+                                        </td>
+
+                                        <td>
+                                            <input type="text" placeholder="Enter Details"
+                                                   array_of_objects="education_details"
+                                                   value="{{ education.board }}">
+                                        </td>
+                                        <td>
+                                            <input style="text-align:center" type="text" placeholder="00%"
+                                                   array_of_objects="education_details"
+                                                   value="{{ education.percentage }}">
+                                        </td>
+                                        <td>
+                                            <select id="{{ id }}" array_of_objects="education_details"
+                                                    placeholder="Select"  value="{{ education.status }}">
+                                                <option value="completed">Completed</option>
+                                                <option value="intermediate">Intermediate</option>
+                                                <option value="f1">F1</option>
+                                                <option value="pursuing_finals">Pursuing Finals</option>
+                                                <option value="other">Other</option>
+                                            </select>
+                                        </td>
+
+                                    </tr>
+                                {% endfor %}
+
+
+                            </table>
+                        </div>
+                        <div class="tabBarSlide" readonly>
+                            <table class="inputTable" row_generator>
+                                <thead>
+                                <tr class="rowTitle">
+                                    <th>Organisation</th>
+                                    <th width="xl">Position</th>
+                                    <th width="xl">Period of Employment</th>
+
+                                </tr>
+                                </thead>
+                                <tbody>
+                                {% if experience %}
+                                {% for experience in experience %}
+                                    <tr row_generator_row>
+
+                                        <td>
+                                            <input type="text" placeholder="Enter Details"
+                                                   array_of_objects="experience"
+                                                   value="{{ experience.organisation }}">
+                                        </td>
+                                        <td>
+                                            <input type="text" placeholder="Enter Details"
+                                                   array_of_objects="experience" value="{{ experience.position }}">
+                                        </td>
+                                        <td>
+                                            <input type="text" placeholder="Enter Details"
+                                                   array_of_objects="experience"
+                                                   value="{{ experience.period_of_employment }}">
+                                        </td>
+
+                                    </tr>
+                                {% endfor %}
+                                {% endif %}
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="tabBarSlide surveyForm" readonly>
+                            <div class="inputDiv xlDiv" input_container>
+                                {% set id = uniqueId() %}
+                                <label for="{{ id }}"> Will you be able to relocate to Ernakulam for the period of
+                                    program?
+                                    <sup>*</sup></label>
+                                <label><input type="radio" id="{{ id }}" name="relocate" value="yes" class="inputElem"
+                                              update_input="relocate" selected_value="{{ relocate }}">Yes</label>
+                                <label>
+                                    <input type="radio" id="{{ id }}" name="relocate" value="no" class="inputElem"
+                                           update_input="relocate" selected_value="{{ relocate }}">No
+                                </label>
+                                <span class="messageBox"></span>
+                            </div>
+
+                            <div class="inputDiv xlDiv" input_container>
+                                {% set id = uniqueId() %}
+                                <label for="{{ id }}"> How did you know about CAPITAIRE’s Special 40 Program?
+                                    <sup>*</sup></label>
+                                <select id="{{ id }}" update_input="know_about_special40"
+                                        disabled value="{{ know_about_special40 }}">
+                                    <option value="facebook">Facebook</option>
+                                    <option value="instagram">Instagram</option>
+                                    <option value="linkedin">LinkedIn</option>
+                                    <option value="flyers_pamphlets">Flyers/Pamphlets</option>
+                                    <option value="others">Others</option>
+                                </select>
+                            </div>
+                            <div class="inputDiv xlDiv" input_container>
+                                {% set id = uniqueId() %}
+                                <label for="{{ id }}"> Please specify <sup>*</sup></label>
+                                <input type="text" id="{{ id }}" name="specify" placeholder="Please specify"
+                                       class="inputElem"
+                                       disabled update_input="specify" value="{{ specify }}">
+                                <span class="messageBox"></span>
+                            </div>
+                            <div class="inputDiv xlDiv" readonly input_container>
+                                <label>Teachers references <sup>*</sup></label>
+
+                                <!-- Teacher 1 Details -->
+                                <div class="referenceBlock">
+                                    <h5>Teacher 1</h5>
+                                    <input type="text" id="{{ uniqueId() }}" object="references" object_key="teacher1"
+                                           name="teacher1_name" placeholder="Name"  class="inputElem"
+                                           value="{{ references.teacher1.name }}">
+                                    <input type="text" id="{{ uniqueId() }}" object="references" object_key="teacher1"
+                                           name="teacher1_institution" placeholder="Institution"
+                                           class="inputElem" value="{{ references.teacher1.institution }}">
+                                    <input type="text" id="{{ uniqueId() }}" object="references" object_key="teacher1"
+                                           name="teacher1_contact_number" placeholder="Phone number"
+                                           class="inputElem" value="{{ references.teacher1.contact_number }}">
+                                </div>
+
+                                <!-- Teacher 2 Details -->
+                                <div class="referenceBlock">
+                                    <h5>Teacher 2</h5>
+                                    <input type="text" id="{{ uniqueId() }}" object="references" object_key="teacher2"
+                                           name="teacher2_name" placeholder="Name"  class="inputElem"
+                                           value="{{ references.teacher2.name }}">
+                                    <input type="text" id="{{ uniqueId() }}" object="references" object_key="teacher2"
+                                           name="teacher2_institution" placeholder="Institution"
+                                           class="inputElem" value="{{ references.teacher2.institution }}">
+                                    <input type="text" id="{{ uniqueId() }}" object="references" object_key="teacher2"
+                                           name="teacher2_contact_number" placeholder="Phone number"
+                                           class="inputElem" value="{{ references.teacher2.contact_number }}">
+                                </div>
+
+                                <span class="messageBox"></span>
+                            </div>
+                        </div>
+                        <div class="tabBarSlide">
+                            {% for index,payment in payments|default([[],[],[]]) %}
+                                {% set index = index + 1 %}
+                                <h5>{{ index|ordinal_suffix }} Payment</h5> 
+                                <div class="inputDiv xlDiv" input_container>
+                                    {% set id_amount = uniqueId() %}
+                                    {% set id_last_date = uniqueId() %}
+                                    {% set id_payement_date = uniqueId() %}
+                                    <label for="{{ id_amount }}">Amount</label>
+                                    <input type="text" id="{{ id_amount }}" name="amount1" array_of_objects="payments"
+                                           update_input="amount" value="{{ payment.amount }}">
+                                    <label for="{{ id_last_date }}">Last Date of Payment</label>
+                                    <input type="date" id="{{ id_last_date }}" name="date1" array_of_objects="payments"
+                                           update_input="last_date" value="{{ payment.last_date }}" disabled>
+                                    <label for="{{ id_payement_date }}">Paid Date</label>
+                                    <input type="date" id="{{ id_payement_date }}" name="date1" array_of_objects="payments"
+                                           update_input="payment_date" value="{{ payment.payment_date }}">
+                                    <span class="messageBox"></span>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </form>
+            <form action="" id="viewAdditionalDetails">
+                <nav id="viewAdditionalDetailsNav">
+                    <div class="slideNavTab"
+                         style="--tab-width-mobile: 33.33%;--tab-width-web: 33.33%">
+                        <a onclick="tabBar('#viewAdditionalDetails', 0, event)"
+                           class="activeTabMenu tabMenu">Comments</a>
+                        <a onclick="tabBar('#viewAdditionalDetails', 1, event)" class=" tabMenu">History</a>
+                        <span class="tabMenuBorder"></span>
+                    </div>
+                </nav>
+                <div class="tabBarWrapper">
+                    <div class="tabBarSlide">
+                        {% include 'components/module/note.twig' %}
+                    </div>
+                    <div class="tabBarSlide">
+                        {% include 'components/module/log.twig' %}
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="popupClose popupCloseBg"></div>
+    </section>
+    {% if "edit" in common.user.privileges['candidates'] %}
+        {% include '/components/popup/change-status.twig' %}
+    {% endif %}
+    {% include '/components/module/follow-up-popups.twig' %}
+{% endblock %}
+{% block script %}
+{% endblock %}

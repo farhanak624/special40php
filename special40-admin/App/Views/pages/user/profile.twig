@@ -1,0 +1,102 @@
+{% extends "/pages/dashboard-base.twig" %}
+{% set selectedItem = _id %}
+{% set changeStatusURL="/users/changeStatus" %}
+{% block css %}
+{% endblock %}
+{% block dashboard %}
+    <section class="viewDataPageWide" update_user>
+        <nav class="viewDataNavSection" readonly>
+            <div class="popupClose popupCloseIcon" page_go_back_button>
+                <i class="fi fi-rr-angle-left"></i>
+            </div>
+            <div class="detailsDiv">
+                <a class="showChangeStatusModal"
+                   status="{{ status }}"
+                   status_color="{{ statusColorCodes[status_text] }}"> {{ status_text|replace({'_':" "}) }}</a>
+                <p class="dateText" viewelement key="created_date">{{ created_at }}</p>
+            </div>
+        </nav>
+        <div class="viewDataDetailsSection">
+            <form class="mainDetails">
+                <div class="avatarView inputDiv"
+                     style="--porfile-width:200px;--profile-ratio:1/1;--profile-radius:100%;">
+                    <img id="avatartImagePreview" class="imageUploadPreview" src="{{ avatar }}"
+                         required="">
+                    <input accept="image/*" type="file" id="avatar" class="imageUploadInput avatar">
+                </div>
+                <div class="centerContent">
+                    <h2 class="name" style="margin-bottom: 1rem">{{ name }}</h2>
+                    <a style="display: block;margin-bottom: 10px"
+                       href="tel:{{ contact_number }}">{{ contact_number }}</a>
+                    <a href="mailto:{{ email }}">{{ email }}</a>
+                </div>
+                <div class="detailsBox">
+                    <h4 class="title">Company Details </h4>
+                    <div class="inputDiv" input_container>
+                        <p class="bText">Department : {{ department }}</p>
+                        <p class="bText">Designation : {{ designation }}</p>
+                    </div>
+                    <div class="inputDiv" input_container>
+                        <p class="bText">Manager :
+                            <selector class="profileInput" placeholder="Select Manager"
+                                      value="{{ manager }}" disabled>
+                                <selected>
+                                    <items></items>
+                                </selected>
+                                <options>
+                                    {% for user in common.usersList %}
+                                        <item value="{{ user.id }}"><img src="{{ user.avatar }}"> {{ user.name }}</item>
+                                    {% endfor %}
+                                </options>
+                            </selector>
+                        </p>
+                    </div>
+                </div>
+                <div class="detailsBox">
+                    <h4 class="title">Additional Details</h4>
+                    <div class="inputDiv lgDiv" mode="" input_container>
+                        <p class="bText">Whatsapp: {{ whatsapp }}</p>
+                    </div>
+                    <div class="inputDiv xlDiv" mode="" input_container>
+                        <p class="bText">Address:{{ address }}</p>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+{% endblock %}
+{% block script %}
+    <script>
+        $(".avatar").change(function () {
+            let image = $("#avatar")[0].files[0];
+            if (image) {
+                let formData = new FormData();
+                formData.append("avatar", image);
+                axios.post("/users/changeAvatar", formData, {
+                    headers: {
+                        'Content-Type': 'multipart/form-data'
+                    }
+                }).then(function (response) {
+                    processAjaxReturnData(response.data, {
+                        success: function (data) {
+                            $("#avatartImagePreview").attr("src", data.avatar);
+                        }
+                    });
+                }).catch(function (error) {
+                    console.log(error);
+                });
+            }
+        });
+
+        function updateAvatarImageAndPrivilegesDataUpload(data, multipartFormData) {
+            let image = $("#avatar")[0].files[0];
+            let formData = new FormData();
+            if (image) {
+                formData.append("image", image);
+            }
+            formData.append("id", data.id)
+            formData.append("data", JSON.stringify(data.data));
+            return formData;
+        }
+    </script>
+{% endblock %}

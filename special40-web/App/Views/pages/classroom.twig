@@ -1,0 +1,57 @@
+{% extends "/base.twig" %}
+{% block meta %}
+{% endblock %}
+{% block css %}
+{% endblock %}
+{% block body %}
+    <section class="workGallerySection">
+        <div class="content">
+            <p class="label">Special 40</p>
+            <h2 class="title">Classroom</h2>
+            <p>After spending a great part of their lives learning theory, it was necessary to replace their notebooks with
+                keyboards.</p>
+            <p>As Special 40 is a practical training program that prepares the students for a thriving career in finance, we
+                knew it was necessary to simulate a work environment as much as possible. Our state-of-the-art smart classroom
+                transports them to their future and helps them adapt to the basic software and tools that they will be
+                expected to work with.</p>
+            <div class="btnDiv">
+                <a href="/" class="btn2 lgBtn">Back to Home</a>
+            </div>
+        </div>
+
+        <div class="showcaseDiv" data-aos="fade-up" data-aos-duration="2000" style="
+     --hero-banner-mobile-ratio:1/1;
+     --hero-banner-tab-ratio:5/16;
+     --hero-banner-web-ratio:5/16;">
+            <div id="hero-banner" class="bannerWrapper">
+                <div class="slide" content-position="center">
+                    <img class="banner-web" src="/images/classroom/DSC03193.jpg" alt="">
+                </div>
+                <div class="slide" content-position="center">
+                    <img class="banner-web" src="/images/classroom/DSC03187.jpg" alt="">
+                </div>
+                <div class="slide" content-position="center">
+                    <img class="banner-web" src="/images/classroom/DSC03193.jpg" alt="">
+                </div>
+                <div class="slide" content-position="center">
+                    <img class="banner-web" src="/images/classroom/DSC03195.jpg" alt="">
+                </div>
+                <div class="slide" content-position="center">
+                    <img class="banner-web" src="/images/classroom/DSC03199.jpg" alt="">
+                </div>
+                <div class="slide" content-position="center">
+                    <img class="banner-web" src="/images/classroom/DSC03207.jpg" alt="">
+                </div>
+            </div>
+
+            <div class="arrow-div">
+                <a class="arrow" onclick="sideScrollCards('hero-banner','slide','prev',1);"><img src="/images/arrow-black2.png" class="quote" alt="" style="padding:10px;background-color:white;"></a>
+                <a class="arrow" onclick="sideScrollCards('hero-banner','slide','next',1);"><img src="/images/arrow-black.png" class="quote" alt="" style="padding:10px;background-color:white;"></a>
+            </div>
+
+        </div>
+    </section>
+
+{% endblock %}
+{% block script %}
+{% endblock %}

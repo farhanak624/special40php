@@ -1,0 +1,369 @@
+{% extends "/pages/dashboard-base.twig" %}
+{% set selectedItem = _id %}
+{% set changeStatusURL="/quiz/changeStatus" %}
+{% block css %}
+{% endblock %}
+{% block dashboard %}
+    <section id="" class="viewDataPage" update_quiz>
+        <nav class="viewDataNavSection" readonly>
+            <div class="backBtn" page_go_back_button>
+                <i class="fi fi-rr-angle-left"></i>
+            </div>
+            <div class="detailsDiv">
+                <a class="showChangeStatusModal" click="{
+                        action: show_modal,
+                        target: #changeStatusModal ,
+                        init_data: { item_id:{{ _id }},title: {{ name }},active_status:{{ status_text }}},
+                        speed: 500,
+                }" status="{{ status }}"
+                   status_color="{{ statusColorCodes[status_text] }}"> {{ status_text|replace({'_':" "}) }}</a>
+            </div>
+            {% if "edit" in common.user.privileges['quiz'] %}
+                <div class="moreBtn" view_page_edit_time_hide_section>
+                    <i class="moreIcon fi fi-rr-menu-dots"></i>
+                    <div class="btnMenuDiv">
+                        <div class="btnMenu">
+                            <a class="showChangeStatusModal" click="{
+                                  action: show_modal,
+                                  target: #changeStatusModal ,
+                                  init_data: { item_id:{{ _id }},title: {{ name }},active_status:{{ status_text }}},
+                                  speed: 500,
+                            }"><i class="fi fi-rr-label"></i>Change Status</a>
+                            <a class="editViewPopup" enable_editing_in_view_page><i class="fi fi-rr-label"></i>Edit</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="btnDiv" style="display: none" view_page_edit_time_show_section>
+                    <button class="saveViewDataPopupEdit" click="{
+                            action: ajax_action,
+                            method: update,
+                            url:/quiz/update,
+                            input_fields_identifier: update_input,
+                            form_container: [update_quiz],
+                            success_function: reloadPage,
+                            success_message: Quiz Updated Successfully,
+                            data_optimize_function: formatTestData,
+                            item_id:{{ _id }},
+                     }">Save
+                    </button>
+                    <a class="cancelViewDataPopupEdit" disable_editing_in_view_page>Cancel</a>
+                </div>
+            {% endif %}
+        </nav>
+        <div class="viewDataDetailsSection">
+            <form class="mainDetails" readonly="" editable_section>
+                <div class="content">
+                    <div class="titleInput xlDiv" input_container>
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Title</label>
+                        <input type="text" name="name" id="{{ id }}" update_input="title" value="{{ title }}"
+                               required="">
+                        <p class="messageBox"></p>
+                    </div>
+                </div>
+                <table class="inputTable" row_generator>
+                    <tr class="rowTitle">
+
+                    </tr>
+                    {% for item in test %}
+                        <tr row_generator_row class="test_row" style="border-bottom: 2px solid var(--color1)" test_item_row>
+                            <style>
+                                td .formDiv {
+                                    padding: 1rem;
+                                }
+
+                                tr td textarea, tr td input:not([type=checkbox],[type=radio]) {
+                                    background: var(--lightGray) !important;
+                                    border-radius: var(--radius);
+                                }
+
+                                /* Hover */
+                                tr td textarea:hover,
+                                tr td input:not([type=checkbox],[type=radio]):hover {
+                                    background: var(--inputColor1) !important;
+                                    box-shadow: 0 0 4px rgba(0, 0, 0, 0.2);
+                                }
+
+                                /* Focus */
+                                tr td textarea:focus,
+                                tr td input:not([type=checkbox],[type=radio]):focus {
+                                    background: var(--inputColor1) !important;
+                                    outline: 2px solid var(--inputColor1);
+                                    box-shadow: 0 0 6px rgba(0, 0, 0, 0.3);
+                                }
+
+                                /* Active */
+                                tr td textarea:active,
+                                tr td input:not([type=checkbox],[type=radio]):active {
+                                    background: var(--inputColor1) !important;
+                                    box-shadow: inset 0 0 4px rgba(0, 0, 0, 0.2);
+                                }
+
+                                tr td input:not([type=checkbox],[type=radio]) {
+
+                                }
+
+                                .addFieldBtn {
+                                    color: var(--white) !important;
+                                    background: var(--color1) !important;
+                                }
+
+                                .deleteFieldBtn {
+                                    color: var(--red) !important;
+                                    background: #ffdada !important;
+                                }
+                            </style>
+                            <td>
+                                <div class="formDiv">
+                                    <div class="inputDiv xlDiv" input_container>
+                                        {% set id = uniqueId() %}
+                                        <label for="{{ id }}">Question</label>
+                                        <textarea style="margin-bottom: 1rem" class="xlDiv" array_of_objects="test"
+                                                  update_input="question" id="{{ id }}"
+                                                  placeholder="">{{ item.question }}</textarea>
+                                        <input type="hidden" name="question" value="{{ item.id }}" update_input="id" array_of_objects="test">
+                                        <p class="messageBox"></p>
+                                    </div>
+{#                                    {% if item.question_sub_img %}#}
+                                    <div class="inputDiv xlDiv" input_container>
+                                        {% set id = uniqueId() %}
+                                        <label for="{{ id }}">Question Sub Image URL</label>
+                                        <input style="margin-bottom: 1rem" class="xlDiv" array_of_objects="test"
+                                              name="question_sub_img" id="{{ id }}"  update_input="question_sub_img" value="{{ item.question_sub_img }}"  placeholder="">
+                                        <p class="messageBox"></p>
+                                    </div>
+{#                                    {% endif %}#}
+                                    <div class="inputDiv mdDiv" style="flex-direction: row;gap: 0 20px;flex-wrap: wrap;"
+                                         input_container>
+                                        {% set radioId = uniqueId() %}
+                                        <label style="width: 100%">MCQ</label>
+                                        <label>
+                                            <input class="smDiv" type="radio" id="yes" name="mcq-{{ radioId }}" value="yes" checked
+                                                   array_of_objects="test" update_input="mcq"
+                                                   selected_value="{{ item.mcq }}"> Yes
+                                        </label>
+                                        <label>
+                                            <input class="smDiv" type="radio" id="no" name="mcq-{{ radioId }}" value="no"
+                                                   array_of_objects="test" update_input="mcq"
+                                                   selected_value="{{ item.mcq }}">No
+                                        </label>
+                                        <p class="messageBox"></p>
+                                    </div>
+                                    <div class="inputDiv mdDiv" input_container>
+                                        {% set id = uniqueId() %}
+                                        <label for="{{ id }}">Mark</label>
+                                        <input style="" type="number" id="{{ id }}"
+                                               array_of_objects="test" update_input="mark" placeholder="0"
+                                               value="{{ item.mark }}"
+                                               row_generator_preserve_value>
+                                        <p class="messageBox"></p>
+                                    </div>
+                                    {% if item.mcq == "yes" %}
+                                        {% for index,option in item.options %}
+                                            {% set optionId = uniqueId() %}
+                                            {% if option.answer == "true" %}
+                                                <div class="inputDiv xlDiv" input_container mcq_inputs>
+                                                    <label for="{{ optionId }}">Answer</label>
+                                                    <input type="text" array_of_objects="test" update_input="answer"
+                                                           value="{{ option.option }}" id="{{ option.id }}" >
+                                                    <p class="messageBox"></p>
+                                                </div>
+                                            {% else %}
+                                                <div class="inputDiv xlDiv" input_container mcq_inputs>
+
+                                                    <label for="{{ optionId }}">Option {{ index }}</label>
+                                                    <input type="text" array_of_objects="test"
+                                                           update_input="option{{ index }}"
+                                                           value="{{ option.option }}" id="{{ option.id }}">
+                                                    <p class="messageBox"></p>
+                                                </div>
+                                            {% endif %}
+                                        {% endfor %}
+                                    {% else %}
+                                        <div class="inputDiv xlDiv"
+                                             input_container mcq_inputs style="display: none">
+                                            {% set id = uniqueId() %}
+                                            <label for="{{ id }}">Answer</label>
+                                            <input class="smDiv" type="text" array_of_objects="test"
+                                                   update_input="answer"
+                                                   id="{{ id }}" >
+                                            <p class="messageBox"></p>
+                                        </div>
+                                        <div class="inputDiv xlDiv"
+                                             input_container mcq_inputs style="display: none">
+                                            {% set id = uniqueId() %}
+                                            <label for="{{ id }}">Option 1</label>
+                                            <input type="text" array_of_objects="test" update_input="option1"
+                                                   id="{{ id }}" >
+                                            <p class="messageBox"></p>
+                                        </div>
+                                        <div class="inputDiv xlDiv"
+                                             input_container mcq_inputs style="display: none">
+                                            {% set id = uniqueId() %}
+                                            <label for="{{ id }}">Option 2</label>
+                                            <input type="text" array_of_objects="test" update_input="option2"
+                                                   id="{{ id }}" >
+                                            <p class="messageBox"></p>
+                                        </div>
+                                        <div class="inputDiv xlDiv"
+                                             input_container mcq_inputs style="display: none">
+                                            {% set id = uniqueId() %}
+                                            <label for="{{ id }}">Option 3</label>
+                                            <input type="text" array_of_objects="test" update_input="option3"
+                                                   id="{{ id }}" >
+                                            <p class="messageBox"></p>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </td>
+                            <td width="70px">
+                                <button class="addFieldBtn" data-tooltip="Add"
+                                        row_generator_add_row_button
+                                        row_generator_callback="setTotalMark"
+                                >
+                                    <i class="m0 fi fi-rr-plus"></i>
+                                </button>
+                                <button class="deleteFieldBtn" data-tooltip="Delete"
+                                        row_generator_delete_row_button
+                                >
+                                    <i class="m0 fi fi-rr-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                    {% endfor %}
+                </table>
+
+                <div class="horizontalInputDiv">
+                    <div class="formDiv">
+                        <div class="inputDiv xlDiv" input_container>
+                            {% set id = uniqueId() %}
+                            <label for="{{ id }}">Total Mark</label>
+                            <input type="text" id="{{ id }}" name="total_mark" placeholder="" required
+                                   update_input="total_mark" value="{{ total_mark }}">
+                            <p class="messageBox"></p>
+                        </div>
+                        <div class="inputDiv xlDiv" input_container>
+                            {% set id = uniqueId() %}
+                            <label for="{{ id }}">Pass Mark</label>
+                            <input type="text" id="{{ id }}" name="pass_mark" placeholder="" required
+                                   update_input="pass_mark" value="{{ pass_mark }}">
+                            <p class="messageBox"></p>
+                        </div>
+                    </div>
+                </div>
+            </form>
+            <form action="" id="viewAdditionalDetails">
+                <nav id="viewAdditionalDetailsNav">
+                    <div class="slideNavTab"
+                         style="--tab-width-mobile: 33.33%;--tab-width-web: 33.33%">
+                         <a onclick="tabBar('#viewAdditionalDetails', 0, event)" class=" tabMenu">History</a>
+                        <span class="tabMenuBorder"></span>
+                    </div>
+                </nav>
+                <div class="tabBarWrapper">
+
+                    <div class="tabBarSlide">
+                        {% include 'components/module/log.twig' %}
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="popupClose popupCloseBg"></div>
+    </section>
+    {% if "edit" in common.user.privileges['quiz'] %}
+        {% include '/components/popup/change-status.twig' %}
+    {% endif %}
+    {% include '/components/module/follow-up-popups.twig' %}
+{% endblock %}
+{% block script %}
+    <script>
+        $(document).on('change', '[update_input="mcq"]', function () {
+            let elem = $(this);
+            let name = elem.attr('name');
+            let value = $(`input[name="${name}"]:checked`).val();
+            let row = elem.closest('[test_item_row]');
+            if (value === 'yes') {
+                row.find('[mcq_inputs]').show();
+            } else {
+                row.find('[mcq_inputs]').hide();
+            }
+        });
+
+        window.formatTestData = function (updateData, multipart){
+            let data = updateData.data;
+            /* data.test.forEach((item, index) => {
+                 if (item.mcq === "no") {
+                     delete item.option1;
+                     delete item.option2;
+                     delete item.option3;
+                 }else{
+                     item.options = [
+                         {option: item.answer, answer: true},
+                         {option: item.option1, answer: item.answer === item.option1},
+                         {option: item.option2, answer: item.answer === item.option2},
+                         {option: item.option3, answer: item.answer === item.option3},
+                     ];
+                     delete item.option1;
+                     delete item.option2;
+                     delete item.option3;
+                 }
+             });*/
+            let test = [];
+            $("[test_item_row]").each(function () {
+                let row = $(this);
+                let item = {
+                    id: row.find('[update_input="id"]').val(),
+                    question: row.find('[update_input="question"]').val(),
+                    question_sub_img: row.find('[update_input="question_sub_img"]').val(),
+                    mcq: row.find('[update_input="mcq"]:checked').val(),
+                    mark: row.find('[update_input="mark"]').val(),
+                    options: []
+                };
+                if (item.mcq === "yes") {
+                    let optionData = {
+                        option: row.find('[update_input="answer"]').val(),
+                        answer: true,
+                        id: row.find('[update_input="answer"]').attr('id')
+                    }
+                    if(optionData.id.indexOf("-") !== -1){
+                        delete optionData.id;
+                    }
+                    item.options.push(optionData);
+                    row.find('[array_of_objects="test"][update_input^="option"]').each(function () {
+                        let option = $(this);
+                        let optionData = {
+                            id: option.attr('id'),
+                            option: option.val(),
+                            answer: option.attr('update_input') === "answer"
+                        };
+                        if(optionData.id.indexOf("-") !== -1){
+                            delete optionData.id;
+                        }
+                        item.options.push(optionData);
+                    });
+
+                }
+                console.log(item);
+                test.push(item);
+            });
+            data.test = test;
+            return {
+                data: data,
+                id: updateData.id
+            }
+        }
+
+        function setTotalMark() {
+            let total = 0;
+            $('[update_input="mark"]').each(function () {
+                total += parseFloat($(this).val()) || 0;
+            });
+            $('input[name="total_mark"]').val(total);
+        }
+
+        $(document).on('keyup', '[update_input="mark"]', function () {
+            setTotalMark();
+        });
+    </script>
+{% endblock %}

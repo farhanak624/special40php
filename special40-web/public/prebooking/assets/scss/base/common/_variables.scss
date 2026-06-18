@@ -1,0 +1,176 @@
+:root {
+ --font-family: "Plus Jakarta Sans", sans-serif;
+ --font-family1: "Roboto Condensed", sans-serif;
+ /*Primary Colors*/
+ --color1: #075c69;
+ --color2: #f7a530;
+ --color3: #f4a73b;
+ --color4: #f9ce33;
+ --color5: #4fd48b;
+
+ /*Secondary Colors*/
+ --highlight: #f7a530;
+ --white: #ffffff;
+ --lightGray: #f6f7f8;
+ --borderGray: #ebedf3;
+ --visibleGray: #e0e0e0;
+ --textGray: #909294;
+ --gray: #5d5e5f;
+ --darkGray: #242323;
+ --black: #141414;
+ --inputBorder: #eef0f77a;
+ --inputColor1: #fbfbff;
+ --inputColor2: #b8b8b8;
+ --inputColor3: #727272;
+ --inputColor4: #242424;
+ --inputColor5: #252525;
+ --tableRow: #f7f5fc;
+
+ /*Gradients*/
+ --gradient1: linear-gradient(to right, #0baf4e, #41b549, #5ebc44, #78c140, #8fc73d);
+ --gradient2: linear-gradient(to right top, #005baa, #0058aa, #0055aa, #0051aa, #004eaa, #004caa, #004aa9, #0048a9, #0046a8, #0045a7, #0043a6, #0041a5);
+ --gradient3: linear-gradient(to right top, #eff3ff, #edf2ff, #ecf0ff, #eaefff, #e8eeff, #e6ecff, #e3ebff, #e1e9ff, #dee7ff, #dbe4ff, #d8e2ff, #d5dfff);
+ --gradient4: linear-gradient(to right top, #f8f8fb, #f8f8fc, #f8f8fd, #f7f9fd, #f7f9fe, #f6f9fe, #f5f8ff, #f4f8ff, #f3f7ff, #f2f6ff, #f1f5ff, #f0f4ff);
+
+ /*Radius*/
+ --radius: .5rem;
+ --inputRadius: 5px;
+
+ /*Transitions*/
+ --transition1: all .3s cubic-bezier(0.25, 0.1, 0.25, 1);
+ --transition2: 0.5s cubic-bezier(0.37, 0, 0.63, 1);
+ --transition3: 0.7s cubic-bezier(0.37, 0, 0.63, 1);
+
+ /*Header*/
+ --heroBar-border: gray;
+
+
+}
+
+
+$fontFamily:var(--font-family);
+$fontFamily1:var(--font-family1);
+
+/*Primary Colors*/
+$color1: var(--color1);
+$color2:var(--color2);
+$color3: var(--color3);
+$color4:var(--color4);
+$color5:var(--color5);
+/*Secondary Colors*/
+$white: var(--white);
+$lightGray: var(--lightGray);
+$borderGray: var(--borderGray);
+$visibleGray: var(--visibleGray);
+$textGray: var(--textGray);
+$gray: var(--gray);
+$darkGray:var(--darkGray);
+$black: var(--black);
+
+/*Radius*/
+$radius:var(--radius);
+$inputRadius:var(--inputRadius);
+/*Form Colors*/
+$red: #ec4c4c;
+$green: #3cc274;
+$blue: #546bd4;
+$yellow: #f5a905;
+$fGray: #919191;
+$inputBorder:var(--inputBorder);
+$inputColor1:var(--inputColor1);
+$inputColor2:var(--inputColor2);
+$inputColor3:var(--inputColor3);
+$inputColor4:var(--inputColor4);
+$inputColor5:var(--inputColor5);
+
+/*Gradients*/
+$gradient1:var(--gradient1);
+$gradient2:var(--gradient2);
+$gradient3: var(--gradient3);
+$gradient4:var(--gradient4);
+
+/*Transitions*/
+$transition1 :var(--transition1);
+$transition2 :var(--transition2);
+$transition3 :var(--transition3);
+
+/*Box Shadow*/
+$shadow1:rgba(0, 0, 0, 0.1) 0px 4px 12px;
+$shadow2:rgba(0, 0, 0, 0.075) 0px 3px 6px,
+rgba(0, 0, 0, 0.116) 0px 3px 6px;
+$shadow3:rgba(0, 0, 0, 0.1) 0px 10px 15px -3px,
+rgba(0, 0, 0, 0.05) 0px 4px 6px -2px;
+
+
+/*Font Size*/
+$font-xxl: 4.624rem;
+$font-xl: 4.11rem;
+$font-lg:3.653rem;
+$font-1: 3.247rem;
+$font-1-1: 2.887rem;
+$font-1-2:2.566rem;
+$font-1-3: 2.281rem;
+$font-1-4: 2.027rem;
+$font-1-5: 1.802rem;
+$font-2: 2.887rem;
+$font-2-1: 2.566rem;
+$font-2-2: 2.281rem;
+$font-2-3: 2.027rem;
+$font-2-4: 1.802rem;
+$font-2-5: 1.602rem;
+$font-3: 2.566rem;
+$font-3-1: 2.281rem;
+$font-3-2: 2.027rem;
+$font-3-3: 1.802rem;
+$font-3-4: 1.602rem;
+$font-3-5: 1.424rem;
+$font-4: 2.281rem;
+$font-4-1: 2.027rem;
+$font-4-2: 1.802rem;
+$font-4-3: 1.602rem;
+$font-4-4: 1.424rem;
+$font-4-5: 1.266rem;
+$font-5: 2.027rem;
+$font-5-1: 1.802rem;
+$font-5-2: 1.602rem;
+$font-5-3: 1.424rem;
+$font-5-4: 1.266rem;
+$font-5-5:1.125rem;
+$baseline: 1rem;
+$fontSmall: 0.9rem;
+$fontMob-1: 0.889rem;
+$fontMob-2: 0.79rem;
+$fontMob-3: 0.702rem;
+$fontMob-4: 0.624rem;
+$fontMob-5: 0.555rem;
+
+
+/*Spacing*/
+$xxxlSpacing: 8.451rem;
+$xxlSpacing: 7.451rem;
+$xlSpacing: 5.96rem;
+$lgSpacing: 4.768rem;
+$mdSpacing: 3.815rem;
+$smSpacing: 3.052rem;
+$xsSpacing: 2.441rem;
+$s14:8.6667rem;
+$s13:8rem;
+$s12:7.3333rem;
+$s11:6.6667rem;
+$s10:6rem;
+$s9:5.3333rem;
+$s8:4.6667rem;
+$s7:4rem;
+$s6:3.3333rem;
+$s5:2.6667rem;
+$s4:2rem;
+$s3:1.3333rem;
+$s2:0.6667rem;
+$s1:0.3333rem;
+
+/*Container*/
+$baseFontMob: 15px;
+$baseFontPC: 18px;
+$containerMaxWidth: 100%;
+$sectionMaxWidth: 1400px;
+$inputWidth:600px;

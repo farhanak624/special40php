@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Join Zoom Class</title>
+    <!-- Dependencies for client view and component view -->
+    <script src="https://source.zoom.us/4.0.0/lib/vendor/react.min.js"></script>
+    <script src="https://source.zoom.us/4.0.0/lib/vendor/react-dom.min.js"></script>
+    <script src="https://source.zoom.us/4.0.0/lib/vendor/redux.min.js"></script>
+    <script src="https://source.zoom.us/4.0.0/lib/vendor/redux-thunk.min.js"></script>
+    <script src="https://source.zoom.us/4.0.0/lib/vendor/lodash.min.js"></script>
+
+    <script src="https://source.zoom.us/zoom-meeting-4.0.0.min.js"></script>
+
+    <script src="https://source.zoom.us/zoom-meeting-embedded-4.0.0.min.js"></script>
+
+</head>
+<body>
+<div id="zmmtg-root"></div>
+<script>
+    ZoomMtg.setZoomJSLib('https://source.zoom.us/4.0.0/lib', '/av');
+    ZoomMtg.preLoadWasm()
+    ZoomMtg.prepareWebSDK()
+
+    fetch('/user/purchased-courses/server-signature?course={{ course }}')
+        .then(res => res.json())
+        .then(({ data }) => {
+            location.href=data.joinUrl;
+           /* ZoomMtg.init({
+                leaveUrl: "leave.html",
+                patchJsMedia: true,
+                isSupportAV: true,
+                success: function () {
+                    ZoomMtg.join({
+                        signature: data.signature,
+                        meetingNumber: data.meetingNumber,
+                        userName: data.userName,
+                        userEmail: data.userEmail,
+                        passWord: data.passWord,
+                        tk: data.tk,
+                        success: function () {
+                            console.log("Joined successfully");
+                        },
+                        error: function (err) {
+                            console.error("Join error", err);
+                        }
+                    });
+                },
+                error: function (err) {
+                    console.error("Init error", err);
+                }
+            });*/
+        })
+        .catch(err => {
+            console.error("Fetch error", err);
+        });
+</script>
+</body>
+</html>

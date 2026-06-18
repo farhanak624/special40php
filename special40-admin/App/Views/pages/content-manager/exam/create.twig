@@ -1,0 +1,258 @@
+{% extends "/pages/dashboard-base.twig" %}
+{% block dashboard %}
+    <!--Create Lead Popup-->
+    <section class="createDataPage" create_exam>
+        <nav class="viewDataNavSection">
+            <div class="popupClose popupCloseIcon" page_go_back_button>
+                <i class="fi fi-rr-angle-left"></i>
+            </div>
+            <div class="btnDiv">
+                {# <a page_go_back_button class="btn2 xlBtn">Cancel</a> #}
+
+                <button type="button" class="btn1 xlBtn" click="{
+                        action: ajax_action,
+                        method: create,
+                        url:/course-manager/exam/save,
+                        input_fields_identifier: create_input,
+                        form_container: [create_exam],
+                        success_function: reloadPage,
+                        success_message: Exam Created Successfully,
+                        group_values_under_data_array:false,
+{#                        data_optimize_function: formatMCQ #}
+                }">
+                    {% if  examData[0] is not empty %}
+
+                        Update
+                    {% else %}
+                        Create
+                    {% endif %}
+                    <div class="loader"></div>
+                </button>
+            </div>
+            <div class="detailsDiv">
+                <h5>Add Exam</h5>
+            </div>
+        </nav>
+        <div class="viewDataDetailsSection">
+            <form class="mainDetails">
+                <div class="titleDiv">
+                    <div class="inputDiv mdDiv" input_container>
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Course</label>
+                        <selector id="{{ id }}" create_input="course" value="{{ course }}" placeholder="Select Course">
+                            <selected>
+                                <items>
+                                    <item>Choose</item>
+                                </items>
+                            </selected>
+                            <options>
+                                {% for course in courses %}
+                                    <item value="{{ course.id }}">{{ course.course_name }}</item>
+                                {% endfor %}
+                            </options>
+                        </selector>
+                        <p class="messageBox"></p>
+                    </div>
+                    <div class="inputDiv mdDiv" input_container>
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Module</label>
+                        <selector id="{{ id }}" create_input="module" placeholder="Select Module" value="{{ module }}">
+                            <selected>
+                                <items>
+                                    <item>Choose</item>
+                                </items>
+                            </selected>
+                            <options>
+                                {% for module in modules %}
+                                    <item value="{{ module.id }}">{{ module.name }}</item>
+                                {% endfor %}
+                            </options>
+                        </selector>
+                        <p class="messageBox"></p>
+                    </div>
+                    <div class="inputDiv xlDiv" input_container>
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Unit</label>
+                        <selector id="{{ id }}" create_input="unit" placeholder="Select Unit" value="{{ unit }}">
+                            <selected>
+                                <items>
+                                    <item>Choose</item>
+                                </items>
+                            </selected>
+                            <options>
+                                {% for unit in units %}
+                                    <item value="{{ unit.id }}">{{ unit.title }}</item>
+                                {% endfor %}
+                            </options>
+                        </selector>
+                        <p class="messageBox"></p>
+                    </div>
+                </div>
+                <style>
+                    td .formDiv {
+                        padding: 1rem;
+                    }
+
+                    tr td textarea, tr td input:not([type=checkbox],[type=radio]) {
+                        background: var(--lightGray) !important;
+                        border-radius: var(--radius);
+                    }
+
+                    /* Hover */
+                    tr td textarea:hover,
+                    tr td input:not([type=checkbox],[type=radio]):hover {
+                        background: var(--inputColor1) !important;
+                        box-shadow: 0 0 4px rgba(0, 0, 0, 0.2);
+                    }
+
+                    /* Focus */
+                    tr td textarea:focus,
+                    tr td input:not([type=checkbox],[type=radio]):focus {
+                        background: var(--inputColor1) !important;
+                        outline: 2px solid var(--inputColor1);
+                        box-shadow: 0 0 6px rgba(0, 0, 0, 0.3);
+                    }
+
+                    /* Active */
+                    tr td textarea:active,
+                    tr td input:not([type=checkbox],[type=radio]):active {
+                        background: var(--inputColor1) !important;
+                        box-shadow: inset 0 0 4px rgba(0, 0, 0, 0.2);
+                    }
+
+                    tr td input:not([type=checkbox],[type=radio]) {
+
+                    }
+
+                    .addFieldBtn {
+                        color: var(--color1) !important;
+                        font-size: 1.3rem !important;
+                    }
+
+                    .deleteFieldBtn {
+                        color: var(--red) !important;
+                        font-size: 1.5rem !important;
+                    }
+                </style>
+                <table class="inputTable" row_generator>
+                    {% for exam in examData %}
+                        <tr row_generator_row class="exam_row" style="border-bottom: 2px solid var(--color1)"
+                            exam_item_row>
+
+                            <td>
+                                <div class="formDiv">
+                                    <div class="inputDiv xlDiv" input_container>
+                                        {% set id = uniqueId() %}
+                                        <label for="{{ id }}">Question</label>
+                                        <textarea style="margin-bottom: 1rem" class="xlDiv" array_of_objects="exam"
+                                                  id="{{ id }}" create_input="question"
+                                                  placeholder="">{{ exam.question }}</textarea>
+                                        <p class="messageBox"></p>
+                                    </div>
+                                    <div class="inputDiv xlDiv" input_container>
+                                        {% set id = uniqueId() %}
+                                        <label for="{{ id }}">Question Sub Image URL</label>
+                                        <input style="margin-bottom: 1rem" class="xlDiv" array_of_objects="exam"
+                                               id="{{ id }}"  create_input="question_sub_img" value="{{ exam.question_sub_img }}" placeholder="">
+                                        <p class="messageBox"></p>
+                                    </div>
+                                    <div class="inputDiv xlDiv"
+                                         input_container>
+                                        {% set id = uniqueId() %}
+                                        <label for="{{ id }}">Answer</label>
+                                        <input class="smDiv" type="text" array_of_objects="exam"
+                                               create_input="answer"
+                                               id="{{ id }}" value="{{ exam.answer }}">
+                                        <p class="messageBox"></p>
+                                    </div>
+                                    <div class="inputDiv xlDiv"
+                                         input_container>
+                                        {% set id = uniqueId() %}
+                                        <label for="{{ id }}">Option 1</label>
+                                        <input type="text" array_of_objects="exam" create_input="opt1"
+                                               id="{{ id }}" value="{{ exam.opt1 }}">
+                                        <p class="messageBox"></p>
+                                    </div>
+                                    <div class="inputDiv xlDiv"
+                                         input_container>
+                                        {% set id = uniqueId() %}
+                                        <label for="{{ id }}">Option 2</label>
+                                        <input type="text" array_of_objects="exam" create_input="opt2"
+                                               id="{{ id }}" value="{{ exam.opt2 }}">
+                                        <p class="messageBox"></p>
+                                    </div>
+                                    <div class="inputDiv xlDiv"
+                                         input_container>
+                                        {% set id = uniqueId() %}
+                                        <label for="{{ id }}">Option 3</label>
+                                        <input type="text" array_of_objects="exam" create_input="opt3"
+                                               id="{{ id }}" value="{{ exam.opt3 }}">
+                                        <p class="messageBox"></p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td width="70px">
+                                <button class="addFieldBtn" data-tooltip="Add"
+                                        row_generator_add_row_button
+                                        row_generator_callback="setTotalMark"
+                                >
+                                    <i class="m0 fi fi-rr-plus"></i>
+                                </button>
+                                <button class="deleteFieldBtn" data-tooltip="Delete"
+                                        row_generator_delete_row_button
+                                >
+                                    <i class="m0 fi fi-rr-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </table>
+            </form>
+        </div>
+        <div class="popupClose popupCloseBg"></div>
+    </section>
+{% endblock %}
+{% block script %}
+    <script>
+        $(document).on('change', '[create_input="course"]', function (e) {
+            e.preventDefault();
+            let course = $(this).value();
+            let url = '/course-manager/exam/get-modules?course=' + course;
+            get({
+                url: url,
+                success: function (res) {
+                    let modules = res.data;
+                    modules = modules.modules;
+                    $('[create_input="module"]').clearAllOptions();
+                    $('[create_input="module"]').addOptions(modules);
+                }
+            })
+        });
+        $(document).on('change', '[create_input="module"]', function (e) {
+            e.preventDefault();
+            let module = $(this).value();
+            let course = $('[create_input="course"]').value();
+            let url = '/course-manager/exam/get-units?module=' + module + '&course=' + course;
+            get({
+                url: url,
+                success: function (res) {
+                    let units = res.data;
+                    units = units.units;
+                    console.log(units);
+                    $('[create_input="unit"]').clearAllOptions();
+                    $('[create_input="unit"]').addOptions(units);
+                }
+            })
+        });
+        $(document).on('change', '[create_input="unit"]', function (e) {
+            e.preventDefault();
+            let unit = $(this).value();
+            let course = $('[create_input="course"]').value();
+            let module = $('[create_input="module"]').value();
+            let url = '/course-manager/exam?unit=' + unit + '&module=' + module + '&course=' + course;
+            location.href = url;
+        });
+
+    </script>
+{% endblock %}
+

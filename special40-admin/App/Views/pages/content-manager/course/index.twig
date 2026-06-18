@@ -1,0 +1,373 @@
+{% extends "pages/dashboard-base.twig" %}
+{% set baseurl="/course-manager" %}
+{% set changeStatusURL = "/course-manager/change-status" %}
+{% block dashboard %}
+    <header class="header">
+        <a page_go_back_button class="backBtn"><i class="fi fi-rr-angle-small-left"></i></a>
+        <h4 class="title">Courses</h4>
+        {% if "add" in common.user.privileges["course-manager"] %}
+            <nav class="menu">
+                <a id="createCourseBtn" class="lgBtn btn1" data-tooltip="Create New Course" href="/course-manager/view">Add Course</a>
+            </nav>
+        {% endif %}
+        <div class="menuIcon">
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+    </header>
+    <section class="dataSection">
+        <nav class="dataNavSection">
+            <!--Data Filter-->
+            <form class="dataFilter">
+                <div class="popupWindow">
+                    <div class="searchDiv">
+                        <div class="searchBar">
+                            <selector id="searchKey" search_key placeholder="Course Name">
+                                <selected>
+                                    <items>
+                                        <item></item>
+                                    </items>
+                                </selected>
+                                <options>
+                                    <item selected_item value="course_name"> Course Name</item>
+                                </options>
+                            </selector>
+                            <input type="search" id="searchValue" search_value placeholder="Search..." aria-controls="dataTable">
+                            <button id="searchButton" search_button><i class="fi fi-rr-search"></i></button>
+                        </div>
+                        <div class="searchResult" data-label="Recent Searches"></div>
+                    </div>
+                    <div class="filterPopup">
+                        <div class="inputDiv">
+                            <label for="StatusFilter">Status</label>
+                            <selector name="StatusFilter" id="StatusFilter" filter="status" placeholder="Select Status">
+                                <selected>
+                                    <items></items>
+                                </selected>
+                                <options>
+                                    {% for status,code in statusList %}
+                                        <item value="{{ status }}">{{ status|title }}</item>
+                                    {% endfor %}
+                                </options>
+                            </selector>
+                            <p class="messageBox"></p>
+                        </div>
+                        <div class="inputDiv">
+                            <label for="StatusFilter">Status Reasons</label>
+                            <select name="StatusFilter" id="StatusFilter" filter="status" placeholder="Select Status" hover_drop_down>
+                                <option value="">Select Status</option>
+                                {% for status,reasons in statusReasons %}
+                                    <optgroup label="{{ status|replace({'_': ' '})|title }}">
+                                        {% for reason in reasons %}
+                                            <option value="{{ reason }}">{{ reason|replace({'_': ' '})|title }}</option>
+                                        {% endfor %}
+                                    </optgroup>
+                                {% endfor %}
+                            </select>
+                            <p class="messageBox"></p>
+                        </div>
+                        <div class="inputDiv">
+                            <label for="handler"> Date</label>
+                            <selector filter="created_at" custom_date_popup_header_data=" Date" placeholder="Select Date Period" date_filter>
+                                <selected>
+                                    <items></items>
+                                </selected>
+                                <options>
+                                    <item value="today">Today</item>
+                                    <item value="yesterday">Yesterday</item>
+                                    <item value="current_week">Current Week</item>
+                                    <item value="previous_week">Previous Week</item>
+                                    <item value="current_month">Current Month</item>
+                                    <item value="previous_month">Previous Month</item>
+                                    <item value="previous_3_months">Previous 3 Months</item>
+                                    <item value="previous_6_months">Previous 6 Months</item>
+                                    <item value="current_year">Current Year</item>
+                                    <item value="previous_year">Previous Year</item>
+                                    <item value="current_financial_year">Current Financial Year</item>
+                                    <item value="previous_financial_year">Previous Financial Year</item>
+                                    <item value="custom">Custom</item>
+                                </options>
+                            </selector>
+                        </div>
+                        <div class="btnDiv">
+                            <a id="cancelFilterBtn">Cancel</a>
+                            <a id="applyFilterBtn" apply_filter_button>Apply</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="popupWindowClose"></div>
+            </form>
+            <!--Sort Section-->
+            <div class="sortSection">
+                <a href="/course-manager" m_filter="status" m_filter_value="active"> Active</a>
+                <a href="/course-manager" m_filter="status" m_filter_value="suspended">Suspended</a>
+                <a href="/course-manager" m_filter="status" m_filter_value="deleted">Deleted</a>
+            </div>
+            <!--Data Tab Menu-->
+            <div class="dataTabMenu">
+                <div class="filterBtn"><i class="icon fi fi-rr-settings-sliders"></i></div>
+                <div class="switchViewBtn">
+                    <i class="icon fi fi-rr-eye"></i>
+                    <section class="moreOptionView">
+                        <div class="popupWindow">
+                            <a view_switch="table"><i class="fi fi-rr-radio-button"></i>Table View</a>
+                            <a view_switch="card"><i class="fi fi-rr-cards-blank"></i>Card View</a>
+                        </div>
+                        <div class="popupWindowClose" view_popup_close></div>
+                    </section>
+                </div>
+            </div>
+        </nav>
+        <div class="tableDiv" view_section="table" dragScrollEnable>
+            <table id="commonTables">
+                <tr>
+                    <th class="checkBoxTD tableMenu">
+                        <p>No</p>
+                        <input id="allSelector" type="checkbox" class="selectAllCheckBox">
+                        <div class="moreBtn">
+                            <i class="moreIcon fi fi-rr-list-check"></i>
+                            <div class="btnMenuDiv">
+                                <div class="btnMenu">
+                                    <label> <input type="checkbox" column_show_hide_checkBox checked="checked" index="2">Date</label>
+                                    <label><input type="checkbox" column_show_hide_checkBox checked="checked" index="3">Course Name</label>
+                                    <label><input type="checkbox" column_show_hide_checkBox checked="checked" index="4">Duration</label>
+                                    <label><input type="checkbox" column_show_hide_checkBox checked="checked" index="5">Type</label>
+                                    <label><input type="checkbox" column_show_hide_checkBox checked="checked" index="6">Srees Academy</label>
+                                    <label><input type="checkbox" column_show_hide_checkBox checked="checked" index="7">Calibri</label>
+                                    <label><input type="checkbox" column_show_hide_checkBox checked="checked" index="8">KHDA</label>
+                                    <label><input type="checkbox" column_show_hide_checkBox checked="checked" index="9">Status</label>
+                                </div>
+                            </div>
+                        </div>
+                    </th>
+                    <th width="sm">Date</th>
+                    <th width="md">Course Name</th>
+                    <th width="md">Duration</th>
+                    <th width="md">Type</th>
+                    <th width="md">Price</th>
+                    <th width="md">Display Price</th>
+                    <th width="sm">Status</th>
+                </tr>
+                {% set i = 1 %}
+                {% if currentPage > 1 %}
+                    {% set i = (currentPage - 1) * limit + 1 %}
+                {% endif %}
+                {% for item in data %}
+                    <tr row="{{ item._id }}">
+                        <td class="checkBoxTD tableMenu">
+                            <p>{{ i }}</p>
+                            <input id="" type="checkbox" class="selectProject rowCheckBox"/>
+                            <div class="moreBtn">
+                                <i class="moreIcon fi fi-rr-menu-dots-vertical"></i>
+                                <div class="btnMenuDiv">
+                                    <div class="btnMenu">
+                                        <a href="{{ baseurl }}/view?course={{ item._id }}"><i class="fi fi-rr-eye"></i>View</a>
+                                        {% if "edit" in common.user.privileges["course-manager"] %}
+
+                                            <a class="showChangeStatusModal"  click="{
+                                                        action: show_modal,
+                                                        target: #changeStatusModal ,
+                                                        init_data: { item_id:{{ item._id }},title: {{ item.course_name }},active_status:{{ item.status_text }}},
+                                                        speed: 500,
+                                                }"><i class="fi fi-rr-label"></i>Change Status</a>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <p class="dateText">{{ item.created_at }}</p>
+                        </td>
+                        <td>
+                            <p class="name">{{ item.course_name }}</p>
+                        </td>
+                        <td>
+                            <p class="timeText">{{ item.duration }}</p>
+                        </td>
+                        <td>
+                            <p class="">{{ item.type|title }}</p>
+                        </td>
+                        <td>
+                            <p class="bText"> {{ item.price }} INR</p>
+
+                        </td>
+                        <td>
+                            <p class="bText"> {{ item.display_price }} INR</p>
+                        </td>
+                        <td>
+                            <a class="showChangeStatusModal"  click="{
+                                                        action: show_modal,
+                                                        target: #changeStatusModal ,
+                                                        init_data: { item_id:{{ item._id }},title: {{ item.course_name }},active_status:{{ item.status_text }}},
+                                                        speed: 500,
+                                                }"
+                               status="{{ item.status_text }}"
+                               status_color="{{ statusColorCodes[item.status_text] }}"> {{ item.status_text|replace({'_':" "}) }}</a>
+                        </td>
+                    </tr>
+                    {% set i = i+1 %}
+                {% endfor %}
+            </table>
+        </div>
+        <div class="dataCardSection" view_section="card">
+            {% for item in data %}
+                <div class="dataCard">
+                    <a class="viewBtn"></a>
+                    <div class="checkBoxTD cardMenu">
+                        <input id="" type="checkbox" class="rowCheckBox"/>
+                        <a class="showChangeStatusModal" click="{
+                                    action: show_modal,
+                                    target: #changeStatusModal ,
+                                    init_data: { item_id:{{ item._id }},title: {{ item.course_name }},active_status:{{ item.status_text }}},
+                                    speed: 500,
+                            }" status="{{ item.status_text }}"
+                           status_color="{{ statusColorCodes[item.status_text] }}"> {{ item.status_text|replace({'_':" "}) }}</a>
+                        <nav class="moreBtn">
+                            <i class="moreIcon fi fi-rr-menu-dots-vertical"></i>
+                            <div class="btnMenuDiv">
+                                <div class="btnMenu">
+                                    <a href="{{ baseurl }}/view?course={{ item._id }}"><i class="fi fi-rr-eye"></i>View</a>
+                                    {% if "edit" in common.user.privileges["course-manager"] %}
+                                        <a class="showChangeStatusModal" click="{
+                                                        action: show_modal,
+                                                        target: #changeStatusModal ,
+                                                        init_data: { item_id:{{ item._id }},title: {{ item.course_name }},active_status:{{ item.status_text }}},
+                                                        speed: 500,
+                                                }"><i class="fi fi-rr-label"></i>Change Status</a>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </nav>
+                    </div>
+                    <div class="content">
+                        <h4 class="title">{{ item.course_name }}</h4>
+                        <p label="blue" style="color: white;margin-top:4px">{{ item.type|title }}</p>
+                        <div class="detailsDiv">
+                            <div class="details">
+                                <p class="label">Duration</p>
+                                <p class="value timeText">{{ item.duration }}</p>
+                            </div>
+                            <div class="details">
+                                <p class="label">Created At</p>
+                                <p class="value dateText">{{ item.created_at }}</p>
+                            </div>
+                        </div>
+                        <ul class="cardSummaryCountList">
+                            <li>
+                                <p class="label">Price</p>
+                                <p class="value">{{ item.pricing.price }} INR</p>
+                            </li>
+                            <li>
+                                <p class="label">Display Price</p>
+                                <p class="value">{{ item.pricing.display_price }} INR</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% include 'components/module/pagination.twig' %}
+    {% include '/components/popup/change-status.twig' %}
+    {% include 'components/module/date-picker.twig' %}
+{% endblock %}
+{% block script %}
+    <script>
+        $("#changeStatusButton").on("click", function (e) {
+            e.preventDefault();
+            const elem = $(this);
+            let data = getFormData("[statusChange]", "statusChange");
+            data['id'] = selectedItem;
+            showButtonLoading(elem);
+            axios({
+                method: "post",
+                url: baseURL + "/changeStatus",
+                data: data,
+                headers: {
+                    "Content-Type": "application/json"
+                }
+            }).then(function (response) {
+                processAjaxReturnData(response.data, {
+                    success() {
+                        notify("success", "Success!", "Status Changed");
+                        hideButtonLoading(elem);
+                        location.reload();
+                    }
+                });
+            }).catch(function (response) {
+                console.log(response);
+                hideButtonLoading(elem);
+            });
+        });
+        $(".changeStatusBtn").on('click', function (e) {
+            e.preventDefault();
+            const elem = $(this);
+            $("#changeStatusDialogStatus").val(elem.attr("status"));
+            $("#changeStatusDialogName").html(elem.attr("user"));
+            selectedItem = elem.attr("item");
+            $("body").addClass("bodyIntro");
+            $("#changeStatusPopup").addClass("popupShow");
+        });
+        $('.changeStatusBtn').click(function () {
+            $("body").addClass("bodyIntro");
+            $("#changeStatusPopup").addClass("popupShow");
+        },);
+
+        $('.filterBtn').click(function () {
+            $(".fiterDropDown").addClass("fiterDropDownIntro");
+            $(".stockFilter").addClass("popupShow");
+        });
+        $(".rowCheckBox").on("change", function (e) {
+            e.preventDefault();
+            var noneChecked = 0;
+            if ($(this).is(':checked')) {
+                $(".multiActionNav").addClass("multiActionNavIntro");
+                $(this).closest('tr').addClass("activeRow");
+            } else {
+                $(this).closest('tr').removeClass("activeRow");
+                $(".rowCheckBox").each(function () {
+                    if (this.checked)
+                        noneChecked = 1;
+                });
+                if (noneChecked == 0) {
+                    $(".multiActionNav").removeClass("multiActionNavIntro");
+                } else {
+                    $(".multiActionNav").addClass("multiActionNavIntro");
+                }
+            }
+        });
+        $("#allSelector").change(function () {
+            if (this.checked) {
+                $(".rowCheckBox").each(function () {
+                    this.checked = true;
+                    $(".multiActionNav").addClass("multiActionNavIntro");
+                    $(this).closest('tr').addClass("activeRow");
+                });
+            } else {
+                $(".rowCheckBox").each(function () {
+                    this.checked = false;
+                    $(".multiActionNav").removeClass("multiActionNavIntro");
+                    $(this).closest('tr').removeClass("activeRow");
+                });
+            }
+        });
+        $(".rowCheckBox").click(function () {
+            if ($(this).is(":checked")) {
+                var isAllChecked = 0;
+                $(".multiActionNav").addClass("multiActionNavIntro");
+                $(".rowCheckBox").each(function () {
+                    if (!this.checked)
+                        isAllChecked = 1;
+                });
+                if (isAllChecked == 0) {
+                    $("#allSelector").prop("checked", true);
+                    $(".multiActionNav").addClass("multiActionNavIntro");
+                }
+            } else {
+                $("#allSelector").prop("checked", false);
+            }
+        });
+    </script>
+{% endblock %}

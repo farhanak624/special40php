@@ -1,0 +1,222 @@
+{% extends "/pages/dashboard-base.twig" %}
+{% set selectedItem = _id %}
+{% set changeStatusURL="/test-results/changeStatus" %}
+{% block css %}
+{% endblock %}
+{% block dashboard %}
+    <section id="" class="viewDataPage" update_test_result>
+        <nav class="viewDataNavSection" readonly>
+            <div class="backBtn" page_go_back_button>
+                <i class="fi fi-rr-angle-left"></i>
+            </div>
+            <div class="detailsDiv">
+                <a class="showChangeStatusModal" click="{
+                        action: show_modal,
+                        target: #changeStatusModal ,
+                        init_data: { item_id:{{ _id }},title: {{ name }},active_status:{{ status_text }}},
+                        speed: 500,
+                }" status="{{ status }}"
+                   status_color="{{ statusColorCodes[status_text] }}"> {{ status_text|replace({'_':" "}) }}</a>
+            </div>
+            {% if "edit" in common.user.privileges['test-results'] %}
+                <div class="moreBtn" view_page_edit_time_hide_section>
+                    <i class="moreIcon fi fi-rr-menu-dots"></i>
+                    <div class="btnMenuDiv">
+                        <div class="btnMenu">
+                            <a class="showChangeStatusModal" click="{
+                                  action: show_modal,
+                                  target: #changeStatusModal ,
+                                  init_data: { item_id:{{ _id }},title: {{ name }},active_status:{{ status_text }}},
+                                  speed: 500,
+                            }"><i class="fi fi-rr-label"></i>Change Status</a>
+                            <a class="editViewPopup" enable_editing_in_view_page><i class="fi fi-rr-label"></i>Edit</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="btnDiv" style="display: none" view_page_edit_time_show_section>
+                    <button class="saveViewDataPopupEdit" click="{
+                            action: ajax_action,
+                            method: update,
+                            url:/test-results/update,
+                            input_fields_identifier: update_input,
+                            form_container: [update_test_result],
+                            success_function: reloadPage,
+                            success_message: Test Result Updated Successfully,
+                            data_optimize_function: formatTestData,
+                            item_id:{{ _id }},
+                     }">Save
+                    </button>
+                    <a class="cancelViewDataPopupEdit" disable_editing_in_view_page>Cancel</a>
+                </div>
+            {% endif %}
+        </nav>
+        <div class="viewDataDetailsSection">
+            <form class="mainDetails" readonly="" editable_section>
+                <div class="content">
+                    <div class="titleInput xlDiv" input_container>
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Title</label>
+                        <input type="text" name="name" id="{{ id }}" update_input="title" value="{{ title }}"
+                               required="">
+                        <p class="messageBox"></p>
+                    </div>
+                </div>
+                <div class="horizontalInputDiv">
+                    <div class="inputDiv xlDiv" input_container>
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Name</label>
+                        <input type="text" name="name" id="{{ id }}" placeholder="" required="" update_input="name"
+                               value="{{ name }}">
+                        <p class="messageBox"></p>
+                    </div>
+                    <div class="inputDiv xlDiv" input_container>
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Email</label>
+                        <input type="email" name="email" id="{{ id }}" placeholder="Email Address" required=""
+                               update_input="email" value="{{ email }}">
+                        <p class="messageBox"></p>
+                    </div>
+                    <div class="inputDiv xlDiv" input_container>
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Mobile</label>
+                        <input type="text" name="contact_number" id="{{ id }}" placeholder="Mobile Number" required=""
+                               update_input="contact_number" value="{{ contact_number }}">
+                        <p class=" messageBox"></p>
+                    </div>
+                    {% for item in result_data %}
+                        <div test_item_row>
+                            <div class="inputDiv xlDiv" input_container>
+                                {% set id = uniqueId() %}
+                                <label for="{{ id }}">Question</label>
+                                <input type="text" id="{{ id }}" name="question" placeholder="" required
+                                       value="{{ item.question }}">
+                                <input type="hidden" name="question" placeholder="" required
+                                       value="{{ item.id }}" array_of_objects="test" update_input="id">
+                                <p class="messageBox"></p>
+                            </div>
+                            {% if item.mcq == "yes" %}
+                                <div class="inputDiv xlDiv" input_container>
+                                    {% set id = uniqueId() %}
+                                    <label for="{{ id }}">Selected Answer</label>
+                                    <input type="text" id="{{ id }}" name="selected_answer" placeholder="" required
+                                           value="{{ item.selected_answer }}">
+                                    <p class="messageBox"></p>
+                                </div>
+                                <div class="inputDiv xlDiv" input_container>
+                                    {% set id = uniqueId() %}
+                                    <label for="{{ id }}">Right Answer </label>
+                                    <input type="text" id="{{ id }}" name="right_answer" placeholder="" required
+                                           value="{{ item.answer }}">
+                                    <p class="messageBox"></p>
+                                </div>
+
+                            {% else %}
+                                <div class="inputDiv xlDiv" input_container>
+                                    {% set id = uniqueId() %}
+                                    <label for="{{ id }}">Written Answer </label>
+                                    <textarea id="{{ id }}" name="written_answer" placeholder="" required
+                                           >{{ item.written_answer }}</textarea>
+                                    <p class="messageBox"></p>
+                                </div>
+
+                            {% endif %}
+                            <div class="inputDiv xlDiv" input_container>
+                                {% set id = uniqueId() %}
+                                <label for="{{ id }}">Mark Scored </label>
+                                <input type="text" id="{{ id }}" name="mark_scored" placeholder="" required
+                                       array_of_objects="test"
+                                       update_input="mark_scored"
+                                       item_mark_scored
+                                       value="{{ item.mark_scored }}">
+                                <p class="messageBox"></p>
+                            </div>
+                        </div>
+                    {% endfor %}
+                    <br><br>
+                    <div class=" inputDiv xlDiv" input_container>
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}"> Total Mark Scored </label>
+                        <input type="text" id="{{ id }}" name="total_mark_scored" placeholder="" required
+                               value="{{ total_mark_scored }}" update_input="total_mark_scored" total_mark_scored>
+                        <p class="messageBox"></p>
+                    </div>
+                    <div class="inputDiv xlDiv" input_container>
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Pass Mark </label>
+                        <input type="text" id="{{ id }}" name="pass_mark" placeholder="" required
+                               value="{{ pass_mark }}">
+                        <p class="messageBox"></p>
+                    </div>
+
+                </div>
+            </form>
+            <form action="" id="viewAdditionalDetails">
+                <nav id="viewAdditionalDetailsNav">
+                    <div class="slideNavTab"
+                         style="--tab-width-mobile: 33.33%;--tab-width-web: 33.33%">
+                        <a onclick="tabBar('#viewAdditionalDetails', 0, event)" class=" tabMenu">History</a>
+                        <span class="tabMenuBorder"></span>
+                    </div>
+                </nav>
+                <div class="tabBarWrapper">
+
+                    <div class="tabBarSlide">
+                        {% include 'components/module/log.twig' %}
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="popupClose popupCloseBg"></div>
+    </section>
+    {% if "edit" in common.user.privileges['test-results'] %}
+        {% include '/components/popup/change-status.twig' %}
+    {% endif %}
+    {% include '/components/module/follow-up-popups.twig' %}
+{% endblock %}
+{% block script %}
+    <script>
+        $(document).on('change', '[update_input="mcq"]', function () {
+            let elem = $(this);
+            let name = elem.attr('name');
+            let value = $(`input[name="${name}"]:checked`).val();
+            let row = elem.closest('[test_item_row]');
+            if (value === 'yes') {
+                row.find('[mcq_inputs]').show();
+            } else {
+                row.find('[mcq_inputs]').hide();
+            }
+        });
+
+        window.formatTestData = function (updateData, multipart) {
+            let data = updateData.data;
+            console.log("sdfasdf");
+            console.log(data);
+            let test = [];
+            $("[test_item_row]").each(function () {
+                let row = $(this);
+                let item = {
+                    id: row.find('[update_input="id"]').val(),
+                    mark: row.find('[update_input="mark_scored"]').val(),
+                };
+                test.push(item);
+            });
+            data.test = test;
+            return {
+                data: data,
+                id: updateData.id
+            } 
+        }
+
+        function setTotalMark() {
+            let total = 0;
+            $('[item_mark_scored]').each(function () {
+                total += parseFloat($(this).val()) || 0;
+            });
+            $('input[total_mark_scored]').val(total);
+        }
+
+        $(document).on('keyup', '[update_input="mark_scored"]', function () {
+            setTotalMark();
+        });
+    </script>
+{% endblock %}

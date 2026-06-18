@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!--Meta-->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta content="charset=utf-8"/>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+
+    <!--SEO-->
+    <title>Special 40 Entrepreneurship Challenge | Win ₹2,00,000</title>
+    <meta name="description"
+          content="Participate in the Special 40 Entrepreneurship Challenge and pitch your business idea to win cash prizes worth ₹2,00,000. Open to college students across India.">
+    <meta name="keywords"
+          content="entrepreneurship challenge, startup contest India, college startup competition, win cash prizes, pitch deck submission">
+    <meta name="author" content="special40.com">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph (OG) for social media sharing -->
+    <meta property="og:title" content="Special 40 Entrepreneurship Challenge">
+    <meta property="og:description"
+          content="Submit your pitch deck and win prizes worth ₹2,00,000. For college students with big startup dreams!">
+    <meta property="og:image" content="https://res.cloudinary.com/capitaire/image/upload/v1737542443/realtors/website/Asset_1_1_khqxi2.png">
+    <meta property="og:url" content="https://special40.com"> 
+    <meta property="og:type" content="website">
+
+    <!-- Twitter Card data -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Special 40 Entrepreneurship Challenge">
+    <meta name="twitter:description"
+          content="India's biggest student startup competition. Register now and win ₹2,00,000!">
+    <meta name="twitter:image" content="https://special40.com/images/logo.png">
+    <meta name="twitter:url" content="https://special40.com">
+
+    {% block meta %}{% endblock %}
+
+    <!--Favicon-->
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/common/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/common/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/common/favicon/favicon-16x16.png">
+    <link rel="manifest" href="/images/common/favicon/site.webmanifest">
+    <link rel="mask-icon" href="/images/common/favicon/safari-pinned-tab.svg" color="#000000">
+    <meta name="msapplication-TileColor" content="#ffffff">
+
+    <!--Tab Color-->
+    <meta name="theme-color" content="#ffffff">
+    <meta name="msapplication-navbutton-color" content="#ffffff">
+    <meta name="apple-mobile-web-app-status-bar-style" content="#ffffff">
+    <!--css-->
+    {% block css %}{% endblock %}
+
+    <!--css-->
+    <link rel="stylesheet" href="/css/entrepreneurship.css?ver={{ ver }}"/>
+    <link rel="stylesheet" href="/css/iconset.css?ver={{ ver }}"/>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+</head>
+<body class="layout-1">
+
+<!--Main Container-->
+<main id="mainContainer">
+    <section class="authenticationPopup" authentication_popup>
+        <div class="popupClose  popupCloseIcon" click="{
+                    action: hide_modal,
+                    target: [authentication_popup],
+                    speed:500,
+                }">
+            <i class="fi fi-rr-cross"></i>
+        </div>
+        <div class="popupWindow" style="overflow: auto;max-height: 100%;">
+
+            <div class="authenticationDiv">
+                <div class="slideNavTab" style="--tab-width-mobile: 50%;--tab-width-web: 50%">
+                    <a onclick="tabBar('[authentication_popup]', 0, event)" class="activeTabMenu tabMenu">Login</a>
+                    <a onclick="tabBar('[authentication_popup]', 1, event)" class="tabMenu">Register</a>
+                    <span class="tabMenuBorder"></span>
+                </div>
+                <div class="tabBarWrapper">
+                    <div class="tabBarSlide">
+                        <h5 class="heading">Welcome Back!</h5>
+                        <div class="xlDiv">
+                            <div class="inputDiv xlDiv" input_container>
+                                {% set id = uniqueId() %}
+                                <label for="{{ id }}">Enter Email Address</label>
+                                <input type="email" id="{{ id }}" name="authentication-form-email" placeholder=""
+                                       required="" login_field="email" login_otp_field="email">
+                                <p class="messageBox" mode="error"></p>
+                            </div>
+                            <div class="btnDiv xlDiv">
+                                <button style="width:100%" id="sendOtp" class="filledBtn black xlBtn" click="{
+                                    action:ajax_action,
+                                    url:/authentication/send-login-OTP,
+                                    input_fields_identifier:login_otp_field,
+                                     success_function: loginOTPSend,
+                                     group_values_under_data_array: false,
+                                }" send_otp_for_login>Send OTP
+                                </button>
+                            </div>
+                        </div>
+                        <div id="enterOtpDiv" class="xlDiv" style="display: none;margin-top: -1rem;flex-direction: column;"
+                             login_enter_otp_section>
+                            <button style="width:100px;min-width: 100px;font-size:12px;margin-top:0;align-self: flex-end" id="sendOtpForLogin" class="outlinedBtn black smBtn"
+                                    click="{
+                                     action:ajax_action,
+                                    url:/authentication/send-login-OTP,
+                                    input_fields_identifier:login_otp_field,
+                                     success_function: loginOTPSend,
+                                     group_values_under_data_array: false,
+                                }" resend_otp_for_login>Resend OTP
+                            </button>
+                            <p style="font-size: 13px">An otp has been sent to your email, if you don't see it please check your spam. It
+                                may take a few minutes to arrive. </p>
+                            <div class="inputDiv xlDiv" input_container>
+                                {% set id = uniqueId() %}
+                                {#<label for="{{ id }}">OTP</label>#}
+                                <input type="number" id="{{ id }}" name="otp" inputmode="numeric"
+                                       placeholder="Enter OTP"
+                                       required="" login_field="otp">
+                                <p class="messageBox" mode="error"></p>
+                            </div>
+                            <div class="btnDiv xlDiv">
+                                <button style="width:100%" class="filledBtn xlBtn" click="{
+                                    action:ajax_action,
+                                    url:/authentication/login-with-OTP,
+                                    input_fields_identifier:login_field,
+                                    success_function:successFullLogin,
+                                    success_message: Success,
+                                    group_values_under_data_array: false,
+                                }">Login <span class="loader"></span></button>
+                                <p class="messageBox formErrorMessage2" mode="error"></p>
+                            </div>
+                        </div>
+                        {#                        <a href="" class="bottomLink">Don't have an account? <span>Sign up</span></a> #}
+
+
+                    </div>
+                    <style>
+                        .authenticationDiv .tabBarSlide {
+                            min-height: 400px !important;
+                            opacity: 1 !important;
+                            overflow: auto;
+                            justify-content: flex-start !important;
+                        }
+                    </style>
+                    <div class="tabBarSlide">
+
+                        <h5 class="heading">Register Now!</h5>
+                        <div class="xlDiv">
+                            <div class="inputDiv xlDiv " input_container>
+
+                                {% set id = uniqueId() %}
+                                <label for="{{ id }}">Your Name </label>
+                                <input type="text" id="{{ id }}" name="name" placeholder="" required=""
+                                       registration_otp_field="name">
+                                <p class="messageBox" mode="error"></p>
+                            </div>
+                            <div class="inputDiv xlDiv" input_container>
+
+                                {% set id = uniqueId() %}
+                                <label for="{{ id }}">Enter Email Address</label>
+                                <input type="email" id="{{ id }}" name="email_registration" placeholder=""
+                                       required=""
+                                       registration_otp_field="email" registration_field="email" required>
+                                <p class="messageBox" mode="error"></p>
+                            </div>
+                            <div class="btnDiv xlDiv">
+                                <button style="width:100%" id="sendOtpForRegistration" class="filledBtn black xlBtn"
+                                        click="{
+                                    action: ajax_action,
+                                    url: /customers/registration/start,
+                                    input_fields_identifier: registration_otp_field,
+                                    success_function: registrationOTPSend,
+                                }" send_otp_for_registration>Send OTP
+                                </button>
+                            </div>
+                        </div>
+                        <div class="xlDiv" style="display: none;margin-top: -1rem;flex-direction: column;"
+                             registration_enter_otp_section>
+                            <button style="width:100px;min-width: 100px;font-size:12px;margin-top:0;align-self: flex-end" id="resendOtpForRegistration" class="outlinedBtn black smBtn"
+                                    click="{
+                                    action: ajax_action,
+                                    url: /customers/registration/start,
+                                    input_fields_identifier: registration_otp_field,
+                                    success_function: registrationOTPSend,
+                                }" resend_otp_for_registration>Resend OTP
+                            </button>
+                            <p style="margin: 0;color: gray;font-size: 12px;font-weight:400">An otp
+                                has been sent to your email, if you
+                                don't see it please check your spam. It
+                                may take a few minutes to arrive. </p>
+                            <div class="inputDiv xlDiv" input_conatiner>
+                                {% set id = uniqueId() %}
+                                {#<label for="{{ id }}">Enter OTP</label>#}
+                                <input type="number" id="{{ id }}" name="otp" inputmode="numeric"
+                                       placeholder="Enter OTP"
+                                       required="" registration_field="otp">
+                                <p class="messageBox" mode="error"></p>
+                            </div>
+                            <div id="mobile" class="inputDiv xlDiv" input_container>
+                                {% set id = uniqueId() %}
+                                <label for="{{ id }}">Mobile Number</label>
+                                <input type="text" id="{{ id }}" name="Mobile"
+                                       inputmode="numeric" placeholder="" required=""
+                                       registration_field="contact_number">
+                                <p class="messageBox" mode="error"></p>
+                            </div>
+                            <div id="mobile" class="inputDiv xlDiv" input_container>
+
+                                {% set id = uniqueId() %}
+                                <label for="{{ id }}">College Name</label>
+                                <input type="text" id="{{ id }}" name="college_name"
+                                        placeholder="" required=""
+                                       registration_field="college_name">
+                                <p class="messageBox" mode="error"></p>
+                            </div>
+                            <div class="btnDiv xlDiv">
+                                <a style="width:100%" click="{
+                                        action:ajax_action,
+                                        url:/customers/registration/complete,
+                                        input_fields_identifier:registration_field,
+                                        success_function: successFullRegistration,
+                                    }" class="filledBtn xlBtn">Register</a>
+                                <p class="messageBox formErrorMessage2" mode="error"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="popupWindowClose" click="{
+                    action: hide_modal,
+                    target: [authentication_popup],
+                    speed:500,
+                }"></div>
+    </section>
+    <!--Header-->
+    <header class="headerSection home">
+        <div class="navigation">
+            <a href="/entrepreneurship-challenge" class="logo " area-label="Logo">
+                <img src="/images/logo.png" alt="">
+            </a>
+            <nav class="navSection">
+                <ul class="navContainer">
+                    <li class="navMenu">
+                        <a href="#challenge" class="mainMenu">Challenge</a>
+                    </li>
+                    <li class="navMenu">
+                        <a href="#criteria" class="mainMenu">Criteria</a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="navbar">
+                {% if common.user.id %}
+                    <a class="registerAction outlinedBtn xlBtn" href="/entrepreneurship-challenge/register"
+                       target="_blank">Get Started <i class="fi fi-rr-arrow-small-right"></i></a>
+                    <a href="/authentication/logout" class="outlinedBtn xlBtn">{# Hi, {{ common.user.name }} #}Logout <i
+                                class="fi fi-rr-sign-out-alt" style="margin-left: 3px;font-size: 13px;"></i></a>
+                {% else %}
+                    <a class="loginAction outlinedBtn xlBtn" click="{
+                    action: show_modal,
+                    target: [authentication_popup],
+                    speed:500,
+                }">Login</a>
+                    <a class="registerAction outlinedBtn xlBtn" click="{
+                    action: show_modal,
+                    target: [authentication_popup],
+                    speed:500,
+                }">Register</a>
+                {% endif %}
+
+            </div>
+        </div>
+    </header>
+    {% block body %}{% endblock %}
+
+    <section class="textSlider">
+        <div class="textSliderWrapper" style="--text-slider-speed:30">
+            <div class="textDiv">
+                <div>CURATED FOR CORPORATES</div>
+                <div>CURATED FOR CORPORATES</div>
+                <div>CURATED FOR CORPORATES</div>
+                <div>CURATED FOR CORPORATES</div>
+            </div>
+        </div>
+    </section>
+    <footer class="footerSection">
+        <div class="footerMain">
+            <div class="addressDiv">
+                <a href=" " class="logo"><img src="/images/logo-white.png" alt=" "></a>
+                <div class=" address ">
+                    <p>Be the first to find out about the newest programs, workshops, and community activities -
+                        plus industry news, articles, and special reports.</p>
+                    <a href="mailto:Info@special40.com"><i class="fi fi-rr-envelope"></i>Info@special40.com</a>
+                    <a href="tel:+919946271580"><i class="fi fi-rr-phone-call"></i>+91 9946 2715 80</a>
+                    <a href="tel:+918590945323"> <i class="fi fi-rr-phone-call"></i> +91 8590 9453 23</a>
+
+                </div>
+            </div>
+            <div class="footerMenu ">
+                <p class="label">Special40</p>
+                <a href="/about">About</a>
+                <a href="/contact">Contact</a>
+                <a href="/gallery">Gallery</a>
+            </div>
+            <div class="footerMenu ">
+                <p class="label ">Legal</p>
+                <a href="/privacy-policy "> Privacy Policy</a>
+                <a href="/terms-and-conditions ">Terms &amp; Conditions</a>
+                <a href="/security-policy ">Security Policy</a>
+            </div>
+
+        </div>
+        <div class="footerBottom ">
+            <p>Copyright © 2025 Special40. All rights reserved.</p>
+            <div class="smLink">
+                <a href="https://www.facebook.com/specialforty" target="_blank "><img
+                            src="/images/common/icons/sm/white/fb.png" alt=" "></a>
+                <a href="https://www.instagram.com/special40_capitaire" target="_blank "><img
+                            src="/images/common/icons/sm/white/insta.png " alt=" "></a>
+                <a href="https://in.linkedin.com/company/special40" target="_blank "><img
+                            src="/images/common/icons/sm/white/linkedin.png " alt=" "></a>
+                <a href="https://www.youtube.com/@special40" target="_blank "><img
+                            src="/images/common/icons/sm/white/youtube.png " alt=" "></a>
+            </div>
+        </div>
+    </footer>
+    {% include "components/common.twig" %}
+</main>
+<!--js-->
+<script src='https://code.jquery.com/jquery-3.4.1.min.js'></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.7.7/axios.min.js"
+        integrity="sha512-DdX/YwF5e41Ok+AI81HI8f5/5UsoxCVT9GKYZRIzpLxb8Twz4ZwPPX+jQMwMhNQ9b5+zDEefc+dcvQoPWGNZ3g=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script type="text/javascript" src="/js/library/utilities.js?ver={{ ver }}"></script>
+<script type="text/javascript" src="/js/library/eventHandler.js?ver={{ ver }}"></script>
+<script type="text/javascript" src="/js/library/form/handler.js?ver={{ ver }}"></script>
+<script type="text/javascript" src="/js/library/form/utilities.js?ver={{ ver }}"></script>
+<script type="text/javascript" src="/js/library/form/validation.js?ver={{ ver }}"></script>
+<script type="text/javascript" src="/js/library/ajax/handler.js?ver={{ ver }}"></script>
+<script type="text/javascript" src="/js/library/ajax/returnDataHandler.js?ver={{ ver }}"></script>
+<script type="text/javascript" src="/js/library/plugins/popup.js?ver={{ ver }}"></script>
+<script type="text/javascript" src="/js/library/plugins/rowGenerator.js?ver={{ ver }}"></script>
+<script type="text/javascript" src="/js/library/plugins/selector.js?ver={{ ver }}"></script>
+{# <script type="text/javascript" src="/js/library/dashboard/menuHeaderFooter.js?ver={{ ver }}"></script> #}
+{# <script type="text/javascript" src="/js/library/dashboard/list.js?ver={{ ver }}"></script> #}
+<script type="text/javascript" src="/js/library/plugins/dropdown.js?ver={{ ver }}"></script>
+<script type="text/javascript" src="/js/library/plugins/sliders.js?ver={{ ver }}"></script>
+<script async src="https://www.instagram.com/embed.js"></script>
+<script>
+    AOS.init();
+    $('.navIcon').click(function () {
+        // Toggle sidebar navigation and menu icon intro classes
+        $(".navSection").toggleClass("navSectionIntro");
+        $(".navIcon").toggleClass("navIconIntro");
+        $('.subMenuContainer').removeClass('subMenuContainerIntro');
+        $(".body").toggleClass("bodyIntro");
+    });
+    $(".mainMenu").on("click", function (e) {
+        $('.subMenuContainer').removeClass('subMenuContainerIntro');
+        $(this).closest('.navMenu').find('.subMenuContainer').toggleClass('subMenuContainerIntro');
+    });
+    $('.mediaFile').click(function () {
+        $(".mediaSection").addClass("mediaPoupIntro");
+        $("body").addClass("bodyIntro");
+    });
+    $('.mediaDiv .popupClose').click(function () {
+        $(".mediaSection").removeClass("mediaPoupIntro");
+        $("#media").removeAttr("style");
+        $("body").removeClass("bodyIntro");
+    });
+    $('.mediaSection .popupClose').click(function () {
+        $(".mediaSection").removeClass("mediaPoupIntro");
+        $("#media").removeAttr("style");
+        $("body").removeClass("bodyIntro");
+    });
+    $('.actionBtn').click(function () {
+        $(".enquiryForm").addClass("enquiryFormIntro");
+        $("body").addClass("bodyIntro");
+    });
+    $('.enquiryForm .enquiryFormClose').click(function () {
+        $(".enquiryForm").removeClass("enquiryFormIntro");
+        $("body").removeClass("bodyIntro");
+    });
+
+
+    /* function for hiding showing navbar*/
+    var prevScrollpos = window.pageYOffset;
+    $(window).on("scroll", function () {
+        headerScrollIntro();
+    });
+
+    function headerScrollIntro() {
+        let header = $(".headerSection");
+        let currentScrollPos = window.pageYOffset;
+        if (currentScrollPos <= 10) {
+            header.removeClass("headerIntro");
+        } else {
+            header.addClass("headerIntro");
+        }
+        prevScrollpos = currentScrollPos;
+    }
+
+    function registrationOTPSend() {
+        $("[send_otp_for_registration]").hide();
+        $("[registration_enter_otp_section]").css("display", "flex");
+    }
+
+    function loginOTPSend() {
+        $("[send_otp_for_login]").hide();
+        $("[login_enter_otp_section]").css("display", "flex");
+    }
+
+    function successFullRegistration(data) {
+        location.href = "/entrepreneurship-challenge/register";
+    }
+
+    function successFullLogin(data) {
+        location.href = "/entrepreneurship-challenge/register";
+    }
+</script>
+
+
+{% block script %}
+
+{% endblock %}
+</body>
+</html>
+
+ 

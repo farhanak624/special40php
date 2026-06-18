@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+
+<body style="font-family: Arial, sans-serif; color: #333; background-color: transparent; margin: 0; padding: 0;">
+<div class="email-container" style="font-family: sans-serif; width: 100%; max-width: 700px; margin: 0 auto; background-color: #ffffff; border: 1px solid #ddd;">
+    <header style="font-family: sans-serif; width: 100%; max-width: 700px; display: inline-block; padding: 20px 0; background: rgb(13, 40, 61); background: linear-gradient(260deg, rgba(13, 40, 61, 1) 0%, rgba(14, 101, 111, 1) 100%);">
+        <img class="logo" src="https://res.cloudinary.com/capitaire/image/upload/v1742361989/Asset_1_lfpzzu.png" alt="" style="font-family: sans-serif; display: inline-block; width: 200px; margin-left: 20px; margin-bottom: 5px;" width="200">
+
+        <img class="logo1" src="https://res.cloudinary.com/capitaire/image/upload/v1742362558/afm-gulf_ty1i6r_1_oixmgp.png" alt="" style="font-family: sans-serif; display: inline-block; width: 200px; margin-right: 20px; float: right;" width="200">
+
+    </header>
+    <div class="header" style="font-family: sans-serif; font-size: 20px; color: black; text-align: center; font-weight: bold; padding: 20px 20px;">SPECIAL 40 CONFIRMATION LETTER</div>
+    <div class="section" style="font-family: sans-serif; padding: 20px 20px; border-bottom: 1px solid #ddd;">
+        <ul style="font-family: sans-serif; list-style-type: none; padding: 0;">
+            <li style="font-family: sans-serif; margin-bottom: 8px;">Special 40, FINSPIRE Consulting Solutions LLP</li>
+            <li style="font-family: sans-serif; margin-bottom: 8px;">Special 40- Curated for Corporates, 2nd Floor, Imperial Amity, NH Bypass, Chalikkavattom,</li>
+            <li style="font-family: sans-serif; margin-bottom: 8px;">Vyttila, Kochi, Ernakulam, Kerala 682019.</li>
+            <li style="font-family: sans-serif; margin-bottom: 8px;">Phone Number: 9645572294</li>
+            <li style="font-family: sans-serif; margin-bottom: 8px;">Email: info@special40.com</li>
+            <li style="font-family: sans-serif; margin-bottom: 8px;">Website: https://www.special40.com/</li>
+        </ul>
+    </div>
+    <div class="section" style="font-family: sans-serif; padding: 20px 20px; border-bottom: 1px solid #ddd;">
+        <p style="font-family: sans-serif;">Hi {{ name }},</p>
+        <p style="font-family: sans-serif;">We are pleased to inform you that your <span style="font-family: sans-serif; font-weight: 600;">seat has been successfully confirmed for the {{ batchData.batch_name }},
+                Special 40 Upskilling training programme,</span> scheduled for <span style="font-family: sans-serif; font-weight: 600;">two months</span>, beginning on
+            <span style="font-family: sans-serif; font-weight: 600;">{{ batchData.start_date|date('d M, Y') }}</span> and concluding on
+            <span style="font-family: sans-serif; font-weight: 600;">{{ batchData.end_date|date('d M, Y') }}</span>.</p>
+        <p style="font-family: sans-serif;">We are pleased to inform you that your application for the <span class="highlight" style="font-family: sans-serif; color: #0b626e; font-weight: 600;">Special 40 Upskilling Training Program</span> has been successfully processed.</p>
+    </div>
+    <div class="section" style="font-family: sans-serif; padding: 20px 20px; border-bottom: 1px solid #ddd;">
+        <p style="font-family: sans-serif;">We have received your advance payment of <span style="font-family: sans-serif; font-weight: 600;">INR {{ batchData.payment_schedule[0].amount }}</span>, and your <span style="font-family: sans-serif; font-weight: 600;">Admission is now confirmed</span>.</p>
+    </div>
+    <div class="section" style="font-family: sans-serif; padding: 20px 20px; border-bottom: 1px solid #ddd;">
+        <h5 style="font-family: sans-serif; font-size: 17px; margin: 0; margin-bottom: 5px; font-weight: 400;">Please find below the details of your course:</h5>
+        <ul style="font-family: sans-serif; list-style-type: none; padding: 0;">
+            <li style="font-family: sans-serif; margin-bottom: 8px;"><strong style="font-family: sans-serif;">Course Name:</strong> AFM Gulf Offline</li>
+            <li style="font-family: sans-serif; margin-bottom: 8px;"><strong style="font-family: sans-serif;">Duration:</strong> 2 Months</li>
+            <li style="font-family: sans-serif; margin-bottom: 8px;"><strong style="font-family: sans-serif;">Start Date:</strong>{{ batchData.start_date|date('d M, Y') }}</li>
+            <li style="font-family: sans-serif; margin-bottom: 8px;"><strong style="font-family: sans-serif;">End Date:</strong> {{ batchData.end_date|date('d M, Y') }}</li>
+            <li style="font-family: sans-serif; margin-bottom: 8px;"><strong style="font-family: sans-serif;">Location:</strong> SPECIAL40 - Curated for Corporates, 2nd Floor, Imperial Amity, NH Bypass, Chalikkavattom, Vytilla, Kochi, Ernakulam, Kerala 682019.
+            </li>
+        </ul>
+    </div>
+    <div class="section" style="font-family: sans-serif; padding: 20px 20px; border-bottom: 1px solid #ddd;">
+        <h5 style="font-family: sans-serif; font-size: 17px; margin: 0; margin-bottom: 5px; font-weight: 400;">Kindly ensure that the remaining balance of INR <span style="font-family: sans-serif; font-weight: 600;">{{ batchData.payment_schedule[1].amount }}</span> is settled by <span style="font-family: sans-serif; font-weight: 600;">{{ batchData.payment_schedule[1].last_date|date('d M, Y') }}</span>
+            and 2nd Payment of INR <span style="font-family: sans-serif; font-weight: 600;">{{ batchData.payment_schedule[2].amount }}</span>
+            on <span style="font-family: sans-serif; font-weight: 600;">{{ batchData.payment_schedule[2].last_date|date('d  M, Y') }}</span>.</h5>
+        <p style="font-family: sans-serif;">If you have any queries or require further assistance, please do not hesitate to reach out to us.</p>
+        <p style="font-family: sans-serif;">We look forward to your participation and wish you a fruitful and enriching learning experience.</p>
+    </div>
+    <div class="footerMain section" style="font-family: sans-serif; padding: 20px 20px; border-bottom: 1px solid #ddd; text-align: center; background-color: ghostwhite;">
+        <p class="text" style="font-family: sans-serif; margin: 0;"> FINSPIRE Consulting Solutions LLP</p>
+        <p style="font-family: sans-serif;"> LLPIN: ACL-6153  | 2nd Floor Imperial Amity, Chalikkavattom, Nh Bypass, Vytilla, Ernakulam,Kochi- 682019 </p>
+        <p style="font-family: sans-serif;">Phone: + 91 9645572294</p>
+        <a href="https://www.special40.com/" style="font-family: sans-serif; color: black; text-decoration: none;">www.special40.com</a>
+    </div> 
+    <div class="footer" style="font-family: sans-serif; font-size: 12px; color: #666; text-align: center; padding-top: 20px; padding-bottom: 20px; background-color: ghostwhite;">
+        &copy; 2025 FINSPIRE Consulting Solutions LLP | All rights reserved.
+    </div>
+</div>
+</body>
+
+</html>

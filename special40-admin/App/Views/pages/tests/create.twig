@@ -1,0 +1,231 @@
+{% extends "/pages/dashboard-base.twig" %}
+{% block dashboard %}
+    <!--Create Lead Popup-->
+    <section class="createDataPage" create_test>
+        <nav class="viewDataNavSection">
+            <div class="popupClose popupCloseIcon" page_go_back_button>
+                <i class="fi fi-rr-angle-left"></i>
+            </div>
+            <div class="btnDiv">
+                <a page_go_back_button class="btn2 xlBtn">Cancel</a>
+                <button type="button" class="btn1 xlBtn" click="{
+                        action: ajax_action,
+                        method: create,
+                        url:/tests/create,
+                        input_fields_identifier: create_input,
+                        form_container: [create_test],
+                        success_function: goBack,
+                        success_message: Test Created Successfully,
+                        data_optimize_function: formatMCQ
+                }">Create
+                    <div class="loader"></div>
+                </button>
+            </div>
+            <div class="detailsDiv">
+            </div>
+        </nav>
+        <div class="viewDataDetailsSection">
+            <form class="mainDetails">
+                <div class="titleDiv">
+                    <div class="title" input_container>
+                        <input class="width:100%" type="text" id="{{ ""|uniqueId() }}" placeholder="Write Test Name"
+                               required
+                               create_input="title">
+                        <p class="messageBox"></p>
+                    </div>
+                </div>
+                <table class="inputTable" row_generator>
+                    {#<tr class="rowTitle">
+                        <th>Questionnaire</th>
+                        <th width="xs"></th>
+                    </tr>#}
+                    <tr row_generator_row class="test_row" style="border-bottom: 2px solid var(--color1)" test_item_row>
+                        <style>
+                            td .formDiv {
+padding: 1rem;
+                            }
+
+                            tr td textarea, tr td input:not([type=checkbox],[type=radio]) {
+                                background: var(--lightGray) !important;
+                                border-radius: var(--radius);
+                            }
+                            /* Hover */
+                            tr td textarea:hover,
+                            tr td input:not([type=checkbox],[type=radio]):hover {
+                                background: var(--inputColor1) !important;
+                                box-shadow: 0 0 4px rgba(0, 0, 0, 0.2);
+                            }
+
+                            /* Focus */
+                            tr td textarea:focus,
+                            tr td input:not([type=checkbox],[type=radio]):focus {
+                                background: var(--inputColor1) !important;
+                                outline: 2px solid var(--inputColor1);
+                                box-shadow: 0 0 6px rgba(0, 0, 0, 0.3);
+                            }
+
+                            /* Active */
+                            tr td textarea:active,
+                            tr td input:not([type=checkbox],[type=radio]):active {
+                                background: var(--inputColor1) !important;
+                                box-shadow: inset 0 0 4px rgba(0, 0, 0, 0.2);
+                            }
+                            tr td input:not([type=checkbox],[type=radio]) {
+
+                            }
+
+                            .addFieldBtn {
+                                color: var(--white) !important;
+                                background: var(--color1) !important;
+                            }
+
+                            .deleteFieldBtn {
+                                color: var(--red) !important;
+                                background: #ffdada !important;
+                            }
+                        </style>
+                        <td>
+                            <div class="formDiv">
+                                <div class="inputDiv xlDiv" input_container>
+                                    {% set id = uniqueId() %}
+                                    <label for="{{ id }}">Question</label>
+                                    <textarea style="margin-bottom: 1rem" class="xlDiv" array_of_objects="test"
+                                            id="{{ id }}"  create_input="question"  placeholder=""></textarea>
+                                    <p class="messageBox"></p>
+                                </div>
+
+                                <div class="inputDiv mdDiv" style="flex-direction: row;gap: 0 20px;flex-wrap: wrap;" input_container>
+                                    <label style="width: 100%">MCQ</label>
+                                    <label>
+                                    <input class="smDiv" type="radio" id="yes" name="mcq" value="yes" checked array_of_objects="test" create_input="mcq"> Yes
+                                    </label>
+                                    <label>
+                                        <input class="smDiv" type="radio" id="no" name="mcq" value="no" array_of_objects="test" create_input="mcq">No
+                                    </label>
+                                    <p class="messageBox"></p>
+                                </div>
+                                <div class="inputDiv mdDiv" input_container>
+                                    {% set id = uniqueId() %}
+                                    <label for="{{ id }}">Mark</label>
+                                    <input style="" type="number" id="{{ id }}"
+                                           array_of_objects="test" create_input="mark" placeholder="0" value="1"
+                                           row_generator_preserve_value>
+                                    <p class="messageBox"></p>
+                                </div>
+
+                                <div class="inputDiv xlDiv"
+                                     input_container mcq_inputs>
+                                    {% set id = uniqueId() %}
+                                    <label for="{{ id }}">Answer</label>
+                                    <input class="smDiv" type="text" array_of_objects="test"
+                                           create_input="answer"
+                                           id="{{ id }}" >
+                                    <p class="messageBox"></p>
+                                </div>
+                                <div class="inputDiv xlDiv"
+                                     input_container mcq_inputs>
+                                    {% set id = uniqueId() %}
+                                    <label for="{{ id }}">Option 1</label>
+                                    <input type="text" array_of_objects="test" create_input="option1"
+                                           id="{{ id }}" >
+                                    <p class="messageBox"></p>
+                                </div>
+                                <div class="inputDiv xlDiv"
+                                     input_container mcq_inputs>
+                                    {% set id = uniqueId() %}
+                                    <label for="{{ id }}">Option 2</label>
+                                    <input type="text" array_of_objects="test" create_input="option2"
+                                           id="{{ id }}" >
+                                    <p class="messageBox"></p>
+                                </div>
+                                <div class="inputDiv xlDiv"
+                                     input_container mcq_inputs>
+                                    {% set id = uniqueId() %}
+                                    <label for="{{ id }}">Option 3</label>
+                                    <input type="text" array_of_objects="test" create_input="option3"
+                                           id="{{ id }}" >
+                                    <p class="messageBox"></p>
+                                </div>
+
+                            </div>
+                        </td>
+                        <td width="70px">
+                            <button class="addFieldBtn" data-tooltip="Add"
+                                    row_generator_add_row_button
+                                    row_generator_callback="setTotalMark"
+                            >
+                                <i class="m0 fi fi-rr-plus"></i>
+                            </button>
+                            <button class="deleteFieldBtn" data-tooltip="Delete"
+                                    row_generator_delete_row_button
+                            >
+                                <i class="m0 fi fi-rr-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                </table>
+                <div class="horizontalInputDiv">
+                    <div class="formDiv">
+                        <div class="inputDiv xlDiv" input_container>
+                            {% set id = uniqueId() %}
+                            <label for="{{ id }}">Total Mark</label>
+                            <input type="number" id="{{ id }}" name="total_mark" placeholder=""
+                                   create_input="total_mark" readonly>
+                            <p class="messageBox"></p>
+                        </div>
+                        <div class="inputDiv xlDiv" input_container>
+                            {% set id = uniqueId() %}
+                            <label for="{{ id }}">Pass Mark</label>
+                            <input type="number" id="{{ id }}" name="pass_mark" placeholder="" required
+                                   create_input="pass_mark">
+                            <p class="messageBox"></p>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="popupClose popupCloseBg"></div>
+    </section>
+{% endblock %}
+{% block script %}
+    <script>
+        $(document).on('change', '[create_input="mcq"]', function () {
+            let elem = $(this);
+            let name = elem.attr('name');
+            let value = $(`input[name="${name}"]:checked`).val();
+            let row = elem.closest('[test_item_row]');
+            if (value === 'yes') {
+                row.find('[mcq_inputs]').show();
+            } else {
+                row.find('[mcq_inputs]').hide();
+            }
+        });
+
+        function formatMCQ(data) {
+            let formattedData = [];
+            data.forEach(function (item) {
+                if (item.mcq === 'no') {
+                    delete item.option1;
+                    delete item.option2;
+                    delete item.option3;
+                }
+                formattedData.push(item);
+            });
+            return formattedData;
+        }
+
+        function setTotalMark() {
+            let total = 0;
+            $('[create_input="mark"]').each(function () {
+                total += parseFloat($(this).val()) || 0;
+            });
+            $('input[name="total_mark"]').val(total);
+        }
+
+        $(document).on('keyup', '[create_input="mark"]', function () {
+            setTotalMark();
+        });
+
+    </script>
+{% endblock %}
+

@@ -1,0 +1,3437 @@
+@use "../function/functions"as *;
+@use "../function/breakpoints"as *;
+@use "variables"as *;
+
+
+//Section Padding - Horizontal//
+:root {
+  --section-space-x-mob: 1.5rem;
+  --section-space-x-tab: 1.65rem;
+  --section-space-x-web-mini: 2rem;
+  --section-space-x-web: 3rem;
+  --section-space-x-web-larg: 5rem;
+  --section-space-y-mob: 1.5rem;
+  --section-space-y-tab: 2rem;
+  --section-space-y-web-mini: 2.5rem;
+  --section-space-y-web: 3rem;
+  --section-space-y-web-large: 3.5rem;
+}
+
+@mixin section {
+  width: 100%;
+  height: auto;
+  clear: both;
+  padding-left: var(--section-space-x-mob);
+  padding-right: var(--section-space-x-mob);
+
+  @include media-sm {
+    padding-left: var(--section-space-x-tab);
+    padding-right: var(--section-space-x-tab);
+  }
+
+  @include media-lg {
+    padding-left: var(--section-space-x-web-mini);
+    padding-right: var(--section-space-x-web-mini);
+  }
+
+  @include media-xl {
+    padding-left: var(--section-space-x-web);
+    padding-right: var(--section-space-x-web);
+  }
+
+  @include media-xxl {
+    padding-left: var(--section-space-x-web-larg);
+    padding-right: var(--section-space-x-web-larg);
+  }
+}
+
+.section {
+  @include section;
+}
+
+@mixin section-left {
+  clear: both;
+  padding-left: var(--section-space-x-mob);
+
+  @include media-sm {
+    padding-left: var(--section-space-x-tab);
+  }
+
+  @include media-lg {
+    padding-left: var(--section-space-x-web-mini);
+  }
+
+  @include media-xl {
+    padding-left: var(--section-space-x-web);
+  }
+
+  @include media-xxl {
+    padding-left: var(--section-space-x-web-larg);
+  }
+}
+
+.sectionLeft,
+.section-left {
+  @include section-left;
+}
+
+@mixin section-right {
+  clear: both;
+  padding-right: var(--section-space-x-mob);
+
+  @include media-sm {
+    padding-right: var(--section-space-x-tab);
+  }
+
+  @include media-lg {
+    padding-right: var(--section-space-x-web-mini);
+  }
+
+  @include media-xl {
+    padding-right: var(--section-space-x-web);
+  }
+
+  @include media-xxl {
+    padding-right: var(--section-space-x-web-larg);
+  }
+}
+
+.sectionRight,
+.section-right {
+  @include section-right;
+}
+
+@mixin innerSection {
+  width: 100%;
+  margin: 0 auto;
+
+  @include media-xl {
+    width: 80%;
+    max-width: 80%
+  }
+
+  @include media-xxl {
+    max-width: $sectionMaxWidth;
+  }
+}
+
+.innerSection {
+  @include innerSection;
+}
+
+//Section Padding - Vertical//
+@mixin sectionPadding {
+  padding-bottom: var(--section-space-y-mob);
+  padding-top: var(--section-space-y-mob);
+
+  @include media-sm {
+    padding-bottom: var(--section-space-y-tab);
+    padding-top: var(--section-space-y-tab);
+  }
+
+  @include media-md {
+    padding-bottom: var(--section-space-y-web-mini);
+    padding-top: var(--section-space-y-web-mini);
+  }
+
+  @include media-lg {
+    padding-bottom: var(--section-space-y-web);
+    padding-top: var(--section-space-y-web);
+  }
+
+  @include media-xl {
+    padding-bottom: var(--section-space-y-web-large);
+    padding-top: var(--section-space-y-web-large);
+  }
+}
+
+.sectionPadding {
+  @include sectionPadding;
+}
+
+@mixin sectionPaddingTop {
+  padding-top: var(--section-space-y-mob);
+
+  @include media-sm {
+    padding-top: var(--section-space-y-tab);
+  }
+
+  @include media-md {
+    padding-top: var(--section-space-y-web-mini);
+  }
+
+  @include media-lg {
+    padding-top: var(--section-space-y-web);
+  }
+
+  @include media-xl {
+    padding-top: var(--section-space-y-web-large);
+  }
+}
+
+.sectionPaddingTop {
+  @include sectionPaddingTop;
+}
+
+@mixin sectionPaddingBottom {
+  padding-bottom: var(--section-space-y-mob);
+
+  @include media-sm {
+    padding-bottom: var(--section-space-y-tab);
+  }
+
+  @include media-md {
+    padding-bottom: var(--section-space-y-web-mini);
+  }
+
+  @include media-lg {
+    padding-bottom: var(--section-space-y-web);
+  }
+
+  @include media-xl {
+    padding-bottom: var(--section-space-y-web-large);
+  }
+}
+
+.sectionPaddingBottom {
+  @include sectionPaddingBottom;
+}
+
+//Button Section//
+.btnDiv {
+  margin-top: $s3;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
+
+  a,
+  button {
+    margin-top: 0;
+
+    &:nth-child(1) {
+      margin-right: $baseline;
+    }
+  }
+}
+
+
+@mixin btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  font-family: inherit;
+  font-weight: 400;
+  margin-top: $s3;
+  border-radius: var(--radius);
+  white-space: nowrap;
+  -webkit-writing-mode: horizontal-tb;
+  text-rendering: auto;
+  overflow: hidden;
+  transition: $transition1;
+  cursor: pointer;
+
+  img {
+    width: 15px;
+    margin: 0 .5rem;
+    transition: $transition1;
+    cursor: pointer;
+  }
+
+  i {
+    top: 2px;
+    margin: 0 .5rem;
+    transition: $transition1;
+    cursor: pointer;
+  }
+
+  .loader {
+    display: none;
+    margin-left: $baseline;
+    cursor: pointer;
+  }
+}
+
+
+@mixin btn1 {
+  @include btn;
+  color: var(--white);
+  font-weight: 500;
+  background-color: var(--color1);
+  border: 1px solid var(--color1);
+
+  &:hover {
+    color: var(--white);
+    background-color: var(--color2);
+    border: 1px solid var(--color2);
+  }
+
+  i {
+    color: var(--white);
+  }
+
+  .loader {
+    &::before {
+      border: 2px solid var(--white);
+    }
+  }
+}
+
+.btn1 {
+  @include btn1;
+}
+
+@mixin btn2 {
+  @include btn;
+  color: var(--white);
+  background-color: var(--color2);
+  border: 1px solid var(--color2);
+
+  &:hover {
+    color: var(--white);
+    background-color: var(--color1);
+    border: 1px solid var(--color1);
+  }
+
+  i {
+    color: var(--black);
+  }
+
+  .loader {
+    &::before {
+      border: 2px solid var(--black);
+    }
+  }
+
+}
+
+.btn2 {
+  @include btn2;
+}
+
+@mixin btn3 {
+  @include btn;
+  color: var(--color1);
+  background-color: var(--white);
+  border: 1px solid var(--borderGray);
+
+  &:hover {
+    color: var(--white);
+    background-color: var(--color2);
+    border: 1px solid var(--borderGray);
+  }
+
+  i {
+    color: var(--color1);
+  }
+
+  .loader {
+    &::before {
+      border: 2px solid var(--color1);
+    }
+  }
+
+}
+
+.btn3 {
+  @include btn3;
+}
+
+
+@mixin btn4 {
+  @include btn;
+  color: var(--black);
+  font-weight: 400;
+  background-color: transparent;
+  border: 1px solid var(--textGray);
+
+  &:hover {
+    color: var(--color1);
+    font-weight: 500;
+    background-color: var(--white);
+    border: 1px solid var(--color1);
+  }
+
+  i {
+    color: var(--textGray);
+  }
+
+  .loader {
+    &::before {
+      border: 2px solid var(--black);
+    }
+  }
+
+}
+
+.btn4 {
+  @include btn4;
+}
+
+@mixin btn-black {
+  @include btn;
+  color: var(--white);
+  font-weight: 300;
+  background-color: var(--black);
+  border: 1px solid var(--darkGray);
+
+  &:hover {
+    color: var(--black);
+    font-weight: 500;
+    background-color: var(--white);
+    border: 1px solid var(--black);
+  }
+
+  i {
+    color: var(--gray);
+  }
+
+  .loader {
+    &::before {
+      border: 2px solid var(--gray);
+    }
+  }
+}
+
+.btn-black,
+.btnBlack {
+  @include btn-black;
+}
+
+@mixin btn-black-stroke {
+  @include btn;
+  color: var(--black);
+  font-weight: 400;
+  background-color: transparent;
+  border: 1px solid var(--black);
+
+  &:hover {
+    color: var(--white);
+    background-color: var(--black);
+    border: 1px solid var(--darkGray);
+  }
+
+  i {
+    color: var(--gray);
+  }
+
+  .loader {
+    &::before {
+      border: 2px solid var(--gray);
+    }
+  }
+}
+
+.btn-black-border,
+.btnBlackBorder {
+  @include btn-black-stroke;
+}
+
+@mixin btn-white {
+  @include btn;
+  color: var(--black);
+  font-weight: 300;
+  background-color: var(--white);
+  border: 1px solid var(--white);
+
+  &:hover {
+    color: var(--white);
+    font-weight: 500;
+    background-color: var(--black);
+    border: 1px solid var(--darkGray);
+  }
+
+  i {
+    color: var(--gray);
+  }
+
+  .loader {
+    &::before {
+      border: 2px solid var(--gray);
+    }
+  }
+}
+
+.btn-white,
+.btnWhite {
+  @include btn-white;
+}
+
+@mixin btn-white-stroke {
+  @include btn;
+  color: var(--white);
+  font-weight: 400;
+  background-color: transparent;
+  border: 1px solid var(--white);
+
+  &:hover {
+    color: var(--black);
+    background-color: var(--white);
+    border: 1px solid var(--white);
+  }
+
+  i {
+    color: var(--gray);
+  }
+
+  .loader {
+    &::before {
+      border: 2px solid var(--gray);
+    }
+  }
+}
+
+.btn-white-stroke,
+.btnWhiteStroke {
+  @include btn-white-stroke;
+}
+
+.disableBtn {
+  @include btn;
+  opacity: .5;
+  background-color: var(--textGray);
+  border: 1px solid var(--borderGray);
+  cursor: inherit;
+  pointer-events: none;
+}
+
+.loader {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+
+  &::before {
+    content: "";
+    display: block;
+    width: 10px;
+    height: 10px;
+    background-color: transparent;
+    border: 2px solid inherit;
+    border-top: 2px solid transparent;
+    border-radius: 100%;
+    animation: loader1 .5s ease-in-out infinite;
+  }
+
+  @keyframes loader1 {
+    0% {
+      transform: translate(0%, 0%) rotate(0deg);
+    }
+
+    100% {
+      transform: translate(0%, 0%) rotate(360deg);
+    }
+  }
+}
+
+@mixin xsBtn {
+  font-size: $fontMob-3;
+  padding: .15rem .75rem;
+}
+
+.xsBtn {
+  @include xsBtn;
+}
+
+@mixin smBtn {
+  font-size: $fontMob-2;
+  padding: .5rem $baseline;
+}
+
+.smBtn {
+  @include smBtn;
+}
+
+@mixin mdBtn {
+  font-size: $fontSmall;
+  padding: .75rem $baseline;
+
+  i {
+    font-size: $fontSmall;
+  }
+}
+
+.mdBtn {
+  @include mdBtn;
+}
+
+
+@mixin lgBtn {
+  font-size: $baseline;
+  padding: $fontMob-1 $font-5-5;
+
+  i {
+    font-size: $baseline;
+  }
+}
+
+.lgBtn {
+  @include lgBtn;
+}
+
+@mixin xlBtn {
+  font-size: $baseline;
+  padding: $baseline $s3;
+
+  i {
+    font-size: $font-5-5;
+  }
+}
+
+.xlBtn {
+  @include xlBtn;
+}
+
+//Card Section//
+
+.xsCard {
+  width: 24.5%;
+  min-width: 100px;
+  margin-right: .75%;
+  margin-left: .75%;
+}
+
+.smCard {
+  width: 49.5%;
+  min-width: 100px;
+
+  @include media-lg {
+    width: 32.5%;
+  }
+}
+
+.mdCard {
+  width: 100%;
+
+  @include media-lg {
+    width: 49.5%;
+  }
+}
+
+.xxlCard {
+  width: 100%;
+}
+
+.xlDiv {
+  width: 100%;
+}
+
+.lgDiv {
+  width: 100%;
+
+  @include media-md {
+    width: 49%;
+  }
+
+  @include media-lg {
+    width: 74%;
+  }
+}
+
+.mdDiv {
+  width: 100%;
+
+  @include media-md {
+    width: 49%;
+  }
+}
+
+.smDiv {
+  width: 49%;
+  min-width: 100px;
+
+  @include media-md {
+    width: 30%;
+  }
+}
+
+.xsDiv {
+  width: 49%;
+  min-width: 100px;
+
+  @include media-md {
+    width: 24%;
+  }
+}
+
+.xxsDiv {
+  width: 18%;
+  min-width: 100px;
+}
+
+//From Style//
+
+
+//Alert Messages//
+@mixin form-alert-messages {
+
+  textarea,
+  input:not([type=checkbox]):not([type=radio]) {
+    &:valid {}
+  }
+
+  .messageBox {
+    padding: .5rem 0;
+    padding-left: 2rem;
+
+    &:empty {
+      display: none;
+    }
+
+    &::before {
+
+      position: absolute;
+      left: 5px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 100%;
+      font-size: $fontSmall;
+      font-family: uicons-regular-rounded !important;
+      font-style: normal;
+      font-weight: normal !important;
+      font-variant: normal;
+      text-transform: none;
+      line-height: 1;
+    }
+  }
+}
+
+[mode=alert] {
+  @include form-alert-messages;
+
+  textarea,
+  input:not([type=checkbox]):not([type=radio]) {
+    border-color: #e78971;
+    box-shadow: #fddad4 0px 0px 0px 1px, ;
+  }
+
+  .messageBox {
+    background-color: #fff1e7;
+    color: #ce6122;
+
+    &::before {
+      content: "\f3b2";
+      color: #dd573f;
+    }
+  }
+}
+
+[mode=error] {
+  @include form-alert-messages;
+
+  textarea,
+  input:not([type=checkbox]):not([type=radio]) {
+    border-color: #ffb0b0;
+    box-shadow: #ffe1e1 0px 0px 0px 1px, ;
+  }
+
+  .messageBox {
+    background-color: #ffe7e7;
+    color: #ce2222;
+
+    &::before {
+      content: "\f3b2";
+      color: #dd3f3f;
+    }
+  }
+}
+
+[mode=success] {
+  @include form-alert-messages;
+
+  textarea,
+  input:not([type=checkbox]):not([type=radio]) {
+    border-color: #81d781;
+    box-shadow: #cbffcb 0px 0px 0px 1px, ;
+  }
+
+  .messageBox {
+    background-color: #e8ffe7;
+    color: #169c04;
+
+    &::before {
+      content: "\f3b1";
+      color: #3fdd3f;
+    }
+  }
+}
+
+[mode=warning] {
+  @include form-alert-messages;
+
+  textarea,
+  input:not([type=checkbox]):not([type=radio]) {
+    border-color: #d7af81;
+    box-shadow: #ffe7cb 0px 0px 0px 1px, ;
+  }
+
+  .messageBox {
+    background-color: #fffbe7;
+    color: #9c8004;
+
+    &::before {
+      content: "\f3b2";
+      color: #dd713f;
+    }
+  }
+}
+
+[mode=info] {
+  @include form-alert-messages;
+
+  textarea,
+  input:not([type=checkbox]):not([type=radio]) {}
+
+  .messageBox {
+    &::before {
+      content: "\f2ea";
+      color: #d4d4d4;
+    }
+  }
+}
+
+[mode=note] {
+  @include form-alert-messages;
+
+  textarea,
+  input:not([type=checkbox]):not([type=radio]) {}
+
+  .messageBox {
+    &::before {
+      content: "\f222";
+      color: #dfdfdf;
+    }
+  }
+}
+
+.messageBox {
+  width: 100%;
+  min-width: 100%;
+  margin-top: 10px;
+  color: $black;
+  font-size: $fontMob-2;
+  font-weight: 500;
+  border-radius: var(--inputRadius);
+
+  &:empty {
+    padding: 0;
+    margin-top: 0;
+  }
+}
+
+.formDiv {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 2%;
+}
+
+form {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 2%;
+}
+
+/*Common Input Styles*/
+
+label {
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  font-family: var(--font-family);
+  font-size: $fontMob-1;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  margin-bottom: .25rem;
+  transition: $transition1;
+}
+
+input,
+textarea,
+select,
+datalist,
+selected,
+item {
+  width: 100%;
+  padding: .75rem;
+  font-family: var(--font-family);
+  font-size: $baseline;
+  font-weight: 500;
+  color: var(--black);
+  line-height: 1.3;
+  letter-spacing: 0;
+  transition: $transition1;
+
+  @include media-md {
+    padding: .65rem .75rem;
+  }
+
+  &::placeholder {
+    color: rgba(0, 0, 0, 0.87);
+    font-family: inherit;
+    font-weight: 400;
+  }
+
+}
+
+[country-code] {
+  &::before {
+    content: attr(country-code);
+    position: absolute;
+    top: 32px;
+    left: .75rem;
+    z-index: 1;
+    padding-right: .5rem;
+    font-weight: 500;
+    border-right: 1px solid $inputColor3
+  }
+
+  label {
+    left: 60px;
+  }
+
+  input {
+    padding-left: 60px;
+  }
+}
+
+select {
+  background-color: transparent;
+  appearance: auto;
+}
+
+textarea {
+  min-height: 100px;
+  min-width: 100%;
+  max-width: 100%;
+  vertical-align: top;
+  overflow: auto;
+  padding-top: 15px;
+}
+
+[type='radio'],
+[type='checkbox'],
+[type=date],
+[type=datetime],
+[type=datetime-local],
+[type=email],
+[type=month],
+[type=number],
+[type=password],
+[type=search],
+[type=tel],
+[type=text],
+[type=time],
+[type=url],
+[type=week],
+textarea,
+select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  outline: none;
+  width: 100%;
+
+  &::-webkit-calendar-picker-indicator {
+    opacity: 0.6;
+    filter: invert(0.8);
+  }
+
+  &:hover {
+    opacity: 1
+  }
+}
+
+[type=date],
+[type=datetime],
+[type=time] {
+  font-size: $fontMob-2;
+  text-transform: uppercase;
+}
+
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
+.select2 {
+  width: 100%;
+  min-width: 100%;
+  font-family: var(--font-family);
+  font-size: inherit;
+}
+
+.select2-container {
+  width: 100%;
+
+  .selection {
+    .select2-selection {
+      min-height: 43px;
+      padding: 0;
+      background-color: var(--lightGray);
+      border: 1px solid transparent;
+    }
+
+    .select2-selection__rendered {
+      margin: 0;
+      padding: .75rem .5rem;
+      display: flex;
+      flex-wrap: wrap;
+      line-height: 19px;
+
+      &:empty {
+        display: none;
+      }
+
+      .select2-selection__choice {
+        display: inline-flex;
+        align-items: center;
+        margin: 0;
+        margin-right: .5rem;
+        margin-bottom: .5rem;
+        padding: .65rem .75rem;
+        background-color: var(--white);
+        border: 1px solid var(--borderGray);
+        border-radius: $inputRadius;
+
+        .select2-selection__choice__remove {
+          position: relative;
+          order: 2;
+          border: none;
+          color: var(--inputColor2);
+          margin-left: .25rem;
+          font-size: $font-5-2;
+          font-weight: 300;
+
+          span {
+            display: flex;
+            align-items: center;
+            height: 20px;
+          }
+        }
+
+        .select2-selection__choice__display {
+          color: var(--black);
+          order: 1;
+          font-weight: 500;
+          text-transform: capitalize;
+          white-space: nowrap;
+        }
+      }
+    }
+
+    textarea {
+      min-height: 43px !important;
+      margin: 0 !important;
+      padding: .7rem !important;
+      font-family: var(--font-family) !important;
+    }
+  }
+
+
+  .select2-dropdown {
+    border: 1px solid var(--borderGray);
+    border-radius: 0 0 var(--inputRadius) var(--inputRadius);
+
+    .select2-results__options {
+      .select2-results__option--selected {
+        background: var(--borderGray);
+      }
+
+      .select2-results__option {
+        font-family: var(--font-family);
+        padding: .5rem $baseline;
+        text-transform: capitalize;
+        white-space: nowrap;
+      }
+
+      .select2-results__option--highlighted {
+        color: var(--white);
+        background: var(--inputColor4);
+      }
+
+      &::-webkit-scrollbar {
+        width: 5px;
+        height: 1px;
+      }
+
+      &::-webkit-scrollbar-track {
+        background-color: $white;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background: $borderGray;
+      }
+
+      &::-webkit-scrollbar-thumb:window-inactive {
+        background: $borderGray;
+      }
+    }
+  }
+
+
+
+}
+
+.range-slider {
+  .irs {
+    width: 100%;
+  }
+
+  .irs-to,
+  .irs-from {
+    background-color: var(--darkGray);
+  }
+
+  .irs-single {
+    background-color: var(--darkGray);
+  }
+
+  .irs--round .irs-bar {
+    background-color: var(--inputColor3);
+  }
+
+  .irs--round .irs-handle {
+    border: 4px solid var(--inputColor4);
+  }
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus input:-webkit-autofill,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover textarea:-webkit-autofill:focus,
+select:-webkit-autofill,
+select:-webkit-autofill:hover,
+select:-webkit-autofill:focus {
+  outline: 0 none;
+  background: var(--white);
+  -webkit-text-fill-color: inherit !important;
+  -webkit-box-shadow: 0 0 0 1000px var(--white) inset;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+
+@mixin checkbox-radio {
+  @supports(-webkit-appearance: none) or (-moz-appearance: none) {
+
+    input[type='checkbox'],
+    input[type='radio'] {
+      --active: var(--inputColor5);
+      --active-inner: #fff;
+      --focus: 2px var(--inputColor4);
+      --border: var(--borderGray);
+      --border-hover: var(--inputColor3);
+      --background: var(--white);
+      --disabled: var(--inputColor1);
+      --disabled-inner: var(--inputColor1);
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      height: 21px;
+      outline: none;
+      display: inline-block;
+      vertical-align: top;
+      padding: .5rem;
+      margin-right: 10px;
+      cursor: pointer;
+      border: 1px solid var(--bc, var(--border));
+      background: var(--b, var(--background));
+      transition: $transition1;
+
+      &:after {
+        content: '';
+        display: block;
+        left: -1px;
+        top: -1px;
+        position: absolute;
+        transition: transform var(--d-t, .3s) var(--d-t-e, ease), opacity var(--d-o, .2s);
+      }
+
+      &:checked {
+        --b: var(--active);
+        --bc: var(--active);
+        --d-o: .3s;
+        --d-t: .6s;
+        --d-t-e: cubic-bezier(.2, .85, .32, 1.2);
+      }
+
+      &:checked+label {
+        color: var(--black) !important;
+
+        &::before {
+          border: 3px solid var(--color4) !important;
+          box-shadow: 2px 4px 16px rgb(0 0 0 / 16%) !important;
+        }
+
+        span {
+          text-shadow: none;
+        }
+      }
+
+      &:disabled {
+        --b: var(--disabled);
+        cursor: not-allowed;
+        opacity: .9;
+
+        &:checked {
+          --b: var(--disabled-inner);
+          --bc: var(--border);
+        }
+
+        &+label {
+          cursor: not-allowed;
+        }
+      }
+
+      &:hover {
+        &:not(:checked) {
+          &:not(:disabled) {
+            --bc: var(--border-hover);
+          }
+        }
+      }
+
+      &:focus {
+        box-shadow: 0 0 0 var(--focus);
+      }
+
+      &:not(.switch) {
+        width: 20px;
+        min-width: 20px;
+        height: 20px;
+
+        &:after {
+          opacity: var(--o, 0);
+        }
+
+        &:checked {
+          --o: 1;
+        }
+      }
+
+      &+label {
+        font-size: $fontMob-2;
+        display: inline-block;
+        vertical-align: top;
+        cursor: pointer;
+        margin-left: .5rem;
+      }
+    }
+
+    input[type='checkbox'] {
+      &:not(.switch) {
+        border-radius: var(--inputRadius);
+
+        &:after {
+          width: 4px;
+          height: 8px;
+          border: 2px solid var(--active-inner);
+          border-top: 0;
+          border-left: 0;
+          left: 5px;
+          top: 2px;
+          transform: rotate(var(--r, 20deg));
+        }
+
+        &:checked {
+          --r: 43deg;
+        }
+      }
+
+      &.switch {
+        width: 38px;
+        border-radius: 11px;
+
+        &:after {
+          left: 2px;
+          top: 2px;
+          border-radius: 50%;
+          width: 15px;
+          height: 15px;
+          background: var(--ab, var(--border));
+          transform: translateX(var(--x, 0));
+        }
+
+        &:checked {
+          --ab: var(--active-inner);
+          --x: 17px;
+        }
+
+        &:disabled {
+          &:not(:checked) {
+            &:after {
+              opacity: .6;
+            }
+          }
+        }
+      }
+    }
+
+    input[type='radio'] {
+      border-radius: 50%;
+
+      &:after {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: var(--active-inner);
+        opacity: 0;
+        transform: scale(var(--s, .7));
+      }
+
+      &:checked {
+        --s: .5;
+      }
+    }
+  }
+}
+
+@mixin inputHover {
+  background-color: var(--inputColor1);
+  border: 1px solid var(--inputBorder);
+  border-radius: var(--inputRadius);
+  box-shadow: var(--inputColor2) 0px 0px 0px 0px;
+  transition: border .14s, box-shadow .14s;
+
+  &:hover {
+    border: 1px solid var(--inputColor2);
+  }
+
+  &:focus {
+    outline: 0;
+    background-color: var(--white);
+    border: 1px solid var(--inputColor3);
+    box-shadow: 0 0 0 1px var(--inputColor3) inset;
+  }
+
+  &:active {
+    background-color: var(--white);
+    border: 1px solid var(--inputColor4);
+  }
+
+  &:visited {
+    background-color: var(--white);
+    border: 1px solid var(--inputColor1);
+  }
+
+}
+
+@mixin inputDiv {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  margin-bottom: $s3;
+
+
+  label {
+    color: var(--darkGray);
+    font-weight: 400;
+    margin-bottom: 10px;
+  }
+
+  input:not([type="radio"]):not([type="checkbox"]),
+  textarea,
+  select,
+  datalist {
+    @include checkbox-radio;
+    @include inputHover;
+
+    &:-webkit-autofill {
+      -webkit-box-shadow: 0 0 0 30px white inset !important;
+      -webkit-text-fill-color: #333333 !important;
+    }
+
+    &::placeholder {
+      color: rgba(0, 0, 0, 0.87);
+      font-family: inherit;
+      font-size: $fontMob-1;
+      font-weight: 400;
+      transition: $transition2;
+    }
+  }
+
+  .inputBox {
+    [type="search"] {
+      padding-right: 46px !important;
+    }
+
+    datalist {
+      appearance: none;
+
+      ::-webkit-calendar-picker-indicator {
+        display: none;
+        background-color: inherit;
+        opacity: 0;
+      }
+    }
+
+    button {
+      position: absolute;
+      top: 0;
+      right: 0;
+      height: 100%;
+      padding: .75rem $baseline;
+      background-color: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--inputRadius);
+      cursor: pointer;
+      transition: $transition1;
+
+      &:hover {
+        i {
+          color: var(--color2);
+        }
+      }
+
+      i {
+        color: var(--color3);
+        font-size: $font-5-5;
+        cursor: pointer;
+        transition: $transition1;
+      }
+    }
+  }
+
+  selector {
+    width: 100%;
+  }
+
+  .select2 {
+    @include inputHover;
+  }
+}
+
+.inputDiv {
+  @include inputDiv;
+}
+
+@mixin floatingLabel {
+  @include inputDiv;
+  display: flex;
+  flex-direction: column;
+
+  label {
+    position: absolute;
+    top: 20px;
+    left: 6px;
+    padding: .25rem .5rem;
+    pointer-events: none;
+    display: block;
+    z-index: 2;
+  }
+
+
+  input,
+  textarea,
+  select {
+    margin-top: 10px;
+    color: transparent;
+
+    &::placeholder {
+      opacity: 0;
+    }
+
+    &:focus,
+    &:valid {
+      color: $black;
+
+      &::placeholder {
+        opacity: 1;
+      }
+    }
+
+    &:focus~label,
+    &:valid~label {
+      top: -5px;
+      color: var(--inputColor5);
+      font-weight: 500;
+      background-color: $white;
+    }
+  }
+
+  input {}
+
+  textarea {}
+}
+
+.floatingLabel {
+  @include floatingLabel;
+}
+
+@mixin smartInput {
+  margin-bottom: $baseline;
+
+  input {
+    @include inputHover;
+    color: var(--black);
+    font-weight: 500;
+    padding: .5rem 0;
+    border: none;
+    font-size: $baseline;
+    background-color: transparent;
+    border-bottom: 1px solid var(--borderGray);
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    border-radius: 0;
+
+    @include media-md {
+      font-size: $font-5-5;
+    }
+
+
+    &::placeholder {
+      color: inherit;
+      font-size: inherit;
+      font-weight: inherit;
+      opacity: 1;
+      letter-spacing: 0px;
+      transition: $transition2;
+    }
+
+    &:hover,
+    &:focus,
+    &:active,
+    &:visited,
+    &:valid {
+      box-shadow: none;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+    }
+
+  }
+}
+
+.smartInput {
+  @include smartInput;
+}
+
+@mixin horizontalInput {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: .75rem;
+
+  label {
+    width: auto;
+    min-width: 120px;
+    margin: 0;
+    margin-top: 3px;
+    color: var(--gray);
+    font-size: $baseline;
+    font-weight: 500;
+
+    @include media-md {
+      font-size: $fontSmall;
+    }
+
+    &::after {
+      content: ':';
+      color: var(--textGray);
+      margin-left: auto;
+      margin-right: $baseline;
+      margin-bottom: 3px;
+    }
+  }
+
+  input,
+  select,
+  textarea {
+    @include inputHover;
+    width: 65%;
+    min-width: 65%;
+    max-width: 100%;
+    font-size: $baseline;
+    font-weight: 500;
+
+    &:valid,
+    &:visited {}
+  }
+
+  input:not([type=date]):not([type=time]) {
+    flex: 1;
+  }
+
+  select {
+    width: auto;
+    min-width: auto;
+    border: none;
+  }
+
+  .positionSelectBox {
+    width: 110px;
+    background-color: inherit;
+    border: 1px solid transparent;
+    border-radius: $baseline;
+    padding-top: 35px;
+    overflow: hidden;
+
+    &::after {
+      content: "\f11a";
+      position: absolute;
+      right: 10px;
+      top: 58%;
+      z-index: 10;
+      color: var(--black);
+      font-family: uicons-regular-rounded !important;
+      font-style: normal;
+      font-size: $fontSmall;
+      font-weight: normal !important;
+      font-variant: normal;
+      text-transform: none;
+      line-height: 1;
+      -webkit-font-smoothing: antialiased;
+      opacity: .2;
+      transform: translateY(-50%);
+    }
+
+    &:hover {
+      overflow: unset;
+      border-radius: $baseline $baseline 0 0;
+
+      .customOptions {
+        border: 1px solid $borderGray;
+        border-top: 1px solid transparent;
+        background-color: var(--white);
+
+        [type=radio] {
+          height: 35px;
+          opacity: 1;
+        }
+      }
+    }
+
+    .customOptions {
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      z-index: 10;
+      width: 99.5%;
+      background-color: transparent;
+      border: 1px solid transparent;
+      border-radius: 0 0 var(--inputRadius) var(--inputRadius);
+      transform: translateX(-50%);
+
+      [type=radio] {
+        height: 0;
+        width: inherit;
+        text-align: center;
+        padding: 15px $baseline;
+        display: flex;
+        align-items: center;
+        font-size: $fontMob-1;
+        background-color: transparent;
+        border-bottom: 1px solid $borderGray;
+        overflow: hidden;
+        opacity: 0;
+        transition: all 0s;
+        cursor: pointer;
+
+        &:nth-last-child(1) {
+          border-bottom: none;
+          border-radius: 0 0 var(--inputRadius) var(--inputRadius);
+        }
+
+        &:nth-child(1) {
+          &:checked {
+            color: #5d5dbb;
+            background-color: #f0f5ff;
+            border: 1px solid #5d5dbb;
+          }
+        }
+
+        &:nth-child(2) {
+          &:checked {
+            color: #5dbb6d;
+            background-color: #f0fff2;
+            border: 1px solid #5dbb6d;
+          }
+
+        }
+
+        &:nth-child(3) {
+          &:checked {
+            color: #e96e1d;
+            background-color: #fff6f0;
+            border: 1px solid #e96e1d;
+          }
+
+        }
+
+        &:nth-child(4) {
+          &:checked {
+            color: #ce2222;
+            background-color: #fff0f0;
+            border: 1px solid #ce2222;
+          }
+
+        }
+
+        &::before {
+          content: attr(data-label);
+          width: 100%;
+          height: 100%;
+          display: flex;
+          justify-content: flex-start;
+          align-items: center;
+          transition: $transition1;
+        }
+
+        &:checked {
+          position: absolute;
+          top: -34px;
+          left: 0;
+          height: 33px;
+          border-radius: $baseline;
+          border: none;
+          opacity: 1;
+
+          &::before {
+            font-weight: 600;
+          }
+        }
+      }
+    }
+
+  }
+
+  .messageBox {
+    width: 100%;
+  }
+}
+
+.horizontalInput {
+  @include horizontalInput;
+}
+
+.workUpdateCard,
+#exportDataSelection,
+#mergeDataTable {
+  @include checkbox-radio;
+}
+
+.inputBox {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+
+.passwordShowIconDiv {
+  position: absolute;
+  top: 5px;
+  right: 10px;
+  width: 35px;
+  height: 35px;
+  padding: 5px;
+  border-radius: $baseline;
+  cursor: pointer;
+  transition: $transition1;
+
+  &:hover {
+    background-color: var(--lightGray);
+  }
+
+  .hide {
+    display: none;
+  }
+
+  .showIcon {
+    display: block !important;
+  }
+
+  i {
+    top: 3px;
+    left: 5px;
+    color: var(--textGray);
+    font-size: $font-5-5;
+    display: none;
+    cursor: pointer;
+    transition: $transition1;
+
+    &:hover {
+      color: var(--color3);
+    }
+  }
+}
+
+.dateRange {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  @include inputHover;
+
+  i {
+    color: var(--visibleGray);
+    cursor: pointer;
+  }
+
+  .value {
+    margin: 0 .5rem;
+    margin-right: auto;
+    cursor: pointer;
+  }
+}
+
+//Form Elements//
+.checkboxList,
+.radioList {
+  @include checkbox-radio;
+
+  input {
+    &::before {
+      content: attr(data-label);
+      color: $black;
+      font-size: $fontMob-1;
+      margin-left: $s3;
+    }
+  }
+}
+
+.customSelectBox {
+  width: 100%;
+  background-color: var(--white);
+  border: 1px solid $borderGray;
+  border-radius: 5px;
+  padding-top: 38px;
+  @include inputHover;
+
+  &::after {
+    content: "\f11a";
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--inputColor2);
+    font-family: uicons-regular-rounded !important;
+    font-style: normal;
+    font-size: $font-5-5;
+    font-weight: normal !important;
+    font-variant: normal;
+    text-transform: none;
+    line-height: 1;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  &:hover {
+    .customOptions {
+      border: 1px solid $borderGray;
+      background-color: inherit;
+
+      [type=radio] {
+        height: 41px;
+        padding: 20px 0;
+        opacity: 1;
+      }
+    }
+  }
+
+  .customOptions {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 10;
+    width: 100%;
+    border: 1px solid transparent;
+    border-radius: 0 0 var(--inputRadius) var(--inputRadius);
+    transform: scale(1.005);
+
+
+    [type=radio] {
+      width: 100%;
+      height: 0;
+      display: flex;
+      align-items: center;
+      padding: 0;
+      background-color: $white;
+      border-bottom: 1px solid $borderGray;
+      overflow: hidden;
+      opacity: 0;
+      transition: $transition1;
+      cursor: pointer;
+
+      &:nth-last-child(1) {
+        border-bottom: none;
+      }
+
+      &::before {
+        content: attr(data-label);
+        width: 100%;
+        height: 38px;
+        min-width: 600px;
+        padding: 0 $s3;
+        display: flex;
+        align-items: center;
+        transition: $transition1;
+      }
+
+      &:checked {
+        position: absolute;
+        top: -41px;
+        left: 0;
+        height: 41px;
+        padding: 20px 0;
+        border: none;
+        opacity: 1;
+      }
+    }
+  }
+
+
+}
+
+.valueCounter {
+  display: flex;
+
+  input {
+    width: 80px;
+    height: 40px;
+    margin: 0 $baseline;
+    text-align: center;
+    color: var(--black);
+    font-size: $font-5-3;
+
+    &::placeholder {
+      font-size: $font-5-3 !important;
+    }
+  }
+
+  button {
+    @include btn;
+    margin: 0;
+    width: 40px;
+    height: 40px;
+    background-color: var(--white);
+    border: 1px solid var(--borderGray);
+
+    &:hover {
+      background-color: var(--lightGray);
+    }
+
+    i {
+      top: -1px;
+    }
+  }
+}
+
+.project {
+  width: 100%;
+  margin-bottom: $baseline;
+
+  &:hover {
+    .radioSelectBox {
+      height: auto;
+      border: 1px solid $borderGray;
+      border-top: none;
+      overflow: unset;
+      opacity: 1;
+    }
+  }
+
+  .projectDetails {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    @include inputHover;
+    background-color: var(--white);
+    border-radius: var(--radius);
+    border: 1px solid var(--borderGray);
+    transition: $transition1;
+    z-index: 101;
+
+    input {
+      border: none;
+      text-align: center;
+      background-color: transparent;
+      border-bottom: 1px solid transparent;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+
+    }
+
+    .clientname {
+      color: $darkGray;
+      font-size: $fontMob-1;
+      margin-top: .35rem;
+      font-weight: 400;
+      text-align: center;
+
+      &:empty {
+        display: none;
+      }
+    }
+
+    .projectId {
+      margin: 0;
+      color: $darkGray;
+      font-size: $fontMob-1;
+      font-weight: 500;
+      text-align: center;
+
+      &:empty {
+        display: none;
+      }
+    }
+  }
+
+  .radioSelectBox {
+    position: absolute;
+    top: calc(100% - 10px);
+    left: 0;
+    z-index: 100;
+    width: 100%;
+    height: 0;
+    display: flex;
+    justify-content: center;
+    flex-direction: row;
+    padding-top: 10px;
+    background-color: $white;
+    border-radius: 0 0 var(--radius) var(--radius);
+    border: 1px solid transparent;
+    border-top: none;
+    overflow: hidden;
+    opacity: 0;
+    transition: $transition1;
+
+    input {
+      width: 100%;
+      height: 50px;
+      display: flex;
+      justify-content: center;
+      flex-direction: column;
+      padding: .5rem $baseline;
+      border: none;
+      border-left: 3px solid transparent;
+      border-bottom: 1px solid $borderGray !important;
+      border-radius: 0;
+      transition: $transition1;
+      cursor: pointer;
+
+      &:hover {
+        background-color: var(--lightGray);
+      }
+
+      &::before,
+      &::after {
+        width: 100%;
+        font-family: var(--font-family);
+        font-weight: 600;
+        white-space: nowrap;
+        background-color: transparent;
+      }
+
+      &::before {
+        content: attr(data-label);
+        color: $black;
+        font-size: $fontMob-1;
+
+      }
+
+      &::after {
+        content: attr(data-label2);
+        color: $textGray;
+        font-size: $fontMob-2;
+        margin-top: 0;
+      }
+
+      &:checked {
+        background-color: var(--lightGray);
+        border-left: 3px solid var(--inputColor2);
+
+        &::before {
+          color: $color1;
+        }
+
+        &::after {
+          color: $gray;
+        }
+      }
+    }
+
+    .projects {
+      flex: 1;
+      height: 280px;
+      border-right: 1px solid $borderGray;
+      overflow-y: auto;
+
+      &::-webkit-scrollbar {
+        width: 5px;
+      }
+
+      .title {
+        margin: 0;
+        color: $gray;
+        font-size: $fontMob-3;
+        text-transform: uppercase;
+        margin-bottom: 0;
+        padding: .75rem $baseline;
+        border-bottom: 1px solid $borderGray;
+      }
+
+      input {
+        &:nth-last-child(1) {
+          border-bottom: none !important;
+        }
+      }
+    }
+
+    .usualOptions {
+      background-color: var(--lightGray);
+
+      .title {
+        margin: 0;
+        color: var(--textGray);
+        font-size: $fontMob-3;
+        text-transform: uppercase;
+        padding: 10px $baseline;
+      }
+
+      input {
+        min-height: 30px;
+        height: 30px;
+        border-bottom: 1px solid $borderGray;
+        background-color: transparent;
+
+        &:checked {
+          background-color: var(--color1);
+
+          &::before {
+            color: var(--inputColor1);
+          }
+        }
+
+        &::before {
+
+          font-weight: 500;
+        }
+
+      }
+    }
+
+  }
+
+
+  #projectName {
+    color: $black;
+    font-size: $font-4;
+    font-weight: 600;
+    margin-left: -4px;
+
+    @include media-lg {
+      margin: 0;
+      font-size: $baseline;
+    }
+  }
+
+  #projectId {
+    margin: 0;
+    margin-top: .25rem;
+    font-size: $fontSmall;
+    color: $gray;
+
+    @include media-lg {
+      font-size: $fontMob-2;
+      padding: 0 $baseline;
+    }
+
+    &:empty {
+      display: none;
+    }
+
+    span {
+      color: $black;
+      font-weight: 500;
+    }
+  }
+}
+
+.multipleCheckbox {
+  width: 100%;
+  border: 1px solid $borderGray;
+  border-radius: 5px;
+  @include checkbox-radio;
+
+  &::after {
+    content: "\f11a";
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--inputColor2);
+    font-family: uicons-regular-rounded !important;
+    font-style: normal;
+    font-size: $font-5-5;
+    font-weight: normal !important;
+    font-variant: normal;
+    text-transform: none;
+    line-height: 1;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  &:hover {
+
+    .checkboxes {
+      height: auto;
+      padding: 10px;
+      padding-top: 0;
+      border-top: 1px solid $borderGray;
+      opacity: 1;
+
+      [type=checkbox],
+      [type=radio] {
+        height: 20px;
+      }
+    }
+  }
+
+  [type=checkbox],
+  [type=radio] {
+    height: 30px;
+    display: flex;
+    align-items: center;
+    padding: $baseline;
+    transition: $transition1;
+
+    &::before {
+      content: attr(data-label);
+      position: absolute;
+      top: 50%;
+      left: -11px;
+      width: 100%;
+      height: 38px;
+      min-width: 600px;
+      display: flex;
+      align-items: center;
+      padding-left: 40px;
+      transform: translateY(-50%);
+    }
+  }
+
+  .mainCheckBoxInput {
+    margin: 10px !important;
+  }
+
+  .checkboxes {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 0 10px;
+    background-color: $lightGray;
+    opacity: 0;
+    border-top: 1px solid transparent;
+    overflow: hidden;
+    transition: $transition1;
+
+    [type=checkbox],
+    [type=radio] {
+      margin: 10px 0;
+      height: 0;
+
+      &::before {
+        border-bottom: 1px solid $borderGray;
+      }
+
+      &:nth-last-child(1) {
+        margin-bottom: 0;
+
+        &::before {
+          border-bottom: none;
+        }
+      }
+    }
+  }
+}
+
+@mixin option-list {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  input[type=radio],
+  input[type=checkbox] {
+    width: auto;
+    min-width: 120px;
+    height: auto;
+    border: 1px solid var(--textGray);
+    background-color: var(--white);
+    border-radius: $s3;
+    margin: 0 .5rem;
+    padding: 1.15rem .75rem;
+    margin-bottom: $baseline;
+    transition: $transition1;
+    cursor: pointer;
+
+    @include media-md {
+      border: 1px solid var(--borderGray);
+    }
+
+    &:hover {
+      border: 1px solid var(--inputColor1);
+      box-shadow: var(--inputColor2) 0px 0px 0px 1px;
+
+      &::after {
+        color: var(--color1);
+      }
+    }
+
+    &::after {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      content: attr(data-label);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      color: var(--darkGray);
+      font-family: var(--font-family);
+      font-size: $fontMob-1;
+      font-weight: 400;
+      background-color: transparent;
+      border-radius: 0;
+      opacity: 1;
+      transform: none;
+
+      transition: $transition1;
+      cursor: pointer;
+      transform: translate(-50%, -50%);
+    }
+
+
+    &:focus,
+    &:active {
+      border: 1px solid var(--inputColor3);
+      box-shadow: var(--inputColor2) 0px 0px 0px 1px;
+      background-color: var(--white);
+
+      &::after {
+        color: var(--black);
+      }
+    }
+
+    &:checked {
+      background-color: var(--white);
+      border: 1px solid var(--inputColor5);
+      box-shadow: #ffffff00 0px 0px 0px 1px;
+
+      &::after {
+        color: var(--black);
+      }
+    }
+  }
+}
+
+.optionList {
+  @include option-list;
+}
+
+@mixin optionForm {
+  width: 100%;
+  @include option-list;
+  text-align: center;
+
+  label {
+    width: 100%;
+    text-align: center;
+    margin-bottom: $baseline;
+  }
+
+  .options {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0 10px;
+
+    input[type="radio"] {
+      margin: 0;
+      margin-bottom: 10px;
+
+      &:checked+.formDiv {
+        order: 10;
+        display: flex;
+      }
+    }
+
+    .formDiv {
+      display: none;
+      flex-wrap: wrap;
+      width: 100%;
+      margin-top: $baseline;
+      text-align: center;
+
+      &:empty {
+        margin-top: 0;
+      }
+
+      label {
+        width: auto;
+        text-align: left;
+        margin-bottom: .5rem;
+      }
+    }
+
+  }
+}
+
+.optionForm {
+  @include optionForm;
+}
+
+@mixin grid-option-input {
+  @include optionForm;
+  margin-top: 0;
+
+  .options {
+    display: flex;
+    gap: 0 2%;
+    justify-content: center;
+    margin-top: $baseline;
+
+    label {
+      width: 48%;
+      min-width: min-content;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+
+      @include media-sm {
+        width: 31%;
+        margin-bottom: $baseline;
+      }
+
+      i,
+      img {
+        width: 50px;
+        height: 50px;
+        margin-top: -50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--textGray);
+        font-size: $font-5-5;
+        padding: $baseline;
+        background-color: var(--lightGray);
+        border: 1px solid transparent;
+        border-radius: var(--radius);
+        z-index: 10;
+        pointer-events: none;
+        transition: $transition1;
+      }
+
+      input {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 100%;
+        height: 100%;
+        border: 1px solid var(--borderGray);
+        border-radius: var(--radius);
+        margin: 0;
+        transform: translate(-50%, -50%) scale(.97);
+        padding: 0;
+
+        &::after {
+          height: auto;
+          margin-top: 30px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+        }
+
+        &:checked {
+          background-color: var(--white);
+          box-shadow: var(--inputColor3) 0px 0px 0px 2px;
+
+          &::after {
+            color: var(--black);
+          }
+        }
+
+        &:checked+i {
+          color: var(--gray);
+          background-color: var(--lightGray);
+          border: 1px solid var(--borderGray)
+        }
+      }
+
+    }
+  }
+}
+
+.gridOptionInput {
+  @include grid-option-input;
+}
+
+@mixin grid-list-option-input {
+
+  margin-top: 0;
+
+  .options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 $baseline;
+    justify-content: flex-start;
+    margin-top: $baseline;
+
+    label {
+      width: auto;
+      min-height: 55px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+
+      @include media-sm {
+        margin-bottom: $baseline;
+      }
+
+      i,
+      img {
+        position: absolute;
+        top: 50%;
+        left: 7px;
+        transform: translateY(-50%);
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--textGray);
+        font-size: $baseline;
+        padding: 10px;
+        background-color: var(--lightGray);
+        border: 1px solid transparent;
+        border-radius: var(--radius);
+        z-index: 10;
+        pointer-events: none;
+        transition: $transition1;
+      }
+
+      input {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        border: 1px solid var(--borderGray);
+        border-radius: var(--radius);
+        margin: 0;
+        padding-left: 55px;
+        cursor: pointer;
+
+        &::after {
+          content: attr(data-label);
+          width: 100%;
+          height: auto;
+          display: flex;
+          align-items: center;
+          justify-content: flex-start;
+          transform: none;
+          cursor: pointer;
+        }
+
+        &:checked {
+          background-color: var(--white);
+          box-shadow: var(--inputColor3) 0px 0px 0px 2px;
+
+          &::after {
+            color: var(--black);
+          }
+        }
+
+        &:checked+i {
+          color: var(--gray);
+          background-color: var(--lightGray);
+          border: 1px solid var(--borderGray);
+
+        }
+      }
+
+    }
+  }
+}
+
+.gridListOptionInput {
+  @include grid-list-option-input;
+}
+
+.multiSelector {
+  @include inputDiv;
+
+  label {}
+
+  .options {
+    width: 100%;
+    min-height: 35px;
+    display: flex;
+    flex-wrap: wrap;
+    padding: .25rem .5rem;
+    background-color: var(--white);
+    border: 1px solid var(--borderGray);
+    border-radius: var(--inputRadius);
+    transition: $transition1;
+
+
+    &:hover,
+    :focus {
+      border: 1px solid var(--inputColor2);
+      background-color: var(--lightGray);
+      z-index: 10;
+
+      input {
+        display: block;
+      }
+    }
+
+    &:active {
+      border: 1px solid var(--inputColor3);
+      background-color: var(--lightGray);
+    }
+
+    &:focus {
+      border: 1px solid var(--inputColor4);
+      background-color: var(--lightGray);
+    }
+
+    &:visited {
+      border: 1px solid var(--inputColor1);
+    }
+
+    [data-label] {
+      position: absolute;
+      display: none;
+      border: none;
+      border-radius: 0;
+      transition: $transition1;
+      background-color: $white;
+      border: 1px solid $borderGray;
+      border-top: none;
+      border-bottom: none;
+      transform: scale(1.002);
+      cursor: pointer;
+      transition: $transition1;
+
+      &:nth-last-child(1) {
+        border-bottom: 1px solid $borderGray;
+        border-radius: 0 0 var(--inputRadius) var(--inputRadius);
+      }
+
+      &:hover {
+        background-color: $borderGray;
+
+        &::before {
+          color: var(--color1);
+        }
+      }
+
+
+      @for $i from 0 through 20 {
+        $y: calc($i / 1);
+        $x: $i % 1;
+
+        &:not(:checked) {
+          &:nth-child(#{$y}n+#{$i}) {
+            left: $x * 0;
+            top: $y * 34px;
+          }
+        }
+      }
+
+
+      &:checked {
+        position: relative !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: auto;
+        max-width: 250px;
+        display: flex;
+        align-items: center;
+        background-color: var(--color1);
+        border: 1px solid $borderGray;
+        border-radius: $inputRadius;
+        padding: .3rem .5rem;
+        margin-right: .25rem;
+
+        &::before {
+          color: var(--white);
+          font-size: $fontMob-2;
+          font-weight: 300;
+        }
+
+        &::after {
+          display: inline-block;
+        }
+      }
+
+      &:checked+:not(:checked) {
+        @for $i from 0 through 20 {
+          $y: calc($i / 1);
+
+          &:nth-child(#{$y}n+#{$i}) {
+            top: $y * 13px !important;
+          }
+        }
+      }
+
+      &::before {
+        content: attr(data-label);
+        display: block;
+        color: $black;
+        font-family: var(--font-family);
+        font-size: $fontMob-1;
+        font-weight: 500;
+        white-space: nowrap;
+        cursor: pointer;
+      }
+
+      &::after {
+        display: none;
+        color: $white;
+        content: "\f235";
+        font-family: uicons-regular-rounded !important;
+        font-style: normal;
+        font-weight: normal !important;
+        font-variant: normal;
+        text-transform: none;
+        line-height: 1;
+        -webkit-font-smoothing: antialiased;
+      }
+    }
+  }
+}
+
+.multiSelector1 {
+  @include inputDiv;
+
+  label {}
+
+  .options {
+    width: 100%;
+    min-height: 35px;
+    display: flex;
+    flex-wrap: wrap;
+    background-color: var(--white);
+    border: 1px solid var(--borderGray);
+    border-radius: var(--inputRadius);
+    transition: $transition2;
+    overflow: hidden;
+    z-index: 2;
+
+    &:hover {
+      position: absolute;
+      top: 1.67rem;
+      border: 1px solid var(--inputColor2);
+      background-color: var(--lightGray);
+
+      input {
+        display: block;
+      }
+    }
+
+    &:active {
+      border: 1px solid var(--inputColor3);
+      background-color: var(--lightGray);
+    }
+
+    &:focus {
+      border: 1px solid var(--inputColor4);
+      background-color: var(--lightGray);
+    }
+
+    &:visited {
+      border: 1px solid var(--inputColor1);
+    }
+
+    [data-label] {
+      order: 2;
+      display: none;
+      border: none;
+      border-radius: 0;
+      transition: $transition1;
+      background-color: $white;
+      cursor: pointer;
+
+
+      &:not(:checked) {
+        transition: $transition1;
+
+        &:hover {
+          background-color: $borderGray;
+
+          &::before {
+            color: var(--color1);
+          }
+        }
+      }
+
+      &:checked {
+        order: 1;
+        width: auto;
+        max-width: 250px;
+        display: flex;
+        align-items: center;
+        background-color: var(--color1);
+        border: 1px solid $borderGray;
+        border-radius: $inputRadius;
+        padding: .3rem .5rem;
+        margin: .25rem;
+        z-index: 5;
+
+
+        &::before {
+          color: var(--white);
+          font-size: $fontMob-2;
+          font-weight: 300;
+        }
+
+        &::after {
+          display: inline-block;
+        }
+      }
+
+      &::before {
+        content: attr(data-label);
+        display: block;
+        color: $black;
+        font-family: var(--font-family);
+        font-size: $fontMob-1;
+        font-weight: 500;
+        white-space: nowrap;
+        cursor: pointer;
+      }
+
+      &::after {
+        display: none;
+        color: $white;
+        content: "\f235";
+        font-family: uicons-regular-rounded !important;
+        font-style: normal;
+        font-weight: normal !important;
+        font-variant: normal;
+        text-transform: none;
+        line-height: 1;
+        -webkit-font-smoothing: antialiased;
+      }
+    }
+  }
+}
+
+selector {
+  display: inline-flex;
+  flex-direction: column;
+  padding: 0;
+
+  &:hover {
+    z-index: 997;
+
+    options {}
+  }
+
+  selected {
+    display: flex;
+    flex-wrap: wrap;
+    @include inputHover;
+    padding: 0;
+    padding-right: $baseline;
+
+    &::after {
+      position: absolute;
+      top: 50%;
+      right: 5px;
+      transform: translateY(-50%);
+      color: var(--gray);
+      content: "\f11a";
+      font-family: uicons-regular-rounded !important;
+      font-style: normal;
+      font-weight: normal !important;
+      font-variant: normal;
+      text-transform: none;
+      line-height: 1;
+      -webkit-font-smoothing: antialiased;
+      opacity: .4;
+    }
+
+    items {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    item {
+      width: 100%;
+    }
+  }
+
+  item {
+    display: flex;
+    align-items: center;
+    padding: .75rem;
+    border-radius: 0;
+    white-space: noWrap;
+    overflow: hidden;
+
+    &,
+    * {
+      transition: $transition1;
+      cursor: pointer;
+    }
+  }
+
+  options {
+    position: absolute;
+    top: 110%;
+    left: 0;
+    display: block;
+    width: 100%;
+    max-height: 350px;
+    min-width: 200px;
+    height: 0;
+    max-height: 350px;
+    background-color: var(--white);
+    border-radius: var(--inputRadius);
+    z-index: 999;
+    overflow: hidden;
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 50px 100px -20px, rgba(0, 0, 0, 0.3) 0px 30px 60px -30px;
+    transition: $transition1;
+
+    &::-webkit-scrollbar {
+      width: 3px;
+      height: 1px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background-color: var(--white);
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: var(--borderGray);
+      cursor: grab;
+    }
+
+    &::-webkit-scrollbar-thumb:window-inactive {
+      background: var(--borderGray);
+      cursor: grab;
+    }
+
+    item {
+      border: none;
+      border-bottom: 1px solid var(--lightGray);
+
+      &:hover {
+        color: var(--inputColor5);
+        background-color: var(--inputColor1);
+      }
+    }
+
+    .selectedItem {
+      color: var(--inputColor5);
+      background-color: var(--inputColor1);
+      opacity: .5;
+    }
+  }
+}
+
+.profileInput {
+  item {
+    display: flex;
+    align-items: center;
+    padding: .7rem $s3;
+
+    img {
+      width: 35px;
+      height: 35px;
+      margin-right: 10px;
+      border-radius: 100%;
+      object-fit: cover;
+      object-position: top;
+    }
+
+    .name {
+      margin: 0;
+      text-align: left;
+    }
+  }
+}
+
+.dataList {
+  max-width: $inputWidth;
+
+  .inputBox {
+    button {
+      position: absolute;
+      top: 0;
+      right: 0;
+      height: 100%;
+      padding: .75rem $baseline;
+      background-color: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--inputRadius);
+      pointer-events: none;
+      cursor: pointer;
+      transition: $transition1;
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: var(--white);
+        border-radius: var(--inputRadius);
+      }
+
+      i {
+        color: var(--color3);
+        font-size: $font-5-5;
+        cursor: pointer;
+        transition: $transition1;
+      }
+    }
+  }
+}
+
+.customInput {
+  max-width: $inputWidth;
+
+  label {
+    input {
+      min-width: auto;
+      font-size: $fontMob-2;
+      font-weight: 600;
+      border: none;
+      padding: 0;
+
+      &:hover,
+      :active,
+      :visited,
+      :focus,
+      :focus-visible,
+      :focus-within,
+      :target {
+        background-color: var(--white) !important;
+        border: none !important;
+      }
+    }
+  }
+
+  .moreBtn {
+    position: absolute;
+    top: 0;
+    right: 0;
+    padding: .75rem;
+    border-radius: var(--inputRadius);
+    transition: $transition1;
+
+    .btnMenu {
+      top: unset !important;
+      bottom: 100%;
+    }
+  }
+}
+
+.uploadInput {
+  &:hover {
+    .inputBox {
+      border: 1px dashed var(--inputColor4);
+
+      label {
+        color: var(--color3);
+      }
+    }
+  }
+
+  .inputBox {
+    border: 1px dashed var(--inputColor2);
+    border-radius: var(--inputRadius);
+    overflow: hidden;
+    transition: $transition1;
+
+    label {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color2);
+      pointer-events: none;
+      cursor: pointer;
+      transition: $transition1;
+
+      i {
+
+        margin-right: .5rem;
+        transition: $transition1;
+      }
+    }
+
+    input {
+      opacity: 0;
+      z-index: 1;
+      cursor: pointer;
+    }
+  }
+}
+
+.filterSelectBox {
+  width: 100%;
+  font-family: var(--font-family);
+  color: var(--black);
+  font-size: $fontMob-3;
+  font-weight: 500;
+  padding: .75rem;
+  background-color: var(--white);
+  border: 1px solid var(--inputBorder);
+  border-radius: var(--inputRadius);
+  margin-right: $baseline;
+  cursor: pointer;
+  transition: $transition1;
+
+  &:hover {
+    background-color: var(--white);
+    border: 1px solid $green;
+  }
+
+}
+
+.inputEditor {
+  padding-top: 0;
+
+  .ql-container.ql-snow {
+    border: 1px solid var(--inputBorder) !important;
+    border-radius: var(--inputRadius);
+  }
+
+  .ql-toolbar.ql-snow {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    z-index: 100;
+    width: 100%;
+    border: none;
+    border-top: 1px solid var(--borderGray);
+    border-radius: 0.25rem;
+  }
+
+  textarea {
+    height: 200px;
+    border: 1px solid var(--inputBorder) !important;
+    padding-bottom: $smSpacing !important;
+  }
+}
+
+.subTypeinputDiv {
+  .subTypeInput {
+    margin-top: $baseline;
+  }
+}
+
+.multiCheckbox {
+  @include inputDiv;
+
+  label {
+    z-index: 3;
+  }
+
+  .checkboxField {}
+
+  .checkboxListDivIntro {
+    display: block !important;
+    box-shadow: rgba(17, 12, 46, 0.15) 0px 48px 100px 0px !important;
+    padding-top: .5rem;
+  }
+
+  .checkboxListDiv {
+    width: 100%;
+    min-width: 200px;
+    max-width: $inputWidth;
+    min-width: max-content;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 3;
+    display: none;
+    margin-top: 0;
+    background-color: var(--white);
+    text-align: left;
+    border: 1px solid var(--borderGray);
+    border-top: none;
+    border-radius: 0 0 var(--radius) var(--radius);
+    overflow: hidden;
+    box-shadow: rgba(17, 12, 46, 0) 0px 48px 100px 0px;
+
+    label {
+      padding: .5rem $baseline;
+      background-color: var(--white);
+      border-bottom: 1px solid var(--lightGray);
+      cursor: pointer;
+
+      &:hover {
+        color: var(--black);
+      }
+    }
+  }
+
+  .checkboxClose {
+    display: none;
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 2;
+  }
+}
+
+.addInputField {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+
+  .inputDiv {
+    margin-bottom: 0;
+
+    input {
+      border-right: none;
+    }
+  }
+}
+
+.tableInputDiv {
+  width: 100%;
+  background-color: var(--white);
+  margin: $baseline 0;
+  border-collapse: collapse;
+
+  .dashboardtr {
+    .dashboardth {}
+  }
+
+  tr {
+    text-align: left;
+    background-color: var(--white);
+
+    &:nth-last-child(1) {
+      .addFieldBtn {
+        display: block;
+      }
+
+      .deleteFieldBtn {
+        display: none;
+      }
+    }
+
+    &:hover {
+      background-color: var(--white);
+    }
+
+    th {
+      padding: .5rem;
+    }
+
+    td {
+
+      padding: 0;
+
+      button {
+        width: 50px;
+        min-width: 50px;
+        height: 50px;
+
+        i {
+          margin: auto;
+        }
+      }
+
+      .addFieldBtn {
+        display: none;
+      }
+
+      .deleteFieldBtn {}
+    }
+
+    th,
+    td {
+      font-size: $baseline;
+      text-align: left !important;
+      border: 1px solid var(--borderGray);
+
+
+      input,
+      select,
+      textarea {
+        height: 100%;
+        font-size: $baseline;
+        border-radius: 0;
+        border: none !important;
+      }
+
+
+      .multiSelect .select2-container .selection .select2-selection {
+        border: none;
+      }
+
+      .multiSelect .select2-container .selection .select2-selection__rendered {
+        margin: 0;
+      }
+    }
+
+    th {}
+
+    td {}
+  }
+}
+
+
+
+/* Invomplete */
+.multipleSearchSelector {
+  width: 100%;
+  display: block;
+
+  &:hover {
+    [type=search] {
+
+      &:focus+.searchSelector,
+      &:active+.searchSelector {
+        display: block;
+      }
+    }
+
+    .searchSelector {
+      display: block;
+    }
+  }
+
+  [type=search] {
+    width: 100%;
+    border-bottom: 1px solid var(--borderGray);
+    border-top: 1px solid var(--borderGray);
+  }
+
+  .searchSelector {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: 300px;
+    display: none;
+    background-color: var(--white);
+    border-radius: 0 0 var(--radius) var(--radius);
+    border: 1px solid var(--borderGray);
+    border-top: none;
+    overflow-y: auto;
+    z-index: 999;
+
+    .option {
+      width: 100%;
+      min-width: 100%;
+      display: flex;
+      align-items: flex-start;
+      flex-direction: column;
+      padding: 5px $baseline;
+      border-bottom: 1px solid var(--borderGray);
+      margin: 0;
+      transition: $transition1;
+      cursor: pointer;
+
+
+      [data-label] {
+        display: block;
+        width: 100%;
+        padding: 0;
+        transition: $transition1;
+        cursor: pointer;
+
+        &::before {
+          content: attr(data-label);
+          font-weight: 500;
+        }
+
+        &:checked {
+          color: var(--color1);
+
+          &::before {
+            color: var(--color1);
+          }
+        }
+
+      }
+
+      .text {
+        margin-top: 0;
+        font-size: $fontMob-1;
+        font-weight: 400;
+        transition: $transition1;
+        cursor: pointer;
+      }
+    }
+
+    .searchSelectorActiveOption {
+      position: absolute;
+      top: 0;
+      left: 0;
+
+      @for $i from 0 through 6 {
+        $y: calc($i / 1);
+
+        &:nth-of-type(#{$y}n+#{$i}) {
+          left: $y * 34px !important;
+        }
+      }
+
+      [data-label] {
+        &::before {
+          display: none;
+        }
+      }
+
+      p {
+        display: none;
+      }
+    }
+  }
+}

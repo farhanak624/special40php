@@ -1,0 +1,85 @@
+{% extends "/pages/dashboard-base.twig" %}
+{% block dashboard %}
+    <!--Create Lead Popup-->
+    <section class="createDataPage" create_offline_payment_link>
+        <nav class="viewDataNavSection">
+            <div class="popupClose popupCloseIcon" page_go_back_button>
+                <i class="fi fi-rr-angle-left"></i>
+            </div>
+            <div class="btnDiv">
+                <a page_go_back_button class="btn2 xlBtn">Cancel</a>
+                <button type="button" class="btn1 xlBtn" click="{
+                        action: ajax_action,
+                        method: create,
+                        url:/payments/offline/create,
+                        input_fields_identifier: create_input,
+                        form_container: [create_offline_payment_link],
+                        success_function: goBack,
+                        success_message: Offline Payment Link Send Successfully,
+                }">Create
+                    <div class="loader"></div>
+                </button>
+            </div>
+            <div class="detailsDiv">
+                <p>Create Offline Payment Link</p>
+            </div>
+        </nav>
+        <div class="viewDataDetailsSection">
+            <form class="mainDetails">
+                <div class="titleDiv">
+
+                </div>
+                <div class="horizontalInputDiv">
+                    <div class="formDiv">
+                        <div class="inputDiv xlDiv" input_container>
+                            {% set id = uniqueId() %}
+                            <label for="{{ id }}"> Name</label>
+                            <input type="text" id="{{ id }}" name="name" placeholder="Name" required create_input="name">
+                            <p class="messageBox"></p>
+                        </div>
+                        <div class="inputDiv xlDiv" input_container>
+                            {% set id = uniqueId() %}
+                            <label for="{{ id }}">Email</label>
+                            <input type="email" id="{{ id }}" name="email" placeholder="Email Address" required create_input="email">
+                            <p class="messageBox"></p>
+                        </div>
+                        <div class="inputDiv xlDiv" input_container>
+                            {% set id = uniqueId() %}
+                            <label for="{{ id }}">Mobile</label>
+                            <input type="text" id="{{ id }}" name="contact_number" placeholder="Phone Number"  create_input="contact_number">
+                            <p class="messageBox"></p>
+                        </div>
+                        <div class="inputDiv xlDiv" input_container>
+                            {% set id = uniqueId() %}
+                            <label for="{{ id }}"> Purpose</label>
+                            <input type="text" id="{{ id }}" name="purpose" placeholder="Purpose" required create_input="purpose">
+                            <p class="messageBox"></p>
+                        </div>
+                        <div class="inputDiv xlDiv" input_container>
+                            {% set id = uniqueId() %}
+                            <label for="{{ id }}">Due Date</label>
+                            <input type="date" id="{{ id }}" name="due_date" placeholder="Due Date"  create_input="due_date">
+                            <p class="messageBox"></p>
+                        </div>
+                        <div class="inputDiv xlDiv" input_container>
+                            {% set id = uniqueId() %}
+                            <label for="{{ id }}">Comments</label>
+                            <textarea id="{{ id }}" name="comments" placeholder="Comments"  create_input="comments"></textarea>
+                            <p class="messageBox"></p>
+                        </div>
+                        <div class="inputDiv xlDiv" input_container>
+                            {% set id = uniqueId() %}
+                            <label for="{{ id }}">Amount</label>
+                            <input type="text" id="{{ id }}" name="amount" placeholder="Amount" required create_input="amount">
+                            <p class="messageBox"></p>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="popupClose popupCloseBg"></div>
+    </section>
+{% endblock %}
+{% block script %}
+{% endblock %}
+

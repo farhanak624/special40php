@@ -1,0 +1,835 @@
+@use "../base/common/variables"as *;
+@use "../base/function/functions"as *;
+@use "../base/function/breakpoints"as *;
+@use "../base/common/form"as *;
+@use "../base/common/table"as *;
+@use "../base/common/popup"as *;
+@use "../base/common/components"as *;
+
+//Authentication Container//
+#authenticationContainer {
+ #authenticationSection {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+
+  #authenticationForm {
+   width: 100%;
+   margin: 0 auto;
+   background-color: var(--white);
+   padding: $s3;
+
+   @include media-lg {
+    width: 60%;
+    max-width: 100%;
+    padding: $xsSpacing
+   }
+
+
+
+   .formDiv {
+    max-width: 450px;
+    margin: 0 auto;
+
+    .logoDiv {
+     width: 100%;
+     padding-bottom: $xsSpacing;
+     margin-bottom: $baseline;
+     border-bottom: 1px solid var(--borderGray);
+
+     img {
+      width: 10rem;
+      margin: 0 auto;
+
+      @include media-lg {
+       width: 13rem;
+      }
+     }
+    }
+
+    .title {
+     color: $darkGray;
+     font-weight: 500;
+     letter-spacing: -.5px;
+     text-align: center;
+     margin: 0 auto;
+     margin-bottom: $xsSpacing;
+
+     span {
+      margin-left: .25rem;
+     }
+    }
+
+    .inputDiv {
+     label {
+      color: $darkGray;
+      font-size: $fontSmall;
+      font-weight: 400;
+     }
+
+     input[type=date],
+     input[type=datetime-local],
+     input[type=email],
+     input[type=file],
+     input[type=hidden],
+     input[type=month],
+     input[type=number],
+     input[type=password],
+     input[type=range],
+     input[type=search],
+     input[type=tel],
+     input[type=text],
+     input[type=time],
+     input[type=url],
+     input[type=week],
+     textarea,
+     select,
+     datalist {
+      font-size: $font-4-5;
+      padding: $baseline;
+
+      &::placeholder {}
+     }
+    }
+
+    .passwordShowIconDiv {
+     position: absolute;
+     top: 13px;
+     right: 15px;
+     width: 35px;
+     height: 35px;
+     padding: 5px;
+     border-radius: $baseline;
+     cursor: pointer;
+     transition: $transition1;
+
+     &:hover {
+      background-color: var(--lightGray);
+     }
+
+     .hide {
+      display: none;
+     }
+
+     .showIcon {
+      display: block !important;
+     }
+
+     i {
+      top: 3px;
+      left: 5px;
+      color: var(--textGray);
+      font-size: $font-5-5;
+      display: none;
+      cursor: pointer;
+      transition: $transition1;
+
+      &:hover {
+       color: var(--color3);
+      }
+     }
+    }
+
+    .rememberDiv {
+     width: 100%;
+     display: flex;
+     flex-direction: row;
+     justify-content: space-between;
+
+     .forgotPass {
+      color: $darkGray;
+      font-size: $fontMob-1;
+      font-weight: 500;
+      cursor: pointer;
+      transition: $transition2;
+
+      &:hover {
+       color: var(--color3);
+      }
+     }
+    }
+
+    .btn {
+     padding: $s3 !important;
+     border-radius: var(--radius) !important;
+
+     &::before {
+      width: $inputWidth;
+      margin-left: -100px;
+     }
+    }
+   }
+
+   #loginForm {
+    #signInSubmit {
+     width: 100%;
+     padding: $font-5-5 $baseline;
+
+     img {
+      display: none;
+     }
+    }
+   }
+
+   #forgotPasswordForm {
+    #getOTP {
+     width: 100%;
+     padding: $font-5-5 $baseline;
+
+     img {
+      display: none;
+     }
+    }
+
+    .otpSection {
+     display: none;
+
+     .otpInput {
+      .inputBox {
+       flex-wrap: nowrap;
+      }
+
+      input {
+       color: $darkGray;
+       font-size: $font-1-5;
+       font-weight: 800;
+       padding: $baseline;
+      }
+
+      .reOtpBtn {
+       margin: 0;
+       margin-left: .5rem;
+       min-width: 110px;
+       height: 100%;
+       font-size: $fontMob-1;
+       font-weight: 600;
+       padding: $baseline;
+       border-radius: var(--inputRadius);
+       border: 1px solid var(--borderGray);
+       background-color: var(--lightGray);
+
+       @include media-sm {
+        min-width: 130px;
+        font-size: $baseline;
+       }
+
+       &:hover {
+        background-color: var(--white);
+        border: 1px solid var(--color3);
+       }
+      }
+     }
+
+     #resetPasswordBtn {
+      width: 100%;
+      padding: $font-5-5 $baseline;
+
+      img {
+       display: none;
+      }
+     }
+    }
+   }
+  }
+
+  #bannerSection {
+   display: none;
+
+   @include media-lg {
+    width: 40%;
+    max-width: 700px;
+    height: 100%;
+    min-height: 100vh;
+    display: block;
+    flex: 1;
+    padding: $smSpacing;
+    overflow: hidden;
+    background-color: var(--lightGray);
+    background: var(--gradient1);
+   }
+
+   &::after {
+    content: "";
+    position: absolute;
+    bottom: -300px;
+    right: -300px;
+    width: 600px;
+    height: 600px;
+    background-color: transparent;
+    border: 40px solid var(--color3);
+    border-radius: 100%;
+
+    @include media-xl {
+     border: 60px solid var(--color3);
+     width: 600px;
+     height: 600px;
+     bottom: -400px;
+     right: -200px;
+    }
+
+   }
+
+   .titleDiv {
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+
+    .heading {
+     display: block;
+     margin: 0;
+     color: var(--visibleGray);
+     line-height: 1;
+
+     @include media-lg {
+      font-size: $s5;
+     }
+
+     @include media-xl {
+      font-size: $s6;
+     }
+
+     @include media-xxl {
+      font-size: $s9;
+     }
+    }
+
+    p {
+     color: var(--gray);
+     font-weight: 300;
+     margin-top: .5rem;
+     line-height: 1.4;
+
+     @include media-lg {
+      font-size: $font-1-5;
+     }
+    }
+   }
+
+   .bgCover {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 70vh;
+    margin: 0 auto;
+    margin-top: auto;
+    background-size: contain;
+    background-position: bottom;
+    z-index: 1;
+   }
+  }
+ }
+}
+
+.authenticationPopup {
+ @include responsive-popup-panel;
+
+ .popupWindow {
+  max-width: 400px;
+  border-radius: $baseline;
+  padding: 0;
+  margin-top: 60px;
+
+  &::before,
+  &::after {
+   display: none;
+  }
+
+  .popupCloseIcon {
+   top: -60px;
+   left: 53%;
+   transform: translateX(-50%);
+   width: 50px;
+   height: 50px;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   color: $borderGray;
+   background-color: rgba(0, 0, 0, 0.301);
+  }
+
+  .authenticationDiv {
+   padding-top: $s3;
+   overflow: hidden;
+   border-radius: $baseline;
+   background: radial-gradient(at 98.6% 68.3%, #d4ffe1 0px, transparent 50%), radial-gradient(at 4.8% 63.1%, #f2f5ff 0px, transparent 50%), radial-gradient(at 7.8% 85.1%, #bdd4ff 0px, transparent 50%), radial-gradient(at 21.0% 80.7%, #c9dcff 0px, transparent 50%), radial-gradient(at 64.3% 80.3%, #e6fff0 0px, transparent 50%);
+  }
+
+  .slideNavTab {
+   --tab-highlight-color: white;
+   width: 90%;
+   max-width: 700px;
+   margin: 0 auto;
+   display: flex;
+   text-align: center;
+
+   &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: calc(100% + 16px);
+    height: calc(100% + 14px);
+    background-color: var(--lightGray);
+    border-radius: $xxlSpacing;
+    transform: translate(-50%, -50%);
+    box-shadow: rgba(0, 0, 0, 0.05) 0px 1px 2px 0px;
+   }
+
+   &:hover {
+    .tabMenu {
+     color: var(--black);
+
+     &::before {
+      background-color: transparent;
+     }
+    }
+
+    .activeTabMenu {
+     color: var(--white);
+
+     @include media-md {
+      color: var(--black);
+     }
+    }
+
+    .tabMenuBorder {
+     opacity: 1;
+     background-color: var(--tab-highlight-color);
+    }
+   }
+
+   .tabMenu {
+    width: var(--tab-width-mobile);
+    min-width: var(--tab-width-mobile);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: $black;
+    font-size: $baseline;
+    font-weight: 500;
+    white-space: nowrap;
+    padding: 13px 5px;
+    border-radius: $s3;
+    z-index: 1;
+    cursor: pointer;
+    transition: $transition1;
+
+    @include media-md {
+     font-size: $baseline;
+    }
+
+    &::before {
+     content: '';
+     position: absolute;
+     top: 50%;
+     left: 50%;
+     width: 100%;
+     height: 94%;
+     border-radius: $xxlSpacing;
+     letter-spacing: 1px;
+     transform: translate(-50%, -50%);
+     border: 1px solid transparent;
+     z-index: -1;
+     transition: $transition1;
+    }
+
+    &:hover {
+     color: $color1;
+
+     ~.tabMenuBorder {
+      background-color: var(--tab-highlight-color);
+     }
+    }
+
+    &:active {
+     ~.tabMenuBorder {
+      background-color: var(--tab-highlight-color);
+      opacity: 1;
+      transition: all 250ms ease-out;
+     }
+    }
+
+    img {
+     width: 25px;
+    }
+
+    i {
+     top: 1px;
+     font-size: $fontMob-1;
+    }
+
+    i,
+    img {
+     margin-right: 10px;
+    }
+
+    @for $i from 1 through 6 {
+     &:nth-child(#{$i}) {
+      &.active {
+       ~.tabMenuBorder {
+        transform: translateX(#{($i - 1) * 100%});
+       }
+      }
+
+      &:hover,
+      &:focus,
+      &:active {
+
+       ~.tabMenuBorder,
+       ~.active~.tabMenuBorder {
+        transform: translateX(#{($i - 1) * 100%});
+       }
+      }
+     }
+    }
+   }
+
+   .activeTabMenu {
+    color: $black;
+    font-weight: 500;
+
+    &::before {
+     background-color: var(--tab-highlight-color);
+    }
+
+    &:hover {
+     color: $color1;
+    }
+   }
+
+   .tabMenuBorder {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 100%;
+    width: var(--tab-width-mobile);
+    min-width: var(--tab-width-mobile);
+    border: 0;
+    border-radius: $xxlSpacing;
+    background-color: var(--tab-highlight-color);
+    border: 1px solid transparent;
+    transition: all 375ms ease-out;
+    will-change: transform, background;
+    opacity: 0;
+   }
+  }
+
+  .tabBarWrapper {
+   min-height: 300px;
+   display: flex;
+   flex-wrap: nowrap;
+   transition: $transition2 !important;
+
+
+
+
+   .tabBarSlide {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: $s4;
+
+
+
+    input,
+    textarea,
+    select {
+     font-size: $font-5-5;
+     font-weight: 500;
+     padding: $baseline;
+     border: 1px solid $borderGray;
+     background: #ffffff6b;
+
+     &::placeholder {
+      color: $darkGray;
+      font-size: $baseline;
+      font-weight: 500;
+     }
+    }
+
+    .forgotPassword,
+    .bottomLink {
+     width: 100%;
+     font-weight: 500;
+     display: flex;
+     justify-content: center;
+     text-align: center;
+    }
+
+    .bottomLink {
+     margin-top: $baseline;
+
+     span {
+      color: $textGray;
+      font-weight: 500;
+      margin-left: $baseline;
+      cursor: pointer;
+     }
+    }
+
+   }
+
+   .chooseOption {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+
+    a {
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+     width: 100%;
+     padding: $xsSpacing;
+     font-size: $font-5-4;
+     font-weight: 600;
+     border-bottom: 1px solid #0cc1003d;
+     text-align: left;
+
+     &:hover {
+      color: $gray;
+
+      i {
+       color: $white;
+       background-color: $color1;
+       border: 1px solid $color1;
+       transform: scale(1.2);
+       box-shadow: rgba(0, 0, 0, 0.1) 0px 10px 15px -3px, rgba(0, 0, 0, 0.05) 0px 4px 6px -2px;
+      }
+     }
+
+     &:nth-last-child(1) {
+      border-bottom: none;
+     }
+
+     i {
+      width: 35px;
+      height: 35px;
+      border-radius: 100%;
+      border: 1px solid $black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: $transition1;
+     }
+    }
+   }
+  }
+ }
+
+ button {
+  width: 100%;
+ }
+}
+
+.authenticationPage {
+ display: flex;
+ flex-wrap: wrap;
+
+ .media {
+  min-height: 350px;
+  @include section;
+  @include sectionPadding;
+
+  @include media-md {
+   width: 50%;
+   min-height: 100vh;
+  }
+
+  &:before {
+   content: '';
+   position: absolute;
+   bottom: 0;
+   left: 0;
+   width: 100%;
+   height: 100%;
+   background: rgb(11, 11, 11);
+   background: linear-gradient(0deg, rgba(11, 11, 11, 0.5718662464985995) 32%, rgba(0, 0, 0, 0.3841911764705882) 66%, rgba(255, 255, 255, 0) 100%);
+   z-index: 1;
+  }
+
+  .title {
+   text-align: center;
+   color: $white;
+   font-family: $fontFamily1;
+   font-size: 6vw;
+   font-weight: 500;
+   line-height: 1;
+   letter-spacing: -.05vw;
+   z-index: 1;
+
+   @include media-md {
+    font-size: 4.5vw;
+    letter-spacing: -.15vw;
+   }
+
+   @include media-lg {
+    font-size: 3.5vw;
+   }
+
+   span {
+    font-family: $fontFamily;
+   }
+  }
+
+  .bg {
+   position: absolute;
+   top: 0;
+   left: 0;
+   width: 100%;
+   height: 100%;
+   object-fit: cover;
+   object-position: center;
+  }
+ }
+
+ .content {
+  margin: 0 auto;
+  padding-top: $xsSpacing;
+
+  @include media-md {
+   width: 50%;
+   min-height: 100vh;
+  }
+
+  .heading {
+   @include section;
+   margin: 0;
+   margin-bottom: $s3;
+  }
+
+  input,
+  textarea,
+  select {
+   font-size: $font-5-5;
+   font-weight: 500;
+   border: 1px solid $borderGray;
+   background: #ffffff6b;
+
+   &::placeholder {
+    color: $darkGray;
+    font-size: $baseline;
+    font-weight: 500;
+   }
+  }
+
+  .slideNavTab {
+   display: flex;
+   @include section;
+   margin-bottom: $s3;
+   overflow: hidden;
+
+   .tabMenu {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1;
+    padding: 15px 10px;
+    border-bottom: 1px solid $borderGray;
+    transition: $transition1;
+    overflow: hidden;
+
+    i {
+     position: absolute;
+     top: 50%;
+     left: 50%;
+     transform: translate(-50%, -50%);
+     width: 33px;
+     height: 33px;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     border-radius: 100%;
+     color: $textGray;
+     background-color: $color1;
+     background: $lightGray;
+     transition: $transition1;
+    }
+
+    .title {
+     opacity: 0;
+     margin: 0;
+     font-size: $baseline;
+     white-space: noWrap;
+     transition: $transition1;
+    }
+
+    p {
+     opacity: 0;
+     margin-top: 0;
+     font-size: $fontSmall;
+     font-weight: 500;
+     color: $textGray;
+     white-space: noWrap;
+     transition: $transition1;
+    }
+   }
+
+   .activeTabMenu {
+    flex: 2;
+    padding-left: 45px;
+
+    &::before {
+     content: '';
+     position: absolute;
+     bottom: -1.5px;
+     left: 0;
+     width: 100%;
+     height: 3px;
+     background-color: $color1;
+     background: $gradient1;
+     border-radius: $radius;
+    }
+
+    .title,
+    p {
+     opacity: 1;
+    }
+
+    i {
+     left: 0;
+     transform: none;
+     transform: translateY(-50%);
+     color: $white;
+     background: $gradient1;
+     box-shadow: rgba(24, 59, 0, 0.1) 0px 4px 6px -1px, rgba(28, 70, 0, 0.06) 0px 2px 4px -1px;
+    }
+   }
+  }
+
+  .tabBarWrapper {
+   .tabBarSlide {
+    @include section;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 3%;
+    padding-bottom: 80px;
+
+    .btnDiv {
+     @include section;
+
+     position: fixed;
+     bottom: 0;
+     right: 0;
+     width: 100%;
+     display: flex;
+     gap: 2%;
+     padding-bottom: $baseline;
+
+     @include media-md {
+      width: 50%;
+     }
+
+     a,
+     button {
+      margin: 0;
+      flex: 1;
+      font-size: $font-5-5;
+      padding: $baseline;
+     }
+    }
+   }
+  }
+
+ }
+}

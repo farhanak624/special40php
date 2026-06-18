@@ -1,0 +1,274 @@
+{% extends 'base.twig' %}
+{% block meta %}
+{% endblock %}
+{% block css %}
+    <link rel="stylesheet" href="/css/style.css?ver={{ ver }}"/>
+    <link rel="stylesheet" href="/css/main.css?ver={{ ver }}"/>
+    <link rel="stylesheet" href="/css/form.css?ver={{ ver }}"/>
+    <link rel="stylesheet" href="/css/index.css?ver={{ ver }}"/>
+    <link rel="stylesheet" href="/images/common/iconset/css/regular_rounded.css"/>
+{% endblock %}
+{% block body %}
+    <form id="" class="formDiv sectionPaddingTop" style="margin-bottom:2rem">
+        <style>
+            header, footer, .bannerSection {
+                display: none !important;
+            }
+            .formDiv {
+                margin: 0 auto;
+                max-width: 1000px;
+                display: flex;
+                flex-wrap: wrap;
+                border-left: 1px solid var(--borderGray);
+                border-right: 1px solid var(--borderGray);
+            }
+            .surveyForm {
+                width: 100%;
+                height: auto;
+                clear: both;
+                border-top: 1px solid var(--borderGray);
+                padding-top: 2rem;
+                margin-top: 2rem;
+            }
+            .surveyForm .heading {
+                width: 100%;
+                margin: .7075rem 0;
+                text-align: center;
+            }
+            .surveyForm .heading:nth-child(1) {
+                margin-top: 0
+            }
+            .surveyForm .inputDiv {
+                width: 100%;
+                padding: 1rem 0;
+                padding-left: 1rem;
+                margin: 0;
+                border-bottom: 1px solid var(--borderGray);
+                counter-increment: titleCounter 1
+            }
+            @media (min-width: 568px) {
+                .surveyForm .inputDiv {
+                    padding-left: .7075rem
+                }
+            }
+            @media (min-width: 1024px) {
+                .surveyForm .inputDiv {
+                    padding-left: 2rem
+                }
+            }
+            .surveyForm .inputDiv::before {
+                content: counter(titleCounter) ". ";
+                position: absolute;
+                top: 1rem;
+                left: 0;
+                color: var(--textGray)
+            }
+            .surveyForm .inputDiv:nth-last-child(1) {
+                border-bottom: none
+            }
+            .surveyForm .inputDiv label {
+                font-size: 16px;
+                white-space: wrap;
+            }
+            .surveyForm .inputDiv .options {
+                margin-top: 0;
+                justify-content: flex-start
+            }
+            .options {
+                margin: 0;
+                color: inherit;
+                width: 100%;
+                display: flex;
+                flex-direction: row;
+                align-items: unset;
+                justify-content: flex-start;
+                flex-wrap: wrap;
+                overflow: auto;
+                margin: 0;
+                color: inherit;
+                gap: 5px;
+            }
+            .options label {
+                display: flex;
+                align-items: center;
+                gap: 0 10px;
+                color: var(--gray);
+                font-family: var(--font-family);
+                font-size: .889rem;
+                white-space: nowrap;
+                text-overflow: ellipsis;
+                margin-bottom: .25rem;
+                letter-spacing: 0 !important;
+                text-transform: capitalize !important;
+                width: 100%;
+                font-weight: 600;
+                padding: 1rem;
+                background-color: var(--white);
+                border-radius: var(--radius);
+                border: 1px solid var(--borderGray);
+            }
+            input[type=file] {
+                text-indent: 11%;
+                text-align: center;
+                color: var(--black);
+                border: 2px dashed var(--inputColor2) !important
+            }
+            input[type=file]:hover,
+            input[type=file]:focus {
+                box-shadow: none !important
+            }
+            input[type=file]:invalid {
+                text-indent: 0
+            }
+            input[type=file]:valid {
+                text-indent: 12%;
+                color: black;
+            }
+            input[type=file]:valid::before {
+                opacity: 0
+            }
+            input[type=file]::file-selector-button {
+                opacity: 0;
+                width: 0;
+                margin: 0
+            }
+            input[type=file]::before {
+                content: "Upload File";
+                position: absolute;
+                top: 50%;
+                left: 0;
+                transform: translateY(-50%);
+                width: 100%;
+                height: 20px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230964B0'%3E%3Cpath d='M18 15v3H6v-3H4v3c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-3h-2zM7 9l1.41 1.41L11 7.83V16h2V7.83l2.59 2.58L17 9l-5-5-5 5z'/%3E%3C/svg%3E");
+                background-repeat: no-repeat;
+                background-position: calc(50% - 50px) center;
+                background-size: contain;
+                pointer-events: none;
+                background-color: #f1f5ff;
+                text-align: center;
+                text-indent: 15px
+            }
+            .tableDiv {
+
+                width: clamp(100px, 100vw, 1000px);
+                overflow-x: auto;
+            }
+            .print-btn {
+                position: fixed;
+                top: 10px;
+                right: 10px;
+                z-index: 1000;
+                padding: 10px 15px;
+                border-radius: 9px;
+                text-decoration: none;
+                font-size: 14px;
+            }
+            .print-btn i {
+                margin-left: 5px;
+                font-size: 16px;
+            }
+            @media (max-width: 768px) {
+                .print-btn {
+                    top: 5px;
+                    right: 5px;
+                    padding: 8px 12px;
+                    font-size: 12px;
+                }
+            }
+        </style>
+        <nav class="menu">
+            <a id="printReport" class="filledBtn lgBtn print-btn" >Download<i class="m0 fi fi-rr-download" style="padding: 0; font-size: 16px;"></i></a>
+        </nav>
+        <div class="xlDiv section">
+            <h4 style="margin-bottom: 1rem;text-align: center" class="heading xlDiv">Special 40 Student Agreement</h4>
+            <div class="inputDiv xlDiv" input_container>
+                <ul style="font-family: sans-serif; list-style-type: none; padding: 0;">
+                    <br>
+                    <li style="font-family: sans-serif; margin-bottom: 8px;">This agreement (“Agreement”) is made on (Date), between CAPITAIRE, operating the Special 40 AFM Program (“Program”), and (Student Name), hereinafter referred to as the “Student”.</li>
+                    <li style="font-family: sans-serif; margin-bottom: 8px;"> By signing this Agreement, the Student acknowledges and agrees to the following terms and conditions:</li>
+{#                    <br> <li style="font-family: sans-serif; margin-bottom: 8px;"><strong style="font-family: sans-serif;">1. Code of Conduct</strong></li><br>#}
+                    <li style="font-family: sans-serif; margin-bottom: 8px;"> The Student agrees to abide by the following professional and ethical standards while enrolled in the Program:</li>
+                    <li style="font-family: sans-serif; margin-bottom: 8px;"> a) Attendance & Participation – The Student must attend all scheduled classes, assessments, and training sessions, actively engaging in the learning process.</li>
+                    <li style="font-family: sans-serif; margin-bottom: 8px;"> b) Professional Behaviour – The Student must maintain professionalism, discipline, and respect towards faculty, peers, and staff. Any misconduct, disruptive behaviour, or violation of rules may result in disciplinary action, including dismissal from the Program.</li>
+                    <li style="font-family: sans-serif; margin-bottom: 8px;"> c) Integrity & Academic Honesty – The Student shall not engage in plagiarism, cheating, or any form of dishonest conduct during the Program.</li>
+                    <li style="font-family: sans-serif; margin-bottom: 8px;"> d) Use of Program Resources – The Student must use all provided materials, software, and resources responsibly and shall not reproduce, distribute, or misuse them without authorization.</li>
+                    <li style="font-family: sans-serif; margin-bottom: 8px;"> e) Non-Discrimination & Harassment – The Program maintains a zero-tolerance policy toward discrimination, harassment, or bullying of any kind. Failure to adhere to this Code of Conduct may result in the withdrawal of placement assistance privileges, suspension, or removal from the Program without a refund.</li>
+{#                    <br>   <li style="font-family: sans-serif; margin-bottom: 8px;"><strong style="font-family: sans-serif;">2. Media Consent & Usage Rights</strong></li>   <br>#}
+                    <li style="font-family: sans-serif; margin-bottom: 8px;"> f) The Student grants the Program permission to capture and use photographs, videos, and other media featuring them, taken during the course.</li>
+                    <li style="font-family: sans-serif; margin-bottom: 8px;"> g) These materials may be used for marketing, social media, promotional content, and educational purposes, without any compensation to the Student.</li>
+                    <li style="font-family: sans-serif; margin-bottom: 8px;"> h) The Student acknowledges that the Program retains the right to use and repurpose these materials indefinitely, even after the Student completes or discontinues the Program.</li>
+                    <li style="font-family: sans-serif; margin-bottom: 8px;"> i) The Student waives any right to inspect, approve, or request the removal of media where their likeness appears.</li>
+{#                    <br>   <li style="font-family: sans-serif; margin-bottom: 8px;"><strong style="font-family: sans-serif;">3. Placement Assistance</strong></li>   <br>#}
+                    <li style="font-family: sans-serif; margin-bottom: 8px;"> j) The Program provides placement assistance, including interview opportunities, resume guidance, and career support. However, the Student understands that securing a job offer is solely dependent on their performance, skills, and interview outcomes.</li>
+                    <li style="font-family: sans-serif; margin-bottom: 8px;"> k) The Program will inform the Student about relevant job opportunities and interviews. It is the Student’s responsibility to express interest, apply, attend interviews, and perform as required by potential employers.</li>
+                    <li style="font-family: sans-serif; margin-bottom: 8px;"> l) The Program does not guarantee a job placement, salary package, or specific employment terms.</li>
+{#                    <br>    <li style="font-family: sans-serif; margin-bottom: 8px;"><strong style="font-family: sans-serif;">4. General Terms</strong></li>   <br>#}
+                    <li style="font-family: sans-serif; margin-bottom: 8px;"> m) This Agreement is valid throughout the Student’s participation in the Program and extends to all related placement assistance activities.</li>
+                    <li style="font-family: sans-serif; margin-bottom: 8px;"> n) The Program reserves the right to modify its curriculum, placement process, media usage policies, and conduct regulations.</li>
+                    <li style="font-family: sans-serif; margin-bottom: 8px;"> By signing below, the Student confirms they have read, understood, and agree to abide by the terms of this Agreement.
+
+                </ul>
+                <style>
+
+                        .footerBox {
+                            width: 100%;
+                            display: flex;
+                            justify-content: space-between
+                        }
+
+                        .footerBox ul {
+                            display: flex;
+                            flex-direction: column;
+                            gap: 20px;
+                        }
+
+                        .footerBox ul li {
+                            display: flex;
+                            gap: 0 10px;
+                            width: 100%;
+                        }
+
+                        .footerBox ul li strong {
+                            min-width: 120px;
+                        }
+
+                        .footerBox ul li span {
+                            flex: 1;
+                            border-bottom: 2px dashed var(--borderGray);
+                        }
+                    </style>
+                    <div class="footerBox" style="margin-top: 18px">
+                        <ul>
+                            <li><strong>Student Name</strong><span>: </span></li>
+                            <li><strong>Signature</strong><span>: </span></li>
+                            <li><strong>Date</strong><span>: </span></li>
+                        </ul>
+                        <ul>
+                            <li><strong>Authorized Representative (Program)</strong></li>
+                            <li><strong>Name</strong><span>:  </span></li>
+                            <li><strong>Designation</strong><span>:  </span></li>
+                            <li><strong>Signature</strong><span>:   </span></li>
+                        </ul>
+                    </div>
+
+
+            </div>
+        </div>
+    </form>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $("#printReport").click(function () {
+                $("#printReport").hide();
+                $(".textSlider").hide();
+                window.print();
+            });
+        });
+    </script>
+{% endblock %}
+{% block script %}
+{% endblock %}

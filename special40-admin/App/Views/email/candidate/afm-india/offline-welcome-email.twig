@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+
+<body style="font-family: Arial, sans-serif; color: #333; background-color: transparent; margin: 0; padding: 0;">
+<div class="email-container"
+     style="font-family: sans-serif; width: 100%; max-width: 700px; margin: 0 auto; background-color: #ffffff; border: 1px solid #ddd;">
+    <header style="font-family: sans-serif; width: 100%; max-width: 700px; display: inline-block; padding: 20px 0; background: rgb(13, 40, 61); background: linear-gradient(260deg, rgba(13, 40, 61, 1) 0%, rgba(14, 101, 111, 1) 100%);">
+        <img class="logo" src="https://res.cloudinary.com/capitaire/image/upload/v1742361989/Asset_1_lfpzzu.png"
+             alt=""
+             style="font-family: sans-serif; display: inline-block; width: 200px; margin-left: 20px; margin-bottom: 5px;"
+             width="200">
+       {# <img class="logo1"
+             src="https://res.cloudinary.com/capitaire/image/upload/v1742362372/AFM_INDIA_01_1_j1ckuh.png"
+             alt=""
+             style="font-family: sans-serif; display: inline-block; width: 200px; margin-right: 20px; float: right;"
+             width="200">#}
+    </header>
+    <div class="header"
+         style="font-family: sans-serif;     background-color: #fcfcfc;font-size: 20px; color: black; text-align: center; font-weight: bold; padding: 20px 20px;">
+        <h2 style="font-weight:400;margin-bottom:0">Congratulations on Clearing the First Level!</h2>
+    </div>
+
+    <div class="section" style="background-color: #fcfcfc;font-family: sans-serif; padding: 20px 20px; border-bottom: 1px solid #ddd;text-align:center;">
+        <h3 style="font-family: sans-serif;margin:0;">Dear {{ name }},</h3>
+        <p style="font-family: sans-serif;">Congratulations on completing the first level! We are thrilled to inform you
+            that you have successfully cleared the first level exam conducted for the
+            <span
+                    class="highlight" style="font-family: sans-serif; color: #0b626e; font-weight: 600;"> {{ batchData.batch_name }} </span>.
+        </p>
+    </div>
+
+
+    <div class="section " style="font-family: sans-serif; padding: 20px 20px; border-bottom: 1px solid #ddd;text-align: center">
+        <h2 style="font-family: sans-serif; font-size: 18px; color: #0b626e; margin:0;margin-bottom: 10px;">Program Fee
+            Details:</h2>
+        <p style="font-family: sans-serif;">The total program fee is <span class="highlight "
+                                                                           style="font-family: sans-serif; color: #0b626e; font-weight: 600;">INR 47,200/- (including GST)</span>.
+        </p>
+        <h2 style="font-family: sans-serif; font-size: 18px; color: #0b626e; margin-bottom: 10px;">Payment
+            Schedule:</h2>
+        <ul style="font-family: sans-serif; list-style-type: none; padding: 0;">
+            {% for index,payment in batchData['payment_schedule'] %}
+                {% set paymentDate = payment.last_date %}
+                {% if index == 0 %}
+                    {% set paymentDate = firstPaymentDate %}
+                {% endif %}
+                <li style="font-family: sans-serif; margin-bottom: 8px;">INR {{ payment.amount }}&nbsp;
+                    due by <span class="highlight "&nbsp;
+                                 style="font-family: sans-serif; font-weight: bold; color: #0b626e;">{{ paymentDate|date('d M, Y') }}</span>
+                </li>
+            {% endfor %}
+        </ul>
+        <p style="font-family: sans-serif;"><strong style="font-family: sans-serif;">Note:</strong> This amount is
+            non-refundable in case of withdrawal from the program.</p>
+    </div>
+
+    <div class="section " style="font-family: sans-serif; padding: 20px 20px; border-bottom: 1px solid #ddd;text-align: center;">
+        <h2 style="font-family: sans-serif; font-size: 22px;font-weight:500; color: #0b626e; margin-bottom: 10px;">Secure Your
+            Admission</h2>
+        <p style="font-family: sans-serif;">To secure your admission, kindly make the initial payment of <span
+                    class="highlight "
+                    style="font-family: sans-serif; color: #0b626e; font-weight: 600;">INR {{ batchData.payment_schedule[0].amount }}</span> at your earliest
+            convenience.</p>
+        {# <a class=" " href="{{ url }}/payment-link"
+           style="font-family: sans-serif; text-align: center; display: block; float: center; margin: 20px auto; padding: 15px; color: white; background-color: #0b626e; border-radius: 20px; text-decoration: none;max-width: 250px;">
+            Payment Details</a>#}
+        <a class=" " href="{{ paymentURL }}"
+           style="font-family: sans-serif; text-align: center; display: block; float: center; margin: 20px auto; padding: 15px; color: white; background-color: #0b626e; border-radius: 20px; text-decoration: none;max-width: 250px;">
+            Pay Now</a>
+        {#<p style="font-family: sans-serif;">After making the payment, please send a screenshot and reply with your
+            confirmation.</p>#}
+    </div>
+    <div class="section " style="font-family: sans-serif; padding: 20px 20px; border-bottom: 1px solid #ddd;text-align: center;">
+        <h2 style="margin:0;font-family: sans-serif; font-size: 22px;font-weight:500; color: #0b626e; margin-bottom: 10px;">Next Steps</h2>
+        <p style="font-family: sans-serif;">Please complete the following steps to proceed:</p>
+        <ul style="font-family: sans-serif; list-style-type: none; padding: 0;">
+
+            <li>
+                <a class="linkButton " href="{{ url }}/application-forms/special-forty?id={{ candidate }} "
+                   style="font-family: sans-serif; text-align: center; display: block; float: center; margin: 20px auto; padding: 15px; color: white; background-color: black; border-radius: 20px; text-decoration: none;max-width: 250px">
+                    Application Form Link</a>
+            </li>
+
+
+        </ul>
+        <p style="font-family: sans-serif;">We look forward to helping you transform your career!</p>
+        <p style="font-family: sans-serif;">Best regards,<br style="font-family: sans-serif;">Team Special 40
+        </p>
+    </div>
+
+
+
+
+
+    <div class="footerMain section "
+         style="font-family: sans-serif; padding: 20px 20px; border-bottom: 1px solid #ddd; text-align: center; background-color: ghostwhite;">
+        <h4 style="font-family: sans-serif; font-size: 17px; margin: 0; margin-bottom: 5px;">Special 40</h4>
+        <p style="font-family: sans-serif">FINSPIRE Consulting Solutions LLP</p>
+        <p style="font-family: sans-serif;">LLPIN: ACL-6153 | 2nd Floor Imperial Amity, Chalikkavattom, Nh Bypass,
+            Vytilla, Ernakulam,Kochi- 682019 </p>
+        <p style="font-family: sans-serif;">Phone: + 91 9946271580 ,+91 7012511361</p>
+        <p style="font-family: sans-serif;">Email: info@special40.com</p>
+        <a href="https://www.special40.com" style="font-family: sans-serif; color: black; text-decoration: none;">www.special40.com</a>
+    </div>
+
+    <div class="footer "
+         style="font-family: sans-serif; font-size: 12px; color: #666; text-align: center; padding-top: 20px; padding-bottom: 20px; background-color: ghostwhite;">
+        &copy; 2025 FINSPIRE Consulting Solutions LLP | All rights reserved.
+    </div>
+</div>
+</body>
+
+</html>

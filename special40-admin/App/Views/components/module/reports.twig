@@ -1,0 +1,74 @@
+<div class="dataSummary">
+    <div class="popupWindow">
+        <div class="dataSummaryNav" style="
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    position: relative;
+">
+            <a href="" class="dataSummaryCard">
+                <p class="label">Opportunity</p>
+                <p class="value">{{ counts.leads.cold }}</p>
+                <div class="icon"><i class="fi fi-rr-shield-exclamation"></i><i
+                            class="arrow fi fi-rr-arrow-small-right"></i>
+                </div>
+            </a>
+            <a href="" class="dataSummaryCard">
+                <p class="label">Lead</p>
+                <p class="value">{{ counts.leads.hot }}</p>
+                <div class="icon"><i class="fi fi-rr-calendar-clock"></i><i
+                            class="arrow fi fi-rr-arrow-small-right"></i>
+                </div>
+            </a>
+            <a href="" class="dataSummaryCard">
+                <p class="label">Proposal Submitted</p>
+                <p class="value">{{ counts.leads.warm }}</p>
+                <div class="icon"><i class="fi fi-rr-shield-exclamation"></i><i
+                            class="arrow fi fi-rr-arrow-small-right"></i>
+                </div>
+            </a>
+            <a href="" class="dataSummaryCard">
+                <p class="label">Proposal Negotiation</p>
+                <p class="value">{{ counts.leads.lost }}</p>
+                <div class="icon"><i class="fi fi-rr-calendar-clock"></i><i
+                            class="arrow fi fi-rr-arrow-small-right"></i>
+                </div>
+            </a>
+            <a href="" class="dataSummaryCard">
+                <p class="label">Engagement Won</p>
+                <p class="value">{{ counts.leads.suspended }}</p>
+                <div class="icon"><i class="fi fi-rr-shield-exclamation"></i><i
+                            class="arrow fi fi-rr-arrow-small-right"></i>
+                </div>
+            </a>
+            <a href="" class="dataSummaryCard">
+                <p class="label">Engagement Lost</p>
+                <p class="value">{{ counts.leads.suspended }}</p>
+                <div class="icon"><i class="fi fi-rr-shield-exclamation"></i><i
+                            class="arrow fi fi-rr-arrow-small-right"></i>
+                </div>
+            </a>
+            <a href="" class="dataSummaryCard">
+                <p class="label">Deleted</p>
+                <p class="value">{{ counts.leads.deleted }}</p>
+                <div class="icon"><i class="fi fi-rr-calendar-clock"></i><i
+                            class="arrow fi fi-rr-arrow-small-right"></i>
+                </div>
+            </a>
+
+            <a href="" class="dataSummaryCard">
+                <p class="label">Total Leads</p>
+                <p class="value">{{ counts.leads.total }}</p>
+                <div class="icon"><i class="fi fi-rr-shield-exclamation"></i><i
+                            class="arrow fi fi-rr-arrow-small-right"></i>
+                </div>
+            </a>
+            <hr style="width: 100%;height: 2px;background-color: #efefef;margin: 10px;"/>
+            <div id="chart_div_1"></div>
+            {#   <a class="createDataSummary">
+                    <p class="text"><i class="fi fi-rr-plus"></i>Add Project/Task</p>
+                </a> #}
+        </div>
+    </div>
+    <div class="popupWindowClose"></div>
+</div>

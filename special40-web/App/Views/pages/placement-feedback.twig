@@ -1,0 +1,294 @@
+{% extends 'base.twig' %}
+{% block meta %}
+
+
+{% endblock %}
+
+{% block css %}
+    <link rel="stylesheet" href="/css/style.css?ver={{ ver }}"/>
+    <link rel="stylesheet" href="/css/selector.css?ver={{ ver }}"/>
+    <link rel="stylesheet" href="/css/main.css?ver={{ ver }}"/>
+    <link rel="stylesheet" href="/css/form.css?ver={{ ver }}"/>
+    <link rel="stylesheet" href="/css/index.css?ver={{ ver }}"/>
+    <link rel="stylesheet" href="/images/common/iconset/css/regular_rounded.css"/>
+{% endblock %}
+{% block body %}
+    <style>
+        header, footer, .bannerSection {
+            display: none !important;
+        }
+
+        .formDiv {
+            margin: 0 auto;
+            max-width: 1000px;
+            display: flex;
+            flex-wrap: wrap;
+            border-left: 1px solid var(--borderGray);
+            border-right: 1px solid var(--borderGray);
+        }
+
+        .surveyForm {
+
+            width: 100%;
+            height: auto;
+            clear: both;
+            border-top: 1px solid var(--borderGray);
+            padding-top: 2rem;
+            margin-top: 2rem;
+        }
+
+        .surveyForm .heading {
+            width: 100%;
+            margin: .7075rem 0;
+            text-align: center;
+        }
+
+        .surveyForm .heading:nth-child(1) {
+            margin-top: 0
+        }
+
+        .surveyForm .inputDiv {
+            width: 100%;
+            padding: 1rem 0;
+            padding-left: 1rem;
+            margin: 0;
+            border-bottom: 1px solid var(--borderGray);
+            counter-increment: titleCounter 1
+        }
+
+        @media (min-width: 568px) {
+            .surveyForm .inputDiv {
+                padding-left: .7075rem
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .surveyForm .inputDiv {
+                padding-left: 2rem
+            }
+        }
+
+        .surveyForm .inputDiv::before {
+            content: counter(titleCounter) ". ";
+            position: absolute;
+            top: 1rem;
+            left: 0;
+            color: var(--textGray)
+        }
+
+        .surveyForm .inputDiv:nth-last-child(1) {
+            border-bottom: none
+        }
+
+        .surveyForm .inputDiv label {
+            font-size: 16px;
+            white-space: wrap;
+        }
+
+        .surveyForm .inputDiv .options {
+            margin-top: 0;
+            justify-content: flex-start
+        }
+
+        .options {
+
+            margin: 0;
+            color: inherit;
+            width: 100%;
+            display: flex;
+            flex-direction: row;
+            align-items: unset;
+            justify-content: flex-start;
+            flex-wrap: wrap;
+            overflow: auto;
+            margin: 0;
+            color: inherit;
+            gap: 5px;
+        }
+
+        .options label {
+
+            display: flex;
+            align-items: center;
+            gap: 0 10px;
+            color: var(--gray);
+            font-family: var(--font-family);
+            font-size: .889rem;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            margin-bottom: .25rem;
+            letter-spacing: 0 !important;
+            text-transform: capitalize !important;
+            width: 100%;
+            font-weight: 600;
+            padding: 1rem;
+            background-color: var(--white);
+            border-radius: var(--radius);
+            border: 1px solid var(--borderGray);
+        }
+
+        input[type=file] {
+            text-indent: 11%;
+            text-align: center;
+            color: var(--black);
+            border: 2px dashed var(--inputColor2) !important
+        }
+
+        input[type=file]:hover,
+        input[type=file]:focus {
+            box-shadow: none !important
+        }
+
+        input[type=file]:invalid {
+            text-indent: 0
+        }
+
+        input[type=file]:valid {
+            text-indent: 12%;
+            color: black;
+        }
+
+        input[type=file]:valid::before {
+            opacity: 0
+        }
+
+        input[type=file]::file-selector-button {
+            opacity: 0;
+            width: 0;
+            margin: 0
+        }
+
+        input[type=file]::before {
+            content: "Upload File";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            width: 100%;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230964B0'%3E%3Cpath d='M18 15v3H6v-3H4v3c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-3h-2zM7 9l1.41 1.41L11 7.83V16h2V7.83l2.59 2.58L17 9l-5-5-5 5z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: calc(50% - 50px) center;
+            background-size: contain;
+            pointer-events: none;
+            background-color: #f1f5ff;
+            text-align: center;
+            text-indent: 15px
+        }
+
+        .tableDiv {
+
+            width: clamp(100px, 100vw, 1000px);
+            overflow-x: auto;
+        }
+    </style>
+
+    <form id="applicationForm" class="formDiv sectionPaddingTop" style="margin-bottom:2rem" placement_feedback_form>
+        <section class="section" style="font-weight: 700">
+            <h4 style="margin-bottom: 1rem;text-align: center" class="heading xlDiv">Placement Feedback Form</h4>
+            <p> Dear Students,</p>
+            <p>
+                It is a privilege to be a part of your growth journey, and as your satisfaction and success remain our top priorities, we wish to know your thoughts about the placement services of Special 40.
+
+                Please be assured that this feedback shall remain completely anonymous and we encourage you to share your honest thoughts, opinions, and suggestions openly, as they are essential for us to improve and continue evolving.
+
+             <p>  Thank you for helping us grow together!
+
+            </p>
+            <p>  Note: Please share your thoughts in English or മലയാളം.</p>
+<br>
+        </section>
+        <div class="xlDiv section">
+            <div class="inputDiv xlDiv" input_container>
+                {% set id = uniqueId() %}
+                <label for="{{ id }}">Name<sup>*</sup></label>
+                <input type="text" id="{{ id }}" name="name" placeholder="Name" required="" class="inputElem" create_input="name">
+                <span class="messageBox"></span>
+            </div>
+            <div class="inputDiv xlDiv" input_container>
+                {% set id = uniqueId() %}
+                <label for="{{ id }}">Mobile Number<sup>*</sup></label>
+                <input type="text" id="{{ id }}" name="mobile_number" placeholder="Mobile Number" required="" class="inputElem" create_input="contact_number">
+                <span class="messageBox"></span>
+            </div>
+            <div class="inputDiv xlDiv" input_container>
+                {% set id = uniqueId() %}
+                <label for="{{ id }}">Batch<sup>*</sup></label>
+                <selector class="profileInput xlDiv" id="{{ id }}" name="batch_id" create_input="batch_id"
+                          placeholder="Select Batch" required="">
+                    <selected>
+                        <items>
+                            
+                        </items>
+                    </selected>
+                    <options>
+                       <search style="z-index: 10;">
+                            <input type="text" placeholder="Search" class="searchInput"
+                                   selector_search_input>
+                            <span class="icon"><i class="fas fa-search"></i></span>
+                        </search>
+                        <item value="batch_1"><h5 class="name">Batch 1</h5></item>
+                        <item value="batch_2"><h5 class="name">Batch 2</h5></item>
+                        <item value="batch_3"><h5 class="name">Batch 3</h5></item>
+                        <item value="batch_4"><h5 class="name">Batch 4</h5></item>
+                        <item value="batch_5"><h5 class="name">Batch 5</h5></item>
+                        <item value="batch_6"><h5 class="name">Batch 6</h5></item>
+                        <item value="batch_7"><h5 class="name">Batch 7</h5></item>
+                        <item value="batch_8"><h5 class="name">Batch 8</h5></item>
+                        <item value="batch_9"><h5 class="name">Batch 9</h5></item>
+                        <item value="batch_10"><h5 class="name">Batch 10</h5></item>
+                        <item value="batch_11"><h5 class="name">Batch 11</h5></item>
+                        <item value="batch_12"><h5 class="name">Batch 12</h5></item>
+                        <item value="batch_13"><h5 class="name">Batch 13</h5></item>
+                        <item value="batch_14"><h5 class="name">Batch 14</h5></item>
+                        <item value="batch_15"><h5 class="name">Batch 15</h5></item>
+                        {% for batch in batches %}
+                            <item value="{{ batch.id }}">
+                                <h5 class="name">{{ batch.batch_name }}</h5>
+                            </item>
+                        {% endfor %}
+                    </options>
+                </selector>
+                <span class="messageBox"></span>
+            </div>
+
+            <div class="inputDiv xlDiv" input_container>
+                {% set id = uniqueId() %}
+                <label for="{{ id }}">Are you happy with Special 40's placement assistance?<sup>*</sup></label>
+                <textarea id="{{ id }}" name="special40_placement_assistance" placeholder="" required="" class="inputElem" create_input="special40_placement_assistance"></textarea>
+                <span class="messageBox"></span>
+            </div>
+            <div class="inputDiv xlDiv" input_container>
+                {% set id = uniqueId() %}
+                <label for="{{ id }}">Do you have any suggestions?<sup>*</sup></label>
+                <textarea id="{{ id }}" name="special40_suggestions" placeholder="" required="" class="inputElem" create_input="special40_suggestions"></textarea>
+                <span class="messageBox"></span>
+            </div>
+            <div class="inputDiv xlDiv" input_container>
+                {% set id = uniqueId() %}
+                <label for="{{ id }}"> How would you describe your interaction with Special 40's HR?<sup>*</sup></label>
+                <textarea id="{{ id }}" name="special40_hr_interaction" placeholder="" required="" class="inputElem" create_input="special40_hr_interaction"></textarea>
+                <span class="messageBox"></span>
+            </div>
+        </div>
+        <div class="btnDiv xlDiv" style="flex-wrap:nowrap;">
+            <button type="submit" id="contactSubmit" class="btn2 xlDiv xlBtn" style="padding:40px 10px;background: #09636e;color:white;" click="{
+                        action: ajax_action, 
+                        method: create,
+                        url:/placement-feedback/create,
+                        input_fields_identifier: create_input,
+                        form_container: [placement_feedback_form],
+                        success_function: goBack,   
+                        success_message:  Submitted Successfully,
+                }">Submit
+            </button>
+        </div>
+    </form>
+
+{% endblock %}
+{% block script %}
+
+{% endblock %}

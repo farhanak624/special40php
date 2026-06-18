@@ -1,0 +1,335 @@
+{% extends "/base.twig" %}
+{% block meta %}
+{% endblock %}
+{% block css %}
+
+{% endblock %}
+{% block body %}
+    {% set certificate = 'special40' %}
+
+    <!--Course Section -->
+    <main id="" class="courseDetailsMainContainer">
+        <!--Wall Section -->
+
+        <section id="" class="onlineCourseHeroView">
+
+            <div class="mainBg">
+                <div class="bg" style="background-image: url(/images/common/elements/bg/noise-2.gif);"></div>
+            </div>
+            <div class="content">
+                <div class="titleDiv">
+                    <h1 class="title">{{ course_name }}</h1>
+                    <p>  {{ summary|raw }}</p>
+
+                </div>
+                <div class="media">
+                    {{ introduction_video_url|replace({
+                        'width="560"': '',
+                        'height="315"': ''
+                    })|raw }}
+                </div>
+            </div>
+            <div id="" class="actionDiv">
+                <img class="banner"
+                     src="{{ thumbnail_url.url }}" alt="">
+                <div class="highlightDiv">
+                    <div class="highlight">
+                        <p class="label">Duration</p>
+                        <p class="value">{{ duration }} </p>
+                    </div>
+                    <div class="highlight">
+                        <p class="label">Session View</p>
+                        <p class="value">{{ type }}</p>
+                    </div>
+
+                </div>
+
+                <div class="priceDiv">
+                    <div class="couponSection">
+                        <div class="applyCoupon">
+                            <p class="label">Coupon Code</p>
+                            <div class="couponInputDiv">
+                                <input type="text" class="couponInput" placeholder="Enter Coupon Code"
+                                       value="" coupon_code_input>
+                                <button class="applyCouponBtn btn1 outlinedBtn mdBtn" apply_coupon_code>Apply</button>
+                            </div>
+                        </div>
+                        <div class="availableCoupons">
+                            <p class="label">Available Coupons</p>
+                            <ul class="couponList">
+                                {% for coupon in coupons %}
+
+                                    <li class="couponItem" coupon_code="{{ coupon.code }}">
+                                        {% set discount_string = "Rs. " ~ coupon.discount ~ "/- OFF " %}
+                                        {% if coupon.discount_type == "percentage" %}
+                                            {% set discount_string = coupon.discount ~ "% OFF " %}
+                                        {% endif %}
+                                        <p class="couponCode">{{ coupon.code }}
+                                            - {{ coupon.discount_type|title }} {{ discount_string }}</p>
+                                        <button class="btn1 outlinedBtn smBtn" select_coupon_code
+                                                coupon="{{ coupon._id }}" amount="{{ pricing.price }}">Select
+                                        </button>
+                                    </li>
+
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="buyingOptions">
+                        <p class="label">Buying Options</p>
+                        <div class="options">
+                            <div class="option">
+                                <input type="radio" name="buyingOption" id="buyingOption1" value="one_time"
+                                       OneTimePayment
+                                >
+                                <label for="buyingOption1">One Time — Get an additional 10% Off</label>
+
+                            </div>
+                            <div class="option">
+                                <input type="radio" name="buyingOption" id="buyingOption2" value="installment"
+                                >
+                                <label for="buyingOption2">
+                                    Installment – Pay {{ installment_schedule.one }} now to book a
+                                    seat, {{ installment_schedule.two }} before the class starts, and the final payment
+                                    of {{ installment_schedule.three }} after one month.
+                                </label>
+                            </div>
+
+                        </div>
+                    </div>
+                    {# <p class="price" final_price></p> #}
+                </div>
+                <div class="btnDiv">
+                    <div class="priceBox">
+                        <div>Course Fee<p class="price" price_before_coupon>{{ pricing.display_price }}</p></div>
+                        <div style="display: none">After Discount<p class="value" price_after_coupon></p></div>
+                        <div style="display: none">Pay Now <p class="price" price_after_pay_type_selection></p></div>
+                    </div>
+                    <a class="applyBtn filledBtn xlBtn mdDiv"
+                       href="/courses/purchase/start?course={{ _id }}"
+                       type="certificate" purchase_button>Purchase Now</a>
+                </div>
+
+            </div>
+        </section>
+        <section id="additonalDetails" class="additionalInfo  additionalInfoSection">
+            <div class="additonalDetails" style="overflow: hidden;">
+                <nav class="tabMenuSection">
+                    <div class="tabMneuDiv tabMenuNav">
+                        <a onclick="tabBar('#additonalDetails', 0, event)" class="activeTabMenu tabMenu ">Overview</a>
+                        <a onclick="tabBar('#additonalDetails', 1, event)" class="tabMenu">Course Certifications</a>
+                        <a onclick="tabBar('#additonalDetails', 2, event)" class="tabMenu">General instructions for
+                            candidates</a>
+                    </div>
+                </nav>
+
+                <div class="tabBarWrapper" id="detailsWrapper">
+                    <div id="overview" class="tabBarSlide">
+                        <h2 class="title"> What you’ll learn </h2>
+                        {{ overview|raw }}
+                    </div>
+                    <div id="outcomes" class="tabBarSlide">
+                        <h2 class="title">Details to Know</h2>
+                        {{ certifications|raw }}
+                    </div>
+                    <div id="skills" class="tabBarSlide">
+                        <h2 class="title">Skills You’ll Gain</h2>
+                        {{ instructions|raw }}
+                    </div>
+
+                </div>
+            </div>
+        </section>
+        <section class="profileCarouselSection sectionPaddingBottom">
+            <div class="titleDiv">
+                <h2 class="title"> Carving new career pathways!</h2>
+                <p>Below are our champs who have found their career goals.</p>
+                <p></p>
+            </div>
+            <div class="rating"><img src="/images/Google-reviews.png"></div>
+            <div class="profileWrapper">
+                <div class="profileSlide">
+                    <div class="profile">
+                        <img class="profileImage" src="/images/placement/Shifana-Asharaf.png" alt="">
+                        <h5 class="name">Shifana Asharaf</h5>
+                        <div class="logo"><img class="logo" src="/images/placement/EY.webp" alt=""></div>
+                    </div>
+                    <div class="profile">
+                        <img class="profileImage" src="/images/placement/Padma-Deepak.png" alt="">
+                        <h5 class="name"> Padma Deepak </h5>
+                        <div class="logo"><img class="logo" src="/images/placement/Tasty Nibbles.webp" alt=""></div>
+                    </div>
+                    <div class="profile">
+                        <img class="profileImage" src="/images/placement/Amritha.png" alt="">
+                        <h5 class="name">Amritha</h5>
+                        <div class="logo"><img class="logo" src="/images/placement/Saju Jinsho.webp" alt=""></div>
+                    </div>
+                    <div class="profile">
+                        <img class="profileImage" src="/images/placement/Archana.png" alt="">
+                        <h5 class="name">Archana</h5>
+                        <div class="logo"><img class="logo" src="/images/placement/Ameya.webp" alt=""></div>
+                    </div>
+                    <div class="profile">
+                        <img class="profileImage" src="/images/placement/Azif-Shaji.png" alt="">
+                        <h5 class="name">Azif Shaji</h5>
+                        <div class="logo"><img class="logo" src="/images/placement/Musafir.webp" alt=""></div>
+                    </div>
+                    <div class="profile">
+                        <img class="profileImage" src="/images/placement/Paul-Sebastian.png" alt="">
+                        <h5 class="name">Paul Sebastian</h5>
+                        <div class="logo"><img class="logo" src="/images/placement/Sajive Associates.webp" alt=""></div>
+                    </div>
+                    <div class="profile">
+                        <img class="profileImage" src="/images/placement/Roshan-Thomas-Varghese.png" alt="">
+                        <h5 class="name">Roshan Varghese</h5>
+                        <div class="logo"><img class="logo" src="/images/placement/Mantle.webp" alt=""></div>
+                    </div>
+                    <div class="profile">
+                        <img class="profileImage" src="/images/placement/Shifna.png" alt="">
+                        <h5 class="name">Shifna K K</h5>
+                        <div class="logo"><img class="logo" src="/images/placement/Deugro.webp" alt=""></div>
+                    </div>
+                    <div class="profile">
+                        <img class="profileImage" src="/images/placement/Yameema-Jose.png" alt="">
+                        <h5 class="name">Yameema Jose</h5>
+                        <div class="logo"><img class="logo" src="/images/placement/Mound Zion.webp" alt=""></div>
+                    </div>
+                    <div class="profile">
+                        <img class="profileImage" src="/images/placement/Mariya-Benny.png" alt="">
+                        <h5 class="name">Mariya Benny</h5>
+                        <div class="logo"><img class="logo" src="/images/placement/Abhijith Preman.webp" alt=""></div>
+                    </div>
+                    <div class="profile">
+                        <img class="profileImage" src="/images/placement/Joshua-Julies.png" alt="">
+                        <h5 class="name">Joshua Julies</h5>
+                        <div class="logo"><img class="logo" src="/images/placement/Ather.webp" alt=""></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+{% endblock %}
+
+{% block script %}
+    <script>
+        $(document).on('click', '[purchase_button]', function (e) {
+            e.preventDefault();
+            let href = $(this).attr('href');
+            let couponCode = $('[coupon_code_input]').val();
+            if(couponCode != null && couponCode === '') {
+                href += '&coupon='+couponCode;
+            }
+            let buyingOption = $('[name="buyingOption"]:checked').val();
+            if(buyingOption === null || buyingOption === undefined || buyingOption === '') {
+                notify('error','Error!','Please select a buying option');
+                return false;
+            }
+            href += '&pay_type=' + buyingOption;
+            get({
+                url: '/authentication/checkLoginStatus',
+                success: function (response) {
+                    console.log(response);
+                    if (response.data === true) {
+                        window.location.href = href;
+                    } else {
+                        $('.authenticationPopup').addClass('popupIntro');
+                    }
+                }
+            })
+        });
+
+        $(document).on('change', '[name="buyingOption"]', function (e) {
+            e.preventDefault();
+            let couponCode = $('[coupon_code_input]').val();
+            let amount = $('[price_after_coupon]').text().trim();
+            amount = parseInt(amount);
+            if (amount === null || amount === undefined || amount === 0 || isNaN(amount)) {
+                amount = {{ pricing.display_price }};
+            }
+            let amountToPay = 0;
+            if ($('[name="buyingOption"]:checked').val() === 'one_time') {
+                let discountPercentage = {{ one_time_payment }};
+                let discountAmount = (amount * discountPercentage) / 100;
+                amountToPay = amount - discountAmount;
+            } else {
+                amountToPay = {{ installment_schedule.one }};
+            }
+            $('[price_after_pay_type_selection]').text(amountToPay);
+            $('[price_after_pay_type_selection]').closest('div').show();
+        });
+
+        $(document).on('click', '[select_coupon_code]', function (e) {
+            e.preventDefault();
+            let row = $(this).closest('.couponItem');
+            let couponCode = row.attr('coupon_code');
+            console.log(couponCode);
+            $("[coupon_code_input]").val(couponCode);
+        });
+
+        $(document).on('click', '[apply_coupon_code]', function (e) {
+            e.preventDefault();
+            let couponCode = $('[coupon_code_input]').val();
+            let amount = {{ pricing.price }};
+            get({
+                url: '/courses/applyCoupon',
+                data: {
+                    coupon: couponCode,
+                    amount: amount
+                },
+                success: function (response) {
+                    if (response.response === '200') {
+                        $('[price_after_coupon]').text(response.data.final_price);
+                        $('[price_after_coupon]').closest('div').show();
+                        $('[price_before_coupon]').css({
+                            'text-decoration': 'line-through',
+                            'color': '#999'
+                        });
+                        if ($('[name="buyingOption"]:checked').length) {
+                            $('[name="buyingOption"]').trigger('change');
+                            console.log('change');
+                        }
+                    } else {
+                        alert(response.message);
+                    }
+                }
+            });
+        });
+
+
+        function coursesDetails(index, event) {
+            event.preventDefault();
+
+            Array.prototype.slice.call(document.querySelectorAll('.detailsMenu')).forEach(function (searchSuggestionTitle) {
+                searchSuggestionTitle.classList.remove('activeDetails');
+            });
+            if (event.target.classList.contains('detailsMenu')) {
+                event.target.classList.add('activeDetails');
+            } else {
+                event.target.parentElement.classList.add('activeDetails');
+            }
+
+            var scrollValue = parseInt(index) * 100;
+            if (scrollValue > 0) {
+                scrollValue = '-' + scrollValue;
+            }
+            let coursesDetailsWrapper = document.getElementById('detailsWrapper');
+            coursesDetailsWrapper.style.transition = 'all .5s';
+            coursesDetailsWrapper.style.transform = 'translateX(' + scrollValue + '%)';
+            Array.prototype.slice.call(document.querySelectorAll('.dropList')).forEach(function (section) {
+                section.style.height = '0';
+            });
+            Array.prototype.slice.call(document.querySelectorAll('.dropList')).forEach(function (section) {
+                section.style.opacity = '0';
+            });
+            document.querySelector('.dropList:nth-of-type(' + (
+                parseInt(index) + 1
+            ) + ')').style.height = 'auto';
+            document.querySelector('.dropList:nth-of-type(' + (
+                parseInt(index) + 1
+            ) + ')').style.opacity = '1';
+        }
+
+
+    </script>
+{% endblock %}

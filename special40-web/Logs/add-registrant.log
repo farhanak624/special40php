@@ -1,0 +1,85 @@
+{
+    "time": "2025-10-03 09:40:10",
+    "label": "",
+    "data": "Zoom API error (404) for aqib20820@gmail.com: {\"code\":1001,\"message\":\"User does not exist: aqib20820@gmail.com.\"}"
+}
+{
+    "time": "2025-10-03 09:40:12",
+    "label": "",
+    "data": "Zoom API error (404) for anjanar16797@gmail.com: {\"code\":1001,\"message\":\"User does not exist: anjanar16797@gmail.com.\"}"
+}
+{
+    "time": "2025-10-03 09:40:12",
+    "label": "",
+    "data": "Zoom API error (404) for shafrasibrahim17@gmail.com: {\"code\":1001,\"message\":\"User does not exist: shafrasibrahim17@gmail.com.\"}"
+}
+{
+    "time": "2025-10-03 09:40:15",
+    "label": "",
+    "data": "Zoom API error (404) for rohithsatheesh1999@gmail.com: {\"code\":1001,\"message\":\"User does not exist: rohithsatheesh1999@gmail.com.\"}"
+}
+{
+    "time": "2025-10-03 09:40:16",
+    "label": "",
+    "data": "Zoom API error (404) for hamrasali.k@gmail.com: {\"code\":1001,\"message\":\"User does not exist: hamrasali.k@gmail.com.\"}"
+}
+{
+    "time": "2025-10-03 09:40:19",
+    "label": "",
+    "data": "Zoom API error (404) for faizalazad19@gmail.com: {\"code\":1001,\"message\":\"User does not exist: faizalazad19@gmail.com.\"}"
+}
+{
+    "time": "2025-10-06 15:45:28",
+    "label": "",
+    "data": "Zoom API error (400) for thabsheerkk22@gmail.com: {\"code\":300,\"message\":\"The parameter is required: last_name.\"}"
+}
+{
+    "time": "2025-10-06 15:45:29",
+    "label": "",
+    "data": "Zoom API error (400) for mohammedsaheenkp@gmail.com: {\"code\":300,\"message\":\"The parameter is required: last_name.\"}"
+}
+{
+    "time": "2025-10-06 15:45:31",
+    "label": "",
+    "data": "Zoom API error (404) for prasadaswathy642@gmail.com: {\"code\":1001,\"message\":\"User does not exist: prasadaswathy642@gmail.com.\"}"
+}
+{
+    "time": "2025-10-06 15:45:35",
+    "label": "",
+    "data": "Zoom API error (400) for sreelakshmykalappurakkal@gmail.com: {\"code\":300,\"message\":\"The parameter is required: last_name.\"}"
+}
+{
+    "time": "2025-10-06 15:45:36",
+    "label": "",
+    "data": "Zoom API error (400) for shejavarkey@gmail.com: {\"code\":300,\"message\":\"The parameter is required: last_name.\"}"
+}
+{
+    "time": "2025-10-06 15:45:38",
+    "label": "",
+    "data": "Zoom API error (400) for adithyaunnip98@gmail.com: {\"code\":300,\"message\":\"The parameter is required: last_name.\"}"
+}
+{
+    "time": "2025-10-06 15:45:42",
+    "label": "",
+    "data": "Zoom API error (404) for nayanamolps@gmail.com: {\"code\":1001,\"message\":\"User does not exist: nayanamolps@gmail.com.\"}"
+}
+{
+    "time": "2025-10-06 15:47:35",
+    "label": "",
+    "data": "Zoom API error (404) for prasadaswathy642@gmail.com: {\"code\":1001,\"message\":\"User does not exist: prasadaswathy642@gmail.com.\"}"
+}
+{
+    "time": "2025-10-06 15:47:46",
+    "label": "",
+    "data": "Zoom API error (404) for nayanamolps@gmail.com: {\"code\":1001,\"message\":\"User does not exist: nayanamolps@gmail.com.\"}"
+}
+{
+    "time": "2025-10-06 17:06:45",
+    "label": "",
+    "data": "Zoom API error (400) for adithyaunnip98@gmail.com: {\"code\":3033,\"message\":\"The email adithyaunnip98@gmail.com cannot be used to register for this webinar\"}"
+}
+{
+    "time": "2025-10-06 17:09:03",
+    "label": "",
+    "data": "Zoom API error (429) for adithyaunnip98@gmail.com: {\"code\":429,\"message\":\"You have exceeded the daily rate limit of (3) for Add a webinar registrant API requests for the registrant (adithyaunnip98@gmail.com). You can resume these API requests at GMT 00:00:00.\"}"
+}

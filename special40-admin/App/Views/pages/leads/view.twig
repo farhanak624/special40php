@@ -1,0 +1,253 @@
+{% extends "/pages/dashboard-base.twig" %}
+{% set selectedItem = _id %}
+{% set changeStatusURL="/leads/changeStatus" %}
+{% block css %}
+{% endblock %}
+{% block dashboard %}
+    <section id="" class="viewDataPage" update_lead>
+        <nav class="viewDataNavSection" readonly>
+            <div class="backBtn" page_go_back_button>
+                <i class="fi fi-rr-angle-left"></i>
+            </div>
+            <div class="detailsDiv">
+                <a class="showChangeStatusModal" click="{
+                        action: show_modal,
+                        target: #changeStatusModal ,
+                        init_data: { item_id:{{ _id }},title: {{ name }},active_status:{{ status_text }}},
+                        speed: 500,
+                }" status="{{ status }}" status_color="{{ statusColorCodes[status_text] }}"> {{ status_text|replace({'_':" "}) }}</a>
+            </div>
+            {% if "edit" in common.user.privileges['leads'] %}
+                <div class="moreBtn" view_page_edit_time_hide_section>
+                    <i class="moreIcon fi fi-rr-menu-dots"></i>
+                    <div class="btnMenuDiv">
+                        <div class="btnMenu">
+                            <a class="showChangeStatusModal" click="{
+                                  action: show_modal,
+                                  target: #changeStatusModal ,
+                                  init_data: { item_id:{{ _id }},title: {{ name }},active_status:{{ status_text }}},
+                                  speed: 500,
+                            }"><i class="fi fi-rr-label"></i>Change Status</a>
+                            <a class="editViewPopup" enable_editing_in_view_page><i class="fi fi-rr-label"></i>Edit</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="btnDiv" style="display: none" view_page_edit_time_show_section>
+                    <button class="saveViewDataPopupEdit" click="{
+                            action: ajax_action,
+                            method: update,
+                            url:/leads/update,
+                            input_fields_identifier: update_input,
+                            form_container: [update_lead],
+                            success_function: reloadPage,
+                            success_message: Lead Updated Successfully,
+                            item_id:{{ _id }},
+                     }">Save
+                    </button>
+                    <a class="cancelViewDataPopupEdit" disable_editing_in_view_page>Cancel</a>
+                </div>
+            {% endif %}
+        </nav>
+        <div class="viewDataDetailsSection">
+            <form class="mainDetails" readonly="" editable_section>
+                <div class="content">
+                    <div class="titleInput xlDiv" input_container>
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Name</label>
+                        <input type="text" name="name" id="{{ id }}" update_input="name" value="{{ name }}" required="">
+                        <p class="messageBox"></p>
+                    </div>
+                </div>
+                <div class="horizontalInputDiv">
+                    <div class="inputDiv xlDiv" input_container>
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Email</label>
+                        <input type="email" name="email" id="{{ id }}" placeholder="Email Address" required="" update_input="email" value="{{ email }}">
+                        <p class="messageBox"></p>
+                    </div>
+                    <div class="inputDiv xlDiv" input_container>
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Mobile</label>
+                        <input type="text" name="contact_number" id="{{ id }}" placeholder="Mobile Number" required="" update_input="contact_number" value="{{ contact_number }}">
+                        <p class=" messageBox"></p>
+                    </div>
+                    <div class="inputDiv xlDiv" input_container>
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">College</label>
+                        <input type="text" name="college" id="{{ id }}" placeholder="College" required="" update_input="college" value="{{ college }}">
+                        <p class=" messageBox"></p>
+                    </div>
+
+                    <div class="inputDiv xlDiv" input_container>
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Gender</label>
+                        <selector id="{{ id }}" update_input="gender" value="{{ gender }}" placeholder="Select Gender" >
+                            <selected>
+                                <items>
+                                    <item>Choose</item>
+                                </items>
+                            </selected>
+                            <options>
+                                <item value="male">Male</item>
+                                <item value="female">Female</item>
+                                <item value="other">Other</item>
+                            </options>
+                        </selector>
+                        <p class="messageBox"></p>
+                    </div>
+                    <div class="inputDiv xlDiv" input_container>
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Date of Birth</label>
+                        <input type="date" name="dob" id="{{ id }}" placeholder="Date of Birth" required="" update_input="dob" value="{{ dob }}">
+                        <p class="messageBox"></p>
+                    </div>
+                    <div class="inputDiv xlDiv" input_container>
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}"> Location</label>
+                        <input type="text" name="location" id="{{ id }}" placeholder="Location" required="" update_input="location" value="{{ location }}">
+                        <p class="messageBox"></p>
+                    </div>
+
+                    <div class="inputDiv xlDiv" input_container>
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">City</label>
+                        <input type="text" name="city" id="{{ id }}" placeholder="City" required="" update_input="city" value="{{ city }}">
+                        <p class="messageBox"></p>
+                    </div>
+
+                    <div class="inputDiv xlDiv" input_container>
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Qualification</label>
+                        <input type="text" name="qualification" id="{{ id }}" placeholder="Qualification" required="" update_input="qualification" value="{{ qualification }}">
+                        <p class="messageBox"></p>
+                    </div>
+                    <div class="inputDiv xlDiv" input_container>
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Course</label>
+                        <selector id="{{ id }}" update_input="course" value="{{ course }}" placeholder="Select Course" >
+
+                            <selected>
+                                <items>
+                                    <item>Choose</item>
+                                </items>
+                            </selected>
+                            <options>
+                                <search>
+                                    <input type="text" placeholder="Search" class="searchInput" selector_search_input>
+                                    <span class="icon"><i class="fas fa-search"></i></span>
+                                </search>
+                                <item value="afm_india">AFM India</item>
+                                <item value="afm_gulf_online">AFM Gulf Online</item>
+                                <item value="afm_plus">AFM Plus</item>
+                                {# <item value="afm_india_online">AFM India Online</item>
+                                <item value="afm_gulf">AFM Gulf</item> #}
+                            </options>
+                        </selector>
+                        <p class="messageBox"></p>
+                    </div>
+                    <div class="inputDiv xlDiv" input_container>
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Message</label>
+                        <textarea name="message" id="{{ id }}" placeholder="Message" required="" update_input="message">{{ message }}</textarea>
+                        <p class="messageBox "></p>
+                    </div>
+                    <div class="inputDiv xlDiv" input_container>
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">College</label>
+                        <input type="text" name="college" id="{{ id }}" placeholder="College" required="" update_input="college" value="{{ college }}">
+                        <p class="messageBox"></p>
+                    </div>
+                    <div class="inputDiv xlDiv" input_container>
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Year of Graduation</label>
+                        <input type="text" name="graduation_year" id="{{ id }}" placeholder="Year of Graduation" required="" update_input="graduation_year" value="{{ graduation_year }}">
+                        <p class="messageBox"></p>
+                    </div>
+                    <div class="inputDiv xlDiv" input_container>
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Lead Source</label>
+                        <selector id="{{ id }}" update_input="primary" object="origin" value="{{ origin.primary }}"
+                                  placeholder="Select Source" disabled
+                                  required>
+                            <selected>
+                                <items>
+                                    <item>Choose</item>
+                                </items>
+                            </selected>
+                            <options>
+                                <search>
+                                    <input type="text" placeholder="Search" class="searchInput" selector_search_input>
+                                    <span class="icon"><i class="fas fa-search"></i></span>
+                                </search>
+                                <item value="call">Call</item>
+                                <item value="WhatsApp">WhatsApp</item>
+                                <item value="ad">AD</item>
+                                <item value="refer">Refer</item>
+                                <item value="website">Website</item>
+                                <item value="google_form">Google Form</item>
+                                <item value="others">Others</item>
+                            </options>
+                        </selector>
+                        <p class="messageBox"></p>
+                    </div>
+                    <div class="inputDiv xlDiv" input_container>
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Source Details</label>
+                        <input type="text" name="source_details" id="{{ id }}" placeholder="Source Details" required="" object="origin" update_input="secondary" value="{{ origin.secondary }}">
+                        <p class="messageBox"></p>
+                    </div>
+                    {% if sales_person %}
+                    <div class="inputDiv xlDiv" input_container sales_primary>
+                        {% set id = uniqueId() %}
+                        <label for="sales_person">Sales Person</label>
+                        <selector class="profileInput" id="handler" update_input="sales_person" value="{{ sales_person }}"
+                                  placeholder="Select Sales Person" disabled
+                                  hover_drop_down>
+                            <selected>
+                                <items></items>
+                            </selected>
+                            <options>
+                                <item value="">Choose</item>
+                                {% for user in common.usersList %}
+                                    <item value="{{ user.id }}"><img src="{{ user.avatar }}"> {{ user.name }}
+                                    </item>
+                                {% endfor %}
+                            </options>
+                        </selector>
+                        <p class="messageBox"></p>
+                    </div>
+                    {% endif %}
+                </div>
+            </form>
+            <form action="" id="viewAdditionalDetails">
+                <nav id="viewAdditionalDetailsNav">
+                    <div class="slideNavTab"
+                         style="--tab-width-mobile: 33.33%;--tab-width-web: 33.33%">
+                        <a onclick="tabBar('#viewAdditionalDetails', 0, event)" class="activeTabMenu tabMenu">Comments</a>
+                        <a onclick="tabBar('#viewAdditionalDetails', 1, event)" class=" tabMenu">Followups</a>
+                        <a onclick="tabBar('#viewAdditionalDetails', 2, event)" class=" tabMenu">History</a>
+                        <span class="tabMenuBorder"></span>
+                    </div>
+                </nav>
+                <div class="tabBarWrapper">
+                    <div class="tabBarSlide">
+                        {% include 'components/module/note.twig' %}
+                    </div>
+                    <div class="tabBarSlide" call_summary_section>
+                        {% include 'components/module/follow-up.twig' %}
+                    </div>
+                    <div class="tabBarSlide">
+                        {% include 'components/module/log.twig' %}
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="popupClose popupCloseBg"></div>
+    </section>
+    {% if "edit" in common.user.privileges['leads'] %}
+        {% include '/components/popup/change-status.twig' %}
+    {% endif %}
+    {% include '/components/module/follow-up-popups.twig' %}
+{% endblock %}
+{% block script %}
+{% endblock %}

@@ -1,0 +1,384 @@
+{% extends "/pages/dashboard-base.twig" %}
+{% set baseurl="/users" %}
+   {% set changeStatusURL="/users/changeStatus" %}
+{% block dashboard %}
+    <header class="header">
+        <a page_go_back_button class="backBtn"><i class="fi fi-rr-angle-small-left"></i></a>
+        <h2 class="title">Users</h2>
+        {% if "add" in common.user.privileges['user'] %}
+            <nav class="menu">
+                <a href="/users/add" class="filledBtn lgBtn">Create User</a>
+            </nav>
+        {% endif %}
+    </header>
+    <section class="dataSection">
+        <nav class="dataNavSection">
+            <!--Add Class = dataFilterIntro-->
+            <form class="dataFilter">
+                <div class="popupWindow">
+                    <div class="searchDiv">
+                        <div class="searchBar">
+                            <selector name="searchKey" search_key id="searchKey" placeholder="Select">
+                                <selected>
+                                    <items></items>
+                                </selected>
+                                <options>
+                                    <item value="name">Name</item>
+                                    <item value="email">Email</item>
+                                    <item value="contact_number">Mobile</item>
+                                </options>
+                            </selector>
+                            <input type="search" id="searchValue" search_value placeholder="Search here.."
+                                   aria-controls="dataTable">
+                            <button id="searchButton" search_button>
+                                <i class="fi fi-rr-search"></i>
+                            </button>
+                        </div>
+                        <div class="searchResult"></div>
+                    </div>
+                    <div class="filterPopup">
+                        <div class="inputDiv">
+                            <label for="StatusFilter">Status</label>
+                            <selector name="StatusFilter" id="StatusFilter" filter="status" placeholder="Select Status"
+                                      hover_drop_down>
+                                <selected>
+                                    <items></items>
+                                </selected>
+                                <options>
+                                    {% for status,code in statusList %}
+                                        <item value="{{ status }}">{{ status|title }}</item>
+                                    {% endfor %}
+                                </options>
+                            </selector>
+                            <p class="messageBox"></p>
+                        </div>
+                        <div class="inputDiv">
+                            <label for="handler">Manager</label>
+                            <selector class="profileInput" id="manager" filter="manager" placeholder="Select Status"
+                                      hover_drop_down>
+                                <selected>
+                                    <items></items>
+                                </selected>
+                                <options>
+                                    {% for user in common.usersList %}
+                                        {% if user.department == "manager" or user.department == "admin" %}
+                                            <item value="{{ user.id }}"><img src="{{ user.avatar }}"> {{ user.name }}
+                                            </item>
+                                        {% endif %}
+                                    {% endfor %}
+                                </options>
+                            </selector>
+                            <p class="messageBox"></p>
+                        </div>
+                        <div class="btnDiv">
+                            <a id="cancelFilterBtn">Cancel</a>
+                            <a id="applyFilterBtn" apply_filter_button>Show Results</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="popupWindowClose"></div>
+            </form>
+            <div class="dataTabMenu">
+                <div class="filterBtn"><i class="icon fi fi-rr-settings-sliders"></i></div>
+                <div class="switchViewBtn">
+                    <i class="icon fi fi-rr-eye"></i>
+                    <section class="moreOptionView">
+                        <div class="popupWindow">
+                            <a view_switch="table">
+                                <i class="fi fi-rr-radio-button"></i>
+                                Table View
+                            </a>
+                            <a view_switch="card">
+                                <i class="fi fi-rr-cards-blank"></i>
+                                Card View
+                            </a>
+                        </div>
+                        <div class="popupWindowClose" view_popup_close></div>
+                    </section>
+                </div>
+            </div>
+        </nav>
+        <div class="tableDiv" view_section="table">
+            <table id="commonTables">
+                <tr>
+                    {#                    <th class="hidden"></th> #}
+                    <th class="checkBoxTD tableMenu">
+                        <p>No</p>
+                        <input id="allSelector" type="checkbox" class="selectAllCheckBox">
+                        <div class="moreBtn">
+                            <i class="moreIcon fi fi-rr-list-check"></i>
+                            <div class="btnMenuDiv">
+                                <div class="btnMenu">
+                                    <label> <input type="checkbox" column_show_hide_checkBox checked="checked"
+                                                   index="2">
+                                        Name</label>
+                                    <label> <input type="checkbox" column_show_hide_checkBox checked="checked"
+                                                   index="3">
+                                        Department</label>
+                                    <label> <input type="checkbox" column_show_hide_checkBox checked="checked"
+                                                   index="4">
+                                        Email</label>
+                                    <label> <input type="checkbox" column_show_hide_checkBox checked="checked"
+                                                   index="5">
+                                        Mobile</label>
+                                    <label> <input type="checkbox" column_show_hide_checkBox checked="checked"
+                                                   index="6">
+                                        Reporting Manager</label>
+                                    <label> <input type="checkbox" column_show_hide_checkBox checked="checked"
+                                                   index="7">
+                                        Status</label>
+                                </div>
+                            </div>
+                        </div>
+                    </th>
+                    <th width="md">Name</th>
+                    <th width="md">Department</th>
+                    <th width="md">Email</th>
+                    <th width="md">Mobile</th>
+                    <th width="md">Reporting Manager</th>
+                    <th width="sm" align="center">Status</th>
+                </tr>
+                {% set i = 1 %}
+                {% for item in data %}
+                    <tr user="{{ item._id }}">
+                        {# <td class="viewLeadBtn viewBtn"><a href="/users/view?id={{ item._id }}" target="_blank"></a>
+                        </td> #}
+                        <td class="checkBoxTD tableMenu">
+                            <p>{{ i }}</p>
+                            <div class="moreBtn">
+                                <i class="moreIcon fi fi-rr-menu-dots-vertical"></i>
+                                <div class="btnMenuDiv">
+                                    <div class="btnMenu">
+                                        <a href="/users/view?id={{ item._id }}" target="_blank">
+                                            <i class="fi fi-rr-comment"></i>View</a>
+                                        {% if "edit" in common.user.privileges['user'] %}
+                                            <a class="showChangeStatusModal" click="{
+                                                    action: show_modal,
+                                                    target: #changeStatusModal ,
+                                                    init_data: { item_id:{{ item._id }},title: {{ item.name }},active_status:{{ item.status_text }}},
+                                                    speed: 500,
+                                            }"><i class="fi fi-rr-label"></i>Change Status</a>
+                                            {% set manager = common.usersList[item.manager] %}
+                                            <a class="assignHandlerBtn" click="{
+                                                    action: show_modal,
+                                                    target: #assignManager,
+                                                    init_data: { item_id:{{ item._id }},  user_name: {{ item.name }}, current_handler: {{ manager.name }}, current_handler_image: {{ manager.avatar }},
+                                                    speed: 500,
+                                            }"><i class="fi fi-rr-user-add"></i>
+                                                Assign Manager</a>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="profileMinimal">
+                                <img class="avatar" src="{{ item.avatar }}" alt="">
+                                <p class="name">{{ item.name }}</p>
+                            </div>
+                        </td>
+                        <td><p class="departmentText">{{ item.department }}</p></td>
+                        <td class="contactActionList">
+                            <div class="contactList">
+                                <a href="mailto:{{ item.email }}" class="email">{{ item.email }}</a>
+                                <a href="" class="contactCopy" data_copy="{{ item.email }}">
+                                    <i class="fi fi-rr-copy-alt"></i>
+                                </a>
+                            </div>
+                        </td>
+                        <td class="contactActionList">
+                            <div class="contactList">
+                                <a href="tel:{{ item.contact_number }}" class="phone">{{ item.contact_number }}</a>
+                                <a href="" class="contactCopy" data_copy="{{ item.contact_number }}"><i
+                                            class="fi fi-rr-copy-alt"></i></a>
+                            </div>
+                        </td>
+                        <td>
+                            {% set manager = common.usersList[item.manager] %}
+                            <div class="profileMinimal" click="{
+                                    action: show_modal,
+                                    target: #assignManager,
+                                    init_data: { item_id:{{ item._id }},  user_name: {{ item.name }}, current_handler: {{ manager.name }}, current_handler_image: {{ manager.avatar }},
+                                    speed: 500,
+                            }">
+                                <img class="avatar" src="{{ manager.avatar }}" alt="">
+                                <h5 class="name" data-label="Assign Manager">{{ manager.name }}</h5>
+                                <p>{{ manager.department }}</p>
+                            </div>
+                        </td>
+                        <td>
+                            <a class="changeStatusBtn showChangeStatusModal" click="{
+                                    action: show_modal,
+                                    target: #changeStatusModal ,
+                                    init_data: { item_id:{{ item._id }},title: {{ item.name }},active_status:{{ item.status_text }}},
+                                    speed: 500,
+                            }" status="{{ item.status_text }}" status_color="{{ statusColorCodes[item.status_text] }}">{{ item.status_text|replace({'_':" "}) }}</a>
+                        </td>
+                    </tr>
+                    {% set i = i+1 %}
+                {% endfor %}
+            </table>
+        </div>
+        <div class="dataCardSection" view_section="card">
+            {% for item in data %}
+                <div class="dataCard" item="{{ item.id }}">
+                    <a href="/users/view?id={{ item._id }}" target="_blank" class="viewBtn"></a>
+                    <div class="checkBoxTD cardMenu">
+                        <input id="" type="checkbox" class="rowCheckBox"/>
+                        <a class="showChangeStatusModal" click="{
+                                action: show_modal,
+                                target: #changeStatusModal ,
+                                init_data: { item_id:{{ item._id }},title: {{ item.name }},active_status:{{ item.status_text }}},
+                                speed: 500,
+                        }" status="{{ item.status_text }}" status_color="{{ statusColorCodes[item.status_text] }}"> {{ item.status_text|replace({'_':" "}) }}</a>
+                        {# <a label="red" class="reminder"></a> #}
+                        <nav class="moreOptions">
+                            <i class="cardMenuMoreIcon fi fi-rr-menu-dots"></i>
+                            <i class="cardMenuCloseIcon fi-rr-cross-small"></i>
+                            <div class="optionsDiv">
+                                <div class="options">
+                                    <a href="/users/view?id={{ item._id }}" target="_blank">
+                                        <i class="fi fi-rr-comment"></i>View</a>
+                                    {% if "edit" in common.user.privileges['user'] %}
+                                        <a class="showChangeStatusModal" click="{
+                                                action: show_modal,
+                                                target: #changeStatusModal ,
+                                                init_data: { item_id:{{ item._id }},title: {{ item.name }},active_status:{{ item.status_text }}},
+                                                speed: 500,
+                                        }"><i class="fi fi-rr-label"></i>Change Status</a>
+                                        {% set manager = common.usersList[item.manager] %}
+                                        <a class="assignHandlerBtn" click="{
+                                               action: show_modal,
+                                               target: #assignManager,
+                                               init_data: { item_id:{{ item._id }},  user_name: {{ item.name }}, current_handler: {{ manager.name }}, current_handler_image: {{ manager.avatar }},
+                                               speed: 500,
+                                        }"><i class="fi fi-rr-user-add"></i>
+                                            Assign Manager</a>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </nav>
+                    </div>
+                    <div class="content">
+                        <div class="centerContent">
+                            <div class="avatarView"
+                                 style="--porfile-width:150px;--profile-ratio:1/1;--profile-radius:100%;">
+                                <img class="avatar" src="{{ item.avatar }}" alt="">
+                            </div>
+                            <h3 class="name">{{ item.name }}</h3>
+                            <span class="date">{{ item['created_date'] }}</span>
+                        </div>
+                        <div class="contactActionList">
+                            <div class="contactList">
+                                <a href="tel:{{ item.contact_number }}" class="phone">{{ item.contact_number }}</a>
+                                <a href="" class="contactCopy" data_copy="{{ item.contact_number }}">
+                                    <i class="fi fi-rr-copy-alt"></i>
+                                </a>
+                            </div>
+                            <div class="contactList">
+                                <a href="mailto:{{ item.email }}" class="email">{{ item.email }}</a>
+                                <a href="" class="contactCopy" data_copy="{{ item.email }}">
+                                    <i class="fi fi-rr-copy-alt"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="dateDiv">
+                            <div class="source">
+                                <p class="label">Department</p>
+                                <p class="value">{{ item.department }}</p>
+                            </div>
+                            {% set manager = common.usersList[item.manager] %}
+                            <div class="profileMinimal" click="{
+                                    action: show_modal,
+                                    target: #assignManager,
+                                    init_data: { item_id:{{ item._id }},  user_name: {{ item.name }}, current_handler: {{ manager.name }}, current_handler_image: {{ manager.avatar }},
+                                    speed: 500,
+                            }"><img class="avatar" src="{{ manager.avatar }}" alt="">
+                                <h5 class="name" data-label="Assign Manager">{{ manager.name }}</h5>
+                                <p>{{ manager.department }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contactActionDiv">
+                        <a href="" class="messageAction"><i class="fi fi-rr-envelope"></i></a>
+                        <a href="" class="mailAction"><i class="fi fi-rr-at"></i></a>
+                        <a href="" class="whatsappAction"><i class="fi fi-rr-paper-plane"></i></a>
+                        <a href="" class="callAction"><i class="fi fi-rr-phone-call"></i></a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% if "edit" in common.user.privileges['user'] %}
+        <section id="assignManager" class="partialDataUpdatePopup" assign_manager>
+            <form class="popupWindow">
+                <div class="popupClose popupCloseIcon" click="{
+                        action: hide_modal,
+                        target: #assignManager ,
+                        speed:500,
+                }"><i class="fi fi-rr-cross"></i>
+                </div>
+                <div class="titleDiv">
+                    <p class="label" modal_data="main_title"> Assign Manager</p>
+                    <h3 class="name" modal_data="user_name"></h3>
+                </div>
+                <div class="formDiv">
+                    <div class="avatarCenterView" data-label="Current Manager">
+                        <img class="avatar" update_input="current_handler_image" src="{{ user.avatar }}"
+                             alt="">
+                        <h5 class="name" update_input="current_handler">{{ user.name }}</h5>
+                    </div>
+                    <div class="inputDiv xlDiv">
+                        <selector class="profileInput" update_input="manager"
+                                  placeholder="Select Manager">
+                            <selected>
+                                <items>
+                                    <item>Select Manager</item>
+                                </items>
+                            </selected>
+                            <options>
+                                {% for user in common.usersList %}
+                                    <item value="{{ user.id }}"><img src="{{ user.avatar }}" alt="{{ user.name }}">
+                                        <h5 class="name">{{ user.name }}</h5>
+                                    </item>
+                                {% endfor %}
+                            </options>
+                        </selector>
+                        <p class="messageBox"></p>
+                    </div>
+                    <div class="inputDiv xlDiv">
+                        <label for="assignHandlerDialogNote">Additional Information (Optional)</label>
+                        <textarea id="assignHandlerDialogNote" update_input="note"
+                                  placeholder="Describe the reason behind changing the person.."></textarea>
+                        <span class="messageBox"></span>
+                    </div>
+                </div>
+                <div class="btnSection" click="{
+                        action: hide_modal,
+                        target: #assignManager ,
+                        speed:500,
+                }"><button class="outlinedBtn xlBtn popupClose" onclick="popupClose()">
+                        Cancel
+                    </button>
+                    <button class="filledBtn xlBtn " model_data="item_id" click="{
+                            action: ajax_action,
+                            method: update,
+                            url:/users/assignManager,
+                            input_fields_identifier: update_partial_data_input,
+                            form_container #assignManager,
+                            success_function: reloadPage,
+                            success_message: Handler assigned successfully
+                    }">Save
+                    </button>
+                </div>
+            </form>
+            <span class="popupClose popupCloseBg" click="{
+                    action: hide_modal,
+                    target: #assignManager ,
+                    speed:500,
+            }"></span>
+        </section>    s
+        {% include '/components/popup/change-status.twig' %}
+    {% endif %}
+    {% include '/components/module/pagination.twig' %}
+{% endblock %}

@@ -1,0 +1,220 @@
+{% extends "/pages/dashboard-base.twig" %}
+{% block dashboard %}
+    <!--Create User-->
+    <section class="createDataPage" create_user>
+        <nav class="viewDataNavSection">
+            <div class="popupClose popupCloseIcon" page_go_back_button>
+                <i class="fi fi-rr-angle-left"></i>
+            </div>
+            <div class="btnDiv">
+                <a class="btn2 xlBtn">Cancel</a>
+                <button type="button" class="btn1 xlBtn" click="{
+                        action: ajax_action,
+                        method: create,
+                        url:/users/create,
+                        input_fields_identifier: create_input,
+                        form_container: [create_user],
+                        success_function: goBack,
+                        success_message: User Created Successfully,
+                        data_optimize_function: avatarImageAndPrivilegesDataUpload,
+                        multipart:true,
+                }">Create
+                    <div class="loader"></div>
+                </button>
+            </div>
+        </nav>
+        <div class="viewDataDetailsSection">
+            <form class="mainDetails">
+                <div class="avatarView inputDiv" input_container
+                     style="--porfile-width:200px;--profile-ratio:1/1;--profile-radius:100%;">
+                    <img id="avatartImagePreview" class="imageUploadPreview"
+                         src="/images/common/icons/sample-profile.png"
+                         alt="your image" required="" image_upload_preview>
+                    <input accept="image/*" type="file" id="avatar" class="imageUploadInput avatar" image_upload_input>
+                </div>
+                <div class="horizontalInputDiv" style="margin: 3rem 0">
+                    <div class="horizontalInput" input_container>
+                        {% set id = uniqueId() %}
+                        <label class="mainDetailsLabel" for="{{ id }}">Name</label>
+                        <input type="text" id="{{ id }}" placeholder="Write Full Name" required create_input="name">
+                        <p class="messageBox"></p>
+                    </div>
+                    <div class="horizontalInput" input_container>
+                        {% set id = uniqueId() %}
+                        <label class="mainDetailsLabel" for="{{ id }}">E-Mail</label>
+                        <input type="email" id="{{ id }}" placeholder="" required create_input="email">
+                        <p class="messageBox"></p>
+                    </div>
+                    <div class="horizontalInput" mode="" input_container>
+                        {% set id = uniqueId() %}
+                        <label class="mainDetailsLabel" for="{{ id }}">Mobile</label>
+                        <input type="text" name="contact_number" id="{{ id }}" create_input="contact_number" inputmode="numeric" pattern="[0-9]*" autocomplete="Mobile Number">
+                        <p class="messageBox"></p>
+                    </div>
+                </div>
+                <div class="detailsBox">
+                    <h4 class="title">Company Details </h4>
+                    <div class="inputDiv mdDiv" input_container>
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Department </label>
+                        <selector class="profileInput" placeholder="Select Department"
+                                  hover_drop_down="" id="{{ id }}"
+                                  create_input="department" tags>
+                            <selected>
+                                <items>
+                                </items>
+                            </selected>
+                            <options>
+                                <search>
+                                    <input type="text" placeholder="Search" class="searchInput"
+                                           selector_search_input>
+                                    <span class="icon"><i class="fas fa-search"></i></span>
+                                </search>
+                                {% for department in departments %}
+                                    <item value="{{ department }}">{{ department }}</item>
+                                {% endfor %}
+                            </options>
+                        </selector>
+                        <p class="messageBox"></p>
+                    </div>
+                    <div class="inputDiv mdDiv" input_container="">
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Designation</label>
+                        <selector class="profileInput" placeholder="Select Designation"
+                                  hover_drop_down="" id="{{ id }}"
+                                  create_input="designation">
+                            <selected>
+                                <items>
+                                </items>
+                            </selected>
+                            <options>
+                                <search>
+                                    <input type="text" placeholder="Search" class="searchInput"
+                                           selector_search_input>
+                                    <span class="icon"><i class="fas fa-search"></i></span>
+                                </search>
+                            </options>
+                        </selector>
+                        <p class="messageBox"></p>
+                    </div>
+                    <div class="inputDiv mdDiv" input_container>
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Manager</label>
+                        <selector class="profileInput" placeholder="Select Manager" create_input="manager"
+                                  hover_drop_down>
+                            <selected>
+                                <items></items>
+                            </selected>
+                            <options>
+                                {% for user in common.usersList %}
+                                    <item value="{{ user.id }}"><img src="{{ user.avatar }}"> {{ user.name }}</item>
+                                {% endfor %}
+                            </options>
+                        </selector>
+                        <p class="messageBox"></p>
+                    </div>
+                </div>
+                <div class="checkboxDropDownGroup">
+                    <h4 class="heading">User Privileges</h4>
+                    <ul class="checkboxListDiv dropSection" privilege_set>
+                        {% for section,privileges in privileges_core_data %}
+                            <li class="dropList">
+                                <div class="dropBox">
+                                    <h5 class="title">{{ section|title }}</h5>
+                                    <div class="arrowBtn">
+                                        <i class="dropAdd fi fi fi-rr-plus"></i>
+                                        <i class="dropRemove fi fi-rr-minus"></i>
+                                    </div>
+                                </div>
+                                <div class="dropContent">
+                                    {% for privilege in privileges %}
+                                        <label for="{{ section }}-{{ privilege }}">
+                                            <input create_input="{{ section }}" id="{{ section }}-{{ privilege }}"
+                                                   type="checkbox" data_type="array"
+                                                   object="privileges"
+                                                   value="{{ privilege }}"/>
+                                            {{ privilege|title }}
+                                        </label>
+                                    {% endfor %}
+                                </div>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                <div class="detailsBox">
+                    <h4 class="title">Additional Details</h4>
+                    <div class="inputDiv lgDiv" mode="" input_container>
+                        {% set id = uniqueId() %}
+                        <label class="mainDetailsLabel" for="{{ id }}">Whatsapp</label>
+                        <input type="text" name="whatsapp" id="{{ id }}" create_input="whatsapp" inputmode="numeric" pattern="[0-9]*" autocomplete="Whatsapp Number">
+                        <p class="messageBox"></p>
+                    </div>
+                    <div class="inputDiv xlDiv" mode="" input_container>
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Address</label>
+                        <textarea id="{{ id }}" name="address" placeholder="" create_input="address"></textarea>
+                        <p class="messageBox"></p>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="popupClose popupCloseBg"></div>
+    </section>
+{% endblock %}
+{% block script %}
+    <script>
+        $(document).on('change', '[create_input="designation"]', function (e) {
+            e.preventDefault();
+            $('[object="privileges"]').prop('checked', false);
+            let designation = $(this).value();
+            let department = $('[create_input="department"]').value();
+            get({
+                method: 'get',
+                url: '/settings/departments/get-privileges',
+                data: {department: department, designation: designation},
+                success: function (data) {
+                    let privileges = data.data.privileges;
+                    $('[privilege_set]').find('[privilege_input]').prop('checked', false);
+                    $.each(privileges, function (section, privilege) {
+                        $.each(privilege, function (index, value) {
+                            console.log(section, value);
+                            $('[privilege_set]').find('[create_input="' + section + '"][value="' + value + '"]').prop('checked', true);
+                        });
+                    });
+                }
+            })
+        });
+
+        $(document).on('change', '[create_input="department"]', function (e) {
+            e.preventDefault();
+            let department = $('[create_input="department"]').value();
+            if (department === '' || department == null) {
+                notify('error', 'Error!', 'Please select a department');
+            }
+            get({
+                method: 'get',
+                url: '/settings/departments/get-designations',
+                data: {department: department},
+                success: function (data) {
+                    let designations = data.data;
+                    let designationSelector = $('[create_input="designation"]');
+                    designationSelector.clearAllOptions();
+                    designationSelector.addOptions(designations);
+                }
+            });
+        });
+
+        function avatarImageAndPrivilegesDataUpload(data, multipartFormData) {
+            let image = $("#avatar")[0].files[0];
+            if (image === undefined) {
+                return {
+                    data: data
+                };
+            }
+            let formData = new FormData();
+            formData.append("image", image);
+            formData.append("data", JSON.stringify(data));
+            return formData;
+        }
+    </script>
+{% endblock %}

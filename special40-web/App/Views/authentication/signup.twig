@@ -1,0 +1,174 @@
+{% extends "/base.twig" %}
+{% block meta %}
+{% endblock %}
+{% block css %}
+{% endblock %}
+{% block body %}
+    <style>
+        #mainContainer {
+            padding-top: 0 !important;
+        }
+
+        .headerSection {
+            display: none !important;
+        }
+
+        footer {
+            display: none !important;
+        }
+    </style>
+    <!--Header-->
+    <header class="minimalHeader">
+        <div class="innerSection">
+            <a href="/" class="logo">
+                <img src="/images/logo.svg" alt="">
+            </a>
+            <nav class="actionNavbar">
+                <a href="/login" class="loginBtn"><i class="fi fi-rr-user"></i> Sign in</a>
+            </nav>
+        </div>
+    </header>
+    <section class="authenticationSection" style="background-image: url(/images/home/banner.webp);">
+
+
+        <div id="authentication" class="authenticationDiv">
+
+            <div class="tabBarWrapper">
+                <div class="tabBarSlide">
+                    <div id="bookingForm">
+                        <div class="titleDiv">
+                            <h4 class="heading">Welcome!</h4>
+                        </div>
+                        <div class="formDiv">
+                            <div id="signup1" class="xlDiv">
+                                <div class="inputDiv xlDiv">
+                                    <label for="register-form-email">E-mail ID</label>
+                                    <input type="email" id="register-form-email" name="register-form-email"
+                                           placeholder="" required="" registerField key="email">
+                                    <span class="messageBox otpMessage" style="color:red"></span>
+                                </div>
+                                <button id="register-form-request-otp" class="btn btn1 lgBtn">Request OTP <span
+                                            class="loader"></span></button>
+                            </div>
+                            <div id="signup2" class="xlDiv" style="display: none;margin-top:2rem">
+                                <div class="inputDiv xlDiv">
+                                    <label for="register-form-otp">Enter OTP</label>
+                                    <input type="number" id="register-form-otp" name="register-form-otp" placeholder=""
+                                           required="" registerField key="otp">
+                                    <span class="messageBox"></span>
+                                </div>
+                                <div class="inputDiv xlDiv">
+                                    <label for="register-form-name">First Name</label>
+                                    <input type="text" id="register-form-name" name="register-form-name" placeholder=""
+                                           required="" registerField key="first_name">
+                                    <span class="messageBox"></span>
+                                </div>
+                                <div class="inputDiv xlDiv">
+                                    <label for="register-form-name">Last Name</label>
+                                    <input type="text" id="register-form-name" name="register-form-name" placeholder=""
+                                           required="" registerField key="last_name">
+                                    <span class="messageBox"></span>
+                                </div>
+                                <div class="inputDiv xlDiv">
+                                    <label for="register-form-mobile">Mobile</label>
+                                    <input type="number" id="register-form-mobile" name="register-form-mobile"
+                                           placeholder=""
+                                           registerField key="contact_number"> <span class="messageBox"></span>
+                                </div>
+                                <div class="inputDiv xlDiv">
+                                    <label for="register-form-password">Password</label>
+                                    <div class="inputBox">
+                                        <input type="password" id="register-form-password" name="register-form-password"
+                                               placeholder="" required=""
+                                               registerField key="password">
+                                        <div class="passwordShowIconDiv"
+                                             onclick="passwordTextShow('#register-form-password','.show','.hide','showIcon')">
+                                            <i class="hide fi fi-rr-eye-crossed"></i>
+                                            <i class="show showIcon fi fi-rr-eye"></i>
+                                        </div>
+                                    </div>
+                                    <span class="messageBox"></span>
+                                </div>
+                                <button id="register-form-submit-btn" class="btn btn1 lgBtn">Sign Up <span
+                                            class="loader"></span></button>
+
+                                <a href="/booking" style="color: #0083ff;font-weight: 600;" class="lgBtn "
+                                   style="border-radius: 3rem;">
+                                    Book Now<span class="loader"></span></a>
+                                <a href="/login" class="bottomLink">Existing user?<span>Sign In<i
+                                                class="fi fi-rr-arrow-small-right"></i></span></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+{% endblock %}
+{% block script %}
+    <script>
+        $("#register-form-request-otp").on("click", function (e) {
+            e.preventDefault();
+            let elem = $(this);
+            elem.removeClass("buttonShake");
+            let loadingGif = elem.find(".loader");
+            if (loadingGif.is(":visible")) {
+                return false;
+            }
+            loadingGif.show();
+            const email = $("#register-form-email").val();
+            $(".messageBox").text("");
+            $.post("/customer/sendOTPForEmailVerification", {email: email}).done(function (returnData) {
+                loadingGif.hide();
+                elem.addClass("buttonShake");
+                $("#authentication-form-submit").addClass("buttonShake");
+                processAjaxReturnData(returnData, {
+                    userExists: function () {
+                        elem.closest('form').find(".otpMessage").text("Users exists please login");
+                    },
+                    error: function () {
+                        elem.closest('form').find(".otpMessage").text("An error occurred");
+                    },
+                    success: function () {
+                        $("#signup2").show();
+                        elem.closest('form').find(".otpMessage").text("OTP send to your email").css("color", "green");
+                        elem.text("Resend OTP");
+                        elem.append(loader);
+                    }
+                });
+            });
+        });
+        $("#register-form-submit-btn").on("click", function (e) {
+            e.preventDefault();
+            let user = getFormData('[registerField]', "key")
+            let postData = {
+                'data':user
+            }
+            let elem = $(this);
+            elem.removeClass("buttonShake");
+            let loadingGif = elem.find(".loader");
+            if (loadingGif.is(":visible")) {
+                return false;
+            }
+            loadingGif.show();
+            post(elem, '/customer/register', postData, false,function (returnData) {
+                loadingGif.hide();
+                elem.addClass("buttonShake");
+                processAjaxReturnData(returnData, {
+                    userExists: function () {
+                        elem.closest('form').find(".formMessage").text("user exists please login");
+                    },
+                    error: function () {
+                        elem.closest('form').find(".formMessage").text("An error occurred");
+                    },
+                    success: function () {
+                        location.href="/booking";
+                    }
+                });
+            });
+
+        });
+    </script>
+
+{% endblock %}

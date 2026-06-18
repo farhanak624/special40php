@@ -1,0 +1,874 @@
+{% extends "/pages/dashboard-base.twig" %}
+{% set baseurl="/candidates" %}
+    {% set changeStatusURL="/candidates/changeStatus" %}
+{% block dashboard %}
+    <style>
+        @media (min-width: 568px) {
+            .gridOptionInput .options label {
+                width: 48%;
+            }
+        }
+        .profileMinimal .name:empty::before {
+            transition: var(--transition1);
+            font-size: 10px;
+            padding: .25rem .5rem !important;
+            height: auto;
+            line-height: 1;
+            margin: 0;
+            display: inline-flex;
+        }
+        .profileMinimal {
+            min-height: unset;
+        }
+    </style>
+    <header class="header">
+        <a page_go_back_button class="backBtn"><i class="fi fi-rr-angle-small-left"></i></a>
+        <h2 class="title">Candidates</h2>
+        <nav class="menu">
+            {% if "download" in common.user.privileges["candidates"] %}
+                <a id="printExcel" data-tooltip="Print as Excel" click="{
+                            action: show_modal,
+                            target: [export_data_section] ,
+                            speed: 500,
+                }" class="filledBtn lgBtn"><i class="m0 fi fi-rr-download"></i></a>
+
+
+            {% endif %}
+        </nav>
+    </header>
+    <section class="dataSection">
+        <nav class="dataNavSection">
+            <!--Data Filter-->
+            <form class="dataFilter">
+                <div class="popupWindow">
+                    <div class="searchDiv">
+                        <div class="searchBar">
+                            <selector id="searchKey" search_key placeholder="Select">
+                                <selected>
+                                    <items>
+                                        <item></item>
+                                    </items>
+                                </selected>
+                                <options>
+                                    <item selected_item value="name"> Name</item>
+                                    <item value="email"> Email</item>
+                                    <item value="contact_number"> Mobile</item>
+                                    <item value="batch_id"> Batch ID</item>
+                                    <item value="test_title"> Test</item>
+                                </options>
+                            </selector>
+                            <input type="search" id="searchValue" search_value placeholder="Search..."
+                                   aria-controls="dataTable">
+                            <button id="searchButton" search_button>
+                                <i class="fi fi-rr-search"></i>
+                            </button>
+                        </div>
+                        <div class="searchResult" data-label="Recent Searches"></div>
+                    </div>
+                    <div class="filterPopup">
+                        <div class="inputDiv">
+                            <label for="StatusFilter">Status</label>
+                            <selector name="StatusFilter" id="StatusFilter" filter="status" placeholder="Select Status">
+                                <selected>
+                                    <items></items>
+                                </selected>
+                                <options>
+                                    {% for status,code in statusList %}
+                                        <item value="{{ status }}">{{ status|title }}</item>
+                                    {% endfor %}
+                                </options>
+                            </selector>
+                            <p class="messageBox"></p>
+                        </div>
+                        <div class="inputDiv">
+                            <label for="handler">Sales Executive</label>
+                            <selector class="profileInput" id="handler" filter="handler"
+                                      placeholder="Select Sales Executive"
+                                      hover_drop_down>
+                                <selected>
+                                    <items></items>
+                                </selected>
+                                <options>
+                                    {% for user in common.usersList %}
+                                        <item value="{{ user.id }}"><img src="{{ user.avatar }}"> {{ user.name }}
+                                        </item>
+                                    {% endfor %}
+                                </options>
+                            </selector>
+                            <p class="messageBox"></p>
+                        </div>
+                        <div class="inputDiv">
+                            <label for="StatusFilter">Batch ID</label>
+                            <selector name="StatusFilter" id="StatusFilter" filter="batch_id" placeholder="Select Batch ID">
+                                <selected>
+                                    <items></items>
+                                </selected>
+                                <options>
+                                    <search>
+                                        <input type="text" placeholder="Search" class="searchInput"
+                                               selector_search_input>
+                                        <span class="icon"><i class="fas fa-search"></i></span>
+                                    </search>
+                                    {% for batch in batches %}
+                                        <item value="{{ batch.id }}">{{ batch.id|title }}</item>
+                                    {% endfor %}
+                                </options>
+                            </selector>
+                            <p class="messageBox"></p>
+                        </div>
+                        <div class="inputDiv">
+                            <label for="handler">Course</label>
+                            <selector class="profileInput" id="course" filter="course"
+                                      placeholder="Select Course"
+                                      hover_drop_down>
+                                <selected>
+                                    <items></items>
+                                </selected>
+                                <options>
+                                    <item value="afm_gulf">AFM Gulf</item>
+                                    <item value="afm_india">AFM India</item>
+                                    <item value="afm_india_online">AFM India Online</item>
+                                    <item value="afm_gulf_online">AFM Gulf Online</item>
+                                </options>
+                            </selector>
+                            <p class="messageBox"></p>
+                        </div>
+                        <div class="inputDiv">
+                            <label for="handler"> Date</label>
+                            <selector filter="created_at" custom_date_popup_header_data=" Date"
+                                      placeholder="Select Date Period" date_filter>
+                                <selected>
+                                    <items></items>
+                                </selected>
+                                <options>
+                                    <item value="today">Today</item>
+                                    <item value="yesterday">Yesterday</item>
+                                    <item value="current_week">Current Week</item>
+                                    <item value="previous_week">Previous Week</item>
+                                    <item value="current_month">Current Month</item>
+                                    <item value="previous_month">Previous Month</item>
+                                    <item value="previous_3_months">Previous 3 Months</item>
+                                    <item value="previous_6_months">Previous 6 Months</item>
+                                    <item value="current_year">Current Year</item>
+                                    <item value="previous_year">Previous Year</item>
+                                    <item value="current_financial_year">Current Financial Year</item>
+                                    <item value="previous_financial_year">Previous Financial Year</item>
+                                    <item value="custom">Custom</item>
+                                </options>
+                            </selector>
+                        </div>
+                        <div class="btnDiv">
+                            <a id="cancelFilterBtn">Cancel</a>
+                            <a id="applyFilterBtn" apply_filter_button>Apply</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="popupWindowClose"></div>
+            </form>
+            <!--Sort Section-->
+            <div class="sortSection">
+                <a href="/candidates" class="activeSortMenu">All</a>
+                <a href="/candidates" m_filter="status" m_filter_value="active">Active</a>
+                <a href="/candidates" m_filter="status" m_filter_value="welcome-email-sent">Welcome Email Sent</a>
+                <a href="/candidates" m_filter="status" m_filter_value="payment-completed">Payment Completed</a>
+                <a href="/candidates" m_filter="status" m_filter_value="confirmation-email-sent">Confirmation Email
+                    Sent</a>
+                <a href="/candidates" m_filter="status" m_filter_value="joined">Joined</a>
+                <a href="/candidates" m_filter="status" m_filter_value="suspended">Suspended</a>
+                <a href="/candidates" m_filter="status" m_filter_value="not-interested">Not Interested</a>
+                <a href="/candidates" m_filter="status" m_filter_value="deleted">Deleted</a>
+            </div>
+            <!--Data Tab Menu-->
+            <div class="dataTabMenu">
+                <div class="filterBtn"><i class="icon fi fi-rr-settings-sliders"></i></div>
+                <div class="switchViewBtn">
+                    <i class="icon fi fi-rr-eye"></i>
+                    <section class="moreOptionView">
+                        <div class="popupWindow">
+                            <a view_switch="table">
+                                <i class="fi fi-rr-radio-button"></i>
+                                Table View
+                            </a>
+                            <a view_switch="card">
+                                <i class="fi fi-rr-cards-blank"></i>
+                                Card View
+                            </a>
+                        </div>
+                        <div class="popupWindowClose" view_popup_close></div>
+                    </section>
+                </div>
+            </div>
+        </nav>
+        <div class="multiActionNav">
+            <div class="actionMenu">
+                <a class="btn3 lgBtn" click="{
+                       action: show_modal,
+                       target: #batchModal ,
+                       init_data: {},
+                       speed: 500,
+                }" data-tooltip-top="Assign Batch"> <i class="fi fi-rr-comment"></i></a>
+            </div>
+            <div class="content">
+                <span id="selectedItemsCount" selected_rows_count>0</span> item(s) selected
+            </div>
+        </div>
+        <div class="dataListDiv">
+            <div id="searchAndFilterApplied"></div>
+            <div class="tableDiv" view_section="table" drag_scroll>
+                <table id="commonTables">
+                    <tr>
+                        {#                        <th class="hidden"></th> #}
+                        <th class="checkBoxTD tableMenu">
+                            <p>No</p>
+                            <input id="allSelector" type="checkbox" class="selectAllCheckBox">
+                            <div class="moreBtn">
+                                <i class="moreIcon fi fi-rr-list-check"></i>
+                                <div class="btnMenuDiv">
+                                    <div class="btnMenu">
+                                        <label> <input type="checkbox" column_show_hide_checkBox checked="checked"
+                                                       index="2">
+                                            Date</label>
+                                        <label><input type="checkbox" column_show_hide_checkBox checked="checked"
+                                                      index="3">
+                                            Name</label>
+                                        <label><input type="checkbox" column_show_hide_checkBox checked="checked"
+                                                      index="4">
+                                            Contact Details</label>
+                                        <label><input type="checkbox" column_show_hide_checkBox checked="checked"
+                                                      index="5">
+                                            Batch & Course</label>
+                                        <label><input type="checkbox" column_show_hide_checkBox checked="checked"
+                                                      index="6">
+                                            Test Mark</label>
+                                        <label><input type="checkbox" column_show_hide_checkBox checked="checked"
+                                                      index="7">
+                                            Sales Executive </label>
+                                        <label><input type="checkbox" column_show_hide_checkBox checked="checked"
+                                                      index="8">
+                                            Status</label>
+                                        <label><input type="checkbox" column_show_hide_checkBox checked="checked"
+                                                      index="9">
+                                            Payments</label>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </th>
+                        <th width="sm"><p>Date</p></th>
+                        <th width="md"><p>Name</p></th>
+                        <th width="md"><p>Contact Details</p></th>
+                        <th width="md"><p>Batch & Course</p></th>
+                       {# <th width="sm"><p>Course</p></th>#}
+                        {#<th width="sm"><p>Test</p></th>#}
+                        <th width="sm"><p>Test Mark</p></th>
+                        <th width="md">Sales Executive</th>
+                        <th width="sm" align="center"><p>Status</p></th>
+                        <th width="md">Payments</th>
+
+                    </tr>
+                    {% set i = 1 %}
+                    {% for item in data %}
+                        {% set payments = item.payments %}
+                        {% set highlightStyle = "" %}
+                        {% set break = false %}
+                        {% for payment in payments %}
+                            {% if not payment.payment_date and not break %}
+                                {% if payment.last_date < ""|date("Y-m-d") %}
+                                    {% set highlightStyle = 'background-color: #eb6b6b;' %}
+                                    {% set break = true %}
+                                {% endif %}
+                            {% endif %}
+                        {% endfor %}
+                        <tr row="{{ item._id }}" style="{{ highlightStyle }}">
+                            {#   <td class="viewBtn"> </td> #}
+                            <td class="tableMenu">
+                                <p>{{ i }}</p>
+                                <input id="" type="checkbox" class="rowCheckBox" list_items_select_check_box
+                                       value="{{ item._id }}">
+                                <div class="moreBtn">
+                                    <i class="moreIcon fi fi-rr-menu-dots-vertical"></i>
+                                    <div class="btnMenuDiv">
+                                        <div class="btnMenu">
+                                            <a href="/candidates/view?id={{ item._id }}" target="_blank">
+                                                <i class="fi fi-rr-comment"></i>View Details</a>
+
+                                            {% if "edit" in common.user.privileges['candidates'] %}
+                                                <a class="" click="{
+                                                    action: show_modal,
+                                                    target: #batchModal,
+                                                    init_data: { item_id:{{ item._id }},  title: {{ item.name }},
+                                                    speed: 500,
+                                            }"><i class="fi fi-rr-user-add"></i>
+                                                    Add to Batch</a>
+                                                {# <a class="" click="{
+                                                    action: show_modal,
+                                                    target: #courseModal,
+                                                    init_data: { item_id:{{ item._id }},  title: {{ item.name }},
+                                                    speed: 500,
+                                            }"><i class="fi fi-rr-user-add"></i>
+                                                    Add to Course</a> #}
+                                                {% if item.status_text == "active" or item.status_text == "welcome-email-sent" %}
+                                                    <a click="{
+                                                           action: ajax_action,
+                                                           url: /candidates/sendWelcomeEmail?id={{ item._id }},
+                                                           success_function: mailSendSuccessful,
+                                                           }">
+                                                        <i class="fi fi-rr-comment"></i>Sent Welcome Email</a>
+                                                {% endif %}
+                                                {% if item.status_text == "payment-completed" or item.status_text == "confirmation-email-sent" %}
+                                                    <a click="{
+                                                           action: ajax_action,
+                                                           url: /candidates/sendConfirmationEmail?id={{ item._id }},
+                                                           success_function: mailSendSuccessful,
+                                                          }">
+                                                        <i class="fi fi-rr-comment"></i>Sent Confirmation Email</a>
+                                                {% endif %}
+                                                <a class="showChangeStatusModal" click="{
+                                                        action: show_modal,
+                                                        target: #changeStatusModal ,
+                                                        init_data: { item_id:{{ item._id }},title: {{ item.name }},active_status:{{ item.status_text }}},
+                                                        speed: 500,
+                                                }"><i class="fi fi-rr-label"></i>Change Status</a>
+                                                {% set handler = common.usersList[item.handler] %}
+                                                <a class="assignHandlerBtn" click="{
+                                               action: show_modal,
+                                               target: #assignHandler,
+                                               init_data: { item_id:{{ item._id }},  user_name: {{ item.name }}, current_handler: {{ handler.name }}, current_handler_image: {{ handler.avatar }},
+                                               speed: 500,
+                                        }">
+                                                    <i class="fi fi-rr-user-add"></i>
+                                                    Assign Sales Executive </a>
+                                            {% endif %}
+                                            <a href="/candidates/agreement?id={{ item._id }}" target="_blank">
+                                                <i class="fi fi-rr-comment"></i>View Agreement</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <p class="dateText">{{ item.created_at }}</p>
+                            </td>
+                            <td>
+                                <p class="name">{{ item.name }}</p>
+                            </td>
+                            <td class="contactActionList">
+                                <div style="display: flex;flex-direction: column;align-items: flex-start;">
+                                <div class="contactList" >
+                                    <a href="tel:{{ item.contact_number }}" class="phone">{{ item.contact_number }}</a>
+                                    <a class="contactCopy" data_copy="{{ item.contact_number }}">
+                                        <i class="fi fi-rr-copy-alt"></i>
+                                    </a>
+                                </div>
+                                <div class="contactList">
+                                    <a href="mailto:{{ item.email }}" class="email">{{ item.email }}</a>
+                                    <a class="contactCopy" data_copy="{{ item.email }}">
+                                        <i class="fi fi-rr-copy-alt"></i>
+                                    </a>
+                                </div>
+                                </div>
+                            </td>
+
+
+                            <td>
+                                <p class="name">{{ batchNames[item.batch_id].batch_name }}</p>
+                                {#<a href="/batch/view?id={{ item.batch_id }}" target="_blank">{{ item.batch_id }}</a>#}
+                                <div class="profileMinimal actionLabel  p0" click="{
+                                        action: show_modal,
+                                        target: #courseModal,
+                                        init_data: { item_id:{{ item._id }},  title: {{ item.name }},
+                                        speed: 500,
+                                    }">
+                                    <h5 class="name"
+                                        data-label="Add to course">{{ item.course|upper|replace({'_':" "}) }}</h5>
+                                    {% if not item.course %}
+                                        <p></p>
+                                    {% endif %}
+                                </div>
+
+                            </td>
+                           {# <td>
+                                <p>{{ item.test_title }}</p>
+                            </td>#}
+                            <td>
+                                <p>{{ item.test_mark }}</p>
+                            </td>
+                            <td>
+                                {% set handler = common.usersList[item.handler] %}
+                                <div class="profileMinimal" click="{
+                                 action: show_modal,
+                                 target: #assignHandler,
+                                 init_data: { item_id:{{ item._id }},  user_name: {{ item.name }}, current_handler: {{ handler.name }}, current_handler_image: {{ handler.avatar }},
+                                 speed: 500,
+                            }">
+                                    <img class="avatar" src="{{ handler.avatar }}" alt="">
+                                    <h5 class="name" data-label="Assign Executive">{{ handler.name }}</h5>
+                                  {#  <p>{{ handler.department }}</p>#}
+                                </div>
+                            </td>
+                            <td>
+                                <a class="showChangeStatusModal" click="{
+                                        action: show_modal,
+                                        target: #changeStatusModal ,
+                                        init_data: { item_id:{{ item._id }},title: {{ item.name }},active_status:{{ item.status_text }}},
+                                        speed: 500,
+                                }" status="{{ item.status_text }}"
+                                   status_color="{{ statusColorCodes[item.status_text] }}"> {{ item.status_text|replace({'_':" "}) }}</a>
+                                {% if item.status_reason %}
+                                    <p status_color="{{ statusColorCodes[item.status_text] }}">{{ item.status_reason }}</p>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% set upcomingPayment = true %}
+                                {% set overduePayment = false %}
+                                {% for index,payment in item.payments %}
+                                    {% if index > 0 %}
+                                        {% if payment.payment_date %}
+                                            <p style="color: #00b400">
+                                                <b style="font-weight: bold;">{{ payment.amount }}</b>
+                                                was paid on {{ payment.payment_date|date("d M Y") }}
+                                            </p>
+                                        {% else %}
+                                            {% if payment.last_date < ""|date("Y-m-d") %}
+                                                {% set overduePayment = true %}
+                                                <p style="color: white">
+                                                    <b style="font-weight: bold;">{{ payment.amount }}</b>
+                                                    is overdue since {{ payment.last_date|date("d M Y") }}
+                                                </p>
+                                            {% else %}
+                                                {% if upcomingPayment and not overduePayment %}
+                                                    {% set upcomingPayment = false %}
+                                                    <p style="color: blue">
+                                                        <b style="font-weight: bold;">{{ payment.amount }}</b>
+                                                        is due on {{ payment.last_date|date("d M Y") }}
+                                                    </p>
+                                                {% endif %}
+                                            {% endif %}
+                                        {% endif %}
+                                    {% endif %}
+                                {% endfor %}
+                            </td>
+
+                        </tr>
+                        {% set i = i+1 %}
+                    {% endfor %}
+                </table>
+            </div>
+            <div class="dataCardSection" view_section="card">
+                {% for item in data %}
+                    {% set payments = item.payments %}
+                    {% set highlightStyle = "" %}
+                    {% set break = false %}
+                    {% for payment in payments %}
+                        {% if not payment.payment_date and not break %}
+                            {% if payment.last_date < ""|date("Y-m-d") %}
+                                {% set highlightStyle = 'background-color: #f88282;' %}
+                                {% set break = true %}
+                            {% endif %}
+                        {% endif %}
+                    {% endfor %}
+                    <div class="dataCard" style="{{ highlightStyle }}">
+                        {#                        <a href="/candidates/view?id={{ item._id }}" target="_blank" class="viewBtn"></a> #}
+                        <div class="cardMenu">
+                            <input type="checkbox" class="rowCheckBox"/>
+                            <a class="showChangeStatusModal" click="{
+                                    action: show_modal,
+                                    target: #changeStatusModal ,
+                                    init_data: { item_id:{{ item._id }},title: {{ item.name }},active_status:{{ item.status_text }}},
+                                    speed: 500,
+                            }" status="{{ item.status_text }}"
+                               status_color="{{ statusColorCodes[item.status_text] }}"> {{ item.status_text|replace({'_':" "}) }}</a>
+                            {% if item.status_reason %}
+                                <p status_color="{{ statusColorCodes[item.status_text] }}">{{ item.status_reason }}</p>
+                            {% endif %}
+                            <nav class="moreOptions">
+                                <i class="cardMenuMoreIcon fi fi-rr-menu-dots"></i>
+                                <i class="cardMenuCloseIcon fi-rr-cross-small"></i>
+                                <div class="optionsDiv">
+                                    <div class="options">
+                                        <a href="/candidates/view?id={{ item._id }}" target="_blank">
+                                            <i class="fi fi-rr-comment"></i>View Details</a>
+
+                                        {% if "edit" in common.user.privileges['candidates'] %}
+                                            <a class="" click="{
+                                                    action: show_modal,
+                                                    target: #batchModal,
+                                                    init_data: { item_id:{{ item._id }},  title: {{ item.name }},
+                                                    speed: 500,
+                                            }"><i class="fi fi-rr-user-add"></i>
+                                                Add to Batch</a>
+                                            {% if item.status_text == "active" or item.status_text == "welcome-email-sent" %}
+                                                <a click="{
+                                                           action: ajax_action,
+                                                           url: /candidates/sendWelcomeEmail?id={{ item._id }},
+                                                           }">
+                                                    <i class="fi fi-rr-comment"></i>Sent Welcome Email</a>
+                                            {% endif %}
+                                            {% if item.status_text == "payment-completed" or item.status_text == "confirmation-email-sent" %}
+                                                <a click="{
+                                                           action: ajax_action,
+                                                           url: /candidates/sendConfirmationEmail?id={{ item._id }},
+                                                          }">
+                                                    <i class="fi fi-rr-comment"></i>Sent Confirmation Email</a>
+                                            {% endif %}
+                                            <a class="showChangeStatusModal" click="{
+                                                        action: show_modal,
+                                                        target: #changeStatusModal ,
+                                                        init_data: { item_id:{{ item._id }},title: {{ item.name }},active_status:{{ item.status_text }}},
+                                                        speed: 500,
+                                                }"><i class="fi fi-rr-label"></i>Change Status</a>
+                                            {% set handler = common.usersList[item.handler] %}
+                                            <a class="assignHandlerBtn" click="{
+                                               action: show_modal,
+                                               target: #assignHandler,
+                                               init_data: { item_id:{{ item._id }},  user_name: {{ item.name }}, current_handler: {{ handler.name }}, current_handler_image: {{ handler.avatar }},
+                                               speed: 500,
+                                        }">
+                                                <i class="fi fi-rr-user-add"></i>
+                                                Assign Sales Executive </a>
+                                        {% endif %}
+                                        <a href="/candidates/agreement?id={{ item._id }}" target="_blank">
+                                            <i class="fi fi-rr-comment"></i>View Agreement</a>
+                                    </div>
+                                </div>
+                            </nav>
+                        </div>
+                        <div class="content">
+                            <h4 class="name">{{ item.name }}</h4>
+                            <p class="dateText">{{ item.created_at }}</p>
+                            <div class="contactActionList">
+                                <div class="contactList">
+                                    <a href="tel:{{ item.contact_number }}" class="phone">{{ item.contact_number }}</a>
+                                    <a class="contactCopy" data_copy="{{ item.contact_number }}">
+                                        <i class="fi fi-rr-copy-alt"></i>
+                                    </a>
+                                </div>
+                                <div class="contactList">
+                                    <a href="mailto:{{ item.email }}" class="email">{{ item.email }}</a>
+                                    <a class="contactCopy" data_copy="{{ item.email }}">
+                                        <i class="fi fi-rr-copy-alt"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="details">
+                                {% set handler = common.usersList[item.handler] %}
+                                <div class="profileMinimal" click="{
+                                        action: show_modal,
+                                        target: #assignHandler,
+                                        init_data: { item_id:{{ item._id }},  user_name: {{ item.name }}, current_handler: {{ handler.name }}, current_handler_image: {{ handler.avatar }},
+                                        speed: 500,
+                                    }">
+                                    <img class="avatar" src="{{ handler.avatar }}" alt="">
+                                    <h5 class="name" data-label="Assign Sales Executive ">{{ handler.name }}</h5>
+                                    <p>{{ handler.department }}</p>
+                                </div>
+                            </div>
+                            <div class="detailsDiv">
+                                <div class="details">
+                                    <p class="label">Batch Name & ID</p>
+                                    {% if item.batch_id %}
+                                        <a href="/batch/view?id={{ item.batch_id }}"
+                                           target="_blank" class="value">{{ batchNames[item.batch_id].batch_name }}
+                                            | {{ item.batch_id }}</a>
+                                    {% else %}
+                                        <p class="value">No Batch Assigned</p>
+                                    {% endif %}
+
+                                </div>
+                                <div class="details">
+                                    <p>Course :</p>
+                                    <div class="profileMinimal actionLabel  p0" click="{
+                                        action: show_modal,
+                                        target: #courseModal,
+                                        init_data: { item_id:{{ item._id }},  title: {{ item.name }},
+                                        speed: 500,
+                                    }">
+
+                                        <h5 class="name"
+                                            data-label="Add to course">{{ item.course|upper|replace({'_':" "}) }}</h5>
+                                        {% if not item.course %}
+                                            <p></p>
+                                        {% endif %}
+                                    </div>
+                                </div>
+
+                                <div class="details">
+                                    <p class="label">Test Details</p>
+                                    <p class="value">Test : {{ item.test_title }}
+                                    <p class="value">Test Mark : {{ item.test_mark }}</p>
+                                </div>
+                                {% if item.payments %}
+
+                                    <div class="details">
+                                        <p class="label">Payments</p>
+                                        {% set upcomingPayment = true %}
+                                        {% set overduePayment = false %}
+                                        {% for index,payment in item.payments %}
+                                            {% if index > 0 %}
+                                                {% if payment.payment_date %}
+                                                    <p style="color: #00b400;" class="value">
+                                                        <b style="font-weight: bold;">{{ payment.amount }}</b>
+                                                        was paid on {{ payment.payment_date|date("d M Y") }}
+                                                    </p>
+                                                {% else %}
+                                                    {% if payment.last_date < ""|date("Y-m-d") %}
+                                                        {% set overduePayment = true %}
+                                                        <p style="color: white" class="value">
+                                                            <b style="font-weight: bold;">{{ payment.amount }}</b>
+                                                            is overdue since {{ payment.last_date|date("d M Y") }}
+                                                        </p>
+                                                    {% else %}
+                                                        {% if upcomingPayment and not overduePayment %}
+                                                            {% set upcomingPayment = false %}
+                                                            <p style="color: blue" class="value">
+                                                                <b style="font-weight: bold;">{{ payment.amount }}</b>
+                                                                is due on {{ payment.last_date|date("d M Y") }}
+                                                            </p>
+                                                        {% endif %}
+                                                    {% endif %}
+                                                {% endif %}
+                                            {% endif %}
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+
+
+                            </div>
+
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+            {% include 'components/module/data-empty-message.twig' %}
+        </div>
+        {% include '/components/module/pagination.twig' %}
+    </section>
+    {% if "edit" in common.user.privileges['candidates'] %}
+        {% include '/components/popup/change-status.twig' %}
+        <section id="batchModal" class="partialDataUpdatePopup">
+            <form class="popupWindow">
+                <div class="popupClose popupCloseIcon" click="{
+                        action: hide_modal,
+                        target: #batchModal ,
+                        speed:500,
+                }"><i class="fi fi-rr-cross"></i>
+                </div>
+                <div class="titleDiv">
+                    <p class="label" modal_data="main_title"> Add to Batch</p>
+                    <h3 class="name" modal_data="title"></h3>
+                </div>
+                <div class="formDiv">
+
+                    <div class="inputDiv xlDiv">
+                        <selector class="profileInput" update_input="batch"
+                                  placeholder="Select Batch">
+                            <selected>
+                                <items>
+                                    <item>Select Batch</item>
+                                </items>
+                            </selected>
+                            <options>
+                                {% for batch in batches %}
+                                    <item value="{{ batch.id }}">
+                                        <h5 class="name">{{ batch.batch_name }}</h5>
+                                    </item>
+                                {% endfor %}
+                            </options>
+                        </selector>
+                        <p class="messageBox"></p>
+                    </div>
+                </div>
+                <div class="btnSection">
+                    <button class="outlinedBtn xlBtn popupClose" click="{
+                        action: hide_modal,
+                        target: #batchModal ,
+                        speed:500,
+                }">
+                        Cancel
+                    </button>
+                    <button class="filledBtn xlBtn " modal_data="item_id" click="{
+                            action: ajax_action,
+                            method: update,
+                            url:/candidates/addToBatch,
+                            input_fields_identifier: update_input,
+                            form_container #batchModal,
+                            success_function: reloadPage,
+                            data_optimize_function: setIdForMultipleItems,
+                            success_message: Batch added successfully,
+                    }">Save
+                    </button>
+                </div>
+            </form>
+            <span class="popupClose popupCloseBg" click="{
+                    action: hide_modal,
+                    target: #batchModal ,
+                    speed:500,
+            }"></span>
+        </section>
+        <section id="assignHandler" class="partialDataUpdatePopup" assign_handler>
+            <form class="popupWindow">
+                <div class="popupClose popupCloseIcon" click="{
+                    action: hide_modal,
+                    target: #assignHandler ,
+                    speed:500,
+                }">
+                    <i class="fi fi-rr-cross"></i>
+                </div>
+                <div class="titleDiv">
+                    <p class="label" modal_data="main_title"> Assign Sales Executive </p>
+                    <h3 class="name" modal_data="user_name"></h3>
+                </div>
+                <div class="formDiv">
+                    <div class="avatarCenterView" data-label="Current Handler">
+                        <img class="avatar" update_input="current_handler_image" src="{{ user.avatar }}"
+                             alt="">
+                        <h5 class="name" update_input="current_handler">{{ user.name }}</h5>
+                    </div>
+
+                    <div class="inputDiv xlDiv">
+                        <selector class="profileInput" update_input="handler"
+                                  placeholder="Select Sales Executive ">
+                            <selected>
+                                <items>
+                                    <item>Select Sales Executive</item>
+                                </items>
+                            </selected>
+                            <options>
+                                {% for user in common.usersList %}
+                                    <item value="{{ user.id }}"><img src="{{ user.avatar }}" alt="{{ user.name }}">
+                                        <h5 class="name">{{ user.name }}</h5>
+                                    </item>
+                                {% endfor %}
+                            </options>
+                        </selector>
+                        <p class="messageBox"></p>
+                    </div>
+                    <div class="inputDiv xlDiv">
+                        <label for="assignHandlerDialogNote">Additional Information (Optional)</label>
+                        <textarea id="assignHandlerDialogNote" update_input="note"
+                                  placeholder="Describe the reason behind changing the person.."></textarea>
+                        <span class="messageBox"></span>
+                    </div>
+                </div>
+                <div class="btnSection">
+                    <button class="outlinedBtn xlBtn popupClose" click="{
+                    action: hide_modal,
+                    target: #assignHandler ,
+                    speed:500,
+                }">
+                        Cancel
+                    </button>
+                    <button class="filledBtn xlBtn " modal_data="item_id"
+                            click="{
+                                action: ajax_action,
+                                method: update,
+                                url:/candidates/assignHandler,
+                                input_fields_identifier: update_input,
+                                form_container #assignHandler,
+                                success_function: reloadPage,
+                                success_message: Handler assigned successfully
+                            }">
+                        Save
+                    </button>
+                </div>
+            </form>
+            <span class="popupClose popupCloseBg" click="{
+                action: hide_modal,
+                target: #assignHandler ,
+                speed:500,
+        }"></span>
+        </section>
+        <section id="courseModal" class="partialDataUpdatePopup">
+            <form class="popupWindow">
+                <div class="popupClose popupCloseIcon" click="{
+                        action: hide_modal,
+                        target: #courseModal ,
+                        speed:500,
+                }">
+                    <i class="fi fi-rr-cross"></i>
+                </div>
+                <div class="titleDiv">
+                    <p class="label" modal_data="main_title"> Add to Course</p>
+                    <h3 class="name" modal_data="title"></h3>
+                </div>
+                <div class="inputDiv formDiv gridOptionInput">
+                    <div class="options">
+                        <label>
+                            <img src="/images/common/icons/India.png" style="border-radius: 100%" alt="">
+                            <h3 class="text">AFM India </h3>
+                            <input type="radio" name="course" id="India" value="afm_india"
+                                   update_input="course">
+                        </label>
+                        <label>
+                            <img src="/images/common/icons/uae.jpg" style="border-radius: 100%" alt="">
+                            <h3 class="text">AFM Gulf </h3>
+                            <input type="radio" name="course" id="Gulf" value="afm_gulf" update_input="course">
+                        </label>
+
+
+                        <label>
+                            <img src="/images/common/icons/India.png" style="border-radius: 100%" alt="">
+                            <h3 class="text">AFM India Online</h3>
+                            <input type="radio" name="course" id="India" value="afm_india_online" update_input="course">
+                        </label>
+                        <label>
+                            <img src="/images/common/icons/uae.jpg" style="border-radius: 100%" alt="">
+                            <h3 class="text">AFM Gulf Online</h3>
+                            <input type="radio" name="course" id="Gulf" value="afm_gulf_online" update_input="course">
+                        </label>
+                    </div>
+                </div>
+
+                <div class="btnSection">
+                    <button class="btn2 xlBtn popupClose" click="{
+                        action: hide_modal,
+                        target: #courseModal ,
+                        speed:500,
+                }">Cancel
+                    </button>
+                    <button class="btn1 xlBtn " modal_data="item_id" click="{
+                            action: ajax_action,
+                            method: update,
+                            url:/candidates/addToCourse,
+                            input_fields_identifier: update_input,
+                            form_container #courseModal,
+                            success_function: reloadPage,
+                            success_message: Successfully added to course,
+                    }">
+                        Save
+                    </button>
+                </div>
+            </form>
+            <div class="popupClose popupCloseBg" click="{
+                        action: hide_modal,
+                        target: #courseModal ,
+                        speed:500,
+                }"></div>
+        </section>
+    {% endif %}
+{% endblock %}
+{% block script %}
+    <script>
+        function setIdForMultipleItems(formData) {
+            console.log('formData:', formData);
+            let {id, data} = formData;
+            if (!id || id.length === 0) {
+                const selectedItems = $('[list_items_select_check_box]:checked');
+                console.log('Selected checkboxes:', selectedItems);
+                id = selectedItems.map(function () {
+                    return $(this).val();
+                }).get();
+            }
+            console.log('Resolved ID(s):', id);
+            return {data, id};
+        }
+
+        function mailSendSuccessful(response) {
+            if (response.response === '200') {
+                notify('success','Success','Email sent successfully');
+                setTimeout(() => {
+                    location.reload();
+                }, 500);
+            }
+        }
+    </script>
+{% endblock %}

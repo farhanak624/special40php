@@ -1,0 +1,41 @@
+<section id="notesContainer" notes_container>
+    {# user="myself" #}
+    {% for note in notes %}
+        {% set user = "other" %}
+        {% if note.creator == common.user.id %}
+            {% set user = "myself" %}
+        {% endif %}
+        <div class="note" user="{{ user }}">
+            <div class="profileMinimal">
+                <img  class="avatar"  src="{{ common.usersList[note.creator].avatar }}"  alt="">
+                <h5 class="name">{{ common.usersList[note.creator].name|title }}</h5>
+                <p class="text">{{ common.usersList[note.creator].department|title }}</p>
+                <p class="time"><span>{{ note.on|time_diff }}</span> {{ note.on|date("d M y h:i a") }}</p>
+            </div>
+            <p class="noteText">
+                {{ note.note }}
+            </p>
+        </div>
+    {% endfor %}
+    <div id="chatEditor" note_create_section>
+        <input type="hidden" create_input="section" value="{{ sectionName }}">
+        <input type="hidden" create_input="section_id" value="{{ _id }}">
+        {# <input type="text" id="noteInputElement" required placeholder="Ask question or post an update.."
+               create_input="note">#}
+        <input id="noteInputElement" required placeholder="Ask question or post an update.."
+                  create_input="note">
+        <button type="button"  click="{
+                        action: ajax_action,
+                        method: create,
+                        url:/notes/create,
+                        input_fields_identifier: create_input,
+                        form_container: [note_create_section],
+                        success_function: refreshArea,
+                        refresh_area_selector:[notes_container],
+                        success_message: Note Created Successfully,
+                    }"
+        ><i class="fi fi-rr-paper-plane-top"></i></button>
+    </div>
+
+</section>
+

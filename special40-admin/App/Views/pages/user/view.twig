@@ -1,0 +1,280 @@
+{% extends "/pages/dashboard-base.twig" %}
+{% set selectedItem = _id %}
+{% set changeStatusURL="/users/changeStatus" %}
+{% block css %}
+{% endblock %}
+{% block dashboard %}
+    <section class="viewDataPageWide" update_user>
+        <nav class="viewDataNavSection" readonly>
+            <div class="backBtn" page_go_back_button>
+                <i class="fi fi-rr-angle-left"></i>
+            </div>
+            {% if "edit" in common.user.privileges['user'] %}
+                <div class="btnDiv" style="display: none" view_page_edit_time_show_section>
+                    <button class="saveViewDataPopupEdit" click="{
+                            action: ajax_action,
+                            method: update,
+                            url:/users/update,
+                            input_fields_identifier: update_input,
+                            form_container: [update_user],
+                            success_function: reloadPage,
+                            data_optimize_function:updateAvatarImageAndPrivilegesDataUpload,
+                            multipart:true,
+                            item_id:{{ _id }},
+                    }">Save
+                    </button>
+                    <a class="cancelViewDataPopupEdit" disable_editing_in_view_page>Cancel</a>
+                </div>
+            {% endif %}
+            <div class="detailsDiv">
+                <a class="showChangeStatusModal" click="{
+                        action: show_modal,
+                        target: #changeStatusModal ,
+                        init_data: { item_id:{{ _id }},title: {{ name }},active_status:{{ status_text }}},
+                        speed: 500,
+                  }" status="{{ status }}"
+                   status_color="{{ statusColorCodes[status_text] }}"> {{ status_text|replace({'_':" "}) }}</a>
+                <p class="dateText" viewelement key="created_date">{{ created_at }}</p>
+            </div>
+            {% if "edit" in common.user.privileges['user'] %}
+                <div class="moreBtn" view_page_edit_time_hide_section>
+                    <i class="moreIcon fi fi-rr-menu-dots"></i>
+                    <div class="btnMenuDiv">
+                        <div class="btnMenu">
+                            <a class="showChangeStatusModal" click="{
+                                  action: show_modal,
+                                  target: #changeStatusModal ,
+                                  init_data: { item_id:{{ _id }},title: {{ name }},active_status:{{ status_text }}},
+                                  speed: 500,
+                             }"><i class="fi fi-rr-label"></i>Change Status</a>
+                            <a class="editViewPopup" enable_editing_in_view_page><i class="fi fi-rr-label"></i>Edit</a>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+        </nav>
+        <div class="viewDataDetailsSection">
+            <form class="mainDetails" readonly editable_section style="padding-bottom: 300px">
+                <div class="avatarView inputDiv"
+                     style="--porfile-width:200px;--profile-ratio:1/1;--profile-radius:100%;">
+                    <img id="avatartImagePreview" class="imageUploadPreview" src="{{ avatar }}"
+                         alt="your image" required="">
+                    <input accept="image/*" type="file" id="avatar" class="imageUploadInput avatar">
+                </div>
+                <div class="horizontalInputDiv" style="margin: 3rem 0">
+                    <div class="horizontalInput" input_container>
+                        {% set id = uniqueId() %}
+                        <label class="mainDetailsLabel" for="{{ id }}">Name</label>
+                        <input type="text" id="{{ id }}" placeholder="Write Full Name" value="{{ name }}" required
+                               update_input="name">
+                        <p class="messageBox"></p>
+                    </div>
+                    <div class="horizontalInput" input_container>
+                        {% set id = uniqueId() %}
+                        <label class="mainDetailsLabel" for="{{ id }}">E-Mail</label>
+                        <input type="email" id="{{ id }}" placeholder="" value="{{ email }}" disabed>
+                        <p class="messageBox"></p>
+                    </div>
+                    <div class="horizontalInput" mode="" input_container>
+                        {% set id = uniqueId() %}
+                        <label class="mainDetailsLabel" for="{{ id }}">Mobile</label>
+                        <input type="text" name="contact_number" id="{{ id }}" value="{{ contact_number }}"
+                               update_input="contact_number"
+                               inputmode="numeric" pattern="[0-9]*"
+                               autocomplete="Mobile Number">
+                        <p class="messageBox"></p>
+                    </div>
+                    <div class="horizontalInput" mode="" input_container>
+                        {% set id = uniqueId() %}
+                        <label class="mainDetailsLabel" for="{{ id }}">Whatsapp</label>
+                        <input type="text" name="whatsapp" id="{{ id }}" value="{{ whatsapp }}" update_input="whatsapp"
+                               inputmode="numeric"
+                               pattern="[0-9]*" autocomplete="Whatsapp Number">
+                        <p class="messageBox"></p>
+                    </div>
+                    <div class="inputDiv xlDiv" mode="" input_container>
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Address</label>
+                        <textarea id="address" name="address" placeholder=""
+                                  update_input="address">{{ address }}</textarea>
+                        <p class="messageBox"></p>
+                    </div>
+                </div>
+                <div class="detailsBox">
+                    <h4 class="title">Company Details </h4>
+                    <div class="inputDiv mdDiv" input_container>
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Department </label>
+                        <selector class="profileInput" placeholder="Select Department"
+                                  hover_drop_down="" id="{{ id }}"
+                                  update_input="department" tags value="{{ department }}">
+                            <selected>
+                                <items>
+                                </items>
+                            </selected>
+                            <options>
+                                <search>
+                                    <input type="text" placeholder="Search" class="searchInput"
+                                           selector_search_input>
+                                    <span class="icon"><i class="fas fa-search"></i></span>
+                                </search>
+                                {% for department in departments %}
+                                    <item value="{{ department }}">{{ department }}</item>
+                                {% endfor %}
+                            </options>
+                        </selector>
+                        <p class="messageBox"></p>
+                    </div>
+                    <div class="inputDiv mdDiv" input_container="">
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Designation</label>
+                        <selector class="profileInput" placeholder="Select Designation"
+                                  hover_drop_down="" id="{{ id }}" value="{{ designation }}"
+                                  update_input="designation">
+                            <selected>
+                                <items></items>
+                            </selected>
+                            <options>
+                                <search>
+                                    <input type="text" placeholder="Search" class="searchInput"
+                                           selector_search_input>
+                                    <span class="icon"><i class="fas fa-search"></i></span>
+                                </search>
+                            </options>
+                        </selector>
+                        <p class="messageBox"></p>
+                    </div>
+                    <div class="inputDiv mdDiv" input_container>
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Manager</label>
+                        <selector class="profileInput" placeholder="Select Manager" update_input="manager"
+                                  hover_drop_down value="{{ manager }}">
+                            <selected>
+                                <items></items>
+                            </selected>
+                            <options>
+                                {% for user in common.usersList %}
+                                    <item value="{{ user.id }}"><img src="{{ user.avatar }}"> {{ user.name }}</item>
+                                {% endfor %}
+                            </options>
+                        </selector>
+                        <p class="messageBox"></p>
+                    </div>
+                </div>
+                <div class="checkboxDropDownGroup">
+                    <h4 class="heading">User Privileges</h4>
+                    <ul class="checkboxListDiv" privilege_set>
+                        {% for section,privileges in privileges_core_data %}
+                            <li class="dropList">
+                                <div class="dropBox">
+                                    <h5 class="title">{{ section|title }}</h5>
+                                    <div class="arrowBtn">
+                                        <i class="dropAdd fi fi fi-rr-plus"></i>
+                                        <i class="dropRemove fi fi-rr-minus"></i>
+                                    </div>
+                                </div>
+                                <div class="dropContent">
+                                    {% for privilege in privileges %}
+                                        <label for="{{ section }}-{{ privilege }}">
+                                            <input update_input="{{ section }}" id="{{ section }}-{{ privilege }}"
+                                                   type="checkbox" data_type="array"
+                                                   object="privileges"
+                                                   value="{{ privilege }}"/>
+                                            {{ privilege|title }}
+                                        </label>
+                                    {% endfor %}
+                                </div>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </form>
+        </div>
+        <div class="popupClose popupCloseBg"></div>
+    </section>
+    {% if "edit" in common.user.privileges['user'] %}
+        {% include '/components/popup/change-status.twig' %}
+    {% endif %}
+{% endblock %}
+{% block script %}
+    <script>
+        setPrivileges();
+
+        function setPrivileges() {
+            let privileges = `{{ privileges|json_encode|raw }}`;
+            privileges = JSON.parse(privileges);
+            console.log(privileges);
+            $.each(privileges, function (section, privilege) {
+                $.each(privilege, function (index, value) {
+                    console.log(section, value);
+                    $('[privilege_set]').find('[update_input="' + section + '"][value="' + value + '"]').prop('checked', true);
+                });
+            });
+        }
+
+        $(document).on('change', '[update_input="department"]', function (e) {
+            e.preventDefault();
+            let department = $('[update_input="department"]').value();
+            if (department === '' || department == null) {
+                notify('error', 'Error!', 'Please select a department');
+            }
+            get({
+                method: 'get',
+                url: '/settings/departments/get-designations',
+                data: {department: department},
+                success: function (data) {
+                    let designations = data.data;
+                    let designationSelector = $('[update_input="designation"]');
+                    designationSelector.clearAllOptions();
+                    designationSelector.addOptions(designations);
+                }
+            });
+        });
+
+        $(document).on('change', '[update_input="designation"]', function (e) {
+            $('[object="privileges"]').prop('checked', false);
+            let designation = $(this).value();
+            let department = $('[update_input="department"]').value();
+            get({
+                method: 'get',
+                url: '/settings/departments/get-privileges',
+                data: {department: department, designation: designation},
+                success: function (data) {
+                    let privileges = data.data.privileges;
+                    $('[privilege_set]').find('[privilege_input]').prop('checked', false);
+                    $.each(privileges, function (section, privilege) {
+                        $.each(privilege, function (index, value) {
+                            console.log(section, value);
+                            $('[privilege_set]').find('[update_input="' + section + '"][value="' + value + '"]').prop('checked', true);
+                        });
+                    });
+                }
+            });
+        });
+
+        $("#avatar").change(function () {
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    $("#avatartImagePreview").attr("src", e.target.result);
+                };
+                reader.readAsDataURL(file);
+            } else {
+                $("#avatartImagePreview").attr("src", "/images/common/icons/sample-profile.png");
+            }
+        });
+
+        function updateAvatarImageAndPrivilegesDataUpload(data, multipartFormData) {
+            console.log(data.data);
+            let image = $("#avatar")[0].files[0];
+            let formData = new FormData();
+            if (image) {
+                formData.append("image", image);
+            }
+            formData.append("id", data.id)
+            formData.append("data", JSON.stringify(data.data));
+            return formData;
+        }
+    </script>
+{% endblock %}

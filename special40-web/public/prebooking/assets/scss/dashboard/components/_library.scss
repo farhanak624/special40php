@@ -1,0 +1,577 @@
+@use "../../base/common/variables"as *;
+@use "../../base/function/functions"as *;
+@use "../../base/function/breakpoints"as *;
+@use "../../base/common/form"as *;
+
+/*Library Menu Section*/
+#libraryMenuSection {
+ .libraryMenu {
+  width: 100%;
+  color: $black;
+  font-size: $font-2;
+  font-weight: 500;
+  text-align: center;
+  padding: $xsSpacing;
+  background-color: $white;
+  border-bottom: 1px solid $borderGray;
+
+  &:nth-child(even) {
+   background-color: $lightGray;
+  }
+
+  h2 {
+   margin: 0;
+   margin-bottom: $baseline;
+  }
+
+  a {
+   color: $black;
+   font-size: $fontSmall;
+   font-weight: 600;
+   padding: $baseline $font-5;
+   margin: 0 .25rem;
+   margin-bottom: 1rem;
+   border: 1px solid $borderGray;
+   border-radius: 2rem;
+   background-color: $white;
+   transition: $transition1;
+
+   &:hover {
+    color: $color1;
+    border: 1px solid $color1;
+   }
+  }
+
+ }
+}
+
+/*Library Result Section*/
+#libraryResultSection {
+ .libraryResultWrapper {
+  width: 100%;
+  display: flex;
+  transition: all .5s !important;
+
+  .libraryResultSlide {
+   width: 100%;
+   min-width: 100%;
+
+   &:hover {
+    .libraryResultCopyDiv {
+     opacity: 1;
+    }
+   }
+
+   .libraryResultCopyDiv {
+    position: absolute;
+    bottom: $baseline;
+    left: 50%;
+    z-index: 999;
+    display: flex;
+    transform: translateX(-50%);
+    background-color: $black;
+    border-radius: $baseline;
+    overflow: hidden;
+    opacity: 0;
+    transition: $transition1;
+
+    a {
+     display: inline-block !important;
+     color: $borderGray !important;
+     padding: $baseline;
+     border-right: 1px solid #2e2e2e;
+     cursor: pointer;
+     transition: $transition1;
+
+     &:nth-last-child(1) {
+      border-right: none;
+     }
+
+     &:hover {
+      background-color: $darkGray;
+     }
+
+     i {
+      color: $gray !important;
+      cursor: pointer;
+      margin-left: .5rem !important;
+     }
+    }
+   }
+
+
+  }
+ }
+}
+
+#libraryEditorSection {
+ min-height: 100vh;
+ display: block;
+ background-color: #16171b;
+
+ #libraryHeader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: flex;
+  justify-content: space-between;
+  z-index: 999;
+  width: 100%;
+
+  @include media-lg {
+   padding-left: 50px;
+  }
+
+  .title {
+   margin: 0;
+   color: var(textGray);
+  }
+ }
+
+ #libraryBtnDiv {
+  height: 100%;
+  display: flex;
+  align-items: center;
+
+  button,
+  a {
+   @include btn;
+   padding: $baseline;
+   margin: 0;
+   font-size: $fontSmall;
+   font-weight: 400;
+   border-left: 1px solid $darkGray;
+  }
+
+  .loadDiv {
+   display: flex;
+   align-items: center;
+
+   &:hover {
+    .loadListDiv {
+     height: auto;
+     padding-bottom: $baseline;
+
+     @include media-lg {
+      padding: 0;
+      padding-top: $baseline;
+     }
+    }
+   }
+
+   .more {
+    color: $white;
+   }
+
+   .loadListDiv {
+    position: absolute;
+    bottom: 100%;
+    right: 0;
+    height: 0;
+    overflow: hidden;
+    padding-bottom: 0;
+    border-radius: $radius;
+    box-shadow: rgba(0, 0, 0, 0.062) 0px -10px 15px -3px, rgba(0, 0, 0, 0.05) 0px -4px 6px -2px;
+
+    @include media-lg {
+     bottom: unset;
+     top: 100%;
+     padding: 0;
+     box-shadow: rgba(255, 255, 255, 0.1) 0px 1px 1px 0px inset, rgba(0, 0, 71, 0.25) 0px 50px 100px -20px, rgba(4, 0, 58, 0.3) 0px 30px 60px -30px;
+    }
+
+    .loadList {
+     background-color: $white;
+     border: 1px solid $borderGray;
+     border-radius: $radius;
+
+     .load {
+      color: $black;
+      font-weight: 400;
+      justify-content: flex-start;
+      margin: 0;
+
+      @include media-lg {
+
+       &::before {
+        background-color: $white;
+       }
+
+       &:hover {
+        color: $color1;
+
+        &::before {
+         transform: none;
+        }
+       }
+      }
+     }
+    }
+
+   }
+
+   .more {
+    padding: .75rem;
+    cursor: pointer;
+
+    i {
+     cursor: pointer;
+    }
+   }
+  }
+
+  .unPublish {
+   color: $textGray;
+   font-weight: 400;
+
+   &::before {
+    background-color: $black;
+   }
+
+   &:hover {
+    color: $white;
+
+    &::before {
+     transform: none;
+    }
+   }
+  }
+
+  .publish {
+   color: $white;
+   background: #f3663b;
+
+   &:hover {
+    opacity: .8;
+   }
+  }
+
+  .save {
+   color: $white;
+   background: #68d168;
+
+   &:hover {
+    color: $white;
+   }
+  }
+
+  #deleteButton {
+   color: $textGray;
+   background-color: $darkGray;
+
+   &:hover {
+    color: $white;
+    background-color: #ff5f5f;
+   }
+
+   i {
+    margin: auto;
+    font-size: $baseline;
+   }
+  }
+ }
+
+ #libraryManager {
+  width: 100%;
+  @include section;
+  padding-top: 60px;
+
+  #libraryDetails {
+   width: 100%;
+   display: flex;
+   flex-wrap: wrap;
+   background-color: #16171b;
+   border-bottom: 1px solid $darkGray;
+
+   .title {
+    margin: 0;
+    margin-bottom: $font-4;
+    color: $color2;
+   }
+
+   .inputDiv {
+    width: 50%;
+    margin: 0;
+    padding-top: 0;
+    border-left: 1px solid $darkGray;
+
+    @include media-sm {
+     width: 25%;
+    }
+
+    label {
+     position: relative;
+     top: unset;
+     left: unset;
+     margin: 0;
+     color: $textGray;
+     font-size: $fontMob-2;
+     font-weight: 400;
+     padding: .5rem $baseline;
+     background-color: transparent;
+    }
+
+    select,
+    input {
+     padding: .5rem $baseline;
+     padding-top: 1.75rem;
+     border: none;
+     color: $visibleGray;
+     font-weight: 300;
+     background-color: transparent;
+    }
+
+    .select2 {
+     width: 100% !important;
+     border: none;
+
+     .select2-container {
+      width: 100% !important;
+     }
+
+     .select2-selection--single {
+      background-color: inherit;
+      border: none !important;
+     }
+
+     .select2-selection__rendered {
+      color: $textGray !important;
+     }
+    }
+   }
+
+   .select2-dropdown {
+    background-color: $black !important;
+    border: 1px solid $darkGray !important;
+
+    .select2-search--dropdown {
+     padding: 0;
+
+     .select2-search__field {
+      background-color: $black;
+      border-radius: 0;
+      border: 1px solid $darkGray !important;
+      color: $textGray;
+     }
+    }
+
+    .select2-results__option--selected {
+     color: $textGray !important;
+     background-color: $black !important;
+    }
+
+    .select2-results__option--highlighted.select2-results__option--selectable {
+     color: $textGray;
+     background-color: $darkGray !important;
+     background: $gradient2;
+    }
+   }
+  }
+
+  #contentEditor {
+   width: 100%;
+
+   cursor: initial;
+
+   #contentEditorWrapper {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+
+    .editorBox {
+     width: 100%;
+
+     @include media-sm {
+      width: 49.5%;
+     }
+
+     @include media-md {
+      width: 24.5%;
+     }
+
+     &:nth-child(1) {
+      .editorTitleDiv {
+       .title {
+        border-left: 2px solid #d43c16;
+       }
+      }
+     }
+
+     &:nth-child(2) {
+      .editorTitleDiv {
+       .title {
+        border-left: 2px solid #2153dd;
+       }
+      }
+     }
+
+     &:nth-child(3) {
+      .editorTitleDiv {
+       .title {
+        border-left: 2px solid #b63d92;
+       }
+      }
+     }
+
+     &:nth-child(4) {
+      .editorTitleDiv {
+       .title {
+        border-left: 2px solid #e4bc38;
+       }
+      }
+     }
+
+     .editorTitleDiv {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: .5rem $baseline;
+
+      .title {
+       margin: 0;
+       display: block;
+       color: $textGray;
+       font-weight: 600;
+       font-size: $fontMob-1;
+       padding-left: .3rem;
+      }
+
+      .copyBtn {
+       width: 30px;
+       height: 30px;
+       display: flex;
+       align-items: center;
+       justify-content: center;
+       color: $textGray;
+       border-radius: $inputRadius;
+       background-color: rgba(0, 0, 0, 0.027);
+       border: 1px solid $darkGray;
+       cursor: pointer;
+       transition: $transition1;
+
+       &:hover {
+        background-color: $gray;
+
+        i {}
+       }
+
+       i {
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+       }
+      }
+     }
+
+     [contenteditable] {
+      height: 300px;
+      color: #dddddd;
+      font-weight: 300;
+      padding: $baseline;
+      border-radius: 0;
+      border: 1px solid $black;
+      background-color: #1d1e22;
+      overflow-y: auto;
+
+      &::-webkit-scrollbar {
+       background-color: transparent;
+       width: 50px;
+      }
+
+      &::-webkit-scrollbar-thumb {
+       background-color: var(gray);
+       border-radius: var(--radius);
+      }
+     }
+
+     textarea {
+      height: 300px;
+      color: #dddddd;
+      font-weight: 300;
+      padding: $baseline;
+      border-radius: 0;
+      border: 1px solid $black;
+      background-color: #1d1e22;
+
+     }
+    }
+   }
+
+   #html,
+   #resultSection {
+    min-height: 600px;
+    margin-top: .5rem;
+    padding: .75rem;
+    padding-top: 0;
+    color: unset;
+    border: 1px solid $black;
+    background-color: #1d1e22;
+   }
+  }
+ }
+}
+
+
+.dashboardElementSection {
+ @include section;
+ @include sectionPadding;
+ display: flex;
+ flex-wrap: wrap;
+ justify-content: space-between;
+ align-items: flex-start;
+ background-color: var(--lightGray);
+
+ .elementBox {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+ }
+
+ .elementCard {
+  border-radius: var(--radius);
+  border: 1px solid var(--borderGray);
+  background-color: $white;
+  padding: $baseline;
+  margin-bottom: $baseline;
+  box-shadow: rgba(24, 35, 65, 0.014) 0px 10px 15px -3px, rgba(56, 61, 92, 0.021) 0px 4px 6px -2px;
+
+  .titleDiv {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+
+   .title {
+    font-weight: 600 !important;
+
+    span {
+     font-weight: 400;
+    }
+   }
+
+   .copyElementBtn {
+    background-color: $lightGray;
+    padding: .5rem;
+    border-radius: var(--radius);
+    border: 1px solid $borderGray;
+    cursor: pointer;
+    transition: $transition1;
+
+    &:hover {
+     transform: scale(1.1);
+    }
+
+    i {
+     color: $color2;
+     cursor: pointer;
+    }
+   }
+  }
+
+  pre {
+   font-family: var(--font-family);
+   white-space: normal;
+  }
+ }
+}

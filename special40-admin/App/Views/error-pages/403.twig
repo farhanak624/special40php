@@ -1,0 +1,20 @@
+{% extends '/pages/base.twig' %}
+{% block navigation %}{% endblock %}
+{% block mainContainer %}
+
+    <section class="errorPage">
+        <div class="innerSection" >
+            <dotlottie-player class="" src="/images/common/animations/500.json" background="transparent" speed="1"
+                              direction="1" playmode="normal" loop="" autoplay="">
+            </dotlottie-player>
+            <div class="content">
+                <span class="code">403</span>
+                <h1 class="title">Oops!</h1>
+                <p>Sorry, you are not allowed to access this page.</p>
+                <div class="btnDiv">
+                    <a page_go_back_button class="filledBtn xlBtn">Back</a>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

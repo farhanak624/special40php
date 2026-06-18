@@ -1,0 +1,112 @@
+@use "../base/common/theme.scss"as *;
+@use "../base/function/functions"as *;
+@use "../base/function/breakpoints"as *;
+@use "../base/common/form"as *;
+@use "../base/common/components"as *;
+
+.courseDetailsMainContainer {
+ padding-top: 100px;
+
+ .detailsWallSection {
+  @include sectionPadding;
+  @include section;
+
+  &::before {
+   content: '';
+   position: absolute;
+   top: 0;
+   left: 0;
+   width: 100%;
+   height: calc(100% - 100px);
+   background: var(--color4);
+
+
+  }
+
+  .content {
+   max-width: calc(100% - 400px);
+  }
+
+  .logo {
+   width: auto;
+   height: 50px;
+   margin-bottom: $s2;
+  }
+
+  .title {
+   font-weight: 500;
+  }
+
+  .logo {}
+
+  .highlightDiv {
+   display: flex;
+   margin-top: $s5;
+   background: var(--white);
+   border-radius: var(--radius);
+   box-shadow: rgba(0, 0, 0, 0.055) 0px 10px 15px -3px, rgba(0, 0, 0, 0.05) 0px 4px 6px -2px;
+   overflow: hidden;
+
+   .highlight {
+    flex: 1;
+    padding: $s3;
+   }
+  }
+ }
+
+ .additionalInfoSection {
+  .tabMenuSection {
+
+   width: 100%;
+   overflow: auto;
+   margin: 0 auto;
+
+
+
+   .tabMneuDiv {
+    @include section;
+    @include sectionPadding;
+    display: flex;
+    gap: 5px;
+    min-width: max-content;
+    border-bottom: 1px solid var(--borderGray);
+
+    .tabMenu {
+     font-weight: 500;
+     padding: $s3 $s4;
+     border-radius: var(--radius);
+     background: var(--white);
+     cursor: pointer;
+
+     &.activeTabMenu {
+
+      background: var(--color4);
+     }
+    }
+   }
+
+
+  }
+
+  .tabBarWrapper {
+   .tabBarSlide {
+    @include section;
+
+    ul {
+     padding-left: $s4;
+     margin-top: $s2;
+
+     li {
+      list-style-type: disc;
+      list-style-position: outside;
+      padding: 5px 0;
+
+      &::marker {
+       color: var(--color2);
+      }
+     }
+    }
+   }
+  }
+ }
+}

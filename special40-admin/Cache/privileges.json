@@ -1,0 +1,80 @@
+{
+  "leads": [
+    "add",
+    "edit",
+    "view-all",
+    "download"
+  ],
+  "tests": [
+    "add",
+    "edit",
+    "view-all",
+    "download"
+  ],
+  "test-results": [
+    "add",
+    "edit",
+    "view-all",
+    "download"
+  ],
+  "candidates": [
+    "edit",
+    "view-all",
+    "download"
+  ],
+  "students": [
+    "edit",
+    "view-all",
+    "download"
+  ],
+  "batch": [
+    "add",
+    "edit",
+    "view-all"
+  ],
+  "feedbacks": [
+    "edit",
+    "view-all"
+  ],
+  "course-manager": [
+    "add",
+    "edit",
+    "view-all" ,
+    "exam",
+    "online-students"
+  ],
+  "entrepreneurship-challenge": [
+    "edit",
+    "view-all"
+  ],
+  "quiz": [
+    "add",
+    "edit",
+    "view-all",
+    "download"
+  ],
+  "media-library": [
+    "add",
+    "view-all"
+  ],
+  "orders": [
+    "view-all",
+    "edit"
+  ],
+  "payments": [
+    "add",
+    "edit",
+    "view-all"
+
+  ],
+  "user": [
+    "add",
+    "edit",
+    "view-all"
+  ],
+  "coupons": [
+    "add",
+    "edit",
+    "view-all"
+  ]
+}

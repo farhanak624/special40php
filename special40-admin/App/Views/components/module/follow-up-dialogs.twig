@@ -1,0 +1,135 @@
+<div id="communication_log_create_section" class="partialDataUpdatePopup" >
+    <div class="popupWindow">
+        <div class="formDiv">
+            <div class="popupClose popupCloseIcon">
+                <i class="fi fi-rr-cross"></i>
+            </div>
+            <div class="titleDiv">
+                <p class="label">Create Followup</p>
+                <h3 class="name">Rerum esse ut molli</h3>
+            </div>
+            <input type="hidden" create_input="section" value="{{ sectionName }}">
+            <input type="hidden" create_input="section_id" value="{{ _id }}">
+            <div class="inputDiv mdDiv">
+                <label for="">Contact Mode</label>
+                <selector  create_input="mode" required placeholder="Mode of contact">
+                    <selected>
+                        <items>
+                            <item value="mobile">Mobile</item>
+                        </items>
+                    </selected>
+                    <options>
+                        <item value="mobile">Mobile</item>
+                        <item value="email">Email</item>
+                        <item value="whatsapp">Whatsapp</item>
+                        <item value="in-person">In-Person</item>
+                    </options>
+                </selector>
+                <p class="messageBox"></p>
+            </div>
+            <div class="inputDiv mdDiv">
+                <label for="">Date of Contact</label>
+                <input type="datetime-local" required id="" create_input="on"/>
+                <p class="messageBox"></p>
+            </div>
+
+            <div class="inputDiv xlDiv">
+                <label for="">Contact Summary</label>
+                <textarea placeholder="Write contact summary" required class="contactSummaryNote" name=""
+                          create_input="note"></textarea>
+                <p class="messageBox"></p>
+            </div>
+            <div class="btnDiv">
+                <div class="inputDiv mdDiv">
+                    <label for=""></label>
+                    <label class="remiderSwitch" for="callback_create_switch">
+                        <input id="switch" type="checkbox" value="true" class="callback_create_switch switch"
+                               create_input="reminder">Reminder
+                    </label>
+                    <p class="messageBox"></p>
+                </div>
+                <button class="filledBtn xlBtn" type="button"
+                        create_submit_button
+                        form_container="#communication_log_create_section"
+                        upload_url="/communication/create"
+                        success_function="refreshArea"
+                        refresh_area_selector="[call_summary_section]"
+                        success_message="Followup Created"
+                >Create Followup</button>
+            </div>
+
+        </div>
+    </div>
+    <div class="popupWindowClose"></div>
+</div>
+<section id="cancelFollowupPopup" class="partialDataUpdatePopup">
+    <div class="popupWindow">
+        <div class="popupCloseIcon">
+            <i class="fi fi-rr-cross"></i>
+        </div>
+        <h2 class="heading" partial_update_data="main_title"></h2>
+        <div class="formDiv">
+            <div class="inputDiv xlDiv">
+                <label for="cancelNote">Reason</label>
+                <textarea placeholder="Write Reason for Cancel" required id="cancelNote" class="cancelNote"
+                          name="" callMode="note"></textarea>
+                <p class="messageBox"></p>
+            </div>
+        </div>
+
+        <div class="btnDiv">
+            <button class="outlinedBtn xlBtn popupClose" onclick="popupClose()">Cancel</button>
+            <button class="filledBtn xlBtn " type="button"
+                    partial_update_button
+                    upload_url="/leads/assignHandler"
+                    success_function="close"
+                    success_message="Handler assigned successfully">Save
+            </button>
+        </div>
+    </div>
+    <div class="popupWindowClose"></div>
+</section>
+
+<!--Add Followup Note Popup-->
+<section id="followupDonePopup" class="partialDataUpdatePopup">
+    <div class="popupWindow">
+        <div class="popupCloseIcon">
+            <i class="fi fi-rr-cross"></i>
+        </div>
+        <h2 class="heading" partial_update_data="main_title"></h2>
+        <div class="formDiv">
+            <div class="inputDiv lgDiv">
+                <label for="addCallLogMode">Mode of contact</label>
+                <select name="" id="addCallLogMode" callMode="mode">
+                    <option value="mobile">Mobile</option>
+                    <option value="email">Email</option>
+                    <option value="whatsapp">Whatsapp</option>
+                    <option value="in person">In-Person</option>
+                </select>
+                <p class="messageBox"></p>
+            </div>
+            <div class="inputDiv lgDiv">
+                <label for="followupDate">Date</label>
+                <input type="datetime-local" id="followupDate" reminderMode="date">
+                <p class="messageBox"></p>
+            </div>
+            <div class="inputDiv xlDiv">
+                <label for="followupNote">Reason</label>
+                <textarea placeholder="Write Followup Summary" required id="followupNote" class="followupNote"
+                          name="" callMode="note"></textarea>
+                <p class="messageBox"></p>
+            </div>
+        </div>
+
+        <div class="btnDiv">
+            <button class="outlinedBtn xlBtn popupClose" onclick="popupClose()">Cancel</button>
+            <button class="filledBtn xlBtn " type="button"
+                    partial_update_button
+                    upload_url="/leads/assignHandler"
+                    success_function="close"
+                    success_message="Handler assigned successfully">Save
+            </button>
+        </div>
+    </div>
+    <div class="popupWindowClose"></div>
+</section>

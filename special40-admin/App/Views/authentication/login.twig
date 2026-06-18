@@ -1,0 +1,65 @@
+{% extends '/pages/base.twig' %}
+{% block mainContainer %}
+    <section id="authenticationSection">
+        <div id="authenticationForm" class="section sectionSpace">
+            <form action="" id="loginForm" class="formDiv" autocomplete="off">
+                <div class="logoDiv">
+                    <img class="logo"
+                         src="https://res.cloudinary.com/capitaire/image/upload/c_scale,w_300/v1731563771/special40/7e47a020-a7e2-47c0-8406-c69ffec1d96a_ezlynw.jpg"
+                         alt="">
+                </div>
+                <h4 class="title">Welcome to Special40</h4>
+                <div class="inputDiv xlDiv" input_container>
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required placeholder="email" autocomplete="off" loginfield="email" />
+                    <p class="messageBox"></p>
+                </div>
+                <div class="inputDiv xlDiv" input_container>
+                    <label for="password">Password</label>
+                    <div class="inputBox">
+                        <input class="placeHolderNone" required type="password" id="password" autocomplete="off" loginfield="password" placeholder="password"/>
+                        <div class="passwordShowIconDiv"
+                             onclick="passwordTextShow('#password','.show','.hide','showIcon')">
+                            <i class="hide fi fi-rr-eye-crossed"></i>
+                            <i class="show showIcon fi fi-rr-eye"></i>
+                        </div>
+                    </div>
+                    <p class="messageBox"></p>
+                </div>
+                <p class="formMessageBox messageBox"></p>
+                <button id="signInSubmit" class="filledBtn xlBtn" click="{
+                    action:ajax_action,
+                    url:/authentication/loginFormSubmit,
+                    input_fields_identifier: loginfield,
+                    form_container: #loginForm,
+                    success_function: redirectTo,
+                    group_values_under_data_array: false,
+                    redirection_url: /,
+                }">
+                    Login
+                </button>
+                <div class="rememberDiv">
+                    <a href="/authentication/forgot-password" class="forgotPass">Forgot Password?</a>
+                </div>
+            </form>
+        </div>
+    </section>
+    <style>
+        #authenticationSection #authenticationForm .formDiv .inputDiv:has(input:not(:placeholder-shown)) label,
+        #authenticationSection #authenticationForm .formDiv .inputDiv:has(input:valid) label,
+        #authenticationSection #authenticationForm .formDiv .inputDiv:has(input:focus) label {
+            width: auto;
+            top: -11px;
+            left: 10px;
+            padding-top: 0;
+            padding-bottom: 0;
+            transform: none;
+            color: var(--color1);
+            font-size: .878rem;
+            border-radius: var(--radius);
+        }
+    </style>
+{% endblock %}
+{% block script %}
+
+{% endblock %}

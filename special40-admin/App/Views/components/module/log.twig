@@ -1,0 +1,93 @@
+<ul id="logContainer" logContainer>
+    {% for log in logs %}
+        <li>
+            <h5 class="title">{{ log.title|title }}</h5>
+            {% if log.logData is iterable %}
+                <button class="toggle-button" onclick="toggleLog(this)">Show Details</button>
+                <ol class="log-list-description">
+                    {% for item in log.logData %}
+                        <li>{{ item }}</li>
+                    {% endfor %}
+                </ol>
+            {% else %}
+                <p>{{ log.logData }}</p>
+            {% endif %}
+            <div class="details">
+                <div class="profileMinimal">
+                    <img  class="avatar"
+                                src="{{ common.usersList[log.user].avatar }}"
+                                alt="">
+
+                        <h5 class="name">{{ common.usersList[log.user].name|title }}</h5>
+                        <p>{{ common.usersList[log.user].department|title }}</p>
+
+                </div>
+                <p class="dateText">{{ log.on|time_diff }} , {{ log.on|date("d M y h:i a") }}</p>
+            </div>
+        </li>
+    {% endfor %}
+
+</ul>
+<style>
+    .log-list-description {
+        display: none;
+    }
+    .log-list-description.collapsed {
+        display: block;
+    }
+    .log-list-description li {
+        list-style: unset;
+        padding: 5px 0;
+    }
+    .log-list-description li:before {
+        display: none;
+    }
+    .log-list-description li:marker {
+        display: none;
+    }
+
+    .toggle-button {
+        background-color: #a9aaac;
+        color: white;
+        border: none;
+        padding: 5px 10px;
+        cursor: pointer;
+        width: 100%;
+        text-align: center;
+    }
+    .log-list-title-highlight{
+        color: #ffa4a4;
+    }
+</style>
+<script>
+    /*sample log item Amenities -> Health Safety -> First Aid Kit:: was changed from yes to no.
+    * section before :: is the title, wrap title in span for styling
+    * */
+    function formatLogDataList() {
+        const logLists = document.querySelectorAll('.log-list-description');
+        logLists.forEach(logList => {
+            const logItems = logList.querySelectorAll('li');
+            logItems.forEach(logItem => {
+                const logItemText = logItem.textContent;
+                const logItemTextArray = logItemText.split('::');
+                if (logItemTextArray.length > 1) {
+                    const title = logItemTextArray[0];
+                    const description = logItemTextArray[1];
+                    logItem.innerHTML = `<span class="log-list-title-highlight">${title}</span>  ${description}`;
+                }
+            });
+        });
+    }
+    formatLogDataList();
+
+    function toggleLog(button) {
+        event.preventDefault();
+        const logList = button.nextElementSibling;
+        logList.classList.toggle('collapsed');
+        if (logList.classList.contains('collapsed')) {
+            button.textContent = 'Show Details';
+        } else {
+            button.textContent = 'Hide Details';
+        }
+    }
+</script>

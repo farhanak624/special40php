@@ -1,0 +1,295 @@
+{% extends '/base.twig' %}
+{% block meta %}
+
+{% endblock %}
+{% block css %}
+    <link rel="stylesheet" href="/css/style.css?ver={{ ver }}"/>
+    <link rel="stylesheet" href="/css/main.css?ver={{ ver }}"/>
+    <link rel="stylesheet" href="/css/form.css?ver={{ ver }}"/>
+    <link rel="stylesheet" href="/css/index.css?ver={{ ver }}"/>
+    <link rel="stylesheet" href="/images/common/iconset/css/regular_rounded.css"/>
+{% endblock %}
+{% block body %}
+    <style>
+        header, footer, .bannerSection {
+            display: none !important;
+        }
+        body #mainContainer{
+            padding: 10px !important;
+            padding-bottom: 0 !important;
+        }
+
+        sup {
+            color: red;
+        }
+
+        [mode="error"] .messageBox::before {
+            content: "";
+            color: #dd3f3f;
+        }
+
+        [mode] .messageBox {
+            padding: .5rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .formDiv {
+            max-width: 800px;
+            display: flex;
+            flex-wrap: wrap;
+            box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;
+            background-color: #E8F6FA;
+            border-radius: var(--radius);
+            margin-bottom:10px;
+        }
+        .surveyForm .inputDiv::before {
+            color:black !important;
+        }
+
+        .surveyForm {
+            width: 100%;
+            height: auto;
+            clear: both;
+            border-top: 1px dashed #a5a4a4;
+            padding-top: 2rem;
+            margin-top: 2rem;
+        }
+
+        .surveyForm .heading {
+            width: 100%;
+            margin: .7075rem 0;
+            text-align: center;
+        }
+
+        .surveyForm .heading:nth-child(1) {
+            margin-top: 0
+        }
+
+        .surveyForm .inputDiv {
+            width: 100%;
+            padding: 1rem 0;
+            padding-left: 1rem;
+            margin: 0;
+            /* border-bottom: 1px solid var(--borderGray);*/
+            margin-bottom: 1rem;
+            counter-increment: titleCounter 1
+        }
+
+        @media (min-width: 568px) {
+            .surveyForm .inputDiv {
+                padding-left: .7075rem
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .surveyForm .inputDiv {
+                padding-left: 2rem
+            }
+        }
+
+        .surveyForm .inputDiv::before {
+            content: counter(titleCounter) ". ";
+            position: absolute;
+            top: 1rem;
+            left: -13px !important;
+            color: var(--textGray)
+        }
+        form label {
+            background-color:transparent;
+            color:black;
+            font-size: 16px;
+        }
+
+        .surveyForm .inputDiv:nth-last-child(1) {
+            border-bottom: none
+        }
+        form input[type="date"], form input[type="datetime-local"], form input[type="email"], form input[type="file"], form input[type="hidden"], form input[type="month"], form input[type="number"], form input[type="password"], form input[type="range"], form input[type="search"], form input[type="tel"], form input[type="text"], form input[type="time"], form input[type="url"], form input[type="week"], form textarea, form select, form datalist{
+            background:unset;
+        }
+
+        input:not([type="radio"]):not([type="checkbox"]), textarea, select {
+            background-color: white;
+            border-radius: var(--radius);
+        }
+
+        .surveyForm .inputDiv label {
+            font-size: 16px;
+            white-space: wrap;
+            background-color:transparent;
+        }
+
+        .surveyForm .inputDiv .options {
+            margin-top: 0;
+            justify-content: flex-start
+        }
+
+        .options {
+
+            margin: 0;
+            color: inherit;
+            width: 100%;
+            display: flex;
+            flex-direction: row;
+            align-items: unset;
+            justify-content: flex-start;
+            flex-wrap: wrap;
+            overflow: auto;
+            margin: 0;
+            color: inherit;
+            gap: 5px;
+        }
+
+        .options label {
+
+            display: flex;
+            align-items: center;
+            gap: 0 10px;
+            color: var(--gray);
+            font-family: var(--font-family);
+            font-size: .889rem;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            margin-bottom: .25rem;
+            letter-spacing: 0 !important;
+            text-transform: capitalize !important;
+            width: 100%;
+            font-weight: 600;
+            padding: 1rem;
+            background-color: white !important;
+            border-radius: var(--radius);
+            /*border: 1px solid var(--borderGray);*/
+        }
+
+        #contactForm {
+            padding: var(--section-space-x) !important;
+        }
+    </style>
+    <form id="contactForm" class="formDiv section sectionPadding" method="post" create_quiz_leads>
+        <h2 style="margin-bottom: 3rem;text-align: center;color:#09636E" class="heading xlDiv">Interview Readiness Assessment Test</h2>
+        <input type="hidden" create_input="test_id" value="{{ _id }}">
+        <input type="hidden" create_input="title" value="{{ title }}">
+        <div class="inputDiv xlDiv" input_container>
+            <label for="name">Full Name<sup>*</sup> </label>
+            <input type="text" id="name" name="name" placeholder="" required="" class="inputElem" create_input="name">
+            <span class="messageBox"></span>
+        </div>
+        <div class="inputDiv xlDiv" input_container>
+            <label for="mobile">Phone Number<sup>*</sup></label>
+            <input type="text" id="mobile" name="mobile" placeholder="" required="" class="inputElem mobile-valid"
+                   create_input="contact_number">
+            <span class="messageBox"></span>
+        </div>
+        <div class="inputDiv xlDiv" input_container>
+            <label for="email">Email Id<sup>*</sup> </label>
+            <input type="email" id="email" name="email" placeholder="" required="" class="inputElem"
+                   create_input="email">
+            <span class="messageBox"></span>
+        </div>
+        <div class="inputDiv xlDiv" input_container>
+            <label for="mobile">Qualification<sup>*</sup></label>
+            <input type="text" id="qualification" name="qualification" placeholder="" required="" class="inputElem"
+                   create_input="qualification">
+            <span class="messageBox"></span>
+        </div>
+        <div class="inputDiv xlDiv" input_container>
+            <label for="mobile">Year of Graduation<sup>*</sup></label>
+            <input type="text" id="graduation_year" name="graduation_year" placeholder="" required="" class="inputElem"
+                   create_input="graduation_year">
+            <span class="messageBox"></span>
+        </div>
+        {# <p class="note"><sup>*</sup> mandatory fields</p> #}
+
+        <div class="surveyForm">
+            {#<h4 class="heading">Questions</h4>#}
+            {% for index,item in test %}
+                {% set id = uniqueId() %}
+                <div class="inputDiv" input_container>
+                    <label for="question_{{ index }}"> {{ item.question }}</label>
+                    {% if item.question_sub_img %}
+                        <img src="{{ item.question_sub_img }}" alt="Question Image"
+                             style="max-width: 100%; margin: 10px 0;">
+                    {% endif %}
+                    <input type="hidden" create_input="question" value="{{ item.id }}" array_of_objects="test">
+                    {% if item.mcq == "no" %}
+                        <!-- Long Answer Input -->
+                        <textarea id="question_{{ loop.index }}" create_input="answer" name="answer_{{ index }}"
+                                  array_of_objects="test"></textarea>
+                        <p class="messageBox"></p>
+                    {% else %}
+                        <!-- MCQ Options -->
+                        <div class="options">
+                            {# {% for inside_index,option in item.options|shuffle %} #}
+                            {% for inside_index,option in item.options %}
+                                {% if option.option != "-" %}
+                                    <label for="option_{{ index }}_{{ inside_index }}">
+                                        <input type="radio" id="option_{{ index }}_{{ inside_index }}"
+                                               create_input="answer" name="{{ id }}" value="{{ option.id }}"
+                                               array_of_objects="test" required>
+                                        {{ option.option }}
+                                    </label>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                        <p class="messageBox"></p>
+                    {% endif %}
+                </div>
+
+            {% endfor %}
+            <div class="inputDiv" input_container>
+                <label for="question"> Where do you prefer to build your job career?</label>
+                <div class="options">
+                    <label for="option">
+                        <input type="radio" id="option"
+                               create_input="course" name="course" value="afm_india" required> India
+                    </label>
+                    <label for="option1">
+
+                        <input type="radio" id="option1"
+                               create_input="course" name="course" value="afm_gulf_online" required>GCC Countries (UAE, Saudi Arabia, Qatar, Oman, Bahrain, Kuwait)
+                    </label>
+                </div>
+                <p class="messageBox"></p>
+            </div>
+            <div class="inputDiv" input_container>
+                <label for="question">Are you interested in an upskilling programme in accounting or finance?</label>
+                <div class="options">
+                    <label for="option2">
+                        <input type="radio" id="option2" create_input="interested" name="interested" value="yes" required>Yes
+                    </label>
+                    <label for="option3">
+
+                        <input type="radio" id="option3" create_input="interested" name="interested" value="no" required>No
+                    </label>
+                </div>
+                <p class="messageBox"></p>
+            </div>
+        </div>
+
+        <div class="btnDiv xlDiv" style="flex-wrap:nowrap;">
+
+            <button type="submit" id="contactSubmit" class="btn2 xlDiv xlBtn" style="background: #09636e;color: white;"
+                    click="{
+                        action: ajax_action,
+                        method: create,
+                        url:/quiz/submit,
+                        input_fields_identifier: create_input,
+                        form_container: [create_quiz_leads],
+                        {# success_function: redirectTo,
+                        redirection_url: /quiz/thank-you, #}
+                        success_function: redirectToResult,
+                        success_message:  Submitted Successfully,
+                }">Submit
+            </button>
+        </div>
+
+
+    </form>
+
+{% endblock %}
+{% block script %}
+    <script>
+        function redirectToResult(returnData) {
+            location.href = "/quiz/thank-you?test=" + returnData.data;
+        }
+    </script>
+{% endblock %}

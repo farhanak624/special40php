@@ -1,0 +1,167 @@
+{% extends "/pages/dashboard-base.twig" %}
+{% set baseurl="/orders" %}
+{% set changeStatusURL="/orders/changeStatus" %}
+
+{% block dashboard %}
+    <header class="header">
+        <a page_go_back_button class="backBtn"><i class="fi fi-rr-angle-small-left"></i></a>
+        <h2 class="title">Summary</h2>
+        <nav class="menu"></nav>
+    </header>
+    <style>
+        .dataSection {
+            display: flex;
+            flex-direction: row;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            align-items: unset;
+            padding: 1rem;
+            border-radius: 1rem;
+            margin: 1rem;
+        }
+        .dataSection .horizontalInputDiv {
+            padding: 1rem;
+            border-radius: 1rem;
+            box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.1);
+            background-color: #fff;
+        }
+        .dataSection .horizontalInputDiv h5 {
+            margin-bottom: 1rem;
+            text-align: center;
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: #000;
+        }
+        .examResult{
+            margin:1rem;
+            border-radius: 1rem;
+            margin-top: 2rem;
+            padding: 1rem;
+            box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.1);
+            background-color: #fff;
+        }
+
+    </style>
+    <section class="dataSection">
+        <div class="horizontalInputDiv">
+            <h5>Student Details</h5>
+            <div class="inputDiv xlDiv">
+                <label for="name">Name</label>
+                <p class="value">{{ studentDetails.name }}</p>
+            </div>
+            <div class="inputDiv xlDiv">
+                <label for="email">Email</label>
+                <p class="value">{{ studentDetails.email }}</p>
+            </div>
+            <div class="inputDiv xlDiv">
+                <label for="mobile">Mobile</label>
+                <p class="value">{{ studentDetails.contact_number }}</p>
+            </div>
+        </div>
+
+        <div class="horizontalInputDiv">
+            <h5>Course Details</h5>
+            <div class="inputDiv xlDiv">
+                <label for="course_name">Course Name</label>
+                <p class="value">{{ order.course_name }}</p>
+            </div>
+            <div class="inputDiv xlDiv">
+                <label for="course_type">Course Type</label>
+                <p class="value">{{ order.course_type }}</p>
+            </div>
+            <div class="inputDiv xlDiv">
+                <label for="course_price">Course Price</label>
+                <p class="value">{{ order.course_price }}</p>
+            </div>
+            <div class="inputDiv xlDiv">
+                <label for="duration">Duration</label>
+                <p class="value">{{ courseDetails.duration }}</p>
+            </div>
+            <div class="inputDiv xlDiv">
+                <label for="start_date">Purchased Date</label>
+                <p class="value">{{ order.created_at }}</p>
+            </div>
+            <div class="inputDiv xlDiv">
+                <label for="batch">Batch ID</label>
+                <p class="value">{{ order.batch }}</p>
+            </div>
+        </div>
+
+
+    </section>
+    <section class="examResult">
+        <div class="dataListDiv">
+            <div class="tableDiv" view_section="table" drag_scroll>
+                <table id="commonTables">
+                    <tr>
+                        <th class="checkBoxTD tableMenu">
+                            <p>No</p>
+                            <input id="allSelector" type="checkbox" class="selectAllCheckBox">
+                            <div class="moreBtn">
+                                <i class="moreIcon fi fi-rr-list-check"></i>
+                                <div class="btnMenuDiv">
+                                    <div class="btnMenu">
+                                        <label><input type="checkbox" column_show_hide_checkBox checked index="2">
+                                            Module</label>
+                                        <label><input type="checkbox" column_show_hide_checkBox checked index="3"> Unit</label>
+                                        <label><input type="checkbox" column_show_hide_checkBox checked index="4"> Exam
+                                            Passed</label>
+                                        <label><input type="checkbox" column_show_hide_checkBox checked index="5"> Exam
+                                            Date</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </th>
+                        <th width="sm">Module</th>
+                        <th width="sm">Unit</th>
+                        <th width="sm">Exam Score</th>
+                        <th width="sm">Exam Passed</th>
+
+                    </tr>
+                    {% set i = 1 %}
+
+                    {% for module in courseDetails.modules %}
+                        {% set progressModule = order.progress.modules[module.id] ?? {} %}
+
+                        {% for unit in module.units %}
+                            {% set totalMarks = unit.exam|length %}
+                            {% set progressUnit = progressModule.units[unit.id] ?? {} %}
+
+                            <tr row="{{ unit.id }}">
+                                <td class="tableMenu">
+                                    <p>{{ i }}</p>
+                                    <input type="checkbox" class="rowCheckBox">
+                                </td>
+
+                                <td><p class="dateText">{{ module.name }}</p></td>
+                                <td><p class="dateText">{{ unit.title }}</p></td>
+                                <td>
+                                    <p>
+                                        {% if progressUnit.exam_score is defined %}
+                                            {{ progressUnit.exam_score }}/{{ totalMarks }}
+
+                                        {% endif %}
+                                    </p>
+                                </td>
+                                <td>
+                                    <p>
+                                        {% if progressUnit.exam_passed is defined and progressUnit.exam_passed %}
+                                            Yes
+
+                                        {% endif %}
+                                    </p>
+                                </td>
+
+                            </tr>
+
+                            {% set i = i + 1 %}
+                        {% endfor %}
+                    {% endfor %}
+                </table>
+
+            </div>
+
+        </div>
+    </section>
+{% endblock %}

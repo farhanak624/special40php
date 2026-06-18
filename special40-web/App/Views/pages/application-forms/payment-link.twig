@@ -1,0 +1,219 @@
+{% extends '/base.twig' %}
+{% block meta %}
+
+
+{% endblock %}
+
+
+{% block css %}
+    <link rel="stylesheet" href="/css/style.css?ver={{ ver }}"/>
+    <link rel="stylesheet" href="/css/main.css?ver={{ ver }}"/>
+    <link rel="stylesheet" href="/css/form.css?ver={{ ver }}"/>
+    <link rel="stylesheet" href="/css/index.css?ver={{ ver }}"/>
+    <link rel="stylesheet" href="/images/common/iconset/css/regular_rounded.css"/>
+{% endblock %}
+{% block body %}
+    <style>
+        header, footer, .bannerSection {
+            display: none !important;
+        }
+
+        .formDiv {
+            margin: 0 auto;
+            max-width: 1000px;
+            display: flex;
+            flex-wrap: wrap;
+            border-left: 1px solid var(--borderGray);
+            border-right: 1px solid var(--borderGray);
+        }
+
+        .surveyForm {
+
+            width: 100%;
+            height: auto;
+            clear: both;
+            border-top: 1px solid var(--borderGray);
+            padding-top: 2rem;
+            margin-top: 2rem;
+        }
+
+        .surveyForm .heading {
+            width: 100%;
+            margin: .7075rem 0;
+            text-align: center;
+        }
+
+        .surveyForm .heading:nth-child(1) {
+            margin-top: 0
+        }
+
+        .surveyForm .inputDiv {
+            width: 100%;
+            padding: 1rem 0;
+            padding-left: 1rem;
+            margin: 0;
+            border-bottom: 1px solid var(--borderGray);
+            counter-increment: titleCounter 1
+        }
+
+        @media (min-width: 568px) {
+            .surveyForm .inputDiv {
+                padding-left: .7075rem
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .surveyForm .inputDiv {
+                padding-left: 2rem
+            }
+        }
+
+        .surveyForm .inputDiv::before {
+            content: counter(titleCounter) ". ";
+            position: absolute;
+            top: 1rem;
+            left: 0;
+            color: var(--textGray)
+        }
+
+        .surveyForm .inputDiv:nth-last-child(1) {
+            border-bottom: none
+        }
+
+        .surveyForm .inputDiv label {
+            font-size: 16px;
+            white-space: wrap;
+        }
+
+        .surveyForm .inputDiv .options {
+            margin-top: 0;
+            justify-content: flex-start
+        }
+
+        .options {
+
+            margin: 0;
+            color: inherit;
+            width: 100%;
+            display: flex;
+            flex-direction: row;
+            align-items: unset;
+            justify-content: flex-start;
+            flex-wrap: wrap;
+            overflow: auto;
+            margin: 0;
+            color: inherit;
+            gap: 5px;
+        }
+
+        .options label {
+
+            display: flex;
+            align-items: center;
+            gap: 0 10px;
+            color: var(--gray);
+            font-family: var(--font-family);
+            font-size: .889rem;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            margin-bottom: .25rem;
+            letter-spacing: 0 !important;
+            text-transform: capitalize !important;
+            width: 100%;
+            font-weight: 600;
+            padding: 1rem;
+            background-color: var(--white);
+            border-radius: var(--radius);
+            border: 1px solid var(--borderGray);
+        }
+
+        input[type=file] {
+            text-indent: 11%;
+            text-align: center;
+            color: var(--black);
+            border: 2px dashed var(--inputColor2) !important
+        }
+
+        input[type=file]:hover,
+        input[type=file]:focus {
+            box-shadow: none !important
+        }
+
+        input[type=file]:invalid {
+            text-indent: 0
+        }
+
+        input[type=file]:valid {
+            text-indent: 12%;
+            color: black;
+        }
+
+        input[type=file]:valid::before {
+            opacity: 0
+        }
+
+        input[type=file]::file-selector-button {
+            opacity: 0;
+            width: 0;
+            margin: 0
+        }
+
+        input[type=file]::before {
+            content: "Upload File";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            width: 100%;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230964B0'%3E%3Cpath d='M18 15v3H6v-3H4v3c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-3h-2zM7 9l1.41 1.41L11 7.83V16h2V7.83l2.59 2.58L17 9l-5-5-5 5z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: calc(50% - 50px) center;
+            background-size: contain;
+            pointer-events: none;
+            background-color: #f1f5ff;
+            text-align: center;
+            text-indent: 15px
+        }
+
+        .tableDiv {
+
+            width: clamp(100px, 100vw, 1000px);
+            overflow-x: auto;
+        }
+    </style>
+
+    <form id="" class="formDiv sectionPaddingTop" style="margin-bottom:2rem">
+
+        <div class="xlDiv section">
+            <h4 style="margin-bottom: 1rem;text-align: center" class="heading xlDiv">Payment Details</h4>
+            <div class="imageDiv">
+
+                <p style="text-align: center">QR Code</p>
+                <div style="font-family: sans-serif; text-align: center;">
+                    <img style="font-family: sans-serif; margin: 0 auto; max-width: 400px;"
+                         src="https://www.special40.com/images/qrcode_finspire.jpg">
+                </div>
+
+            </div>
+            <br><br>
+            <div class="inputDiv xlDiv" input_container>
+                <ul style="font-family: sans-serif; list-style-type: none; padding: 0;">
+                    <li style="font-family: sans-serif; margin-bottom: 8px;"><strong style="font-family: sans-serif;">Account Holder:</strong> FINSPIRE CONSULTING SOLUTIONS LLP</li>
+                    <li style="font-family: sans-serif; margin-bottom: 8px;"><strong style="font-family: sans-serif;">Account Number:</strong> 248305000909</li>
+                    <li style="font-family: sans-serif; margin-bottom: 8px;"><strong style="font-family: sans-serif;">Bank Name:</strong> ICICI Bank</li>
+                    <li style="font-family: sans-serif; margin-bottom: 8px;"><strong style="font-family: sans-serif;">IFSC Code:</strong> ICIC0002483
+                    </li>
+                </ul>
+                <p style="font-family: sans-serif;">After making the payment, please send a screenshot and reply with your confirmation.</p>
+            </div>
+        </div>
+
+    </form>
+
+{% endblock %}
+{% block script %}
+{% endblock %}

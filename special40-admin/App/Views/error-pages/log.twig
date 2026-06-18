@@ -1,0 +1,17 @@
+{# empty Twig template #}
+
+<section class="errorLogSection">
+    {% autoescape false %}
+        {% for log in logs %}
+            <ul>
+                {% for key,value in log %}
+                    <li>
+                        <h5>{{ key | title }}</h5>
+                        <p>{{ value }}</p>
+                    </li>
+                {% endfor %}
+            </ul>
+            <hr/>
+        {% endfor %}
+    {% endautoescape %}
+</section>

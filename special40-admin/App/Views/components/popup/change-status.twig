@@ -1,0 +1,76 @@
+<section class="changeStatusPopup" id="changeStatusModal">
+    <form class="popupWindow">
+        <div class="popupClose  popupCloseIcon" click="{
+            action: hide_modal,
+            target: #changeStatusModal ,
+            speed:500,
+        }">
+            <i class="fi fi-rr-cross"></i>
+        </div>
+        <div class="titleDiv">
+            <p class="label">Change Status</p>
+            <h3 class="name subHeading" modal_data="title"></h3>
+        </div>
+        <div class="changeStatusModule">
+            <div class="primaryStatusReasons">
+                <div class="reasonContainer">
+                    {% for text,code in statusList %}
+                        {% set id = uniqueId() %}
+                        <label class="statusList" for="{{ id }}" status_color="{{ statusColorCodes[text] }}" status_text="{{ text }}">
+                            <input value="{{ text }}" type="radio" name="status_{{ text }}" id="{{ id }}"
+                                   change_status_dialog_primary_status="{{ text }}"
+                                   status_update_data="status">{{ text|replace({"_":" "})|title }}
+                        </label>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="secondaryStatusReasons">
+                <div class="reasonContainer">
+                    {% for status,reasonArray in statusReasons %}
+                        <div change_status_reason_container="{{ status }}">
+                            {% for reason in reasonArray %}
+                                {% set id = uniqueId() %}
+                                <label class="subStatusList" for="{{ id }}">
+                                    <input value="{{ reason }}" name="status_secondary_{{ status }}_{{ reason }}" type="radio" change_status_dialog_secondary_status
+                                           status_update_data="status_reason" id="{{ id }}">
+                                    <h5 class="title">{{ reason|replace({"_":" "})|title }}</h5>
+                                </label>
+                            {% endfor %}
+                        </div>
+                    {% endfor %}
+                   <div class="formDiv">
+                       <div class="inputDiv">
+                           <label for="changeStatusNote">Additional Information (Optional)</label>
+                           <textarea id="changeStatusDialogNote"
+                                     placeholder="Describe the reason behind changing the status.."
+                                     status_update_data="note"></textarea>
+                           <span class="messageBox"></span>
+                       </div>
+                   </div>
+                </div>
+                <div class="btnDiv">
+                    <a class="outlinedBtn btn2 xlBtn" change_status_dialog_back>
+                        <i class="fi fi-rr-angle-double-small-left"></i>
+                        Back to status</a>
+                    <button class="filledBtn xlBtn"
+                            modal_data="item_id"
+                            click="{
+                                action: ajax_action,
+                                method: update,
+                                url:{{ changeStatusURL }},
+                                input_fields_identifier: status_update_data,
+                                form_container #changeStatusModal],
+                                success_function: reloadPage,
+                            }">
+                        Update
+                    </button>
+                </div>
+            </div>
+        </div>
+    </form>
+    <span class="popupWindowClose" click="{
+        action: hide_modal,
+        target: #changeStatusModal ,
+        speed:500,
+    }"></span>
+</section>

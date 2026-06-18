@@ -1,0 +1,169 @@
+{% extends "/pages/dashboard-base.twig" %}
+
+{% block dashboard %}
+    <!--Create User-->
+    <section class="createDataPage" create_settings xmlns="http://www.w3.org/1999/html">
+        <nav class="viewDataNavSection" readonly>
+            <div class="detailsDiv">
+                <div class="popupClose popupCloseIcon" page_go_back_button>
+                    <i class="fi fi-rr-angle-left"></i>
+                </div>
+                <h1 class="title">Settings</h1>
+            </div>
+        </nav>
+        <div class="viewDataDetailsSection">
+            <form class="mainDetails">
+                <div class="dropDownDiv">
+                    <li class="dropList checkboxDropDownGroup" style="z-index:100;">
+                        <div class="dropBox">
+                            <h3 class="title"><i class="fi fi-rr-globe" style="margin-right: 10px"></i>General</h3>
+                            <div class="arrowBtn">
+                                <i class="dropAdd fi fi fi-rr-plus"></i>
+                                <i class="dropRemove fi fi-rr-minus" style="display: none"></i>
+                            </div>
+                        </div>
+                        <div class="dropContent checkboxListDiv" style="display: none;background-color: white ">
+                            <h4 class="heading">Department Privileges</h4>
+                            <div class="checkboxDropDownModule" department_privileges>
+                                <div class="formDiv">
+                                    <div class="inputDiv mdDiv" input_container="">
+                                        {% set id = uniqueId() %}
+                                        <selector class="profileInput" placeholder="Select Department"
+                                                  hover_drop_down=""
+                                                  update_input="department" tags>
+                                            <selected>
+                                                <items></items>
+                                            </selected>
+                                            <options>
+                                                <search>
+                                                    <input type="text" placeholder="Search or Add" class="searchInput"
+                                                           selector_search_input>
+                                                    <span class="icon"><i class="fas fa-search"></i></span>
+                                                </search>
+                                                {% for index,department in departments %}
+                                                    <item value="{{ department }}">{{ department }}</item>
+                                                {% endfor %}
+                                            </options>
+                                        </selector>
+                                        <p class="messageBox"></p>
+                                    </div>
+                                    <div class="inputDiv mdDiv" input_container="">
+                                        {% set id = uniqueId() %}
+                                        <selector class="profileInput" placeholder="Select Designation"
+                                                  hover_drop_down=""
+                                                  update_input="designation" tags>
+                                            <selected>
+                                                <items></items>
+                                            </selected>
+                                            <options>
+                                                <search>
+                                                    <input type="text" placeholder="Search or Add" class="searchInput"
+                                                           selector_search_input>
+                                                    <span class="icon"><i class="fas fa-search"></i></span>
+                                                </search>
+                                                {% for index,designation in designations %}
+                                                    <item value="{{ designation }}">{{ designation }}</item>
+                                                {% endfor %}
+                                            </options>
+                                        </selector>
+                                        <p class="messageBox"></p>
+                                    </div>
+                                </div>
+                                <ul class="checkboxListDiv dropSection" privilege_set>
+                                    {% for section,privileges in privileges_core_data %}
+                                        <li class="dropList">
+                                            <div class="dropBox">
+                                                <h5 class="title">{{ section|title }}</h5>
+                                                <div class="arrowBtn">
+                                                    <i class="dropAdd fi fi fi-rr-plus"></i>
+                                                    <i class="dropRemove fi fi-rr-minus"></i>
+                                                </div>
+                                            </div>
+                                            <div class="dropContent">
+                                                {% for privilege in privileges %}
+                                                    <label for="{{ section }}-{{ privilege }}">
+                                                        <input update_input="{{ section }}" id="{{ section }}-{{ privilege }}" type="checkbox" data_type="array" object="privileges" privilege_input value="{{ privilege }}"/>
+                                                        {{ privilege|title }}
+                                                    </label>
+                                                {% endfor %}
+                                            </div>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                                <div class="btnDiv">
+                                    <button class="btn1 xlBtn" department_privileges_save click="{
+                                            action: ajax_action,
+                                            method: update,
+                                            url:/settings/departments/upload,
+                                            input_fields_identifier: update_input,
+                                            form_container: [department_privileges],
+                                            success_function: reloadPage,
+                                            success_message: Settings Updated Successfully,
+                                            item_id:null,
+                                    }">Save
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                </div>
+            </form>
+        </div>
+        <div class="popupClose popupCloseBg"></div>
+    </section>
+{% endblock %}
+{% block script %}
+    <script>
+        $(document).on('change', '[department_privileges] [update_input="department"]', function (e) {
+            e.preventDefault();
+            let department = $('[update_input="department"]').value();
+            if (department === '' || department == null) {
+                notify('error', 'Error!', 'Please select a department');
+            }
+            $('[department_privileges_save]').attr('item_id', "null");
+            get({
+                method: 'get',
+                url: '/settings/departments/get-designations',
+                data: {department: department},
+                success: function (data) {
+                    let designations = data.data;
+                    console.log(designations);
+                    let designationSelector = $('[department_privileges] [update_input="designation"]');
+                    console.log(designationSelector);
+                    designationSelector.clearAllOptions();
+                    designationSelector.addOptions(designations);
+                }
+            });
+        });
+
+        $(document).on('change', '[department_privileges] [update_input="designation"]', function (e) {
+            e.preventDefault();
+            let department = $('[department_privileges] [update_input="department"]').value();
+            let designation = $('[department_privileges] [update_input="designation"]').value();
+            if (department === '' || department == null) {
+                notify('error', 'Error!', 'Please select a department');
+            }
+            if (designation === '' || designation == null) {
+                notify('error', 'Error!', 'Please select a designation');
+            }
+            $('[department_privileges_save]').attr('item_id', "null");
+            get({
+                method: 'get',
+                url: '/settings/departments/get-privileges',
+                data: {department: department, designation: designation},
+                success: function (data) {
+                    let privileges = data.data.privileges;
+                    $('[department_privileges_save]').attr('item_id', data.data.id);
+                    $('[privilege_set]').find('[privilege_input]').prop('checked', false);
+                    $.each(privileges, function (section, privilege) {
+                        $.each(privilege, function (index, value) {
+                            console.log(section, value);
+                            $('[privilege_set]').find('[update_input="' + section + '"][value="' + value + '"]').prop('checked', true);
+                        });
+                    });
+                }
+            });
+        });
+
+    </script>
+{% endblock %}

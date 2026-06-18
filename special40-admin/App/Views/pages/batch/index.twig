@@ -1,0 +1,308 @@
+{% extends "/pages/dashboard-base.twig" %}
+{% set baseurl="/batch" %}
+    {% set changeStatusURL="/batch/changeStatus" %}
+{% block dashboard %}
+    <header class="header">
+        <a page_go_back_button class="backBtn"><i class="fi fi-rr-angle-small-left"></i></a>
+        <h2 class="title">Batch</h2>
+        <nav class="menu">
+            {% if "add" in common.user.privileges['batch'] %}
+                <a href="/batch/add" class="filledBtn lgBtn">
+                    Create Batch</a>
+            {% endif %}
+        </nav>
+    </header>
+    <section class="dataSection">
+        <nav class="dataNavSection">
+            <!--Data Filter-->
+            <form class="dataFilter">
+                <div class="popupWindow">
+                    <div class="searchDiv">
+                        <div class="searchBar">
+                            <selector id="searchKey" search_key placeholder="Select">
+                                <selected>
+                                    <items>
+                                        <item >  </item>
+                                    </items>
+                                </selected>
+                                <options>
+                                    <item  value="batch_name"> Batch Name</item>
+                                    <item value="id"> Batch ID</item>
+                                </options>
+                            </selector>
+                            <input type="search" id="searchValue" search_value placeholder="Search..."
+                                   aria-controls="dataTable">
+                            <button id="searchButton" search_button>
+                                <i class="fi fi-rr-search"></i>
+                            </button>
+                        </div>
+                        <div class="searchResult" data-label="Recent Searches"></div>
+                    </div>
+                    <div class="filterPopup">
+                        <div class="inputDiv">
+                            <label for="StatusFilter">Status</label>
+                            <selector name="StatusFilter" id="StatusFilter" filter="status" placeholder="Select Status">
+                                <selected>
+                                    <items></items>
+                                </selected>
+                                <options>
+                                    {% for status,code in statusList %}
+                                        <item value="{{ status }}">{{ status|title }}</item>
+                                    {% endfor %}
+                                </options>
+                            </selector>
+                            <p class="messageBox"></p>
+                        </div>
+                        <div class="inputDiv">
+                            <label for="start_date"> Start Date</label>
+                            <selector filter="start_date" custom_date_popup_header_data="Start Date"
+                                      placeholder="Select Date Period" date_filter>
+                                <selected>
+                                    <items></items>
+                                </selected>
+                                <options>
+                                    <item value="today">Today</item>
+                                    <item value="yesterday">Yesterday</item>
+                                    <item value="current_week">Current Week</item>
+                                    <item value="previous_week">Previous Week</item>
+                                    <item value="current_month">Current Month</item>
+                                    <item value="previous_month">Previous Month</item>
+                                    <item value="previous_3_months">Previous 3 Months</item>
+                                    <item value="previous_6_months">Previous 6 Months</item>
+                                    <item value="current_year">Current Year</item>
+                                    <item value="previous_year">Previous Year</item>
+                                    <item value="current_financial_year">Current Financial Year</item>
+                                    <item value="previous_financial_year">Previous Financial Year</item>
+                                    <item value="custom">Custom</item>
+                                </options>
+                            </selector>
+                        </div>
+                        <div class="inputDiv">
+                            <label for="end_date"> End Date</label>
+                            <selector filter="end_date" custom_date_popup_header_data="End Date"
+                                      placeholder="Select Date Period" date_filter>
+                                <selected>
+                                    <items></items>
+                                </selected>
+                                <options>
+                                    <item value="today">Today</item>
+                                    <item value="yesterday">Yesterday</item>
+                                    <item value="current_week">Current Week</item>
+                                    <item value="previous_week">Previous Week</item>
+                                    <item value="current_month">Current Month</item>
+                                    <item value="previous_month">Previous Month</item>
+                                    <item value="previous_3_months">Previous 3 Months</item>
+                                    <item value="previous_6_months">Previous 6 Months</item>
+                                    <item value="current_year">Current Year</item>
+                                    <item value="previous_year">Previous Year</item>
+                                    <item value="current_financial_year">Current Financial Year</item>
+                                    <item value="previous_financial_year">Previous Financial Year</item>
+                                    <item value="custom">Custom</item>
+                                </options>
+                            </selector>
+                        </div>
+
+                        <div class="btnDiv">
+                            <a id="cancelFilterBtn">Cancel</a>
+                            <a id="applyFilterBtn" apply_filter_button>Apply</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="popupWindowClose"></div>
+            </form>
+            <!--Sort Section-->
+            <div class="sortSection">
+                <a href="/batch" class="activeSortMenu">All</a>
+                <a href="/batch" m_filter="status" m_filter_value="active">Active</a>
+                <a href="/batch" m_filter="status" m_filter_value="suspended">Suspended</a>
+                <a href="/batch" m_filter="status" m_filter_value="deleted">Deleted</a>
+            </div>
+            <!--Data Tab Menu-->
+            <div class="dataTabMenu">
+                <div class="filterBtn"><i class="icon fi fi-rr-settings-sliders"></i></div>
+                <div class="switchViewBtn">
+                    <i class="icon fi fi-rr-eye"></i>
+                    <section class="moreOptionView">
+                        <div class="popupWindow">
+                            <a view_switch="table">
+                                <i class="fi fi-rr-radio-button"></i>
+                                Table View
+                            </a>
+                            <a view_switch="card">
+                                <i class="fi fi-rr-cards-blank"></i>
+                                Card View
+                            </a>
+                        </div>
+                        <div class="popupWindowClose" view_popup_close></div>
+                    </section>
+                </div>
+            </div>
+        </nav>
+        <div class="dataListDiv">
+            <div id="searchAndFilterApplied"></div>
+            <div class="tableDiv" view_section="table" drag_scroll>
+                <table id="commonTables">
+                    <tr>
+                        {#                        <th class="hidden"></th> #}
+                        <th class="checkBoxTD tableMenu">
+                            <p>No</p>
+                            <input id="allSelector" type="checkbox" class="selectAllCheckBox">
+                            <div class="moreBtn">
+                                <i class="moreIcon fi fi-rr-list-check"></i>
+                                <div class="btnMenuDiv">
+                                    <div class="btnMenu">
+                                        <label> <input type="checkbox" column_show_hide_checkBox checked="checked"
+                                                       index="2">
+                                            Date</label>
+                                        <label><input type="checkbox" column_show_hide_checkBox checked="checked"
+                                                      index="3">
+                                            BatchName</label>
+                                        <label><input type="checkbox" column_show_hide_checkBox checked="checked"
+                                                      index="4">
+                                            Batch ID</label>
+                                        <label><input type="checkbox" column_show_hide_checkBox checked="checked"
+                                                      index="5">
+                                            Start Date</label>
+                                        <label><input type="checkbox" column_show_hide_checkBox checked="checked"
+                                                      index="6">
+                                            End Date</label>
+
+                                        <label><input type="checkbox" column_show_hide_checkBox checked="checked"
+                                                      index="7">
+                                            Status</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </th>
+                        <th width="sm">Date</th>
+                        <th width="sm">Batch Name</th>
+                        <th width="md">Batch ID</th>
+                        <th width="md">Start Date</th>
+                        <th width="md">End Date</th>
+                        <th width="sm">Status</th>
+                    </tr>
+                    {% set i = 1 %}
+                    {% for item in data %}
+                        <tr row="{{ item._id }}">
+                            {#   <td class="viewBtn"> </td> #}
+                            <td class="tableMenu">
+                                <p>{{ i }}</p>
+                                <input id="" type="checkbox" class="rowCheckBox">
+                                <div class="moreBtn">
+                                    <i class="moreIcon fi fi-rr-menu-dots-vertical"></i>
+                                    <div class="btnMenuDiv">
+                                        <div class="btnMenu">
+                                            <a href="/batch/view?id={{ item._id }}" target="_blank">
+                                                <i class="fi fi-rr-comment"></i>View Details</a>
+                                            <a href="/students?filter={{ {"batch_id":item.id}|json_encode|base64_encode }}" target="_blank">
+                                                <i class="fi fi-rr-comment"></i>View Students</a>
+                                            <a href="/feedbacks?filter={{ {"batch_id":item.id}|json_encode|base64_encode }}" target="_blank">
+                                                <i class="fi fi-rr-comment"></i>View Feedbacks</a>
+                                            <a data_copy="{{ website_url }}/feedback?id={{ item.id }}" class="outlinedBtn contactCopy">
+                                                <i class="fi fi-rr-copy"></i>Copy Feedback URL</a>
+                                            {% if "edit" in common.user.privileges['batch'] %}
+                                                <a class="showChangeStatusModal" click="{
+                                                        action: show_modal,
+                                                        target: #changeStatusModal ,
+                                                        init_data: { item_id:{{ item._id }},title: {{ item.name }},active_status:{{ item.status_text }}},
+                                                        speed: 500,
+                                                }"><i class="fi fi-rr-label"></i>Change Status</a>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <p class="dateText">{{ item.created_at }}</p>
+                            </td>
+                            <td>
+                                <p class="name">{{ item.batch_name }}</p>
+                            </td>
+                            <td class="contactActionList">
+                                <div class="contactList">
+                                    <a>{{ item.id }}</a>
+                                    <a class="contactCopy" data_copy="{{ item.id }}">
+                                        <i class="fi fi-rr-copy-alt"></i>
+                                    </a>
+                                </div>
+
+                            </td>
+                            <td>
+                                <p>{{ item.start_date }}</p>
+                            </td>
+                            <td>
+                                <p>{{ item.end_date }}</p>
+                            </td>
+
+                            <td>
+                                <a class="showChangeStatusModal" click="{
+                                        action: show_modal,
+                                        target: #changeStatusModal ,
+                                        init_data: { item_id:{{ item._id }},title: {{ item.name }},active_status:{{ item.status_text }}},
+                                        speed: 500,
+                                }" status="{{ item.status_text }}"
+                                   status_color="{{ statusColorCodes[item.status_text] }}"> {{ item.status_text|replace({'_':" "}) }}</a>
+                            </td>
+                        </tr>
+                        {% set i = i+1 %}
+                    {% endfor %}
+                </table>
+            </div>
+            <div class="dataCardSection" view_section="card">
+                {% for item in data %}
+                    <div class="dataCard">
+                        <a href="/batch/view?id={{ item._id }}" target="_blank" class="viewBtn"></a>
+                        <div class="cardMenu">
+                            <input type="checkbox" class="rowCheckBox"/>
+                            <a class="showChangeStatusModal" click="{
+                                    action: show_modal,
+                                    target: #changeStatusModal ,
+                                    init_data: { item_id:{{ item._id }},title: {{ item.name }},active_status:{{ item.status_text }}},
+                                    speed: 500,
+                            }" status="{{ item.status_text }}"
+                               status_color="{{ statusColorCodes[item.status_text] }}"> {{ item.status_text|replace({'_':" "}) }}</a>
+                            <nav class="moreOptions">
+                                <i class="cardMenuMoreIcon fi fi-rr-menu-dots"></i>
+                                <i class="cardMenuCloseIcon fi-rr-cross-small"></i>
+                                <div class="optionsDiv">
+                                    <div class="options">
+                                        <a href="/batch/view?id={{ item._id }}" target="_blank">
+                                            <i class="fi fi-rr-comment"></i>View Details</a>
+                                        {% if "edit" in common.user.privileges['batch'] %}
+                                            <a class="showChangeStatusModal" click="{
+                                                    action: show_modal,
+                                                    target: #changeStatusModal ,
+                                                    init_data: { item_id:{{ item._id }},title: {{ item.name }},active_status:{{ item.status_text }}},
+                                                    speed: 500,
+                                            }"><i class="fi fi-rr-label"></i>Change Status</a>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </nav>
+                        </div>
+                        <div class="content">
+                            <h4 class="name">{{ item.batch_name }}</h4>
+                            <p class="id">Batch ID: {{ item.id }}</p>
+                            <p class="dateText">{{ item.created_at }}</p>
+                            <div class="detailsDiv">
+                                <div class="details">
+                                    <p class="label">Start Date</p>
+                                    <p class="value">{{ item.start_date }}</p>
+                                    <p class="label">End Date</p>
+                                    <p class="value">{{ item.end_date }}</p>
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+            {% include 'components/module/data-empty-message.twig' %}
+        </div>
+        {% include '/components/module/pagination.twig' %}
+    </section>
+    {% if "edit" in common.user.privileges['batch'] %}
+        {% include '/components/popup/change-status.twig' %}
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,88 @@
+{% set pages = count/limit %}
+                                                              {% set pages = pages|round(0, 'ceil') %}
+                                                              {% set start = 1 %}
+                                                              {% set end = pages %}
+<div class="paginationFooter paginationFooterIntro">
+    {% if pages > 1 %}
+        <div class="pagination">
+            <a class="previousPageBtn"><i class="fi fi-rr-angle-small-left"></i></a>
+            <ul class="pageNumber">
+                {% if currentPage > 1 %}
+                    <li class="pageButtonNav" dir="prev">
+                        <i class="fi fi-rr-angle-small-left"></i>
+                    </li>
+                {% endif %}
+                {% if pages > 1 and pages  <= 9 %}
+                    {% for i in range(1, pages) %}
+                        <li class="{{ currentPage == i ? 'activePage' :'' }} pageButton"
+                            page="{{ i }}">{{ i }}</li>
+                    {% endfor %}
+                {% else %}
+                    {% if currentPage > 5 %}
+                        {% set start = currentPage-5 %}
+                    {% else %}
+                        {% set start = 1 %}
+                    {% endif %}
+                    {% if currentPage < 6 %}
+                        {% set end = currentPage+8 %}
+                        {% if end > pages %}
+                            {% set end = pages %}
+                        {% endif %}
+                    {% else %}
+                        {% set end = currentPage+5 %}
+                        {% if end > pages %}
+                            {% set end = currentPage %}
+                            {% set start = currentPage-10 %}
+                            {% if start < 0 %}
+                                {% set start = 1 %}
+                            {% endif %}
+                        {% endif %}
+                    {% endif %}
+                    {% if start != 1 %}
+                        <li class="{{ currentPage == i ? 'activePage' :'' }} pageButton" page="1">1
+                        </li>
+                    {% endif %}
+                    {% for i in range(start, end) %}
+                        <li class="{{ currentPage == i ? 'activePage' :'' }} pageButton"
+                            page="{{ i }}">{{ i }}</li>
+                    {% endfor %}
+                    {% if pages > end %}
+                        <li>......</li>
+                        <li class="{{ currentPage == i ? 'activePage' :'' }} pageButton"
+                            page="{{ pages }}">{{ pages }}</li>
+                    {% endif %}
+                {% endif %}
+                {% if end > currentPage %}
+                    <a class="nextPageBtn" dir="next"><i class="fi fi-rr-angle-small-right"></i></a>
+                {% endif %}
+            </ul>
+        </div>
+    {% endif %}
+    <div class="paginationDetails">
+
+        <p class="text">
+            {% set countStart = (currentPage -1)  * limit %}
+            {% set countStart = countStart + 1 %}
+            {% set countEnd = count %}
+            {% if (currentPage * limit ) < count %}
+                {% set countEnd = (currentPage * limit ) %}
+            {% endif %}
+            <span>{{ countStart }}</span>
+            -
+            <span>{{ countEnd }}</span>
+            of
+            <span>{{ count }}</span>
+        </p>
+        <p class="text">
+            Show
+            <select name="" id="">
+                <option value="25">25</option>
+                <option value="25">50</option>
+                <option value="25">100</option>
+                <option value="25">150</option>
+            </select>
+            per page
+        </p>
+    </div>
+
+</div>

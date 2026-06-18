@@ -1,0 +1,377 @@
+{% extends "/pages/user/base.twig" %}
+{% block meta %}
+{% endblock %}
+{% block css %}
+
+{% endblock %}
+{% block dashboard %}
+    <section class="heroSection sectionPaddingBottom">
+        <div class="banner">
+            <div class="content">
+                <h1 class="title">Join the Elite Commerce & <br> Finance
+                    Professionals in the Country</h1>
+                <h5 class="text">Learn AFM. Get Placed.</h5>
+            </div>
+            <div class="media">
+                <img class="bg" src="/images/common/elements/objects/Bg-Pattern.svg" alt="">
+            </div>
+        </div>
+    </section>
+    <section class="courseListingSection">
+        {# {% if purchased_courses is not empty %} #}
+        {% if purchased_courses is not empty %}
+            <div class="purchased-courses-container">
+                <div class="section-header">
+                    <h2 class="section-title">Purchased Courses</h2>
+                    <div class="section-divider"></div>
+                </div>
+                <div class="courses-grid" style="flex-wrap: wrap">
+                    {% for item in purchased_courses|reverse %}
+                        <div class="course-card">
+                            <div class="course-media">
+                                <img class="course-thumbnail" src="{{ all_courses[item.course].thumbnail_url.url }}"
+                                     alt="{{ item.course_name }}">
+                                {# {% if all_courses[item.course].type == 'live' %}
+                                    <span class="course-badge course-badge-live">Live</span>
+                                {% else %}
+                                    <span class="course-badge course-badge-recorded">Recorded</span>
+                                {% endif %} #}
+                            </div>
+                            <div class="course-content">
+                                {# <h3 class="course-title">{{ item.course_name|upper }}</h3>
+                                <p class="course-duration">{{ all_courses[item.course].duration }}</p> #}
+                                {% set courseDate = item.created_at|date("Y-m-d") %}
+                                {% set expiryDate = courseDate|date_modify('+180 days') %}
+                                <div class="course-meta">
+                                    {# <p class="course-price">Course Fee: <span class="price-amount">INR {{ item.amount }}</span></p> #}
+
+                                    {% if all_courses[item.course].type == 'live' %}
+                                        <div class="course-schedule">
+                                            <p class="schedule-item"><span
+                                                        class="schedule-label">Start Date</span> {{ batches[item.batch].start_date|date('d M y') }}
+                                            </p>
+                                            <p class="schedule-item"><span
+                                                        class="schedule-label">End Date</span> {{ batches[item.batch].end_date|date('d M y') }}
+                                            </p>
+                                            {% if item.course != "afm_gulf_online_b5" %}
+                                            <p class="schedule-item"><span
+                                                        class="schedule-label">Timings</span> {{ batches[item.batch].start_time }}
+                                                - {{ batches[item.batch].end_time }}</p>
+                                        </div>
+                                    {% endif %}
+                                    {% else %}
+
+
+                                        <div class="course-schedule">
+                                            <p class="schedule-item"><span
+                                                        class="schedule-label">Purchased On</span> {{ item.created_at|date('d M y') }}
+                                            </p>
+
+                                            <p class="schedule-item"><span
+                                                        class="schedule-label">Access Until</span> {{ expiryDate|date('d M y') }}
+                                            </p>
+                                            <p class="schedule-item"><span
+                                                        class="schedule-label">Paid</span> INR {{ item.amount }}</p>
+                                            {# <p class="schedule-item"><span
+                                                        class="schedule-label">You have completed {{ progressCount }} modules out of {{ modulesCount }}
+                                            </p> #}
+                                        </div>
+
+                                    {% endif %}
+
+                                    <div class="course-actions">
+                                        {% if all_courses[item.course].type == 'live' %}
+                                            {% if item.status_text != 'blocked-due-to-non-payment' %}
+                                                <a href="/user/purchased-courses/view?id={{ item._id }}&course={{ item.course }}"
+                                                   class="btn btn-primary btn-access"
+                                                   target="_blank">Access Course</a>
+                                            {% else %}
+                                                <a href="#"
+                                                   class="btn btn-primary btn-access red"
+                                                   style="pointer-events: none; cursor: not-allowed;background-color: #f9a2a2;border-color: white;"
+                                                   target="_blank">Access suspended. Please clear outstanding fees to
+                                                    regain
+                                                    access.</a>
+                                            {% endif %}
+                                        {% else %}
+
+
+
+                                            {% if expiryDate > "now"|date("Y-m-d") %}
+                                                <a href="/user/purchased-courses/view?id={{ item._id }}&course={{ item.course }}"
+                                                   class="btn btn-primary btn-access"
+                                                   target="_blank">Access Course</a>
+                                            {% else %}
+                                                <a href="#"
+                                                   class="btn btn-primary btn-access red"
+                                                   style="pointer-events: none; cursor: not-allowed;background-color: #f9a2a2;border-color: white;"
+                                                   target="_blank">Expired</a>
+                                            {% endif %}
+                                        {% endif %}
+                                        {% if all_courses[item.course].type == 'live' %}
+                                        {% if item.course != "afm_gulf_online_b5" %}
+                                            {% if item.payment_type == 'installment' and item.amount_paid_till_now < item.amount %}
+                                                <div class="payment-due">
+                                                    <p class="due-amount">Amount to be paid <span
+                                                                class="due-highlight">INR {{ item.installment_schedule[item.installments_paid_till_now].amount }}</span>
+                                                    </p>
+                                                    <p class="due-date">Due date <span
+                                                                class="due-highlight">{{ item.installment_schedule[item.installments_paid_till_now].last_date|date('d M y') }}</span>
+                                                    </p>
+                                                    <a href="/courses/purchase/pay-second-installment?order={{ item.id }}"
+                                                       class="btn btn-secondary btn-pay"
+                                                       target="_blank">Pay Now</a>
+                                                </div>
+                                            {% endif %}
+                                            {% endif %}
+                                        {% else %}
+                                            {% set modulesCount = 0 %}
+                                            {% set progressCount = 0 %}
+                                            {% set currentProgress = 0 %}
+                                            {% set progressData = item['progress']|default([]) %}
+                                            {% for module in all_courses[item.course]['modules'] %}
+                                                {% set modulesCount = modulesCount + 1 %}
+                                                {% if progressData|length > 0 and progressData['modules'][module.id] %}
+                                                    {% for unitId,unit in progressData['modules'][module.id]['units'] %}
+                                                        {% if unit['progress'] >= 80 %}
+                                                            {% set progressCount = progressCount + 1 %}
+                                                        {% elseif unit['progress'] > 0 %}
+                                                            {% set currentProgress = unit['progress'] %}
+                                                        {% endif %}
+                                                    {% endfor %}
+                                                {% endif %}
+                                            {% endfor %}
+                                            <div class="course-progress">
+                                                {% set currentModule =  progressCount + 1 %}
+                                                {% if currenModule > modulesCount %}
+                                                    {% set currentModule = modulesCount %}
+                                                {% endif %}
+
+                                                {% if modulesCount == progressCount %}
+                                                    <p style="width: 100%;justify-content: center">You have completed the course.</p>
+                                                    <p style="width: 100%;justify-content: center"> <a href="/user/purchased-courses/download-certificate?certificate=zoho_uae_accounting_online&purchased_course={{ item._id }}"  class="btn btn-secondary btn-pay"  target="_blank">Download your Certificate </a></p>
+                                                {% else %}
+                                                    <p><span>Current Module</span> <span class="due-highlight">Module {{ currentModule }}</span></p>
+                                                    <p><span>Current Module Progress</span> <span class="due-highlight">{{ currentProgress }}%</span></p>
+                                                    {% set totalProgess = (progressCount/modulesCount)*100 %}
+                                                    <p><span>Total Progress</span> <span class="due-highlight">{{ totalProgess|round }}%</span></p>
+                                                {% endif %}
+
+                                            </div>
+                                        {% endif %}
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+
+    </section>
+    <style>
+        /* Purchased Courses Container */
+        .purchased-courses-container {
+            margin: 2rem 0;
+            padding: 0 1rem;
+        }
+
+        /* Section Header */
+        .section-header {
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-divider {
+            width: 80px;
+            height: 3px;
+            background: #3498db;
+            margin: 0 auto;
+        }
+
+        /* Courses Grid */
+        .courses-grid {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+        }
+
+        /* Course Card */
+        .course-card {
+            background: #ffffff;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Course Media */
+        .course-media {
+            position: relative;
+        }
+
+        .course-thumbnail {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .course-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .course-badge-live {
+            background-color: #ffebee;
+            color: #d32f2f;
+        }
+
+        .course-badge-recorded {
+            background-color: #e0f7fa;
+            color: #2e7d7a;
+        }
+
+        /* Course Content */
+        .course-content {
+            padding: 1.5rem;
+        }
+
+        .course-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+        }
+
+        .course-duration {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            margin-bottom: 1rem;
+        }
+
+        /* Course Meta */
+        .course-price {
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .price-amount {
+            font-weight: 600;
+            color: #27ae60;
+        }
+
+        .course-schedule {
+            margin-bottom: 1rem;
+        }
+
+        .schedule-item {
+            font-size: 0.85rem;
+            margin-bottom: 0.25rem;
+            color: var(--black);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .schedule-label {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        /* Course Actions */
+        .course-actions {
+            margin-top: 1.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: #3498db;
+            color: white;
+            border: 1px solid #3498db;
+        }
+
+        .btn-primary:hover {
+            background-color: #2980b9;
+            border-color: #2980b9;
+        }
+
+        /* Payment Due */
+        .payment-due, .course-progress {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px dashed #bdc3c7;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        .course-progress p{
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .due-amount, .due-date {
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+
+        }
+
+        .due-highlight {
+            font-weight: 600;
+            color: var(--color1);
+            opacity: .8;
+        }
+
+        .btn-secondary {
+            background-color: var(--color1);
+            color: white;
+            margin-top: 0.5rem;
+        }
+
+        /* .btn-secondary:hover {
+             background-color: #c0392b;
+             border-color: #c0392b;
+         }*/
+    </style>
+
+{% endblock %}
+{% block script %}
+{% endblock %}

@@ -1,0 +1,51 @@
+{%  extends "/base.twig" %}
+{% block body %}
+<style>
+    .textDiv{
+        overflow: hidden;
+    }
+   .title span{
+       text-shadow: 25px 1px 25px rgb(185 25 25 / 51%) !important;
+   } 
+   h2{
+       color:#fff;
+       margin-top:1rem;
+   }
+   .catMenu{
+       background-color: transparent;
+   }
+   .mainCat span{
+       color:white !important;
+   }
+   .catMenu .arrow{
+       background: none !important;
+   }
+   .arrow img{
+       opacity: 1 !important;
+   }
+</style>
+    <section class="messageBanner bgCoverImg"
+             style="background-image: url(https://res.cloudinary.com/liago/image/upload/c_scale,f_auto,q_auto:best,w_1500/v1661791856/masters/website/icons/Liago_Hording-01_1_rimwaj.jpg)">
+            <div class="innerSection">
+                <div class="textDiv">
+                    <h1 class="title">
+                       <span>C</span><span>o</span><span>m</span><span>i</span><span>n</span><span>g
+      </span><span>S</span><span>o</span><span>o</span><span>n</span><span>!</span><span>!</span>
+                    </h1>
+
+                    <!--Catagory Menu-->
+                    <nav id="catMenuSlide" class="catMenu">
+                     <h1>Coming-Soon</h1>
+                        <span class="prewArrow arrow" onclick="sideScrollCards('catWrapper','catList','prev',3);">
+        <img
+                src="https://res.cloudinary.com/liago/image/upload/v1658738533/masters/website/Home/icons/left-arrow-black_basplf_kfuwzc.svg"
+                alt=""></span>
+                        <span class="nextArrow arrow" onclick="sideScrollCards('catWrapper','catList','next',3);">
+        <img
+                src="https://res.cloudinary.com/liago/image/upload/v1658738536/masters/website/Home/icons/right-arrow-black_nla7t3_lzxrwz.svg"
+                alt=""></span>
+                    </nav>
+                </div>
+            </div>
+        </section>
+{% endblock %}

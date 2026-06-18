@@ -1,0 +1,327 @@
+{% extends "/pages/dashboard-base.twig" %}
+{% set baseurl="/media-library" %}
+    {% set changeStatusURL="/media-library/changeStatus" %}
+{% block title %}
+    <title>Media Library</title>
+{% endblock %}
+{% block css %}
+
+{% endblock %}
+{% block dashboard %}
+    <style>
+        .uploadInput .inputBox input {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 10;
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+    <header class="header">
+        <a onclick="javascript:window.history.back();" class="backBtn"><i class="fi fi-rr-angle-small-left"></i></a>
+        <h4 class="title">Media Library</h4>
+
+            <nav class="menu">
+                <a id="uploadImageBtn" class="lgBtn btn1">Upload</a>
+            </nav>
+
+        <div class="menuIcon">
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+        <nav class="navMenu" style="--tab-width-mobile: 33.3333%;--tab-width-web: 160px">
+            <div class="tabMenuDiv">
+                {% if "view-all" in common.user.privileges['quiz'] %}
+                <a href="/quiz" class=" tabMenu">Quiz </a>
+                {% endif %}
+                <a href="/media-library" class="activeTabMenu tabMenu">Media Library </a>
+                <span class="tabMenuBorder"></span>
+            </div>
+        </nav>
+    </header>
+    <section class="dataSection">
+        <nav class="dataNavSection">
+            <!--Data Filter-->
+            <form class="dataFilter">
+                <div class="popupWindow">
+                    <div class="searchDiv">
+                        <div class="searchBar">
+                            <selector id="searchKey" search_key>
+                                <selected>
+                                    <items>
+                                        <item value="caption">Caption</item>
+                                    </items>
+                                </selected>
+                                <options>
+                                    <item value="caption">Caption</item>
+                                    <item value="tags">Tag</item>
+                                </options>
+                            </selector>
+                            <input type="search" id="searchValue" placeholder="Search" aria-controls="dataTable">
+                            <button id="searchButton">
+                                <i class="fi fi-rr-search"></i>
+                            </button>
+                        </div>
+                        <div class="searchResult" data-label="Recent Searches"></div>
+                    </div>
+
+
+                </div>
+                <div class="popupWindowClose"></div>
+            </form>
+            <!--Sort Section-->
+            <div class="sortSection">
+                <div class="sortDiv" dragScrollEnable>
+                    <div class="tabSlideList">
+
+                    </div>
+
+                </div>
+            </div>
+            <!--Data Tab Menu-->
+            <div class="dataTabMenu">
+              
+                <div class="switchViewBtn">
+                    <i class="icon fi fi-rr-eye"></i>
+                    <section class="moreOptionView">
+                        <div class="popupWindow">
+                            <a view_switch="table">
+                                <i class="fi fi-rr-radio-button"></i>
+                                Table View
+                            </a>
+                            <a view_switch="card">
+                                <i class="fi fi-rr-cards-blank"></i>
+                                Card View
+                            </a>
+                        </div>
+                        <div class="popupWindowClose"></div>
+                    </section>
+                </div>
+            </div>
+
+        </nav>
+        <div class="tableDiv" view_section="table" dragScrollEnable>
+            <table id="commonTables">
+                <tr>
+                    <th class="hidden"></th>
+                    <th class="checkBoxTD tableMenu">
+                        <p>No</p>
+                        <input id="allSelector" type="checkbox" class="selectAllCheckBox">
+                        <div class="moreBtn">
+                            <i class="moreIcon fi fi-rr-list-check"></i>
+                            <div class="btnMenuDiv">
+                                <div class="btnMenu">
+                                    <label> <input type="checkbox" columnShowHideCheckBox checked="checked" index="3">
+                                        Image</label>
+                                    <label><input type="checkbox" columnShowHideCheckBox checked="checked" index="4">
+                                        Caption</label>
+                                    <label><input type="checkbox" columnShowHideCheckBox checked="checked" index="5">
+                                        Tags</label>
+
+                                    <label><input type="checkbox" columnShowHideCheckBox checked="checked" index="6">
+                                        Link</label>
+
+                                    <label><input type="checkbox" columnShowHideCheckBox checked="checked" index="7">
+                                        Preview</label>
+                                </div>
+                            </div>
+                        </div>
+                    </th>
+                    <th width="lg"><p>Image</p></th>
+                    <th width="lg"><p>Caption</p></th>
+                    <th width="lg"><p>Tags</p></th>
+                    <th width="lg" align="center"><p>Link</p></th>
+                    <th width="sm" align="center">Preview</th>
+                </tr>
+                {% set i = ((currentPage -1)  * limit) + 1 %}
+                {% for item in data %}
+                    <tr row="{{ item._id }}">
+                        <td class="viewLeadBtn viewBtn">
+                        </td>
+                        <td class="checkBoxTD tableMenu">
+                            <p>{{ i }}</p>
+                            <input id="" type="checkbox" class="selectProject rowCheckBox"/>
+                        </td>
+                        <td class="teamProfile">
+                            <img class="avatar" src="{{ item.thumbnail }}">
+                            <div class="teamProfileView">
+                                <img src="{{ item.thumbnail }}">
+                            </div>
+                        </td>
+                        <td>
+                            <p class="name">{{ item.caption }}</p>
+                        </td>
+                        <td>
+                            <p class="sText">{{ item.tags|join(",") }}</p>
+                        </td>
+                        <td>
+                            <a class="filledBtn white lgBtn contactCopy" data_copy="{{ item.image }}">
+                                Copy <i class="fi fi-rr-copy-alt"></i> </a>
+                        </td>
+                        <td>
+                            <a class="outlinedBtn lgBtn m0" href="{{ item.image }}" target="_blank">
+                                Preview
+                                <i class="fi fi-rr-eye"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% set i = i+1 %}
+                {% endfor %}
+            </table>
+        </div>
+        <div class="dataCardSection" view_section="card">
+            {% for item in data %}
+                <div class="dataCard">
+                    {# <div class="checkBoxTD cardMenu">
+                        <input id="" type="checkbox" class="rowCheckBox"/>
+                    </div> #}
+                    <div class="imageDiv" style="--card-image-ratio:9/16">
+                        <img src="{{ item.thumbnail }}" alt="">
+                    </div>
+                    <div class="content">
+                        <h3 class="name">{{ item.caption }}</h3>
+                        <div class="detailsDiv">
+                            <div class="details">
+                                <p class="label">Tags</p>
+                                <p class="value">{{ item.tags|join(",") }}</p>
+                            </div>
+                        </div>
+                        <div class="btnDiv">
+                            <a href="{{ item.image }}" target="_blank" class="outlinedBtn xlBtn">
+                                Preview <i class="fi fi-rr-eye"></i> </a>
+                            <a class="filledBtn  xlBtn contactCopy" data_copy="{{ item.image }}">
+                                Copy <i class="fi fi-rr-copy-alt"></i> </a>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            {% endfor %}
+        </div>
+    </section>
+
+    <!--Upload Popup-->
+    <section id="uploadImageFormSection" class="partialDataUpdatePopup ">
+        <form id="uploadImageForm" class="popupWindow">
+            <div class="popupClose popupCloseIcon">
+                <i class="fi fi-rr-cross"></i>
+            </div>
+            <div class="titleDiv">
+                <p class="label" update_partial_data_data="main_title"></p>
+                <h3 class="name subHeading">Upload Image</h3>
+            </div>
+            <div class="formDiv" style="padding-bottom: 150px !important;">
+                <div class="inputDiv xlDiv">
+                    <label for="caption">Caption</label>
+                    <input class="" id="caption" type="text" create_input="caption" required/>
+                    <p class="messageBox"></p>
+                </div>
+                <div class="inputDiv xlDiv">
+                    <label for="tag_select">Tags</label>
+                    <selector id="tag_select" create_input="tags" multi tags placeholder="Create Tags">
+                        <selected>
+                            <items></items>
+                        </selected>
+                        <options>
+                            <search>
+                                <input type="text" placeholder="Search and Add" class="searchInput"
+                                       selector_search_input>
+                                <span class="icon"><i class="fas fa-search"></i></span>
+                            </search>
+                            {% for tag in tags %}
+                                <item value="{{ tag }}">{{ tag }}</item>
+                            {% endfor %}
+                        </options>
+                    </selector>
+                    <p class="messageBox" mode=""></p>
+                </div>
+
+                <div class="uploadInput inputDiv xlDiv"  style="overflow: hidden">
+                    <div class="inputBox" style="min-height: 65px;">
+                        <label for="image"><i class="fi fi-rr-cloud-upload"></i> Upload Image</label>
+                        <img src="" id="imagePreview" alt=""/>
+                        <input class="" id="image" type="file" required/>
+                    </div>
+                    <p class="messageBox"></p>
+                </div>
+            </div>
+            <div class="btnDiv" style="z-index: 100;">
+                <a class="popupClose outlinedBtn xlBtn">Close</a>
+                <button class="filledBtn xlBtn xlDiv" id="uploadImageSubmitButton" upload_media_library_submit_button
+                        type="button" value="Upload">
+                    Upload
+                </button>
+            </div>
+        </form>
+        <div class="popupClose popupCloseBg"></div>
+    </section>
+
+
+    {% include 'components/module/pagination.twig' %}
+    {% include 'components/popup/change-status.twig' %}
+    {% include 'components/popup/alert-popup.twig' %}
+    {% include 'components/module/date-picker.twig' %}
+    {% include 'components/module/notification.twig' %}
+
+{% endblock %}
+{% block script %}
+    <script>
+        $(document).ready(function () {
+            $('#image').change(function () {
+                readURL(this);
+            });
+        });
+
+        function readURL(input) {
+            if (input.files && input.files[0]) {
+                let reader = new FileReader();
+                reader.onload = function (e) {
+                    $('#imagePreview').attr('src', e.target.result);
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        $("[upload_media_library_submit_button]").on('click', function (e) {
+            e.preventDefault();
+            let imageSelector = $("#image");
+            let image = null;
+            if (imageSelector[0].files[0]) {
+                image = imageSelector[0].files[0];
+            }
+            let formData = new FormData();
+            formData.append('data', JSON.stringify(getFormData('[create_input]', 'create_input')));
+            formData.append('image', image);
+            post({
+                url: '/media-library/create',
+                data: formData,
+                multipart: true,
+                success: function (data) {
+                    location.reload();
+                },
+                showLoader: true
+            })
+        });
+        $(function () {
+            $('#uploadImageBtn').click(function () {
+                $("body").addClass("bodyIntro");
+                $("#uploadImageFormSection").addClass("popupIntro");
+            },);
+            $('#uploadImageFormSection .popupClose').click(function () {
+                $("body").removeClass("bodyIntro");
+                $("#uploadImageFormSection").removeClass("popupIntro");
+            },);
+        });
+        /* $('#tag_search_bar').select2({width: 'resolve'});
+         $('#tag_select').select2({width: 'resolve', tags: true});*/
+
+
+    </script>
+{% endblock %}
+
+
+

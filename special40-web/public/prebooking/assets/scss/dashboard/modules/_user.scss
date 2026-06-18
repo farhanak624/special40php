@@ -1,0 +1,42 @@
+@use "../../base/common/variables"as *;
+@use "../../base/function/functions"as *;
+@use "../../base/function/breakpoints"as *;
+@use "../../base/common/form"as *;
+@use "../../base/common/table"as *;
+@use "../../base/common/authentication"as *;
+@use "../../base/common/popup"as *;
+@use "../components/modules"as *;
+@use "../components/data-view"as *;
+@use "../components/dashboard-components"as *;
+
+
+.profileCard {
+ @include dataCard;
+
+ .cardMenu {
+
+  p,
+  .changeStatusBtn {
+   margin: 0;
+   margin-right: auto;
+  }
+ }
+
+ .avatarView {
+  width: 100%;
+  text-align: center;
+
+  .avatar {
+   margin: 0 auto;
+   margin-bottom: $baseline;
+   width: 150px;
+   height: 150px;
+   border-radius: var(--radius);
+   overflow: hidden;
+  }
+ }
+
+ [status] {
+  margin-top: $baseline;
+ }
+}

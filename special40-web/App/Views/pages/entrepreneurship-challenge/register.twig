@@ -1,0 +1,784 @@
+{% extends "pages/entrepreneurship-challenge/base.twig" %}
+{% block meta %}
+{% endblock %}
+{% block css %}
+{% endblock %}
+{% block body %}
+    <style>
+        .headerSection {
+            display: none !important;
+        }
+
+        .textSliderWrapper {
+            display: none !important;
+        }
+
+        footer {
+            display: none !important;
+        }
+        label{
+            white-space: unset !important;
+        }
+        [file_input] {
+            text-indent: 0 !important;
+            font-weight:400;
+        }
+        input[type="file"]:not(.valid-file) {
+            text-align: center;
+        }
+        input[type="file"].valid-file{
+            text-align: left;
+            border: 2px dashed #9dd19d !important;
+        }
+        input[type="file"]::file-selector-button {
+            color: gray;
+            background-color: #f0f0f0;
+            border: 1px solid #ccc;
+        }
+
+        .required-star{
+            margin-right:5px;
+            align-self: flex-start;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+            background-color: #fff;
+            height: 50px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .header .logo img {
+            width: 180px;
+            height: auto;
+        }
+        /*reduce the size of the logo under 800px*/
+        @media (max-width: 800px) {
+            .header .logo img {
+                width: 120px;
+            }
+            .header .button-section  span{
+                display: none;
+            }
+            .header .button-section a i{
+                font-size:15px !important;
+            }
+        }
+        .header .button-section {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 0.2rem;
+        }
+        .header .button-section a{
+            margin-left:1px;
+            font-size: 14px !important;
+        }
+        .header .button-section a span{
+            margin-left: 5px;
+            margin-right: 5px;
+        }
+        .header .button-section a i{
+            font-size:11px !important;
+        }
+    </style>
+    <div class="header">
+
+        <div class="logo">
+            <img src="https://res.cloudinary.com/capitaire/image/upload/v1737542443/realtors/website/Asset_1_1_khqxi2.png"
+                 alt="">
+        </div>
+        <div class="button-section">
+            <a href="/entrepreneurship-challenge" class="outlinedBtn smBtn"><i class="icon fi fi-rr-home"></i><span>Home</span> </a>
+            <a href="/authentication/log-out" class="outlinedBtn smBtn"><span>Log Out</span><i class="icon fi fi-rr-sign-out-alt"></i></a>
+        </div>
+
+    </div>
+    <section class="enquiryForm" style="z-index: 1;">
+        <div class="formContainer">
+            <div class="enquiryFormClose"><i class="fi fi-ts-circle-xmark"></i></div>
+            <form id="enquireForm" class="formWrapper tabBarWrapper" entrepreneurship_form>
+                <div id="" class="formDiv tabBarSlide">
+                    <h3 class="title">Entrepreneurship
+                        Challenge </h3>
+                    {% if participants == "" %}
+                        <div class="inputDiv mdDiv" input_container>
+                            {% set id = uniqueId() %}
+                            <label for="{{ id }}">Name of College</label>
+                            <input type="text" id="{{ id }}" name="name_of_college" create_input="college_name"
+                                   value="{{ college_name|default(customer_details['college_name']) }}"
+                                   placeholder="Name of College" required=""/>
+                            <p class="messageBox"></p>
+                        </div>
+                        <div class="inputDiv mdDiv" input_container>
+                            {% set id = uniqueId() %}
+                            <label for="{{ id }}">College Location</label>
+                            <input type="text" id="{{ id }}" name="college_location" create_input="college_location"
+                                   value="{{ college_location }}" placeholder="Enter place or location" required=""/>
+                            <p class="messageBox"></p>
+                        </div>
+                    {% endif %}
+                    {% if participants != "" %}
+
+                            <h5 class="label" style="margin-bottom:2rem;text-align: center;width:100%"> Investor Pitch Deck & ID Cards </h5>
+
+                            <div class="inputDiv xlDiv" input_container>
+                                {% set id = uniqueId() %}
+                                <label for="{{ id }}">Upload Group Photo (Optional)</label>
+                                {% if participants_documents.group_photo == "" %}
+                                    <input accept="image/jpeg, image/png, image/webp, .jpg, .jpeg, .png, .webp, application/pdf, .pdf"
+                                           type="file" id="{{ id }}" name="group_photo" placeholder=""
+                                           class="inputElem"
+                                           file_input="group_photo">
+                                    <p class="messageBox"></p>
+                                {% else %}
+                                    <img src="{{ participants_documents.group_photo }}" alt="Group Photo" style=" width: 200px; height: 120px; border: 2px solid #004080;border-radius: 10px;box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);display: block;"/>
+                                    {#   <a href="{{ participants_documents.group_photo }}" class="smBtn outlinedBtn"
+                                           target="_blank">View Group Photo</a>#}
+                                    <p></p>
+                                {% endif %}
+                            </div>
+                            <div class="inputDiv xlDiv" input_container>
+                                {% set id = uniqueId() %}
+                                <label for="{{ id }}"><span class="required-star"
+                                                            style="color:red; font-weight:bold;">*</span>{{ participants.participant_1.name }} (Team Lead) - Upload
+                                    College ID/Scan </label>
+                                {% if participants_documents.participant_1_college_id == "" %}
+                                    <input accept="image/jpeg, image/png, image/webp, .jpg, .jpeg, .png, .webp, application/pdf, .pdf"
+                                           type="file" id="{{ id }}" name="participant_1_college_id" placeholder=""
+                                           required="" class="inputElem"
+                                           file_input="participant_1_college_id">
+                                    <p class="messageBox"></p>
+                                {% else %}
+                                    <img src="{{ participants_documents.participant_1_college_id }}" alt="Participant 1 College ID" style="width: 150px;height: 100px; border: 1px solid #cbdfe2;border-radius: 6px;box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); margin: 10px; display: inline-block;background-color: #446e74;padding: 3px;"/>
+                                    <p></p>
+                                    {# <a href="{{ participants_documents.participant_1_college_id }}"
+                                           class="smBtn outlinedBtn"
+                                           target="_blank">View Participant 1 College ID</a> #}
+                                {% endif %}
+                            </div>
+                            <div class="inputDiv xlDiv" input_container>
+                                <label for="{{ id }}"><span
+                                            class="required-star"
+                                            style="color:red; font-weight:bold;">*</span>{{ participants.participant_2.name }} - Upload College ID/Scan</label>
+                                {% if participants_documents.participant_2_college_id == "" %}
+                                    <input accept="image/jpeg, image/png, image/webp, .jpg, .jpeg, .png, .webp, application/pdf, .pdf"
+                                           type="file" id="{{ id }}" name="participant_2_college_id" placeholder=""
+                                           required="" class="inputElem"
+                                           file_input="participant_2_college_id">
+                                    <p class="messageBox"></p>
+                                {% else %}
+                                    <img src="{{ participants_documents.participant_2_college_id }}" alt="Participant 2 College ID" style="width: 150px;height: 100px; border: 1px solid #cbdfe2;border-radius: 6px;box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); margin: 10px; display: inline-block;background-color: #446e74;padding: 3px;"/>
+                                    <p></p>
+                                    {# <a href="{{ participants_documents.participant_2_college_id }}"
+                                           class="smBtn outlinedBtn"
+                                           target="_blank">View Participant 2 College ID</a>#}
+                                {% endif %}
+                            </div>
+                            <div class="inputDiv xlDiv" input_container>
+                                {% set id = uniqueId() %}
+                                <label for="{{ id }}"><span class="required-star"
+                                                            style="color:red; font-weight:bold;">*</span>{{ participants.participant_3.name }} - Upload College ID/Scan
+                                    </label>
+                                {% if participants_documents.participant_3_college_id == "" %}
+
+                                    <input accept="image/jpeg, image/png, image/webp, .jpg, .jpeg, .png, .webp, application/pdf, .pdf"
+                                           type="file" id="{{ id }}" name="participant_3_college_id" placeholder=""
+                                           required="" class="inputElem"
+                                           file_input="participant_3_college_id">
+                                    <p class="messageBox"></p>
+                                {% else %}
+                                    <img src="{{ participants_documents.participant_3_college_id }}" alt="Participant 3 College ID" style="width: 150px;height: 100px; border: 1px solid #cbdfe2;border-radius: 6px;box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); margin: 10px; display: inline-block;background-color: #446e74;padding: 3px;"/>
+                                    <p></p>
+                                    {# <a href="{{ participants_documents.participant_3_college_id }}"
+                                           class="smBtn outlinedBtn"
+                                           target="_blank">View Participant 3 College ID</a>#}
+                                {% endif %}
+                            </div>
+                            <div class="inputDiv xlDiv" input_container>
+                                {% set id = uniqueId() %}
+                                <label for="{{ id }}"><span class="required-star"
+                                                            style="color:red; font-weight:bold;">*</span>{{ participants.participant_4.name }} - Upload College ID/Scan
+                                    </label>
+                                {% if participants_documents.participant_4_college_id == "" %}
+
+                                    <input accept="image/jpeg, image/png, image/webp, .jpg, .jpeg, .png, .webp, application/pdf, .pdf"
+                                           type="file" id="{{ id }}" name="participant_4_college_id" placeholder=""
+                                           required="" class="inputElem"
+                                           file_input="participant_4_college_id">
+                                    <p class="messageBox"></p>
+                                {% else %}
+                                    <img src="{{ participants_documents.participant_4_college_id }}" alt="Participant 4 College ID" style="width: 150px;height: 100px; border: 1px solid #cbdfe2;border-radius: 6px;box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); margin: 10px; display: inline-block;background-color: #446e74;padding: 3px;"/>
+                                    <p></p>
+                                    {#  <a href="{{ participants_documents.participant_4_college_id }}"
+                                           class="smBtn outlinedBtn"
+                                           target="_blank">View Participant 4 College ID</a>#}
+                                {% endif %}
+                            </div>
+                            <div class="inputDiv xlDiv" input_container>
+                                {% set id = uniqueId() %}
+                                <label for="{{ id }}"><span class="required-star"
+                                                            style="color:red; font-weight:bold;">*</span>{{ participants.participant_5.name }} - Upload College ID/Scan
+                                    </label>
+                                {% if participants_documents.participant_5_college_id == "" %}
+                                    <input accept="image/jpeg, image/png, image/webp, .jpg, .jpeg, .png, .webp, application/pdf, .pdf"
+                                           type="file" id="{{ id }}" name="participant_5_college_id" placeholder=""
+                                           required="" class="inputElem"
+                                           file_input="participant_5_college_id">
+                                    <p class="messageBox"></p>
+                                {% else %}
+                                    <img src="{{ participants_documents.participant_5_college_id }}" alt="Participant 5 College ID" style="width: 150px;height: 100px; border: 1px solid #cbdfe2;border-radius: 6px;box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); margin: 10px; display: inline-block;background-color: #446e74;padding: 3px;"/>
+                                    <p></p>
+                                    {# <a href="{{ participants_documents.participant_5_college_id }}"
+                                           class="smBtn outlinedBtn"
+                                           target="_blank">View Participant 5 College ID</a>#}
+                                {% endif %}
+                            </div>
+                            {% if participants.participant_6.name != "" %}
+                                <div class="inputDiv xlDiv" input_container>
+                                    {% set id = uniqueId() %}
+                                    <label for="{{ id }}"><span class="required-star"
+                                                                style="color:red; font-weight:bold;">*</span>{{ participants.participant_6.name }} -Upload College
+                                        ID/Scan</label>
+                                    {% if participants_documents.participant_6_college_id == "" %}
+                                        <input accept="image/jpeg, image/png, image/webp, .jpg, .jpeg, .png, .webp, application/pdf, .pdf"
+                                               type="file" id="{{ id }}" name="participant_6_college_id"
+                                               placeholder=""
+                                               class="inputElem"
+                                               file_input="participant_6_college_id">
+                                        <p class="messageBox"></p>
+                                    {% else %}
+                                        <img src="{{ participants_documents.participant_6_college_id }}" alt="Participant 6 College ID" style="width: 150px;height: 100px; border: 1px solid #cbdfe2;border-radius: 6px;box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); margin: 10px; display: inline-block;background-color: #446e74;padding: 3px;"/>
+                                        <p></p>
+                                        {# <a href="{{ participants_documents.participant_6_college_id }}"
+                                               class="smBtn outlinedBtn"
+                                               target="_blank">View Participant 6 College ID</a>#}
+                                    {% endif %}
+                                </div>
+                            {% endif %}
+                            {% if participants.participant_7.name != "" %}
+                                <div class="inputDiv xlDiv" input_container>
+                                    {% set id = uniqueId() %}
+                                    <label for="{{ id }}"><span class="required-star"
+                                                                style="color:red; font-weight:bold;">*</span>{{ participants.participant_7.name }} - Upload College
+                                        ID/Scan</label>
+                                    {% if participants_documents.participant_7_college_id == "" %}
+                                        <input accept="image/jpeg, image/png, image/webp, .jpg, .jpeg, .png, .webp, application/pdf, .pdf"
+                                               type="file" id="{{ id }}" name="participant_7_college_id"
+                                               placeholder=""
+                                               class="inputElem"
+                                               file_input="participant_7_college_id">
+                                        <p class="messageBox"></p>
+                                    {% else %}
+                                        <img src="{{ participants_documents.participant_7_college_id }}" alt="Participant 7 College ID" style="width: 150px;height: 100px; border: 1px solid #cbdfe2;border-radius: 6px;box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); margin: 10px; display: inline-block;background-color: #446e74;padding: 3px;"/>
+                                        <p></p>
+                                        {#  <a href="{{ participants_documents.participant_7_college_id }}"
+                                               class="smBtn outlinedBtn"
+                                               target="_blank">View Participant 7 College ID</a>#}
+                                    {% endif %}
+                                </div>
+                            {% endif %}
+                            {% if participants.participant_8.name != "" %}
+                                <div class="inputDiv xlDiv" input_container>
+                                    {% set id = uniqueId() %}
+                                    <label for="{{ id }}"><span class="required-star"
+                                                                style="color:red; font-weight:bold;">*</span{{ participants.participant_8.name }} -Upload College
+                                        ID/Scan ></label>
+                                    {% if participants_documents.participant_8_college_id == "" %}
+
+                                        <input accept="image/jpeg, image/png, image/webp, .jpg, .jpeg, .png, .webp, application/pdf, .pdf"
+                                               type="file" id="{{ id }}" name="participant_8_college_id"
+                                               placeholder=""
+                                               class="inputElem"
+                                               file_input="participant_8_college_id">
+                                        <p class="messageBox"></p>
+                                    {% else %}
+                                        <img src="{{ participants_documents.participant_8_college_id }}" alt="Participant 8 College ID" style="width: 150px;height: 100px; border: 1px solid #cbdfe2;border-radius: 6px;box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); margin: 10px; display: inline-block;background-color: #446e74;padding: 3px;"/>
+                                        <p></p>
+                                        {# <a href="{{ participants_documents.participant_8_college_id }}"
+                                               class="mdBtn outlinedBtn"
+                                               target="_blank">View Participant 8 College ID</a>#}
+                                    {% endif %}
+
+                                </div>
+                            {% endif %}
+                            <div class="inputDiv xlDiv" input_container>
+                                {% set id = uniqueId() %}
+                                <label for="{{ id }}"><span
+                                            class="required-star"
+                                            style="color:red; font-weight:bold;">*</span>Business Plan/Pitch Deck Upload (PPT/PDF format) </label>
+                                {% if participants_documents.business_plan == "" %}
+                                    <input accept=".ppt,.pptx,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/pdf, .pdf"
+                                           type="file" id="{{ id }}" name="business_plan" placeholder="" required=""
+                                           class="inputElem"
+                                           file_input="business_plan">
+                                    <p class="messageBox"></p>
+                                {% else %}
+                                    <p></p>
+                                    <a href="https://docs.google.com/gview?url={{ participants_documents.business_plan }}&embedded=true"
+                                       class="mdBtn outlinedBtn"
+                                       target="_blank">
+                                        View Business Plan
+                                    </a>
+
+                                    {# <a href="{{ participants_documents.business_plan }}" class="mdBtn outlinedBtn"
+                                           target="_blank">View Business Plan</a>#}
+                                {% endif %}
+
+                            </div>
+
+                    {% endif %}
+                    <ul class="usersList">
+
+                        {% if participants == "" %}
+                            <li>
+                                <p class="label">Participant 1 <span>Team Lead</span></p>
+
+                                <div class="inputDiv mdDiv" input_container>
+                                    {% set id = uniqueId() %}
+                                    <label for="{{ id }}">Name </label>
+                                    <input type="text" id="{{ id }}" name="participant_1_name" data_type="object"
+                                           object="participants" object_key="participant_1" create_input="name"
+                                           value="{{ participants.participant_1.name }}"
+                                           placeholder="Enter name" required=""/>
+                                    <p class="messageBox"></p>
+                                </div>
+                                <div class="inputDiv mdDiv" input_container>
+                                    {% set id = uniqueId() %}
+                                    <label for="{{ id }}">Phone Number</label>
+                                    <input type="text" id="{{ id }}" name="participant_1_phone" data_type="object"
+                                           object="participants"
+                                           object_key="participant_1" create_input="phone"
+                                           value="{{ participants.participant_1.phone }}"
+                                           placeholder="Enter mobile number"
+                                           required=""/>
+                                    <p class="messageBox"></p>
+                                </div>
+                                <div class="inputDiv mdDiv" input_container>
+                                    {% set id = uniqueId() %}
+                                    <label for="{{ id }}">Age</label>
+                                    <input type="number" id="{{ id }}" name="participant_1_age" data_type="object"
+                                           object="participants"
+                                           object_key="participant_1" create_input="age"
+                                           value="{{ participants.participant_1.age }}"
+                                           placeholder="Your age"
+                                           required=""/>
+                                    <p class="messageBox"></p>
+                                </div>
+
+                            </li>
+                            <li>
+                                <p class="label">Participant 2</p>
+
+                                <div class="inputDiv mdDiv" input_container>
+                                    {% set id = uniqueId() %}
+                                    <label for="{{ id }}">Name </label>
+                                    <input type="text" id="{{ id }}" name="participant_2_name" data_type="object"
+                                           object="participants"
+                                           object_key="participant_2" create_input="name"
+                                           value="{{ participants.participant_2.name }}" placeholder="Enter name"
+                                           required=""/>
+                                    <p class="messageBox"></p>
+                                </div>
+                                <div class="inputDiv mdDiv" input_container>
+                                    {% set id = uniqueId() %}
+                                    <label for="{{ id }}">Phone Number</label>
+                                    <input type="text" id="{{ id }}" name="participant_2_phone" data_type="object"
+                                           object="participants"
+                                           object_key="participant_2" create_input="phone"
+                                           value="{{ participants.participant_2.phone }}"
+                                           placeholder="Enter mobile number"
+                                           required=""/>
+                                    <p class="messageBox"></p>
+                                </div>
+                                <div class="inputDiv mdDiv" input_container>
+                                    {% set id = uniqueId() %}
+                                    <label for="{{ id }}">Age</label>
+                                    <input type="number" id="{{ id }}" name="participant_2_age" data_type="object"
+                                           object="participants"
+                                           object_key="participant_2" create_input="age"
+                                           value="{{ participants.participant_2.age }}" placeholder="Your age"
+                                           required=""/>
+                                    <p class="messageBox"></p>
+                                </div>
+
+                            </li>
+                            <li>
+                                <p class="label">Participant 3</p>
+
+                                <div class="inputDiv mdDiv" input_container>
+                                    {% set id = uniqueId() %}
+                                    <label for="{{ id }}">Name</label>
+                                    <input type="text" id="{{ id }}" name="participant_3_name" data_type="object"
+                                           object="participants"
+                                           object_key="participant_3" create_input="name"
+                                           value="{{ participants.participant_3.name }}" placeholder="Enter name"
+                                           required=""/>
+                                    <p class="messageBox"></p>
+                                </div>
+                                <div class="inputDiv mdDiv" input_container>
+                                    {% set id = uniqueId() %}
+                                    <label for="{{ id }}">Phone Number</label>
+                                    <input type="text" id="{{ id }}" name="participant_3_phone" data_type="object"
+                                           object="participants"
+                                           object_key="participant_3" create_input="phone"
+                                           value="{{ participants.participant_3.phone }}"
+                                           placeholder="Enter mobile number"
+                                           required=""/>
+                                    <p class="messageBox"></p>
+                                </div>
+                                <div class="inputDiv mdDiv" input_container>
+                                    {% set id = uniqueId() %}
+                                    <label for="{{ id }}">Age</label>
+                                    <input type="number" id="{{ id }}" name="participant_3_age" data_type="object"
+                                           object="participants"
+                                           object_key="participant_3" create_input="age"
+                                           value="{{ participants.participant_3.age }}" placeholder="Your age"
+                                           required=""/>
+                                    <p class="messageBox"></p>
+                                </div>
+
+                            </li>
+                            <li>
+                                <p class="label">Participant 4</p>
+                                <div class="inputDiv mdDiv" input_container>
+                                    {% set id = uniqueId() %}
+                                    <label for="{{ id }}">Name </label>
+                                    <input type="text" id="{{ id }}" name="participant_4_name" data_type="object"
+                                           object="participants"
+                                           object_key="participant_4" create_input="name"
+                                           value="{{ participants.participant_4.name }}" placeholder="Enter name"
+                                           required=""/>
+                                    <p class="messageBox"></p>
+                                </div>
+                                <div class="inputDiv mdDiv" input_container>
+                                    {% set id = uniqueId() %}
+                                    <label for="{{ id }}">Phone Number</label>
+                                    <input type="text" id="{{ id }}" name="participant_4_phone" data_type="object"
+                                           object="participants"
+                                           object_key="participant_4" create_input="phone"
+                                           value="{{ participants.participant_4.phone }}"
+                                           placeholder="Enter mobile number"
+                                           required=""/>
+                                    <p class="messageBox"></p>
+                                </div>
+                                <div class="inputDiv mdDiv" input_container>
+                                    {% set id = uniqueId() %}
+                                    <label for="{{ id }}">Age</label>
+                                    <input type="number" id="{{ id }}" name="participant_4_age" data_type="object"
+                                           object="participants"
+                                           object_key="participant_4" create_input="age"
+                                           value="{{ participants.participant_4.age }}" placeholder="Your age"
+                                           required=""/>
+                                    <p class="messageBox"></p>
+                                </div>
+
+                            </li>
+                            <li>
+                                <p class="label">Participant 5</p>
+                                <div class="inputDiv mdDiv" input_container>
+                                    {% set id = uniqueId() %}
+                                    <label for="{{ id }}">Name</label>
+                                    <input type="text" id="{{ id }}" name="participant_5_name" data_type="object"
+                                           object="participants"
+                                           object_key="participant_5" create_input="name"
+                                           value="{{ participants.participant_5.name }}" placeholder="Enter name"
+                                           required=""/>
+                                    <p class="messageBox"></p>
+                                </div>
+                                <div class="inputDiv mdDiv" input_container>
+                                    {% set id = uniqueId() %}
+                                    <label for="{{ id }}">Phone Number</label>
+                                    <input type="text" id="{{ id }}" name="participant_5_phone" data_type="object"
+                                           object="participants"
+                                           object_key="participant_5" create_input="phone"
+                                           value="{{ participants.participant_5.phone }}"
+                                           placeholder="Enter mobile number"
+                                           required=""/>
+                                    <p class="messageBox"></p>
+                                </div>
+                                <div class="inputDiv mdDiv" input_container>
+                                    {% set id = uniqueId() %}
+                                    <label for="{{ id }}">Age</label>
+                                    <input type="number" id="{{ id }}" name="participant_5_age" data_type="object"
+                                           object="participants"
+                                           object_key="participant_5" create_input="age"
+                                           value="{{ participants.participant_5.age }}" placeholder="Your age"
+                                           required=""/>
+                                    <p class="messageBox"></p>
+                                </div>
+
+                            </li>
+
+                            <li>
+                                <p class="label">Participant 6</p>
+
+                                <div class="inputDiv mdDiv" input_container>
+                                    {% set id = uniqueId() %}
+                                    <label for="{{ id }}">Name</label>
+                                    <input type="text" id="{{ id }}" name="participant_6_name" data_type="object"
+                                           object="participants"
+                                           object_key="participant_6" create_input="name"
+                                           value="{{ participants.participant_6.name }}" placeholder="Enter name"
+                                    />
+                                    <p class="messageBox"></p>
+                                </div>
+                                <div class="inputDiv mdDiv" input_container>
+                                    {% set id = uniqueId() %}
+                                    <label for="{{ id }}">Phone Number</label>
+                                    <input type="text" id="{{ id }}" name="participant_6_phone" data_type="object"
+                                           object="participants"
+                                           object_key="participant_6" create_input="phone"
+                                           value="{{ participants.participant_6.phone }}"
+                                           placeholder="Enter mobile number"
+                                    />
+                                    <p class="messageBox"></p>
+                                </div>
+                                <div class="inputDiv mdDiv" input_container>
+                                    {% set id = uniqueId() %}
+                                    <label for="{{ id }}">Age</label>
+                                    <input type="number" id="{{ id }}" name="participant_6_age" data_type="object"
+                                           object="participants"
+                                           object_key="participant_6" create_input="age"
+                                           value="{{ participants.participant_6.age }}" placeholder="Your age"
+                                    />
+                                    <p class="messageBox"></p>
+                                </div>
+
+                            </li>
+                            <li>
+                                <p class="label">Participant 7</p>
+
+                                <div class="inputDiv mdDiv" input_container>
+                                    {% set id = uniqueId() %}
+                                    <label for="{{ id }}">Name</label>
+                                    <input type="text" id="{{ id }}" name="participant_7_name" data_type="object"
+                                           object="participants"
+                                           object_key="participant_7" create_input="name"
+                                           value="{{ participants.participant_7.name }}" placeholder="Enter name"
+                                    />
+                                    <p class="messageBox"></p>
+                                </div>
+                                <div class="inputDiv mdDiv" input_container>
+                                    {% set id = uniqueId() %}
+                                    <label for="{{ id }}">Phone Number</label>
+                                    <input type="text" id="{{ id }}" name="participant_7_phone" data_type="object"
+                                           object="participants"
+                                           object_key="participant_7" create_input="phone"
+                                           value="{{ participants.participant_7.phone }}"
+                                           placeholder="Enter mobile number"
+                                    />
+                                    <p class="messageBox"></p>
+                                </div>
+                                <div class="inputDiv mdDiv" input_container>
+                                    {% set id = uniqueId() %}
+                                    <label for="{{ id }}">Age</label>
+                                    <input type="number" id="{{ id }}" name="participant_7_age" data_type="object"
+                                           object="participants"
+                                           object_key="participant_7" create_input="age"
+                                           value="{{ participants.participant_7.age }}" placeholder="Your age"
+                                    />
+                                    <p class="messageBox"></p>
+                                </div>
+
+                            </li>
+                            <li>
+                                <p class="label">Participant 8</p>
+
+                                <div class="inputDiv mdDiv" input_container>
+                                    {% set id = uniqueId() %}
+                                    <label for="{{ id }}">Name</label>
+                                    <input type="text" id="{{ id }}" name="participant_8_name" data_type="object"
+                                           object="participants"
+                                           object_key="participant_8" create_input="name"
+                                           value="{{ participants.participant_8.name }}" placeholder="Enter name"
+                                    />
+                                    <p class="messageBox"></p>
+                                </div>
+                                <div class="inputDiv mdDiv" input_container>
+                                    {% set id = uniqueId() %}
+                                    <label for="{{ id }}">Phone Number</label>
+                                    <input type="text" id="{{ id }}" name="participant_8_phone" data_type="object"
+                                           object="participants"
+                                           object_key="participant_8" create_input="phone"
+                                           value="{{ participants.participant_8.phone }}"
+                                           placeholder="Enter mobile number"
+                                    />
+                                    <p class="messageBox"></p>
+                                </div>
+                                <div class="inputDiv mdDiv" input_container>
+                                    {% set id = uniqueId() %}
+                                    <label for="{{ id }}">Age</label>
+                                    <input type="number" id="{{ id }}" name="participant_8_age" data_type="object"
+                                           object="participants"
+                                           object_key="participant_8" create_input="age"
+                                           value="{{ participants.participant_8.age }}" placeholder="Your age"
+                                    />
+                                    <p class="messageBox"></p>
+                                </div>
+
+                            </li>
+                        {% endif %}
+                    </ul>
+                    {% if participants == "" %}
+                    <div class="xlDiv">
+
+                        <h5 class="fee">Registration Fee: <span>₹ 499</span></h5>
+                        <i style="font-size: 0.95rem;">(Please make payment using QR code and enter Transaction ID in
+                            the field below.)</i>
+                        <img src="/images/entrepreneurship/QR.png" alt="" style="height: 34%;width: 34%;">
+
+                        <div class="inputDiv xlDiv" input_container>
+                            {% set id = uniqueId() %}
+                            <label for="{{ id }}">Transaction ID <span class="required-star"
+                                                                       style="color:red; font-weight:bold;">*</span></label>
+                            <input type="text" id="authentication-form-payment-id" name="authentication-form-payment-id"
+                                   placeholder="Enter Transaction ID" create_input="transaction_id" id="{{ id }}"
+                                   value="{{ transaction_id }}" required/>
+                            <p class="messageBox"></p>
+                        </div>
+                        {% endif %}
+
+                        {% if participants_documents.business_plan == "" %}
+                            <div class="btnDiv">
+                                {% if participants != "" %}
+                                    <button id="formsubmit" class="filledBtn black xlBtn" click="{
+                        action: ajax_action,
+                        method: update,
+                        item_id: {{ _id }},
+                        url:/entrepreneurship-challenge/update,
+                        input_fields_identifier: create_input,
+                        form_container: [entrepreneurship_form],
+                        multipart: true,
+                        data_optimize_function: updateChallengeData,
+                        success_function: redirectTo,
+                        redirection_url: /entrepreneurship-challenge/thank-you-final,
+                        success_message:  Submitted Successfully,
+                }">Update
+                                    </button>
+
+                                {% else %}
+                                    <button id="formsubmit" class="filledBtn black xlBtn" click="{
+                        action: ajax_action,
+                        method: create,
+                        url:/entrepreneurship-challenge/create,
+                        input_fields_identifier: create_input,
+                        form_container: [entrepreneurship_form],
+                         success_function: redirectTo,
+                        redirection_url: /entrepreneurship-challenge/thank-you-for-registration,
+                        success_message:  Submitted Successfully,
+                }">Submit
+                                    </button>
+                                {% endif %}
+                            </div>
+
+                        {% endif %}
+                    </div>
+
+                </div>
+            </form>
+
+        </div>
+
+    </section>
+
+{% endblock %}
+{% block script %}
+    <script>
+        document.write('<style>body.layout-1{display:none!important}</style>');
+        document.addEventListener("DOMContentLoaded", function () {
+            document.body.classList.remove('layout-1');
+            document.body.style.display = '';
+        });
+
+        $(document).ready(function() {
+            function checkFileValidity() {
+                const fileInputs = $('[file_input]');
+                fileInputs.each(function(index, elem) {
+                    const fileInput = this;
+                    if (fileInput.files == null || fileInput.files.length === 0) {
+                        $(fileInput).removeClass('valid-file');
+                    }
+                })
+            }
+            checkFileValidity();
+            $(document).on('change','[file_input]', function() {
+                const fileInput = this;
+                const $fileInput = $(this);
+                const file = fileInput.files[0];
+                const acceptedTypes = fileInput.accept.split(',').map(type => type.trim());
+                if (file) {
+                    const isValidType = acceptedTypes.some(type => {
+                        if (file.type === type) return true;
+                        const fileExtension = file.name.split('.').pop().toLowerCase();
+                        return type.startsWith('.') && type.slice(1).toLowerCase() === fileExtension;
+                    });
+                    console.log('valid type:', isValidType);
+                    if (isValidType) {
+                        $fileInput.addClass('valid-file');
+                    } else {
+                        $fileInput.removeClass('valid-file');
+                    }
+                } else {
+                    $fileInput.removeClass('valid-file');
+                }
+            });
+        });
+
+        $('[file_input="business_plan"]').on('change', function () {
+            const allowedTypes = [
+                'application/pdf',
+                'application/vnd.ms-powerpoint',
+                'application/vnd.openxmlformats-officedocument.presentationml.presentation'
+            ];
+
+            const file = this.files[0];
+            if (file && !allowedTypes.includes(file.type)) {
+                notify('error', 'Error!', 'Please upload a valid file (PDF or PPT).');
+                $(this).val('');
+            }
+        });
+
+
+        $('input[required]').each(function () {
+            var label = $("label[for='" + $(this).attr('id') + "']");
+            if (label.length && label.find('.required-star').length === 0) {
+                label.append(' <span class="required-star" style="color:red; font-weight:bold;">*</span>');
+            }
+        });
+
+        function updateChallengeData(unformattedData, multipart) {
+            let data = unformattedData.data;
+            let id = unformattedData.id;
+            let formData = new FormData();
+            formData.append("id", id);
+            formData.append("data", JSON.stringify(data));
+            $('[file_input]').each(function () {
+                let file = $(this)[0].files[0];
+                let name = $(this).attr('file_input');
+                if (!file) {
+                    if ($(this).prop("required")) {
+                        let displayName = name.replace(/[-_]/g, ' ');
+                        displayName.toLowerCase().replace(/\b\w/g, s => s.toUpperCase())
+                        notify('error', 'Error!', "Please upload " + displayName);
+                        throw new Error('Please upload ' + displayName);
+                    }
+                    return;
+                }
+                if (name !== 'business_plan') {
+                    const fileSizeInMB = file.size / (1024 * 1024);
+                    if (fileSizeInMB > 1) {
+                        notify('error', 'Error!', "File size exceeds 1MB for " + name + ". Please upload file less than 1MB");
+                        throw new Error("File size exceeds 1MB for " + name);
+                    }
+                }
+                formData.append(name, file);
+            });
+            return formData;
+        }
+
+
+    </script>
+{% endblock %}

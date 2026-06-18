@@ -1,0 +1,222 @@
+{% extends "/pages/dashboard-base.twig" %}
+{% set selectedItem = _id %}
+{% set changeStatusURL="/batch/changeStatus" %}
+{% block css %}
+{% endblock %}
+{% block dashboard %}
+    <section id="" class="viewDataPage" update_batch>
+        <nav class="viewDataNavSection" readonly>
+            <div class="backBtn" page_go_back_button>
+                <i class="fi fi-rr-angle-left"></i>
+            </div>
+            <div class="detailsDiv">
+                <a class="showChangeStatusModal" click="{
+                        action: show_modal,
+                        target: #changeStatusModal ,
+                        init_data: { item_id:{{ _id }},title: {{ name }},active_status:{{ status_text }}},
+                        speed: 500,
+                }" status="{{ status }}"
+                   status_color="{{ statusColorCodes[status_text] }}"> {{ status_text|replace({'_':" "}) }}</a>
+            </div>
+            {% if "edit" in common.user.privileges['leads'] %}
+                <div class="moreBtn" view_page_edit_time_hide_section>
+                    <i class="moreIcon fi fi-rr-menu-dots"></i>
+                    <div class="btnMenuDiv">
+                        <div class="btnMenu">
+                            <a class="showChangeStatusModal" click="{
+                                  action: show_modal,
+                                  target: #changeStatusModal ,
+                                  init_data: { item_id:{{ _id }},title: {{ name }},active_status:{{ status_text }}},
+                                  speed: 500,
+                            }"><i class="fi fi-rr-label"></i>Change Status</a>
+                            <a class="editViewPopup" enable_editing_in_view_page><i class="fi fi-rr-label"></i>Edit</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="btnDiv" style="display: none" view_page_edit_time_show_section>
+                    <button class="saveViewDataPopupEdit" click="{
+                            action: ajax_action,
+                            method: update,
+                            url:/batch/update,
+                            input_fields_identifier: update_input,
+                            form_container: [update_batch],
+                            success_function: reloadPage,
+                            success_message: Batch Updated Successfully,
+                            item_id:{{ _id }},
+                     }">Save
+                    </button>
+                    <a class="cancelViewDataPopupEdit" disable_editing_in_view_page>Cancel</a>
+                </div>
+            {% endif %}
+        </nav>
+        <div class="viewDataDetailsSection">
+            <form class="mainDetails" readonly="" editable_section>
+
+                <div class="horizontalInputDiv">
+                    <div class="inputDiv xlDiv" input_container>
+                        {% set Lid = uniqueId() %}
+                        <label for="{{ Lid }}">Batch ID</label>
+                        <input type="text" id="{{ Lid }}" name="batch_id" placeholder="Batch ID" required
+                               update_input="id" value="{{ id }}">
+                        <p class="messageBox"></p>
+                    </div>
+                    <div class="inputDiv mdDiv" input_container>
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Course</label>
+                        <selector name="course" id="{{ id }}" update_input="course" required hover_drop_down=""
+                                  value="{{ course }}" disabled="disabled">
+                            <selected>
+                                <items>
+                                    <item value="">Select Course</item>
+                                </items>
+                            </selected>
+                            <options>
+                                {% for item in all_courses %}
+                                    <item value="{{ item._id }}">{{ item.course_name }}</item>
+                                {% endfor %}
+                            </options>
+                        </selector>
+                        <p class="messageBox"></p>
+                    </div>
+
+
+                    <div class="inputDiv xlDiv" input_container>
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Batch Name</label>
+                        <input type="text" id="{{ id }}" name="batch_name" placeholder="Batch Name" required
+                               update_input="batch_name" value="{{ batch_name }}">
+                        <p class="messageBox"></p>
+                    </div>
+                    {% if course_details.mode == 'online' and course_details.type == "live" %}
+                        <div class="inputDiv xlDiv" input_container online_live_courses>
+                            {% set id = uniqueId() %}
+                            <label for="{{ id }}">Zoom Link</label>
+                            <input type="text" id="{{ id }}" name="zoom_link" placeholder="" required
+                                   update_input="zoom_link" value="{{ zoom_link }}">
+                            <p class="messageBox"></p>
+                        </div>
+                    {% endif %}
+                    <div class="inputDiv xlDiv" input_container>
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Start Date</label>
+                        <input type="date" id="{{ id }}" name="start_date" placeholder="" required
+                               update_input="start_date" value="{{ start_date }}">
+                        <p class="messageBox"></p>
+                    </div>
+                    <div class="inputDiv xlDiv" input_container>
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">End Date</label>
+                        <input type="date" id="{{ id }}" name="end_date" placeholder="" required
+                               update_input="end_date" value="{{ end_date }}">
+                        <p class="messageBox"></p>
+                    </div>
+{% if course_details.mode == 'online' and course_details.type == "live" %}
+                        <div class="inputDiv xlDiv" input_container online_live_courses>
+                            {% set id = uniqueId() %}
+                            <label for="{{ id }}"> Start Time</label>
+                            <input type="text" id="{{ id }}" name="start_time" placeholder="" required
+                                   update_input="start_time" value="{{ start_time }}">
+                            <p class="messageBox"></p>
+                        </div>
+                        <div class="inputDiv xlDiv" input_container online_live_courses>
+                            {% set id = uniqueId() %}
+                            <label for="{{ id }}"> End Time</label>
+                            <input type="text" id="{{ id }}" name="end_time" placeholder="" required
+                                   update_input="end_time" value="{{ end_time }}">
+                            <p class="messageBox"></p>
+                        </div>
+                    {% endif %}
+                    <h4 style="width: 100%">Payment Schedule</h4>
+                    <div class="inputDiv xlDiv" input_container online_live_courses>
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Installment Option Available</label>
+                        <select id="{{ id }}" name="end_time" placeholder="" required
+                               update_input="installment_option_available" value="{{ installment_option_available }}">
+                            <option value="yes">Yes</option>
+                            <option value="no">No</option>
+                        </select>
+                        <p class="messageBox"></p>
+                    </div>
+                    {% set increment = 1 %}
+                    {% for item in payment_schedule %}
+                        <p>{{ increment|ordinal_suffix }}</p>
+                        <div class="inputDiv xlDiv" input_container>
+                            {% set id = uniqueId() %}
+                            <label class="mainDetailsLabel" for="{{ id }}">Last Date</label>
+                            {% if increment == 1 %}
+                                <input type="hidden" id="{{ id }}" name="last_date" array_of_objects="payment_schedule"
+                                       update_input="last_date" value="any_day">
+                            {% else %}
+                                <input type="date" id="{{ id }}" name="last_date" array_of_objects="payment_schedule"
+                                       update_input="last_date" value="{{ item.last_date }}">
+                            {% endif %}
+                            <p class="messageBox"></p>
+                        </div>
+                        <div class="inputDiv xlDiv" input_container>
+                            {% set id = uniqueId() %}
+                            <label class="mainDetailsLabel" for="{{ id }}">Amount</label>
+                            <input type="text" id="{{ id }}" name="amount" array_of_objects="payment_schedule"
+                                   update_input="amount" value="{{ item.amount }}">
+                            <p class="messageBox"></p>
+                        </div>
+                        {% set increment = increment + 1 %}
+                    {% endfor %}
+
+{% if course_details.mode == 'online' and course_details.type == "live" %}
+                        <h4 style="width: 100%;">Course Schedule</h4>
+                        {% for index,item in course_schedule %}
+                            {% set modules = course_details.modules %}
+                            {% set moduleName = "" %}
+                            {% for module in modules %}
+                                {% if module.id == item.module %}
+                                    {% set moduleName = module.name %}
+                                {% endif %}
+                            {% endfor %}
+                            <p>{{ moduleName }}</p>
+                            <div class="inputDiv xlDiv" input_container online_live_courses>
+                                {% set id = uniqueId() %}
+                                <label class="mainDetailsLabel" for="{{ id }}">Date</label>
+                                <input type="hidden" name="module_{{ id }}" array_of_objects="course_schedule"
+                                       update_input="module" required value="{{ item.module }}">
+                                <input type="date" id="{{ id }}" name="c_date_{{ id }}"
+                                       array_of_objects="course_schedule"
+                                       update_input="date" required value="{{ item.date }}">
+
+                                <p class="messageBox"></p>
+                            </div>
+                           {# <div class="inputDiv xlDiv" input_container online_live_courses>
+                                {% set id = uniqueId() %}
+                                <label class="mainDetailsLabel" for="{{ id }}">Video Link</label>
+                                <input type="text" id="{{ id }}" name="video_url_{{ id }}"
+                                       array_of_objects="course_schedule"
+                                       update_input="video_url"  value="{{ item.video_url }}">
+                                <p class="messageBox"></p>
+                            </div>#}
+                        {% endfor %}
+                    {% endif %}
+                </div>
+            </form>
+            <form action="" id="viewAdditionalDetails">
+                <nav id="viewAdditionalDetailsNav">
+                    <div class="slideNavTab"
+                         style="--tab-width-mobile: 33.33%;--tab-width-web: 33.33%">
+                        <a onclick="tabBar('#viewAdditionalDetails', 0, event)" class=" tabMenu">History</a>
+                        <span class="tabMenuBorder"></span>
+                    </div>
+                </nav>
+                <div class="tabBarWrapper">
+                    <div class="tabBarSlide">
+                        {% include 'components/module/log.twig' %}
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="popupClose popupCloseBg"></div>
+    </section>
+    {% if "edit" in common.user.privileges['leads'] %}
+        {% include '/components/popup/change-status.twig' %}
+    {% endif %}
+    {% include '/components/module/follow-up-popups.twig' %}
+{% endblock %}
+{% block script %}
+{% endblock %}

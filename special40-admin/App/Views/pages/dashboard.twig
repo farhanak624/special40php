@@ -1,0 +1,406 @@
+{% extends "/pages/dashboard-base.twig" %}
+{% block title %}
+    <meta name="description" content="">
+    <title>Dashboard</title>
+{% endblock %}
+ {% block css %}
+     <link rel="stylesheet" href="//cdn.jsdelivr.net/chartist.js/latest/chartist.min.css">
+     <script src="//cdn.jsdelivr.net/chartist.js/latest/chartist.min.js"></script>
+     <style>
+         @media (min-width: 1280px) {
+             .mainSummarySection .summaryWrapper {
+                 width: unset !important;
+             }
+         }
+
+         .mainSummarySection [width] {
+             margin: 0;
+         }
+
+         .summaryGridContainer {
+             gap: 20px;
+         }
+     </style>
+ {% endblock %}
+{% block dashboard %}
+    <!--Header-->
+    <header class="header">
+        <a page_go_back_button class="backBtn"><i class="fi fi-rr-angle-small-left"></i></a>
+        <h1 class="title">Dashboard</h1>
+        {#   <nav class="navMenu" style="--tab-width-mobile: 33.3333%;--tab-width-web: 120px">
+            <div class="tabMenuDiv">
+                <a class="activeTabMenu tabMenu">Summary</a>
+                <a class="tabMenu">Reports</a>
+                <a class="tabMenu">Users</a>
+                <span class="tabMenuBorder"></span>
+            </div>
+        </nav> #}
+    </header>
+    <section class="mainSummarySection">
+        <!--
+        .ct-square 1
+        .ct-minor-second 15:16
+        .ct-major-second 8:9
+        .ct-minor-third 5:6
+        .ct-major-third 4:5
+        .ct-perfect-fourth 3:4
+        .ct-perfect-fifth 2:3
+        .ct-minor-sixth 5:8
+        .ct-golden-section 1:1.618
+        .ct-major-sixth 3:5
+        .ct-minor-seventh 9:16
+        .ct-major-seventh 8:15
+        .ct-octave 1:2
+        .ct-major-tenth 2:5
+        .ct-major-eleventh 3:8
+        .ct-major-twelfth 1:3
+        .ct-double-octave 1:4
+        -->
+        <main class="summaryWrapper">
+            <section class="summaryContainer">
+                <div class="summaryGridContainer">
+                    <div class="singleSummaryListCard" width="sm">
+                        <div class="titleDiv">
+                            <div class="icon">
+                                <i class="fi fi-rr-megaphone"></i>
+                            </div>
+                            <h4 class="heading">Leads</h4>
+                        </div>
+                        <div class="summary">
+                            <p class="label">Open</p>
+                            <p class="value">{{ leads.open }}</p>
+                        </div>
+                        <div class="summary">
+                            <p class="label">In Progress</p>
+                            <p class="value">{{ leads.in_progress }}</p>
+                        </div>
+                        <div class="summary">
+                            <p class="label">Assessment Test </p>
+                            <p class="value">{{ leads.assessment_test }}</p>
+                        </div>
+                        <div class="summary">
+                            <p class="label">Not Responding</p>
+                            <p class="value">{{ leads.not_responding }}</p>
+                        </div>
+                        <div class="summary">
+                            <p class="label">Converted</p>
+                            <p class="value">{{ leads.converted }}</p>
+                        </div>
+                        <div class="summary">
+                            <p class="label">Lost</p>
+                            <p class="value">{{ leads.lost }}</p>
+                        </div>
+                        <div class="summary">
+                            <p class="label">Total</p>
+                            <p class="value">{{ leads.total }}</p>
+                        </div>
+                    </div>
+                    <div class="singleSummaryListCard" width="sm">
+                        <div class="titleDiv">
+                            <div class="icon">
+                                <i class="fi fi-rr-calendar"></i>
+                            </div>
+                            <h4 class="heading">Candidates</h4>
+                        </div>
+                        <div class="summary">
+                            <p class="label">Active</p>
+                            <p class="value">{{ candidates.active }}</p>
+                        </div>
+                        <div class="summary">
+                            <p class="label">Welcome Email Sent</p>
+                            <p class="value">{{ candidates['welcome-email-sent'] }}</p>
+                        </div>
+                        <div class="summary">
+                            <p class="label">Application Submitted</p>
+                            <p class="value">{{ candidates['application-submitted'] }}</p>
+                        </div>
+                        <div class="summary">
+                            <p class="label">Payment Completed</p>
+                            <p class="value">{{ candidates['payment-completed'] }}</p>
+                        </div>
+                        <div class="summary">
+                            <p class="label">Confirmation Email Sent</p>
+                            <p class="value">{{ candidates['confirmation-email-sent'] }}</p>
+                        </div>
+                        <div class="summary">
+                            <p class="label">Joined</p>
+                            <p class="value">{{ candidates.joined }}</p>
+                        </div>
+                        <div class="summary">
+                            <p class="label">Suspended</p>
+                            <p class="value">{{ candidates.suspended }}</p>
+                        </div>
+                        <div class="summary">
+                            <p class="label">Not Interested</p>
+                            <p class="value">{{ candidates['not-interested'] }}</p>
+                        </div>
+                        <div class="summary">
+                            <p class="label">Total</p>
+                            <p class="value">{{ candidates.total }}</p>
+                        </div>
+                    </div>
+                    <div class="singleSummaryListCard" width="sm">
+                        <div class="titleDiv">
+                            <div class="icon">
+                                <i class="fi fi-rr-search-alt"></i>
+                            </div>
+                            <h4 class="heading">Students</h4>
+                        </div>
+                        <div class="summary">
+                            <p class="label">Active</p>
+                            <p class="value">{{ students.active }}</p>
+                        </div>
+                        <div class="summary">
+                            <p class="label">Course Completed</p>
+                            <p class="value">{{ students['course-completed'] }}</p>
+                        </div>
+                        <div class="summary">
+                            <p class="label">Suspended</p>
+                            <p class="value">{{ students.suspended }}</p>
+                        </div>
+                        <div class="summary">
+                            <p class="label">Deleted</p>
+                            <p class="value">{{ students.deleted }}</p>
+                        </div>
+                        <div class="summary">
+                            <p class="label">Total</p>
+                            <p class="value">{{ students.total }}</p>
+                        </div>
+                    </div>
+                    <div class="singleSummaryListCard" width="sm">
+                        <div class="titleDiv">
+                            <div class="icon">
+                                <i class="fi fi-rr-megaphone"></i>
+                            </div>
+                            <h4 class="heading">Quiz Leads</h4>
+                        </div>
+                        <div class="summary">
+                            <p class="label">Open</p>
+                            <p class="value">{{ quiz_leads.open }}</p>
+                        </div>
+                        <div class="summary">
+                            <p class="label">In Progress</p>
+                            <p class="value">{{ quiz_leads.in_progress }}</p>
+                        </div>
+                        <div class="summary">
+                            <p class="label">Assessment Test </p>
+                            <p class="value">{{ quiz_leads.assessment_test }}</p>
+                        </div>
+                        <div class="summary">
+                            <p class="label">Not Responding</p>
+                            <p class="value">{{ quiz_leads.not_responding }}</p>
+                        </div>
+                        <div class="summary">
+                            <p class="label">Converted</p>
+                            <p class="value">{{ quiz_leads.converted }}</p>
+                        </div>
+                        <div class="summary">
+                            <p class="label">Lost</p>
+                            <p class="value">{{ quiz_leads.lost }}</p>
+                        </div>
+                        <div class="summary">
+                            <p class="label">Total</p>
+                            <p class="value">{{ quiz_leads.total }}</p>
+                        </div>
+                    </div>
+                    <div class="singleSummaryListCard" width="sm">
+                        <div class="titleDiv">
+                            <div class="icon">
+                                <i class="fi fi-rr-search-alt"></i>
+                            </div>
+                            <h4 class="heading">Batch</h4>
+                        </div>
+                        <div class="summary">
+                            <p class="label">Active</p>
+                            <p class="value">{{ batch.active }}</p>
+                        </div>
+                        <div class="summary">
+                            <p class="label">Suspended</p>
+                            <p class="value">{{ batch.suspended }}</p>
+                        </div>
+                        <div class="summary">
+                            <p class="label">Deleted</p>
+                            <p class="value">{{ batch.deleted }}</p>
+                        </div>
+                        <div class="summary">
+                            <p class="label">Total</p>
+                            <p class="value">{{ batch.total }}</p>
+                        </div>
+                    </div>
+
+                    {#  <div class="singleSummaryListCard" width="sm">
+                        <div class="titleDiv">
+                            <div class="icon">
+                                <i class="fi fi-rr-briefcase"></i>
+                            </div>
+                            <h4 class="heading">Test Results</h4>
+                        </div>
+                        <div class="summary">
+                            <p class="label">Submitted</p>
+                            <p class="value">{{ test_results.submitted }}</p>
+                        </div>
+                        <div class="summary">
+                            <p class="label">Checked</p>
+                            <p class="value">{{ test_results.checked }}</p>
+                        </div>
+                        <div class="summary">
+                            <p class="label">Passed</p>
+                            <p class="value">{{ test_results.passed }}</p>
+                        </div>
+                        <div class="summary">
+                            <p class="label">Failed</p>
+                            <p class="value">{{ test_results.failed }}</p>
+                        </div>
+                        <div class="summary">
+                            <p class="label">Suspended</p>
+                            <p class="value">{{ test_results.suspended }}</p>
+                        </div>
+                        <div class="summary">
+                            <p class="label">Deleted</p>
+                            <p class="value">{{ test_results.deleted }}</p>
+                        </div>
+                        <div class="summary">
+                            <p class="label">Total</p>
+                            <p class="value">{{ test_results.total }}</p>
+                        </div>
+                    </div> #}
+                    <div class="singleSummaryListCard" width="sm">
+                        <div class="titleDiv">
+                            <div class="icon">
+                                <i class="fi fi-rr-search-alt"></i>
+                            </div>
+                            <h4 class="heading">Users</h4>
+                        </div>
+                        <div class="summary">
+                            <p class="label">Active</p>
+                            <p class="value">{{ users.active }}</p>
+                        </div>
+                        <div class="summary">
+                            <p class="label">Suspended</p>
+                            <p class="value">{{ users.suspended }}</p>
+                        </div>
+                        <div class="summary">
+                            <p class="label">Deleted</p>
+                            <p class="value">{{ users.deleted }}</p>
+                        </div>
+                        <div class="summary">
+                            <p class="label">Total</p>
+                            <p class="value">{{ users.total }}</p>
+                        </div>
+                    </div>
+                    {% if common.user.email == 'superadmin@special40.com' %}
+                        <style>
+                            .leadConvertionReport {
+                                margin: calc(var(--summary-card-gap) / 2);
+                                border: 1px solid rgba(22, 83, 79, .1019607843);
+                                border-radius: var(--summary-card-radius);
+                                padding: var(--summary-card-padding);
+                                background: var(--summary-card-bg);
+                                --bg-shade-visibility: 1;
+                                --bg-shade-bg-color: light-dark(#ffffffc7, #000000c9);
+                                --bg-shade-blur: blur(40px);
+                                --bg-shade-border: 1px solid #ffffff0d;
+                                --bg-shade-border-top: 1px solid #f1f6ff3d;
+                                --bg-shade-border-bottom: 1px solid #fcfdff17;
+                                --bg-shade-shadow: inset 0 3px 25px -0.5px #f6faff0f;
+                                box-shadow: rgba(0, 0, 0, .048) 0px 1px 2px 0px;
+                                margin-bottom: 5rem;
+                            }
+
+                            .leadConvertionReport th, td {
+                                background-color: #fff;
+                                border: unset !important;
+                            }
+
+                            .leadConvertionReport table {
+                                border-collapse: collapse;
+                                margin-top: 10px;
+                                width: 100%;
+                                max-width: 1100px;
+                                overflow-x: auto;
+                            }
+
+                            .leadConvertionReport .heading::after {
+                                content: "";
+                                position: absolute;
+                                bottom: -10px;
+                                left: 0;
+                                width: 100%;
+                                height: 1px;
+                                background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, var(--borderGray) 49%, rgba(255, 255, 255, 0) 100%);
+                            }
+                        </style>
+                        <div style="margin-top: 20px" class="leadConvertionReport singleSummaryListCard">
+                            <h4 class="heading" style="text-align: center;">Lead Conversion Report</h4>
+                            <table>
+                                <tr>
+                                    <th colspan="7" style="text-align: center;background-color:#fff;border:unset">
+                                        <input type="date" value="{{ lead_conversion_report.period.from }}"
+                                               onchange="getLeadConversionReport(this.value, '{{ lead_conversion_report.period.to }}')"
+                                               style="width:180px">
+                                        to
+                                        <input type="date" value="{{ lead_conversion_report.period.to }}"
+                                               onchange="getLeadConversionReport('{{ lead_conversion_report.period.from }}', this.value)"
+                                               style="width:180px">
+                                    </th>
+                                </tr>
+                                <tr>
+                                    <th></th>
+                                    <th colspan="3" style="text-align: center;background-color: #EDEBFF;border:unset">
+                                        AFM Gulf
+                                    </th>
+                                    <th colspan="3" style="text-align: center;background-color: #fdfdd6;border:unset">
+                                        AFM India
+                                    </th>
+                                </tr>
+                                <tr>
+                                    <th style="text-align: left;padding-left:0">
+                                        Handler
+                                    </th>
+                                    <th style="text-align: center;background-color: #EDEBFF">No. of leads</th>
+                                    <th style="text-align: center;background-color: #EDEBFF">Converted</th>
+                                    <th style="text-align: center;background-color: #EDEBFF">Con. Rate</th>
+                                    <th style="text-align: center;background-color: #fdfdd6;">No. of leads</th>
+                                    <th style="text-align: center;background-color: #fdfdd6;">Converted</th>
+                                    <th style="text-align: center;background-color: #fdfdd6;">Con. Rate</th>
+                                </tr>
+                                {% set total = [0, 0, 0, 0, 0, 0] %}
+                                {% for handler in lead_conversion_report.handlers %}
+                                    <tr style="border-bottom: 1px solid #ccc;">
+                                        <td style="text-align: left;padding-left:0">{{ common.usersList[handler.handler].name }}</td>
+                                        <td style="text-align: center;background-color: #EDEBFF">{{ handler.afm_gulf_online.leads }}</td>
+                                        <td style="text-align: center;background-color: #EDEBFF">{{ handler.afm_gulf_online.conversions }}</td>
+                                        <td style="text-align: center;background-color: #EDEBFF">{{ handler.afm_gulf_online.rate }}</td>
+                                        <td style="text-align: center;background-color: #fdfdd6;">{{ handler.afm_india.leads }}</td>
+                                        <td style="text-align: center;background-color: #fdfdd6;">{{ handler.afm_india.conversions }}</td>
+                                        <td style="text-align: center;background-color: #fdfdd6;">{{ handler.afm_india.rate }}</td>
+                                    </tr>
+                                    {% set total = [total[0] + handler.afm_gulf_online.leads, total[1] + handler.afm_gulf_online.conversions, total[2] + handler.afm_gulf_online.rate, total[3] + handler.afm_india.leads, total[4] + handler.afm_india.conversions, total[5] + handler.afm_india.rate] %}
+                                {% endfor %}
+                                <tr>
+                                    <th style="text-align: left;padding-left:0">Total</th>
+                                    <td style="text-align: center;background-color: #EDEBFF">{{ total[0] }}</td>
+                                    <td style="text-align: center;background-color: #EDEBFF">{{ total[1] }}</td>
+                                    <td style="text-align: center;background-color: #EDEBFF">{{ total[2] }}</td>
+                                    <td style="text-align: center;background-color: #fdfdd6;">{{ total[3] }}</td>
+                                    <td style="text-align: center;background-color: #fdfdd6;">{{ total[4] }}</td>
+                                    <td style="text-align: center;background-color: #fdfdd6;">{{ total[5] }}</td>
+                                </tr>
+                            </table>
+                        </div>
+                    {% endif %}
+                </div>
+            </section>
+        </main>
+    </section>
+{% endblock %}
+{% block script %}
+    <script>
+        function getLeadConversionReport(from, to) {
+            /* set from and to to cookie*/
+            document.cookie = "lead_conversion_report_from=" + from;
+            document.cookie = "lead_conversion_report_to=" + to;
+            location.reload();
+        }
+    </script>
+{% endblock %}

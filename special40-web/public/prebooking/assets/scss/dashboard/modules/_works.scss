@@ -1,0 +1,1010 @@
+@use "../../base/common/variables"as *;
+@use "../../base/function/functions"as *;
+@use "../../base/function/breakpoints"as *;
+@use "../../base/common/form"as *;
+@use "../../base/common/table"as *;
+@use "../../base/common/authentication"as *;
+@use "../../base/common/popup"as *;
+@use "../../base/common/components"as *;
+@use "../components/dashboard-components"as *;
+
+.summaryDiv {
+ display: flex;
+ align-items: center;
+ background: $white;
+ height: 100%;
+
+ .summary {
+  flex: 1;
+  padding: 0 $s4;
+  border-right: 1px solid $borderGray;
+
+  .text {
+   margin: 0;
+   color: $color4;
+   font-size: $fontMob-3;
+   font-weight: 400;
+   white-space: nowrap;
+  }
+
+  .value {
+   margin-top: .5rem;
+   color: $color4;
+   font-size: $font-3;
+   font-weight: 600;
+   white-space: nowrap
+  }
+ }
+}
+
+#workUpdateSection {
+ @extend .tableDiv;
+ display: flex !important;
+ flex-wrap: wrap;
+ min-height: 100% !important;
+ padding: $baseline !important;
+ overflow: unset !important;
+
+
+ @include media-lg {
+  padding: 0 !important;
+  padding-bottom: 400px !important;
+ }
+
+ #workUpdateTable {
+  display: none !important;
+  margin-bottom: $baseline;
+
+  @include media-lg {
+   margin-bottom: 0;
+   display: table !important;
+  }
+ }
+
+ #workUpdateForm {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  z-index: 101;
+  min-width: 100%;
+  background-color: $white;
+  border-top: 1px solid $borderGray;
+  border-radius: $baseline $baseline 0 0;
+  box-shadow: rgba(50, 50, 93, 0.048) 0px -13px 27px -5px, rgba(0, 0, 0, 0.089) 0px -8px 16px -8px;
+  margin-bottom: 0;
+  transform: translateY(120%);
+
+  @include media-lg {
+   border-radius: 0;
+   border: none;
+   border-bottom: 1px solid $borderGray;
+   transform: none;
+  }
+
+  .inputDiv {
+   pointer-events: auto !important;
+   margin-bottom: .75rem;
+
+   input,
+   textarea,
+   select {
+    padding: .75rem;
+    border: 1px solid $inputBorder;
+   }
+
+   select {
+    @include media-lg {
+     height: 100%;
+    }
+   }
+
+   textarea {
+    min-height: 50px;
+   }
+  }
+
+  .details {
+   height: auto;
+  }
+
+  .time {
+   width: 65%;
+   pointer-events: auto !important;
+
+   @include media-lg {
+    width: 120px;
+    min-width: 120px;
+   }
+
+  }
+
+  .billable {
+   border: 1px dashed $borderGray;
+   border-radius: $inputRadius;
+   pointer-events: auto !important;
+
+   @include media-lg {
+    border: none;
+    border-radius: 0;
+    border-right: 1px solid $borderGray;
+   }
+
+   input {
+    width: 19px;
+    min-width: 19px;
+    height: 19px;
+    padding: .65rem !important;
+    border: 1px solid $color4 !important;
+    margin-left: 10%;
+    transform: none;
+
+    @include media-lg {
+     margin-left: 30%;
+    }
+
+    &::after {
+     display: flex;
+     left: 7px;
+     top: 3px;
+    }
+
+    &::before {
+     position: absolute;
+     top: 2px;
+     left: 28px;
+     color: $black !important;
+     background: transparent;
+     border: none !important;
+     padding: 0;
+    }
+   }
+  }
+
+  .note {
+   pointer-events: auto !important;
+
+   textarea {
+    pointer-events: auto !important;
+   }
+
+   span {
+    pointer-events: auto !important;
+   }
+  }
+
+  .btnDiv {
+   position: relative;
+   width: 100%;
+
+   @include media-lg {
+    width: auto;
+   }
+
+   a,
+   button {
+    display: none !important;
+   }
+
+   #closeWorkBtn {
+    display: block !important;
+
+    @include media-lg {
+     display: none !important;
+    }
+   }
+
+   #addWorkBtn {
+    display: flex !important;
+   }
+  }
+ }
+
+ .workUpdateCard {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  counter-increment: section;
+  padding: $s3;
+  margin-bottom: $baseline;
+  border-radius: $radius;
+  background-color: $white;
+  border: 1px solid $borderGray;
+
+  box-shadow: rgba(0, 0, 0, 0.041) 0px 1px 3px 0px, rgba(0, 0, 0, 0.06) 0px 1px 2px 0px;
+
+  @include media-md {
+   width: 48%;
+   margin-right: 1%;
+  }
+
+  @include media-lg {
+   position: relative !important;
+   bottom: unset !important;
+   left: unset !important;
+   min-width: 100%;
+   flex-wrap: nowrap;
+   padding: 0;
+   border: none;
+   border-bottom: 1px solid $borderGray;
+   border-radius: 0;
+   box-shadow: none !important;
+   margin-bottom: 0;
+  }
+
+  &::before {
+   @include media-lg {
+    content: counter(section);
+    color: $gray;
+    width: 45px;
+    min-width: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid $borderGray;
+   }
+  }
+
+  .inputDiv {
+   pointer-events: none;
+   margin-bottom: .75rem;
+
+   @include media-lg {
+    margin-bottom: 0 !important;
+   }
+
+   input,
+   textarea,
+   select {
+    padding: 0;
+    border: none;
+
+    @include media-lg {
+     padding: 0.25rem 0.75rem;
+     border: none;
+     border-radius: 0
+    }
+   }
+  }
+
+  .project {
+   width: 100%;
+
+   @include media-lg {
+    width: 200px;
+    min-width: 200px;
+    border-right: 1px solid $borderGray;
+    border-bottom: 1px solid $borderGray;
+   }
+
+   &:hover {
+    .radioSelectBox {
+     height: auto;
+     border: 1px solid $borderGray;
+     overflow: unset;
+     opacity: 1;
+    }
+   }
+
+   .projectDetails {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    @include media-lg {
+     padding: .5rem $baseline;
+    }
+
+    .projectName {
+     color: $black;
+     font-size: $fontSmall;
+     margin: 0;
+     font-weight: 500;
+
+
+     &:empty {
+      &::before {
+       content: 'Select Project';
+      }
+     }
+
+    }
+
+    .clientname {
+     color: $darkGray;
+     font-size: $fontMob-1;
+     margin-top: .35rem;
+     font-weight: 400;
+
+     &:empty {
+      display: none;
+     }
+    }
+
+    .projectId {
+     color: $darkGray;
+     font-size: $fontMob-3;
+     margin-top: .35rem;
+     font-weight: 500;
+
+     &:empty {
+      display: none;
+     }
+    }
+   }
+
+   .radioSelectBox {
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    z-index: 102;
+    width: 100vw;
+    max-width: 500px;
+    max-width: 400px;
+    height: 0;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    flex-direction: row;
+    overflow: hidden;
+    background-color: $white;
+    border-radius: $radius $radius $radius 0;
+    overflow: hidden;
+    opacity: 0;
+    border: 1px solid transparent;
+    box-shadow: rgba(50, 50, 93, 0.123) 0px 13px 27px -5px, rgba(0, 0, 0, 0.164) 0px 8px 16px -8px;
+
+    @include media-lg {
+     bottom: unset;
+     top: 100%;
+     border-radius: 0 $radius $radius $radius;
+    }
+
+    input {
+     order: 2;
+     width: 100% !important;
+     height: 100% !important;
+     min-height: 50px;
+     height: 50px !important;
+     display: flex;
+     justify-content: center;
+     flex-direction: column;
+     padding: .5rem $baseline !important;
+     border: none;
+     border-left: 3px solid transparent;
+     border-bottom: 1px solid $borderGray !important;
+     border-radius: 0 !important;
+     transition: $transition1;
+     cursor: pointer;
+
+     &:nth-child(1) {
+      background-color: $white !important;
+      border-top: 1px solid transparent !important;
+      border-bottom: 1px solid transparent !important;
+     }
+
+     &:checked {
+      background-color: $white !important;
+      background-color: #fffdf6 !important;
+      border-left: 3px solid $color5;
+
+      &::before {
+       color: $color3;
+      }
+
+      &::after {
+       color: $gray;
+      }
+     }
+
+     &:focus {
+      box-shadow: none !important;
+     }
+
+     &:hover {
+      background-color: #fffdf6 !important;
+     }
+
+     &::before {
+      content: attr(data-label);
+      color: $black;
+      font-family: $fontFamily;
+      font-size: $fontMob-1;
+      font-weight: 500;
+      white-space: nowrap;
+     }
+
+     &::after {
+      content: attr(data-label2);
+      position: relative;
+      left: unset;
+      top: unset;
+      width: 100% !important;
+      height: auto !important;
+      opacity: 1 !important;
+      color: $darkGray;
+      font-family: $fontFamily;
+      font-size: $fontMob-3;
+      margin-top: .35rem;
+      font-weight: 500;
+      background-color: transparent;
+      white-space: nowrap;
+      transform: none !important;
+      border-radius: 0 !important;
+     }
+    }
+
+    .projects {
+     flex: 1;
+     border-right: 1px solid $borderGray;
+
+     .title {
+      margin: 0;
+      color: $gray;
+      font-size: $fontMob-3;
+      text-transform: uppercase;
+      margin-bottom: 0;
+      padding: .75rem $baseline;
+      border-bottom: 1px solid $borderGray;
+     }
+
+     input {
+      &:nth-last-child(1) {
+       border-bottom: none !important;
+      }
+     }
+    }
+
+    .usualOptions {
+     padding: $baseline;
+
+     .title {
+      margin: 0;
+      color: $color5;
+      font-size: $fontMob-3;
+      text-transform: uppercase;
+      margin-bottom: $baseline;
+      text-align: center;
+
+     }
+
+     input {
+      min-height: 35px;
+      height: 35px !important;
+      border: 1px solid $borderGray !important;
+      background-color: $white !important;
+      border-radius: $baseline !important;
+      margin-bottom: .75rem;
+      text-align: center;
+
+      &:checked {
+       border: 1px solid $color5 !important;
+       background-color: #fffdf6 !important;
+
+       &::before {}
+      }
+
+      &::before {
+       font-weight: 500;
+      }
+
+     }
+    }
+
+   }
+
+
+   #projectName {
+    color: $black;
+    font-size: $font-4;
+    font-weight: 600;
+    margin-left: -4px;
+
+    @include media-lg {
+     margin: 0;
+     font-size: $baseline;
+    }
+   }
+
+   #projectId {
+    margin: 0;
+    margin-top: .25rem;
+    font-size: $fontSmall;
+    color: $gray;
+
+    @include media-lg {
+     font-size: $fontMob-2;
+     padding: 0 $baseline;
+    }
+
+    &:empty {
+     display: none;
+    }
+
+    span {
+     color: $black;
+     font-weight: 500;
+    }
+   }
+  }
+
+  .details {
+   width: 100%;
+   display: flex;
+   flex-wrap: wrap;
+   justify-content: space-between;
+   overflow: hidden;
+
+   @include media-lg {
+    height: auto;
+    min-height: 50px;
+    flex-wrap: nowrap;
+   }
+  }
+
+  #clientName {
+   width: 100%;
+   margin: 0;
+   display: flex;
+   align-items: center;
+   font-size: $fontSmall;
+   padding-left: .5rem;
+   padding-bottom: $baseline;
+   margin-bottom: $baseline;
+   border-bottom: 1px dashed $borderGray;
+   white-space: nowrap;
+
+   @include media-lg {
+    width: 200px;
+    min-width: 200px;
+    border: none;
+    padding: 0.25rem 0.75rem;
+    margin: 0;
+    border-right: 1px solid $borderGray;
+   }
+
+   &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 16px;
+    background-color: $color1;
+
+    @include media-lg {
+     display: none;
+    }
+   }
+
+   &:empty {
+    display: none;
+
+    @include media-lg {
+     display: block;
+    }
+   }
+  }
+
+  .time {
+   @extend .inputDiv;
+   margin: 0;
+
+   @include media-lg {
+    width: 120px;
+    min-width: 120px;
+
+    border-right: 1px solid $borderGray;
+   }
+
+   input {
+
+    display: flex;
+    align-items: center;
+    font-size: $font-4;
+    border: none !important;
+
+    @include media-lg {
+     min-height: 50px;
+    }
+
+    &::after {
+     content: attr(input-label);
+     margin-right: .5rem;
+
+     @include media-lg {
+      display: none;
+     }
+    }
+   }
+  }
+
+  .billable {
+
+   @extend .inputDiv;
+   margin: 0;
+   width: 32%;
+   display: flex;
+   justify-content: center;
+   cursor: pointer;
+   transition: $transition1;
+
+   @include media-lg {
+    width: 150px;
+    min-width: 150px;
+    border: none;
+    border-right: 1px solid $borderGray;
+    border-radius: 0;
+   }
+
+   &:hover {
+    background-color: $lightGray;
+   }
+
+   input {
+    width: auto;
+    min-width: auto;
+    height: 0;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: $radius;
+    margin-left: 50%;
+    transform: translateX(-50%);
+
+    &:not(:checked) {
+     &::before {
+      content: 'Non-Billable' !important;
+      color: $gray !important;
+      background: #ececec;
+      border: 1px solid $borderGray !important;
+
+      @include media-lg {
+       content: 'No' !important;
+      }
+     }
+    }
+
+    &:checked {
+     &::before {
+      color: #1cb900 !important;
+      background: #f3fff1;
+      border: 1px solid rgb(189 247 179) !important;
+     }
+    }
+
+    &::after {
+     display: none;
+    }
+
+    &::before {
+
+     content: 'Billable';
+     font-family: $fontFamily;
+     font-size: $fontSmall;
+     font-weight: 400;
+     letter-spacing: .5px;
+     text-transform: capitalize;
+     white-space: nowrap;
+     padding: .5rem;
+     color: $black;
+     border: 1px solid $color1;
+     border-radius: $radius;
+
+     @include media-lg {
+      content: 'Yes' !important;
+     }
+    }
+   }
+  }
+
+  .note {
+   @extend .inputDiv;
+   width: 100%;
+   pointer-events: none;
+   margin-top: $baseline;
+
+   @include media-lg {
+    margin: 0;
+    border-right: 1px solid $borderGray;
+   }
+
+   span {
+    width: 100%;
+    height: 100%;
+    line-height: 1.3;
+
+    @include media-lg {
+     padding: .75rem;
+    }
+   }
+
+   textarea {
+    height: auto;
+    min-height: 50px;
+    border: none;
+   }
+  }
+
+
+
+ }
+
+}
+
+#updateWorkBtn1 {
+ @include btn;
+ width: 90%;
+ position: fixed;
+ left: 50%;
+ bottom: $baseline;
+ z-index: 999;
+ transform: translateX(-50%);
+ color: $white;
+ background-color: $color1;
+ background: $gradient1;
+ padding: $baseline;
+
+ @include media-lg {
+  display: none;
+ }
+}
+
+
+
+.workCard {
+ width: 100%;
+ display: flex;
+ flex-direction: column;
+ background-color: $white;
+ border: 1px solid $borderGray;
+ border-radius: $radius;
+ box-shadow: $shadow1;
+ margin-bottom: $baseline;
+ cursor: pointer;
+ transition: $transition1;
+
+ @include media-sm {
+  width: 49.25%;
+  margin-right: 1.5%;
+
+  &:nth-child(even) {
+   margin-right: 0;
+
+   @include media-lg {
+    margin-right: 1.5%;
+   }
+  }
+ }
+
+ @include media-lg {
+  width: 32.3%;
+  margin-bottom: $s4;
+
+  &:nth-child(3n+3) {
+   margin-right: 0;
+
+   @include media-xl {
+    margin-right: 1.5%;
+   }
+  }
+
+ }
+
+ @include media-xl {
+  width: 23.8%;
+
+  &:nth-child(4n+4) {
+   margin-right: 0;
+
+   @include media-xxl {
+    margin-right: 1.5%;
+   }
+  }
+ }
+
+ @include media-xxl {
+  width: 18.8%;
+
+  &:nth-child(5n+5) {
+   margin-right: 0;
+  }
+ }
+
+ &:hover {
+  transform: translateY(-5px);
+  box-shadow: $shadow2;
+ }
+
+ .cardMenu {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 3;
+
+  .reminder {
+   margin: 0;
+   top: -10px;
+  }
+
+  .moreBtn {
+   padding: $baseline;
+
+   .moreIcon {
+    font-size: $baseline;
+   }
+  }
+ }
+
+ .viewBtn {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+ }
+
+ .content {
+  padding: $s3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  .title {
+   margin: 0;
+   font-weight: 700;
+  }
+
+  .text {
+   margin-top: .5rem;
+   color: $gray;
+   font-size: $fontMob-1;
+   font-weight: 500;
+  }
+
+  .contactActionList {
+   width: 100%;
+
+   .contactList {}
+  }
+
+  .dateDiv {
+   margin-top: $s3;
+   width: 100%;
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+
+   .source {
+    .label {
+     margin: 0;
+     color: $gray;
+     font-size: $fontMob-2;
+     font-weight: 500;
+    }
+
+    .value {
+     margin-top: .25rem;
+     color: $black;
+     font-size: $fontSmall;
+     text-transform: capitalize;
+    }
+   }
+  }
+ }
+
+ .bottomDiv {
+  min-height: 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $baseline $s3;
+  border-bottom: none;
+  border-left: none;
+  border-right: none;
+  border-radius: 0 !important;
+  margin-top: auto;
+
+  .assignStaff {
+   margin: 0;
+   padding: .75rem $baseline;
+   border-radius: $radius;
+   border: 1px dashed $textGray;
+   color: $black;
+   font-size: $fontMob-1;
+   font-weight: 600;
+   z-index: 2;
+   cursor: pointer;
+   transition: $transition1;
+
+   &:hover {
+    transform: scale(1.05);
+    border: 1px dashed $textGray;
+   }
+  }
+ }
+}
+
+
+
+.timeSheet {
+ .project {
+  width: auto;
+  display: table-cell;
+
+  .projectDetails {
+   border: 1px solid transparent;
+  }
+ }
+
+ .work,
+ .time,
+ .btnDiv,
+ .project {
+  padding: 0 !important;
+ }
+
+ .btnDiv {
+  width: 70px;
+  display: table-cell;
+  margin: 0;
+
+  a,
+  button {
+   @include btn;
+   @include lgBtn;
+   margin: 0;
+   text-align: center;
+   width: 70px;
+   min-width: 70px;
+   height: 100%;
+   background-color: $white;
+   border-radius: 0;
+
+  }
+
+  #closeWorkBtn {
+   width: 49%;
+   @include btn3;
+   display: none;
+  }
+
+  #deleteWorkBtn {
+   @include tool-tip;
+   @include tool-tip-left;
+   color: $red;
+   background-color: $white;
+  }
+
+  #editWorkBtn {
+   @include tool-tip;
+   @include tool-tip-left;
+  }
+
+  #addWorkBtn {
+   @include tool-tip;
+   @include tool-tip-left;
+   border-radius: 0;
+   align-items: center;
+   background-color: $white;
+
+   &:hover {
+    background-color: $color4;
+
+    i {
+     color: $white;
+    }
+   }
+
+   i {
+    color: $black;
+
+    @include media-lg {
+     font-size: $font-5-3;
+    }
+   }
+  }
+ }
+}

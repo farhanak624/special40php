@@ -1,0 +1,897 @@
+@use "../../base/common/variables"as *;
+@use "../../base/function/functions"as *;
+@use "../../base/function/breakpoints"as *;
+@use "../../base/common/form"as *;
+
+button,
+a {
+ font-family: $fontFamily;
+}
+
+.dragEditorHide {
+ top: 0 !important;
+ left: 0 !important;
+
+
+ .menu {
+  a {
+   display: none !important;
+  }
+
+  #editorMenuBtn {
+   display: flex !important;
+   border-radius: $radius !important;
+
+   .editorMenuShow {
+    transform: scale(1.3) !important;
+    display: block !important;
+   }
+
+   .editorMenuHide {
+    display: none !important;
+   }
+  }
+ }
+
+ #seoForm {
+  display: none !important;
+ }
+}
+
+#dragEditor {
+ position: fixed;
+ top: 0;
+ left: 0;
+ z-index: 999;
+ display: flex;
+ padding: 3vh;
+ margin: 0;
+ font-family: $fontFamily;
+ border-radius: $radius;
+ background-color: transparent;
+ background: transparent;
+ cursor: grab;
+ transition: $transition1;
+
+ &:hover {
+  .menu {
+   box-shadow: rgba(0, 0, 0, 0.1) -4px 9px 25px -6px;
+  }
+ }
+
+ .menu {
+  display: flex;
+  align-items: center;
+  z-index: 1;
+  background-color: $black;
+  border: 1px solid $darkGray;
+  border-radius: 11px;
+  box-shadow: rgba(0, 0, 0, 0.1) -4px 9px 25px -6px;
+
+  @mixin menuList {
+   height: 50px;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   padding: 0 $baseline;
+   color: $borderGray;
+   font-size: $fontMob-2;
+   font-weight: 300;
+   white-space: nowrap;
+
+   border-right: 1px solid $darkGray;
+   cursor: pointer;
+   transition: $transition1;
+
+   &:hover {
+    background-color: $darkGray;
+   }
+
+   img {
+    width: 20px;
+   }
+  }
+
+  a {
+   @include menuList;
+
+   &:nth-child(1) {
+    border-radius: $radius 0 0 $radius;
+   }
+
+   &:nth-last-child(1) {
+    border-right: none !important;
+    border-radius: 0 $radius $radius 0;
+   }
+  }
+
+
+
+  #savePage {
+   &:hover {
+    background-color: rgb(52, 150, 52)
+   }
+  }
+
+  #cancelEditBtn {
+   &:hover {
+    background-color: rgb(49, 49, 49)
+   }
+  }
+
+  #publishPage {
+   &:hover {
+    background-color: rgb(106, 52, 150)
+   }
+  }
+
+  #loadBtn {
+   &:hover {
+    background-color: $darkGray;
+
+    .loadMenu {
+     display: block;
+    }
+   }
+
+   .loadMenu {
+    position: absolute;
+    left: 0;
+    top: 100%;
+    display: none;
+    background-color: $white;
+    border: 1px solid $borderGray;
+    border-top: none;
+
+    border-radius: 0 0 $radius $radius;
+    overflow: hidden;
+
+    .loadMenuList {
+     width: 100%;
+     display: block;
+     color: $darkGray;
+     font-family: $fontFamily;
+     font-weight: 500;
+     padding: $baseline;
+     margin: 0;
+     text-align: left;
+     cursor: pointer;
+     transition: $transition1;
+
+     &:hover {
+      background-color: $borderGray;
+     }
+    }
+
+    #loadWebsiteBtn {
+     @extend .loadMenuList;
+     border-bottom: 1px solid $borderGray
+    }
+
+    #loadDatabaseBtn {
+     @extend .loadMenuList;
+    }
+
+    #changePasswordBtn {
+     @extend .loadMenuList;
+    }
+   }
+  }
+
+  #seoBtn {
+   &:hover {
+    background-color: rgb(52, 150, 134)
+   }
+  }
+
+  #pageEditBtn {
+   &:hover {
+    background-color: rgb(202, 81, 0)
+   }
+  }
+
+  #settingBtn {
+
+   &:hover {
+    background-color: $darkGray;
+
+    .loadMenu {
+     display: block;
+    }
+   }
+
+   .loadMenu {
+    position: absolute;
+    left: 60%;
+    top: 100%;
+    display: none;
+    background-color: $white;
+    border: 1px solid $borderGray;
+    border-top: none;
+    border-radius: 0 0 $radius $radius;
+    overflow: hidden;
+    transform: translateX(-50%);
+
+    .loadMenuList {
+     width: 100%;
+     display: block;
+     color: $darkGray;
+     font-family: $fontFamily;
+     font-weight: 500;
+     padding: $baseline;
+     margin: 0;
+     text-align: left;
+     cursor: pointer;
+     transition: $transition1;
+
+     &:hover {
+      background-color: $borderGray;
+     }
+    }
+
+    #loadWebsiteBtn {
+     @extend .loadMenuList;
+     border-bottom: 1px solid $borderGray
+    }
+
+    #loadDatabaseBtn {
+     @extend .loadMenuList;
+    }
+   }
+  }
+
+  #editorMenuBtn {
+   @include menuList;
+
+   .editorMenuHide {
+    display: block;
+   }
+
+   i,
+   img {
+    display: none;
+    transition: $transition2;
+    cursor: grab;
+   }
+
+   &:hover {
+    background-color: rgb(36, 36, 36)
+   }
+  }
+ }
+
+ @mixin drag-editor-form {
+  position: absolute;
+  top: calc(100% - 3vh);
+  left: 3vh;
+  width: calc(100% - 6vh);
+  align-items: flex-start;
+  color: $black;
+  background-color: $white;
+  border: 1px solid $borderGray;
+  border-top: none;
+  border-radius: 0 0 $radius $radius;
+  overflow: hidden;
+
+  .editorTabBarMenu {
+   width: 100%;
+   transition: $transition1;
+   padding: 0;
+   margin: 0;
+
+   .tabMenuNav {
+    width: 100%;
+    display: inline-block;
+    border-bottom: 1px solid $borderGray;
+    padding: 0 $baseline;
+
+
+    .activeTabMenu {
+     color: $black !important;
+     font-weight: 700 !important;
+
+     &::before {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 0;
+      z-index: 1;
+      width: 100%;
+      height: 2px;
+      background-color: $green;
+
+     }
+    }
+
+    .tabMenu {
+     display: inline-block;
+     color: $gray;
+     font-size: $fontMob-2;
+     font-weight: 500;
+     padding: $baseline;
+     cursor: pointer;
+     transition: $transition1;
+
+     &:hover {
+      color: $black;
+     }
+    }
+   }
+
+   #editorTabBarWrapper {
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    transition: $transition2;
+
+    .tabBarSlide {
+     width: 100%;
+     min-width: 100%;
+     height: 0;
+     display: flex;
+     justify-content: flex-start;
+     align-items: flex-start;
+     flex-wrap: wrap;
+     padding: $baseline;
+    }
+   }
+  }
+
+  .lgDiv {
+   width: 100%;
+  }
+
+  .mdDiv {
+   width: 100%;
+
+   @include media-lg {
+    width: 48.5%;
+    margin-right: .75%;
+    margin-left: .75%;
+   }
+  }
+
+  .smDiv {
+   width: 48.5%;
+   min-width: 100px;
+   margin-right: .75%;
+   margin-left: .75%;
+
+   @include media-lg {
+    width: 31.5%;
+   }
+  }
+
+  .xsDiv {
+   width: 23.5%;
+   min-width: 100px;
+   margin-right: .75%;
+   margin-left: .75%;
+  }
+
+  .xxsDiv {
+   width: 18.5%;
+   min-width: 100px;
+   margin-right: .75%;
+   margin-left: .75%;
+  }
+
+  .title {
+   color: $black;
+   font-size: $fontSmall;
+   font-weight: 600;
+  }
+
+  label {
+   display: block;
+   white-space: nowrap;
+   color: $darkGray;
+   font-family: $fontFamily;
+   font-size: $fontMob-3;
+   font-weight: 600;
+   white-space: nowrap;
+   text-overflow: ellipsis;
+   margin-bottom: .5rem;
+  }
+
+  .inputDiv {
+   display: flex;
+   align-items: flex-start;
+   flex-direction: column;
+   margin-bottom: $baseline;
+  }
+
+  .uploadInput {
+   width: 100%;
+   @extend .inputDiv;
+
+   label {
+    display: flex;
+   }
+  }
+
+  .checkbox {
+   width: 100%;
+   @extend .inputDiv;
+   display: flex;
+   flex-wrap: nowrap;
+   flex-direction: row;
+   align-items: center;
+
+   label {
+    margin-bottom: 0;
+   }
+  }
+
+  input[type=date],
+  input[type=datetime-local],
+  input[type=email],
+  input[type=file],
+  input[type=hidden],
+  input[type=month],
+  input[type=number],
+  input[type=password],
+  input[type=range],
+  input[type=search],
+  input[type=tel],
+  input[type=text],
+  input[type=time],
+  input[type=url],
+  input[type=week],
+  textarea,
+  select,
+  datalist {
+   width: 100%;
+   padding: .45rem;
+   font-family: $fontFamily;
+   font-size: $fontMob-2;
+   font-weight: 500;
+   color: $black;
+   background-color: transparent;
+   border: 1px solid $borderGray;
+   background-color: $lightGray;
+   border-radius: $inputRadius;
+   transition: all 0.5s;
+   line-height: 1.3;
+
+   &::placeholder {
+    color: $textGray;
+    font-family: inherit;
+    font-size: $fontMob-3;
+    font-weight: 400;
+    letter-spacing: 0px;
+   }
+
+   &:hover {
+    border: 1px solid $inputColor2;
+   }
+
+   &:active {
+    border: 1px solid $inputColor3;
+   }
+
+   &:focus {
+    border: 1px solid $inputColor4;
+   }
+
+   &:visited {
+    border-bottom: 3px solid $inputColor1;
+   }
+  }
+
+  select {
+   color: $gray;
+   font-size: $fontMob-1;
+   appearance: auto !important;
+  }
+
+  textarea {
+   min-height: 100px;
+   min-width: 100%;
+   max-width: 100%;
+   vertical-align: top;
+   overflow: auto;
+  }
+
+  .note {
+   margin-top: .5rem;
+   color: $gray;
+   font-size: $fontMob-4;
+   font-weight: 500;
+
+   span {
+    color: $black;
+    margin: 0 .25rem;
+    font-weight: 600;
+   }
+  }
+ }
+
+ .btnDiv {
+  width: 100%;
+  padding: $baseline;
+  padding-top: 0;
+
+  a,
+  button {
+   margin: 0;
+   width: 49%;
+   padding: .75rem;
+   border-radius: .5rem !important;
+  }
+
+  .cancelFormBtn {
+   @include btn3;
+   border: 1px solid $borderGray
+  }
+ }
+
+
+ #seoForm {
+  display: none;
+  @include drag-editor-form;
+
+  #seoDetailsUpadateBtn {
+   @include btn1;
+  }
+ }
+
+ #pageForm {
+  display: none;
+  @include drag-editor-form;
+  padding: $s3;
+ }
+}
+
+#dragEditor [showOnUpdateCountryOnly] {
+ display: none;
+}
+
+#dragEditor [showOnNewCountryOnly] {
+ display: none;
+}
+
+#dragEditor #countryFormCancel {
+ display: none;
+}
+
+.select2-container {
+ width: 100% !important;
+}
+
+@mixin action-icon-btn {
+ position: absolute;
+ top: 0;
+ z-index: 999;
+ width: 40px;
+ height: 40px;
+ padding: .6rem;
+ background-color: $black;
+ border: 1px solid $darkGray;
+ border-radius: $radius;
+ color: $white;
+ font-family: $fontFamily;
+ font-weight: 600;
+ box-shadow: rgba(50, 50, 93, 0.123) 0px 50px 100px -20px, rgba(0, 0, 0, 0.3) 0px 30px 60px -30px;
+}
+
+.addButton {
+ @include action-icon-btn;
+ left: 0;
+}
+
+.deleteButton {
+ @include action-icon-btn;
+ right: 0;
+}
+
+//Authentication Container//
+#authenticationContainer {
+ #authenticationSection {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+
+  #authenticationForm {
+   width: 100%;
+   margin: 0 auto;
+   background-color: $white;
+   padding: $baseline;
+
+   @include media-lg {
+    width: 60%;
+    max-width: 100%;
+    padding: $xsSpacing
+   }
+
+
+
+   .formDiv {
+    max-width: 450px;
+    margin: 0 auto;
+
+    .logoDiv {
+     width: 100%;
+     padding-bottom: $xsSpacing;
+     margin-bottom: $baseline;
+     border-bottom: 1px solid $borderGray;
+
+     img {
+      width: 10rem;
+      margin: 0 auto;
+
+      @include media-lg {
+       width: 13rem;
+      }
+     }
+    }
+
+    .title {
+     color: $darkGray;
+     font-weight: 500;
+     letter-spacing: -.5px;
+     text-align: center;
+     margin: 0 auto;
+     margin-bottom: $xsSpacing;
+
+     span {
+      margin-left: .25rem;
+     }
+    }
+
+    .inputDiv {
+     label {
+      color: $darkGray;
+      font-size: $fontSmall;
+      font-weight: 400;
+     }
+
+     input[type=date],
+     input[type=datetime-local],
+     input[type=email],
+     input[type=file],
+     input[type=hidden],
+     input[type=month],
+     input[type=number],
+     input[type=password],
+     input[type=range],
+     input[type=search],
+     input[type=tel],
+     input[type=text],
+     input[type=time],
+     input[type=url],
+     input[type=week],
+     textarea,
+     select,
+     datalist {
+      font-size: $baseline;
+      padding: $baseline;
+
+      &::placeholder {}
+     }
+    }
+
+    .passwordShowIconDiv {
+     position: absolute;
+     top: 13px;
+     right: 15px;
+     width: 35px;
+     height: 35px;
+     padding: 5px;
+     border-radius: $baseline;
+     cursor: pointer;
+     transition: $transition1;
+
+     &:hover {
+      background-color: $lightGray;
+     }
+
+     .hide {
+      display: none;
+     }
+
+     .showIcon {
+      display: block !important;
+     }
+
+     i {
+      top: 3px;
+      left: 5px;
+      color: $black;
+      font-size: $baseline;
+      display: none;
+      cursor: pointer;
+      transition: $transition1;
+
+      &:hover {
+       color: $darkGray;
+      }
+     }
+    }
+
+    .rememberDiv {
+     width: 100%;
+     display: flex;
+     flex-direction: row;
+     justify-content: space-between;
+
+     .forgotPass {
+      color: $darkGray;
+      font-size: $fontMob-1;
+      font-weight: 500;
+      cursor: pointer;
+      transition: $transition2;
+
+      &:hover {
+       color: $color3;
+      }
+     }
+    }
+
+    .btn {
+     padding: $s3 !important;
+     border-radius: $radius !important;
+     background-color: $black;
+     color: $white;
+     font-size: $baseline;
+
+     &::before {
+      width: $inputWidth;
+      margin-left: -100px;
+     }
+    }
+   }
+
+   #loginForm {
+    #signInSubmit {
+     width: 100%;
+     padding: $font-5 $baseline;
+
+     img {
+      display: none;
+     }
+    }
+   }
+
+   #forgotPasswordForm {
+    #getOTP {
+     width: 100%;
+     padding: $font-5 $baseline;
+
+     img {
+      display: none;
+     }
+    }
+
+    .otpSection {
+     display: none;
+
+     .otpInput {
+      .inputBox {
+       flex-wrap: nowrap;
+      }
+
+      input {
+       color: $darkGray;
+       font-size: $font-1;
+       font-weight: 800;
+       padding: $baseline;
+      }
+
+      .reOtpBtn {
+       margin: 0;
+       margin-left: .5rem;
+       min-width: 110px;
+       height: 100%;
+       font-size: $fontMob-1;
+       font-weight: 600;
+       padding: $baseline;
+       border-radius: $inputRadius;
+       border: 1px solid $borderGray;
+       background-color: $lightGray;
+
+       @include media-sm {
+        min-width: 130px;
+        font-size: $baseline;
+       }
+
+       &:hover {
+        background-color: $white;
+        border: 1px solid $color3;
+       }
+      }
+     }
+
+     #resetPasswordBtn {
+      width: 100%;
+      padding: $font-5 $baseline;
+
+      img {
+       display: none;
+      }
+     }
+    }
+   }
+  }
+
+  #bannerSection {
+   display: none;
+
+   @include media-lg {
+    width: 40%;
+    max-width: 700px;
+    height: 100%;
+    min-height: 100vh;
+    display: block;
+    flex: 1;
+    padding: $smSpacing;
+    overflow: hidden;
+    background-color: $black;
+   }
+
+   &::after {
+    content: "";
+    position: absolute;
+    bottom: -300px;
+    right: -300px;
+    width: 600px;
+    height: 600px;
+    background-color: transparent;
+    border: 40px solid $darkGray;
+    border-radius: 100%;
+
+    @include media-xl {
+     border: 60px solid $darkGray;
+     width: 600px;
+     height: 600px;
+     bottom: -400px;
+     right: -200px;
+    }
+
+   }
+
+   .titleDiv {
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+
+    .heading {
+     display: block;
+     margin: 0;
+     color: $white;
+     font-weight: 500;
+     line-height: 1;
+
+     @include media-lg {
+      font-size: $s6;
+     }
+    }
+
+    p {
+     font-size: $baseline;
+     color: $textGray;
+     font-weight: 300;
+     margin-top: .5rem;
+     line-height: 1.4;
+     font-size: $baseline;
+
+     @include media-lg {
+      font-size: $font-5-5;
+     }
+    }
+   }
+
+   .bgCover {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 70vh;
+    margin: 0 auto;
+    margin-top: auto;
+    background-size: contain;
+    background-position: bottom;
+    z-index: 1;
+   }
+  }
+ }
+}

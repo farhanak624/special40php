@@ -1,0 +1,33 @@
+<div id="notesContainer" notes_container>
+    {# user="myself" #}
+    {% for note in notes %}
+        {% set user = "other" %}
+        {% if note.creator == common.user.id %}
+            {% set user = "myself" %}
+        {% endif %}
+        <div class="note" user="{{ user }}">
+            <div class="profileMinimal">
+                <div class="avatar"><img
+                            src="{{ common.usersList[note.creator].avatar }}"
+                            alt=""></div>
+                <div class="profile">
+                    <h5 class="name">{{ common.usersList[note.creator].name|title }}</h5>
+                    <p>{{ common.usersList[note.creator].department|title }}</p>
+                    <p>{{ note.on|date("d M y h:i a") }}</p>
+                </div>
+            </div>
+            <p class="noteText">
+                {{ note.note }}
+            </p>
+        </div>
+    {% endfor %}
+    <div id="chatEditor">
+        <input type="hidden" notes_form_data="section" value="{{ sectionName }}">
+        <input type="hidden" notes_form_data="section_id" value="{{ _id }}">
+        <input type="text" id="noteInputElement" required placeholder="Ask question or post an update.."
+               notes_form_data="note">
+        <button id="noteAddButton" type="button"><i class="fi fi-rr-paper-plane"></i></button>
+    </div>
+
+</div>
+

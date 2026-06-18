@@ -1,0 +1,84 @@
+@use "../../base/common/variables"as *;
+@use "../../base/function/functions"as *;
+@use "../../base/function/breakpoints"as *;
+@use "../../base/common/form"as *;
+@use "../../base/common/table"as *;
+@use "../../base/common/authentication"as *;
+@use "../../base/common/popup"as *;
+@use "../components/modules"as *;
+@use "../components/data-view"as *;
+@use "../components/dashboard-components"as *;
+
+
+
+.leadCard {
+ @include dataCard;
+
+ .cardMenu {}
+
+}
+
+//Lead Details//
+#leadDetailsPopup {}
+
+//Create new Lead//
+#createLeadPopup {
+ @include viewDataPopup;
+
+ .viewPopupNavSection {
+  .viewPopupNav {
+   flex: 1;
+   height: 100%;
+   overflow: hidden;
+
+   .taskActionNav {
+    height: inherit;
+    display: flex;
+    align-items: center;
+    padding-left: $baseline;
+
+    @include media-md {
+     padding-left: $s4;
+    }
+
+    a {
+     @include btn;
+     font-size: $fontMob-1;
+     font-weight: 500;
+     letter-spacing: .5px;
+     padding: .65rem;
+     margin: 0;
+     margin-right: .5rem;
+    }
+
+    .taskCompleteBtn {
+     color: #56a056;
+
+     &:hover {
+      background-color: #ecf7ec;
+     }
+    }
+
+    .updateWorkBtn {
+     color: #5667a0;
+
+     &:hover {
+      background-color: #f7f4ff;
+     }
+    }
+   }
+  }
+ }
+
+ .sidePopupSection {
+  .viewTitleInput {
+   border-bottom: 1px solid var(--inputColor2);
+  }
+
+  #taskAdditionalDetails {
+   #taskAdditionalNav {
+    $number-of-tabs: 3;
+   }
+  }
+ }
+}

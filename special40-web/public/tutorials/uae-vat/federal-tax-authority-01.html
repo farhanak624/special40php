@@ -1,0 +1,1029 @@
+<html class="sap-desktop sapUiTheme-sap_bluecrystal sapUiMedia-Std-Desktop sapUiMedia-StdExt-LargeDesktop" dir="ltr"
+      data-sap-ui-browser="ff135" data-sap-ui-os="win10" lang="en" data-sap-ui-animation="on"
+      data-sap-ui-animation-mode="full" style="height: 100%;">
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-itunes-app" content="app-id=998385770">
+
+    <script src="/sap/public/bc/ui5_ui5/1/resources/sap-ui-cachebuster/sap-ui-core.js" id="sap-ui-bootstrap"
+            data-sap-ui-libs="sap.ui.core,sap.m,sap.ui.layout" data-sap-ui-theme="sap_bluecrystal"
+            data-sap-ui-preload="async">
+    </script>
+    <script type="text/javascript"
+            src="https://eservices.tax.gov.ae/sap/public/bc/ui5_ui5/1/resources/~20200902073900~/sap-ui-core.js"></script>
+    <script src="https://eservices.tax.gov.ae/sap/public/bc/ui5_ui5/1/resources/~20200902073900~/sap/ui/core/library-preload.js"
+            data-sap-ui-module="sap/ui/core/library-preload.js"></script>
+    <script src="https://eservices.tax.gov.ae/sap/public/bc/ui5_ui5/1/resources/~20200902073900~/sap/m/library-preload.js"
+            data-sap-ui-module="sap/m/library-preload.js"></script>
+    <script src="https://eservices.tax.gov.ae/sap/public/bc/ui5_ui5/1/resources/~20200902073900~/sap/ui/layout/library-preload.js"
+            data-sap-ui-module="sap/ui/layout/library-preload.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            document.title = 'Federal Tax Authority';
+        });
+    </script>
+    <script type="text/javascript" src="/sap/public/bc/ui2/zmcf_foundation/clickjacking.js"></script>
+    <script type="text/javascript" src="/sap/public/bc/ui2/zmcf_fmca_public/template_login.js"></script>
+    <title>Federal Tax Authority</title>
+    <link rel="stylesheet"
+          href="https://eservices.tax.gov.ae/sap/public/bc/ui5_ui5/1/resources/~20200902073900~/sap/ui/core/themes/sap_bluecrystal/library.css"
+          id="sap-ui-theme-sap.ui.core" data-sap-ui-ready="true">
+    <link rel="stylesheet"
+          href="https://eservices.tax.gov.ae/sap/public/bc/ui5_ui5/1/resources/~20200902073900~/sap/m/themes/sap_bluecrystal/library.css"
+          id="sap-ui-theme-sap.m" data-sap-ui-ready="true">
+    <link rel="stylesheet"
+          href="https://eservices.tax.gov.ae/sap/public/bc/ui5_ui5/1/resources/~20200902073900~/sap/ui/layout/themes/sap_bluecrystal/library.css"
+          id="sap-ui-theme-sap.ui.layout" data-sap-ui-ready="true">
+    <link rel="stylesheet" type="text/css"
+          href="https://eservices.tax.gov.ae/sap/public/bc/ui2/zmcf_foundation/base/css/common.css">
+    <style type="text/css">@font-face {
+        font-family: 'SAP-icons';
+        src: url('https://eservices.tax.gov.ae/sap/public/bc/ui5_ui5/1/resources/~20200902073900~/sap/ui/core/themes/base/fonts/SAP-icons.woff2') format('woff2'), url('https://eservices.tax.gov.ae/sap/public/bc/ui5_ui5/1/resources/~20200902073900~/sap/ui/core/themes/base/fonts/SAP-icons.woff') format('woff'), url('https://eservices.tax.gov.ae/sap/public/bc/ui5_ui5/1/resources/~20200902073900~/sap/ui/core/themes/base/fonts/SAP-icons.ttf') format('truetype'), local('SAP-icons');
+        font-weight: normal;
+        font-style: normal;
+    }</style>
+    <link rel="stylesheet" type="text/css"
+          href="https://eservices.tax.gov.ae/sap/public/bc/ui2/zmcf_fmca_public/app_public/css/common.css">
+    <link rel="stylesheet" type="text/css"
+          href="https://eservices.tax.gov.ae/sap/public/bc/ui2/zmcf_fmca_public/app_public/css/common.css">
+    <link rel="icon" type="image/png"
+          href="https://eservices.tax.gov.ae/sap/bc/ui5_ui5/sap/zmcf_fmca/app_private/img/fav_icn.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet"
+          href="https://eservices.tax.gov.ae/sap/public/bc/ui5_ui5/1/resources/~20200902073900~/sap/me/themes/sap_bluecrystal/library.css"
+          id="sap-ui-theme-sap.me" data-sap-ui-ready="true">
+    <link rel="prefetch" as="script"
+          href="https://media-uk1.digital.nuance.com/media/launch/ci/InqFrameworkService.js?codeVersion=1738800238218">
+    <link rel="prefetch" as="script" href="https://fta.digital.nuance.com/tagserver/acif/pre-acif.js">
+    <link rel="prefetch" as="script" href="https://media-uk1.digital.nuance.com/media/launch/acif/acif.js">
+    <link rel="prefetch" as="script"
+          href="https://media-uk1.digital.nuance.com/media/sites/10006574/assets/automatons/acif-configs.js">
+    <link rel="stylesheet" type="text/css"
+          href="https://fta.digital.nuance.com/chatskins/sites/10006574/flash/FTA_EN_ChatTheme_CIV2/nuance-c2c-button.css">
+</head>
+
+
+<body id="sapUiBody" role="application" style="height: 100%; margin: 0px;" data-inq-observer="1">
+<div id="sap-ui-static" style="height: 0px; width: 0px; overflow: hidden; float: left;"
+     data-sap-ui-area="sap-ui-static"><span id="sap-ui-static-firstfe" tabindex="-1"
+                                            style="font-size: 0px;"></span><span id="__text0" data-sap-ui="__text0"
+                                                                                 class="sapUiInvisibleText"
+                                                                                 aria-hidden="true"></span></div>
+<form id="LOGIN_FORM" name="loginForm" style="display: none"
+      action="/sap/bc/ui5_ui5/sap/zmcf_fmca/index.html?saml2=disabled" method="post" autocomplete="off">
+
+    <input type="hidden" name="sap-system-login-oninputprocessing" value="">
+    <input type="hidden" name="sap-urlscheme" value="">
+    <input type="hidden" name="sap-system-login" value="onLogin">
+    <input type="hidden" name="sap-system-login-basic_auth" value="">
+    <input type="hidden" name="sap-client" value="100">
+    <input type="hidden" name="sap-accessibility" value="">
+    <input type="hidden" name="sap-system-login-cookie_disabled" value="">
+    <input type="hidden" name="sap-hash" value="">
+    <input id="LANGUAGE_PARAM_VALUE" type="hidden" name="sap-language" value="EN">
+
+    <input id="USERNAME_FIELD" type="hidden" hidden="true" maxlength="40 " name="sap-alias" autocomplete="off"
+           readonly="" onfocus="this.removeAttribute('readonly');">
+    <input id="PASSWORD_FIELD" type="hidden" hidden="true" name="sap-password" autocomplete="off" style="display:none"
+           readonly="" onfocus="this.removeAttribute('readonly');">
+    <!-- <input id="CAPTCHA_VALUE"  hidden="true" name=""> -->
+    <input id="LANGUAGE_PARAM_VALUE" hidden="true" name="sap-language">
+
+
+</form>
+<!--start of change by RU -->
+<var lang="sap-language"></var>
+
+
+<script type="text/javascript">
+
+    function restrictInputOtherThanArabic($field) {
+        // Arabic characters fall in the Unicode range 0600 - 06FF
+        var arabicCharUnicodeRange = /[\u0600-\u06FF]/;
+        $field.bind("keypress", function (event) {
+            var key = event.which;
+            if (key == 8 || key == 0 || key === 32)// 0 = numpad // 8 = backspace // 32 = space
+            {
+                return true;
+            }
+
+            var str = String.fromCharCode(key);
+            if (arabicCharUnicodeRange.test(str)) {
+                return true;
+            }
+
+            return false;
+        });
+
+    }
+
+    jQuery(document).ready(function () {
+        // allow arabic characters only for following fields
+        restrictInputOtherThanArabic($('#_TPSU_A_NAME_FIRST_AR_input'));
+        restrictInputOtherThanArabic($('#_TPSU_A_NAME_LAST_AR_input'));
+    });
+    // <script>
+    let lang = document.documentElement.lang;
+    let Cap = document.createElement("script");
+    //Cap.setAttribute("src", "https://www.google.com/recaptcha/api.js?onload=onloadCallback&render=explicit&hl="+lang);
+    //Cap.setAttribute("async","false");
+    //document.body.appendChild(Cap);
+
+</script>
+
+
+<!--end of change by RU -->
+<div id="ERROR_MESSAGE" hidden="true"></div>
+<button onclick="onCPulseOpen()" id="_form_CPulseBtn"></button>
+<div id="content" data-sap-ui-area="content" style="height: 100%;">
+    <div id="appContent" data-sap-ui="appContent" class="sapMNav sapUiGlobalBackgroundColor sapMApp myBackgroundStyle"
+         style="width: 100%;">
+        <div id="appContent-BG" class="sapMAppBG sapUiGlobalBackgroundImage"></div>
+        <div id="fullScreenWithoutShellContainer" data-sap-ui="fullScreenWithoutShellContainer"
+             class="sapMNav sapMNavItem myBackgroundStyle" style="width: 100%;">
+            <div id="__xmlview0" data-sap-ui="__xmlview0" data-sap-ui-preserve="__xmlview0"
+                 class="sapUiView sapUiXMLView sapMNavItem" style="width: 100%;">
+
+                <div id="__page0" data-sap-ui="__page0"
+                     class="sapMPage sapMPageBgStandard sapMPageWithHeader sapMPageWithSubHeader sapMPageBusyCoversAll">
+                    <header class="sapMPageHeader">
+                        <div id="__page0-intHeader" data-sap-ui="__page0-intHeader" data-sap-ui-fastnavgroup="true"
+                             role="toolbar"
+                             class="sapMIBar sapMIBar-CTX sapMBar sapMContent-CTX sapMBar-CTX sapMPageHeader sapMHeader-CTX sapContrastPlus">
+                            <div id="__page0-intHeader-BarLeft" class="sapMBarLeft sapMBarContainer"></div>
+                            <div id="__page0-intHeader-BarMiddle" class="sapMBarMiddle">
+                                <div id="__page0-intHeader-BarPH" class="sapMBarPH sapMBarContainer"></div>
+                            </div>
+                            <div id="__page0-intHeader-BarRight" class="sapMBarRight sapMBarContainer"
+                                 style="width: 100%;">
+                                <div id="__bar0" data-sap-ui="__bar0" data-sap-ui-fastnavgroup="true" role="toolbar"
+                                     class="sapMIBar sapMIBar-CTX sapMBar sapMContent-CTX sapMBar-CTX sapMBarChild">
+                                    <div id="__bar0-BarLeft" class="sapMBarLeft sapMBarContainer"><img id="__image1"
+                                                                                                       data-sap-ui="__image1"
+                                                                                                       src="https://eservices.tax.gov.ae/sap/public/bc/ui2/zmcf_fmca_public/user_management/img/FTA_logo_new.png"
+                                                                                                       role="presentation"
+                                                                                                       aria-hidden="true"
+                                                                                                       alt=""
+                                                                                                       class="sapMImg sapMBarChild">
+                                    </div>
+                                    <div id="__bar0-BarMiddle" class="sapMBarMiddle">
+                                        <div id="__bar0-BarPH" class="sapMBarPH sapMBarContainer"
+                                             style="left: 136px; position: absolute; width: 1068px;"></div>
+                                    </div>
+                                    <div id="__bar0-BarRight" class="sapMBarRight sapMBarContainer"><img id="__image0"
+                                                                                                         data-sap-ui="__image0"
+                                                                                                         src="https://eservices.tax.gov.ae/sap/public/bc/ui2/zmcf_fmca_public/user_management/img/FTA_merged_logo.png"
+                                                                                                         role="presentation"
+                                                                                                         aria-hidden="true"
+                                                                                                         alt=""
+                                                                                                         class="sapMImg sapMBarChild">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </header>
+                    <header class="sapMPageSubHeader">
+                        <div id="__bar1" data-sap-ui="__bar1" data-sap-ui-fastnavgroup="true" role="toolbar"
+                             class="sapMIBar sapMIBar-CTX sapMBar sapMContent-CTX sapMBar-CTX sapMSubHeader-CTX sapContrastPlus">
+                            <div id="__bar1-BarLeft" class="sapMBarLeft sapMBarContainer" style="width: 0px;"><span
+                                    id="sap-ui-invisible-__vbox0" data-sap-ui="sap-ui-invisible-__vbox0"
+                                    aria-hidden="true" class="sapUiHiddenPlaceholder" style=""></span></div>
+                            <div id="__bar1-BarMiddle" class="sapMBarMiddle">
+                                <div id="__bar1-BarPH" class="sapMBarPH sapMBarContainer"
+                                     style="visibility: hidden; width: 0px;"><span id="sap-ui-invisible-__text4"
+                                                                                   data-sap-ui="sap-ui-invisible-__text4"
+                                                                                   aria-hidden="true"
+                                                                                   class="sapUiHiddenPlaceholder"></span>
+                                </div>
+                            </div>
+                            <div id="__bar1-BarRight" class="sapMBarRight sapMBarContainer">
+                                <div id="__vbox2" data-sap-ui="__vbox2"
+                                     class="sapMFlexBox sapMVBox sapMFlexBoxJustifyStart sapMFlexBoxAlignItemsStretch sapMFlexBoxWrapNoWrap sapMFlexBoxAlignContentStretch sapMFlexBoxBGTransparent sapMBarChild">
+                                    <div id="__hbox1" data-sap-ui="__hbox1"
+                                         class="sapMFlexBox sapMHBox sapMFlexBoxJustifyStart sapMFlexBoxAlignItemsStretch sapMFlexBoxWrapNoWrap sapMFlexBoxAlignContentStretch sapMFlexBoxBGTransparent sapMFlexItem">
+                                        <div id="__data11"
+                                             class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem"
+                                             style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                            <img id="__xmlview0--speechId" data-sap-ui="__xmlview0--speechId"
+                                                 src="https://eservices.tax.gov.ae/sap/public/bc/ui2/zmcf_fmca_public/user_management/img/Group.png"
+                                                 alt="Listen" aria-label="Listen" title="Listen" role="button"
+                                                 tabindex="0" class="sapMImg sapMPointer sapMImgFocusable"></div>
+                                        <div id="__data12"
+                                             class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem sapUiHiddenPlaceholder"
+                                             style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                            <span id="sap-ui-invisible-__xmlview0--muteId"
+                                                  data-sap-ui="sap-ui-invisible-__xmlview0--muteId" aria-hidden="true"
+                                                  class="sapUiHiddenPlaceholder"></span></div>
+                                        <div id="__data13"
+                                             class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem"
+                                             style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                            <button id="__xmlview0--langSelection"
+                                                    data-sap-ui="__xmlview0--langSelection"
+                                                    aria-describedby="__xmlview0--langSelection-tooltip" title="Arabic"
+                                                    class="sapMBtnBase sapMBtn"><span
+                                                    id="__xmlview0--langSelection-inner"
+                                                    class="sapMBtnInner sapMBtnHoverable sapMFocusable sapMBtnText sapMBtnDefault"><span
+                                                    id="__xmlview0--langSelection-content" class="sapMBtnContent"><bdi
+                                                    id="__xmlview0--langSelection-BDI-content">عربي</bdi></span></span><span
+                                                    id="__xmlview0--langSelection-tooltip" class="sapUiInvisibleText">Arabic</span>
+                                            </button>
+                                        </div>
+                                        <div id="__hbox0" data-sap-ui="__hbox0"
+                                             class="sapMFlexBox sapMHBox sapMFlexBoxJustifyStart sapMFlexBoxAlignItemsStretch sapMFlexBoxWrapNoWrap sapMFlexBoxAlignContentStretch sapMFlexBoxBGTransparent zHeaderHBox sapMFlexItem">
+                                            <div id="__data14"
+                                                 class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem"
+                                                 style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                <a id="__xmlview0--aMinus" data-sap-ui="__xmlview0--aMinus" tabindex="0"
+                                                   title="Zoom Out" href="" class="sapMLnk sapMLnkMaxWidth">-A</a></div>
+                                            <div id="__data15"
+                                                 class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem"
+                                                 style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                <a id="__xmlview0--aNormal" data-sap-ui="__xmlview0--aNormal"
+                                                   tabindex="0" title="Reset" href=""
+                                                   class="sapMLnk sapMLnkMaxWidth">A</a></div>
+                                            <div id="__data16"
+                                                 class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem"
+                                                 style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                <a id="__xmlview0--aPlus" data-sap-ui="__xmlview0--aPlus" tabindex="0"
+                                                   title="Zoom In" href="" class="sapMLnk sapMLnkMaxWidth">+A</a></div>
+                                        </div>
+                                    </div>
+                                    <span id="sap-ui-invisible-__hbox4" data-sap-ui="sap-ui-invisible-__hbox4"
+                                          aria-hidden="true" class="sapUiHiddenPlaceholder"></span></div>
+                            </div>
+                        </div>
+                    </header>
+                    <section id="__page0-cont" tabindex="-1" class="sapMPageEnableScrolling"
+                             style="overflow: hidden auto;">
+                        <div id="__layout0" data-sap-ui="__layout0" class="sapUiBlockLayout sapUiBlockLayoutSizeXL">
+                            <div id="__row0" data-sap-ui="__row0"
+                                 class="sapUiBlockLayoutRow sapUiBlockHorizontalCellsRow sapUiBlockLayoutBackgroundColorSet1">
+                                <div style="display: flex;">
+                                    <div id="__cell0" data-sap-ui="__cell0"
+                                         style="-webkit-flex: 1; -ms-flex: 1; flex: 1;"
+                                         class="sapUiBlockLayoutCell zSignupMainCell sapUiBlockLayoutOddCell sapUiBlockHorizontalCell">
+                                        <div class="sapUiBlockCellContent">
+                                            <div id="__vbox4" data-sap-ui="__vbox4"
+                                                 class="sapMFlexBox sapMVBox sapMFlexBoxJustifyStart sapMFlexBoxAlignItemsStretch sapMFlexBoxWrapNoWrap sapMFlexBoxAlignContentStretch sapMFlexBoxBGTransparent">
+                                                <div id="__data17"
+                                                     class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem"
+                                                     style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                    <span id="__text5" data-sap-ui="__text5"
+                                                          class="sapMText sapUiSelectable sapMTextMaxWidth zLoginTitle1"
+                                                          style="text-align: left;">Welcome to the Federal Tax Authority EmaraTax</span>
+                                                </div>
+                                                <div id="__data18"
+                                                     class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem"
+                                                     style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                    <span id="__text6" data-sap-ui="__text6"
+                                                          class="sapMText sapUiSelectable sapMTextMaxWidth zLoginTitle2"
+                                                          style="text-align: left;">A new tax platform designed to provide a better experience for taxpayers managing their tax obligations</span>
+                                                </div>
+                                                <div id="__vbox3" data-sap-ui="__vbox3"
+                                                     class="sapMFlexBox sapMVBox sapMFlexBoxJustifyStart sapMFlexBoxAlignItemsStretch sapMFlexBoxWrapNoWrap sapMFlexBoxAlignContentStretch sapMFlexBoxBGTransparent sapMFlexItem">
+                                                    <span id="sap-ui-invisible-__xmlview0--uaeLoginOptn_vBox"
+                                                          data-sap-ui="sap-ui-invisible-__xmlview0--uaeLoginOptn_vBox"
+                                                          aria-hidden="true" class="sapUiHiddenPlaceholder"></span>
+                                                    <div id="__xmlview0--otherLoginOptn_vBox"
+                                                         data-sap-ui="__xmlview0--otherLoginOptn_vBox"
+                                                         class="sapMFlexBox sapMVBox sapMFlexBoxJustifyStart sapMFlexBoxAlignItemsStretch sapMFlexBoxWrapNoWrap sapMFlexBoxAlignContentStretch sapMFlexBoxBGTransparent zBtnContainer z_Logincontainer sapMFlexItem">
+                                                        <div id="__data66"
+                                                             class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem sapUiHiddenPlaceholder"
+                                                             style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                            <span id="sap-ui-invisible-__text11"
+                                                                  data-sap-ui="sap-ui-invisible-__text11"
+                                                                  aria-hidden="true"
+                                                                  class="sapUiHiddenPlaceholder"></span></div>
+                                                        <div id="__data67"
+                                                             class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem"
+                                                             style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                            <span id="__label0" data-sap-ui="__label0"
+                                                                  aria-label="E-mail Address"
+                                                                  class="sapMLabel sapUiSelectable sapMLabelMaxWidth"
+                                                                  style="text-align: left;"><span id="__label0-text"
+                                                                                                  class="sapMLabelTextWrapper"><bdi
+                                                                    id="__label0-bdi">E-mail Address</bdi></span><span
+                                                                    class="sapMLabelColonAndRequired"></span></span>
+                                                        </div>
+                                                        <div id="__xmlview0--email_hbox"
+                                                             data-sap-ui="__xmlview0--email_hbox"
+                                                             class="sapMFlexBox sapMHBox sapMFlexBoxJustifyStart sapMFlexBoxAlignItemsStretch sapMFlexBoxWrapNoWrap sapMFlexBoxAlignContentStretch sapMFlexBoxBGTransparent sapMFlexItem">
+                                                            <div id="__data68"
+                                                                 class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem"
+                                                                 style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                                <div id="__xmlview0--email"
+                                                                     data-sap-ui="__xmlview0--email"
+                                                                     class="sapMInputBase sapMInputBaseHeightMargin sapMInput sapUmcVerticalAfterSpacingX1"
+                                                                     style="width: 100%;">
+                                                                    <div id="__xmlview0--email-content"
+                                                                         class="sapMInputBaseContentWrapper"
+                                                                         style="width: 100%;"><input
+                                                                            id="__xmlview0--email-inner"
+                                                                            placeholder="E-mail Address " value=""
+                                                                            x-moz-errormessage=" " type="text"
+                                                                            autocomplete="off"
+                                                                            class="sapMInputBaseInner"></div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div id="__data69"
+                                                             class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem sapUiHiddenPlaceholder"
+                                                             style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                            <span id="sap-ui-invisible-__xmlview0--userName"
+                                                                  data-sap-ui="sap-ui-invisible-__xmlview0--userName"
+                                                                  aria-hidden="true"
+                                                                  class="sapUiHiddenPlaceholder"></span></div>
+                                                        <div id="__data70"
+                                                             class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem"
+                                                             style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                            <span id="__label1" data-sap-ui="__label1"
+                                                                  aria-label="Password"
+                                                                  class="sapMLabel sapUiSelectable sapMLabelMaxWidth sapUiMediumMarginTop"
+                                                                  style="text-align: left;"><span id="__label1-text"
+                                                                                                  class="sapMLabelTextWrapper"><bdi
+                                                                    id="__label1-bdi">Password</bdi></span><span
+                                                                    class="sapMLabelColonAndRequired"></span></span>
+                                                        </div>
+                                                        <div id="__hbox7" data-sap-ui="__hbox7"
+                                                             class="sapMFlexBox sapMHBox sapMFlexBoxJustifyStart sapMFlexBoxAlignItemsStretch sapMFlexBoxWrapNoWrap sapMFlexBoxAlignContentStretch sapMFlexBoxBGTransparent zPwdmainCont sapMFlexItem">
+                                                            <div id="__data71"
+                                                                 class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem"
+                                                                 style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                                <div id="__xmlview0--PasswordInput"
+                                                                     data-sap-ui="__xmlview0--PasswordInput"
+                                                                     class="sapMInputBase sapMInputBaseHeightMargin sapMInput"
+                                                                     style="width: 100%;">
+                                                                    <div id="__xmlview0--PasswordInput-content"
+                                                                         class="sapMInputBaseContentWrapper"
+                                                                         style="width: 100%;"><input
+                                                                            id="__xmlview0--PasswordInput-inner"
+                                                                            placeholder="Password" value=""
+                                                                            x-moz-errormessage=" " type="password"
+                                                                            autocomplete="off"
+                                                                            class="sapMInputBaseInner"></div>
+                                                                </div>
+                                                            </div>
+                                                            <div id="__data72"
+                                                                 class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem"
+                                                                 style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                                <button id="__xmlview0--_LOGIN_pass_show"
+                                                                        data-sap-ui="__xmlview0--_LOGIN_pass_show"
+                                                                        aria-describedby="__xmlview0--_LOGIN_pass_show-tooltip"
+                                                                        title="Show" class="sapMBtnBase sapMBtn"><span
+                                                                        id="__xmlview0--_LOGIN_pass_show-inner"
+                                                                        class="sapMBtnInner sapMBtnHoverable sapMFocusable sapMBtnIconFirst sapMBtnDefault"><span
+                                                                        id="__xmlview0--_LOGIN_pass_show-img"
+                                                                        data-sap-ui="__xmlview0--_LOGIN_pass_show-img"
+                                                                        role="presentation" aria-hidden="true"
+                                                                        data-sap-ui-icon-content=""
+                                                                        class="sapUiIcon sapUiIconMirrorInRTL sapMBtnCustomIcon sapMBtnIcon sapMBtnIconLeft"
+                                                                        style="font-family: 'SAP\2dicons';"></span></span><span
+                                                                        id="__xmlview0--_LOGIN_pass_show-tooltip"
+                                                                        class="sapUiInvisibleText">Show</span></button>
+                                                            </div>
+                                                        </div>
+                                                        <div id="__data73"
+                                                             class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem"
+                                                             style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                            <a id="__link3" data-sap-ui="__link3" tabindex="0" href=""
+                                                               class="sapMLnk sapMLnkMaxWidth sapUiTinyMarginBegin"
+                                                               style="text-align: right;">Forgot password?</a></div>
+                                                        <div id="__data74"
+                                                             class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem"
+                                                             style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                            <span id="__xmlview0--LOGIN_A_SEC_CODE"
+                                                                  data-sap-ui="__xmlview0--LOGIN_A_SEC_CODE"
+                                                                  aria-label="Enter Security Code"
+                                                                  class="sapMLabel sapUiSelectable sapMLabelMaxWidth sapUiSmallMarginTop"
+                                                                  style="text-align: left;"><span
+                                                                    id="__xmlview0--LOGIN_A_SEC_CODE-text"
+                                                                    class="sapMLabelTextWrapper"><bdi
+                                                                    id="__xmlview0--LOGIN_A_SEC_CODE-bdi">Enter Security Code</bdi></span><span
+                                                                    class="sapMLabelColonAndRequired"></span></span>
+                                                        </div>
+                                                        <div id="__hbox8" data-sap-ui="__hbox8"
+                                                             class="sapMFlexBox sapMHBox sapMFlexBoxJustifyStart sapMFlexBoxAlignItemsStretch sapMFlexBoxWrapNoWrap sapMFlexBoxAlignContentStretch sapMFlexBoxBGTransparent sapMFlexItem">
+                                                            <div id="__data75"
+                                                                 class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem"
+                                                                 style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                                <canvas id="captcha-pad-logon" width="150" height="50"
+                                                                        data-sap-ui-preserve="__xmlview0--htmlIframe"></canvas>
+                                                            </div>
+                                                            <div id="__data76"
+                                                                 class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem"
+                                                                 style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                                <span id="__icon1" data-sap-ui="__icon1"
+                                                                      role="presentation" aria-hidden="true"
+                                                                      data-sap-ui-icon-content="" title="Synchronize"
+                                                                      tabindex="0"
+                                                                      class="sapUiIcon sapUiIconMirrorInRTL sapUiIconPointer zRefreshIcon"
+                                                                      style="font-family: 'SAP\2dicons';"></span></div>
+                                                        </div>
+                                                        <div id="__hbox9" data-sap-ui="__hbox9"
+                                                             class="sapMFlexBox sapMHBox sapMFlexBoxJustifyStart sapMFlexBoxAlignItemsStretch sapMFlexBoxWrapNoWrap sapMFlexBoxAlignContentStretch sapMFlexBoxBGTransparent sapMFlexItem">
+                                                            <div id="__data77"
+                                                                 class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem"
+                                                                 style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                                <div id="__xmlview0--LOGIN_A_SEC_CODE_input"
+                                                                     data-sap-ui="__xmlview0--LOGIN_A_SEC_CODE_input"
+                                                                     class="sapMInputBase sapMInputBaseHeightMargin sapMInput"
+                                                                     style="width: 100%;">
+                                                                    <div id="__xmlview0--LOGIN_A_SEC_CODE_input-content"
+                                                                         class="sapMInputBaseContentWrapper"
+                                                                         style="width: 100%;"><input
+                                                                            id="__xmlview0--LOGIN_A_SEC_CODE_input-inner"
+                                                                            placeholder="Enter security code" value=""
+                                                                            x-moz-errormessage=" " type="text"
+                                                                            autocomplete="off"
+                                                                            class="sapMInputBaseInner"></div>
+                                                                </div>
+                                                            </div>
+                                                            <div id="__data78"
+                                                                 class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem sapUiHiddenPlaceholder"
+                                                                 style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                                <span id="sap-ui-invisible-__xmlview0--LOGIN_A_SEC_CODE_dis_input"
+                                                                      data-sap-ui="sap-ui-invisible-__xmlview0--LOGIN_A_SEC_CODE_dis_input"
+                                                                      aria-hidden="true"
+                                                                      class="sapUiHiddenPlaceholder"></span></div>
+                                                        </div>
+                                                        <div id="__data79"
+                                                             class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem"
+                                                             style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                            <a href="/tutorials/uae-vat/federal-tax-authority-02.html" id="__xmlview0--loginBtn"
+                                                                    data-sap-ui="__xmlview0--loginBtn"
+                                                                    class="sapMBtnBase sapMBtn"><span
+                                                                    id="__xmlview0--loginBtn-inner"
+                                                                    class="sapMBtnInner sapMBtnHoverable sapMFocusable sapMBtnText sapMBtnDefault"><span
+                                                                    id="__xmlview0--loginBtn-content"
+                                                                    class="sapMBtnContent"><bdi
+                                                                    id="__xmlview0--loginBtn-BDI-content">Login</bdi></span></span>
+                                                            </a>
+                                                        </div>
+                                                        <div id="__hbox10" data-sap-ui="__hbox10"
+                                                             class="sapMFlexBox sapMHBox sapMFlexBoxJustifyStart sapMFlexBoxAlignItemsStretch sapMFlexBoxWrapNoWrap sapMFlexBoxAlignContentStretch sapMFlexBoxBGTransparent zLoginTitle2 sapMFlexItem">
+                                                            <div id="__data80"
+                                                                 class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem"
+                                                                 style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                                <span id="__text12" data-sap-ui="__text12"
+                                                                      class="sapMText sapUiSelectable sapMTextMaxWidth"
+                                                                      style="text-align: left;">Switch to</span></div>
+                                                            <div id="__data81"
+                                                                 class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem"
+                                                                 style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                                <a id="__xmlview0--uaePassLoginLink"
+                                                                   data-sap-ui="__xmlview0--uaePassLoginLink"
+                                                                   tabindex="0" href="" class="sapMLnk sapMLnkMaxWidth">Login
+                                                                    with UAE PASS</a></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="__row1" data-sap-ui="__row1"
+                                 class="sapUiBlockLayoutRow sapUiBlockHorizontalCellsRow zLoginTitle1 sapUiBlockLayoutBackgroundColorSet2">
+                                <div style="display: flex;">
+                                    <div id="__cell1" data-sap-ui="__cell1"
+                                         style="-webkit-flex: 1; -ms-flex: 1; flex: 1;"
+                                         class="sapUiBlockLayoutCell sapUiBlockLayoutOddCell sapUiBlockHorizontalCell">
+                                        <div class="sapUiBlockCellContent">
+                                            <div id="__vbox5" data-sap-ui="__vbox5"
+                                                 class="sapMFlexBox sapMVBox sapMFlexBoxJustifyStart sapMFlexBoxAlignItemsStretch sapMFlexBoxWrapNoWrap sapMFlexBoxAlignContentStretch sapMFlexBoxBGTransparent">
+                                                <div id="__data28"
+                                                     class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem"
+                                                     style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                    <span id="__text13" data-sap-ui="__text13"
+                                                          class="sapMText sapUiSelectable sapMTextMaxWidth"
+                                                          style="text-align: left;">Got any questions on the new system?</span>
+                                                </div>
+                                                <div id="__data29"
+                                                     class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem"
+                                                     style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                    <a id="__link4" data-sap-ui="__link4" tabindex="0" href=""
+                                                       class="sapMLnk sapMLnkMaxWidth sapUiTinyMarginTop zText_gold">Read
+                                                        the FAQs</a></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="__layout2" data-sap-ui="__layout2" class="sapUiBlockLayout sapUiBlockLayoutSizeXL">
+                            <div id="__row3" data-sap-ui="__row3"
+                                 class="sapUiBlockLayoutRow sapUiBlockHorizontalCellsRow sapUiBlockLayoutBackgroundColorSet1">
+                                <div style="display: flex;">
+                                    <div id="__cell3" data-sap-ui="__cell3"
+                                         style="-webkit-flex: 1; -ms-flex: 1; flex: 1;"
+                                         class="sapUiBlockLayoutCell zGlobalFooter sapUiBlockLayoutOddCell sapUiBlockHorizontalCell">
+                                        <div class="sapUiBlockCellContent">
+                                            <div id="__xmlview1" data-sap-ui="__xmlview1"
+                                                 data-sap-ui-preserve="__xmlview1"
+                                                 class="sapUiView sapUiXMLView sapUiViewDisplayBlock"
+                                                 style="width: 100%; height: 100%;">
+                                                <div id="__layout1" data-sap-ui="__layout1"
+                                                     class="sapUiBlockLayout zFooterLayout sapUiBlockLayoutBackgroundDefault sapUiBlockLayoutSizeXL">
+                                                    <div id="__row2" data-sap-ui="__row2"
+                                                         class="sapUiBlockLayoutRow sapUiBlockHorizontalCellsRow sapUiBlockLayoutBackgroundColorSet1">
+                                                        <div style="display: flex;">
+                                                            <div id="__cell2" data-sap-ui="__cell2"
+                                                                 style="-webkit-flex: 1; -ms-flex: 1; flex: 1;"
+                                                                 class="sapUiBlockLayoutCell sapUiBlockLayoutOddCell sapUiBlockHorizontalCell">
+                                                                <div class="sapUiBlockCellContent">
+                                                                    <div id="__vbox11" data-sap-ui="__vbox11"
+                                                                         class="sapMFlexBox sapMVBox sapMFlexBoxJustifyStart sapMFlexBoxAlignItemsStretch sapMFlexBoxWrapNoWrap sapMFlexBoxAlignContentStretch sapMFlexBoxBGTransparent">
+                                                                        <div id="__data30"
+                                                                             class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem"
+                                                                             style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                                            <img id="__image4" data-sap-ui="__image4"
+                                                                                 src="" role="presentation"
+                                                                                 aria-hidden="true" alt=""
+                                                                                 class="sapMImg sapMNoImg"></div>
+                                                                        <div id="__data31"
+                                                                             class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem"
+                                                                             style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                                            <div id="__splitter0"
+                                                                                 data-sap-ui="__splitter0"
+                                                                                 class="sapUiLoSplitter sapUiLoSplitterH zFooterSplitter"
+                                                                                 style="width: 100%; height: 100%;">
+                                                                                <section id="__splitter0-content-0"
+                                                                                         style="width: 383px;"
+                                                                                         class="sapUiLoSplitterContent">
+                                                                                    <div id="__vbox6"
+                                                                                         data-sap-ui="__vbox6"
+                                                                                         class="sapMFlexBox sapMVBox sapMFlexBoxJustifyStart sapMFlexBoxAlignItemsStretch sapMFlexBoxWrapNoWrap sapMFlexBoxAlignContentStretch sapMFlexBoxBGTransparent">
+                                                                                        <div id="__data32"
+                                                                                             class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem"
+                                                                                             style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                                                            <img id="__image5"
+                                                                                                 data-sap-ui="__image5"
+                                                                                                 src="https://eservices.tax.gov.ae/sap/public/bc/ui2/zmcf_fmca_public/user_management/img/footer-logo.png"
+                                                                                                 role="presentation"
+                                                                                                 aria-hidden="true"
+                                                                                                 alt="" class="sapMImg">
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </section>
+                                                                                <div id="__splitter0-splitbar-0"
+                                                                                     role="separator"
+                                                                                     title="Press ARROW keys to move"
+                                                                                     class="sapUiLoSplitterBar"
+                                                                                     aria-orientation="vertical"
+                                                                                     tabindex="0"
+                                                                                     style="height: 190px;">
+                                                                                    <div class="sapUiLoSplitterBarDecorationBefore"></div>
+                                                                                    <div class="sapUiLoSplitterBarGrip">
+                                                                                        <span data-sap-ui-icon-content=""
+                                                                                              role="presentation"
+                                                                                              id="id-1740739663741-17"
+                                                                                              aria-label="vertical-grip"
+                                                                                              class="sapUiLoSplitterBarGripIcon sapUiIcon sapUiIconMirrorInRTL"
+                                                                                              style="font-family: 'SAP\2dicons';"></span>
+                                                                                    </div>
+                                                                                    <div class="sapUiLoSplitterBarDecorationAfter"></div>
+                                                                                </div>
+                                                                                <section id="__splitter0-content-1"
+                                                                                         style="width: 383px;"
+                                                                                         class="sapUiLoSplitterContent">
+                                                                                    <div id="__vbox7"
+                                                                                         data-sap-ui="__vbox7"
+                                                                                         class="sapMFlexBox sapMVBox sapMFlexBoxJustifyStart sapMFlexBoxAlignItemsStretch sapMFlexBoxWrapNoWrap sapMFlexBoxAlignContentStretch sapMFlexBoxBGTransparent">
+                                                                                        <div id="__data33"
+                                                                                             class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem"
+                                                                                             style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                                                            <div id="__title0"
+                                                                                                 data-sap-ui="__title0"
+                                                                                                 role="heading"
+                                                                                                 aria-level="2"
+                                                                                                 class="sapMTitle sapMTitleStyleAuto sapMTitleNoWrap sapUiSelectable sapMTitleMaxWidth">
+                                                                                                <span id="__title0-inner">QUICK LINKS</span>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                        <div id="__data34"
+                                                                                             class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem"
+                                                                                             style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                                                            <a id="__xmlview1--idFTAGovAE"
+                                                                                               data-sap-ui="__xmlview1--idFTAGovAE"
+                                                                                               tabindex="0" href=""
+                                                                                               class="sapMLnk sapMLnkMaxWidth sapUiMediumMarginTop zExtLinkIcn">tax.gov.ae</a>
+                                                                                        </div>
+                                                                                        <div id="__hbox11"
+                                                                                             data-sap-ui="__hbox11"
+                                                                                             class="sapMFlexBox sapMHBox sapMFlexBoxJustifyStart sapMFlexBoxAlignItemsStretch sapMFlexBoxWrapNoWrap sapMFlexBoxAlignContentStretch sapMFlexBoxBGTransparent sapMFlexItem"></div>
+                                                                                        <div id="__data35"
+                                                                                             class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem"
+                                                                                             style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                                                            <a id="__xmlview1--idGlossary"
+                                                                                               data-sap-ui="__xmlview1--idGlossary"
+                                                                                               tabindex="0" href=""
+                                                                                               class="sapMLnk sapMLnkMaxWidth zExtLinkIcn">Glossary</a>
+                                                                                        </div>
+                                                                                        <div id="__data36"
+                                                                                             class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem sapUiHiddenPlaceholder"
+                                                                                             style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                                                            <span id="sap-ui-invisible-__xmlview1--idSiteMap1"
+                                                                                                  data-sap-ui="sap-ui-invisible-__xmlview1--idSiteMap1"
+                                                                                                  aria-hidden="true"
+                                                                                                  class="sapUiHiddenPlaceholder"></span>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </section>
+                                                                                <div id="__splitter0-splitbar-1"
+                                                                                     role="separator"
+                                                                                     title="Press ARROW keys to move"
+                                                                                     class="sapUiLoSplitterBar"
+                                                                                     aria-orientation="vertical"
+                                                                                     tabindex="0"
+                                                                                     style="height: 190px;">
+                                                                                    <div class="sapUiLoSplitterBarDecorationBefore"></div>
+                                                                                    <div class="sapUiLoSplitterBarGrip">
+                                                                                        <span data-sap-ui-icon-content=""
+                                                                                              role="presentation"
+                                                                                              id="id-1740739663742-18"
+                                                                                              aria-label="vertical-grip"
+                                                                                              class="sapUiLoSplitterBarGripIcon sapUiIcon sapUiIconMirrorInRTL"
+                                                                                              style="font-family: 'SAP\2dicons';"></span>
+                                                                                    </div>
+                                                                                    <div class="sapUiLoSplitterBarDecorationAfter"></div>
+                                                                                </div>
+                                                                                <section id="__splitter0-content-2"
+                                                                                         style="width: 383px;"
+                                                                                         class="sapUiLoSplitterContent">
+                                                                                    <div id="__vbox8"
+                                                                                         data-sap-ui="__vbox8"
+                                                                                         class="sapMFlexBox sapMVBox sapMFlexBoxJustifyStart sapMFlexBoxAlignItemsStretch sapMFlexBoxWrapNoWrap sapMFlexBoxAlignContentStretch sapMFlexBoxBGTransparent">
+                                                                                        <div id="__data37"
+                                                                                             class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem"
+                                                                                             style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                                                            <div id="__title1"
+                                                                                                 data-sap-ui="__title1"
+                                                                                                 role="heading"
+                                                                                                 aria-level="2"
+                                                                                                 class="sapMTitle sapMTitleStyleAuto sapMTitleNoWrap sapUiSelectable sapMTitleMaxWidth">
+                                                                                                <span id="__title1-inner">OTHER LINKS</span>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                        <div id="__data38"
+                                                                                             class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem"
+                                                                                             style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                                                            <a id="__xmlview1--idWhatsNew"
+                                                                                               data-sap-ui="__xmlview1--idWhatsNew"
+                                                                                               tabindex="0" href=""
+                                                                                               class="sapMLnk sapMLnkMaxWidth sapUiMediumMarginTop zExtLinkIcn">What's
+                                                                                                New</a></div>
+                                                                                        <div id="__data39"
+                                                                                             class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem"
+                                                                                             style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                                                            <a id="__xmlview1--idFaqs"
+                                                                                               data-sap-ui="__xmlview1--idFaqs"
+                                                                                               tabindex="0" href=""
+                                                                                               class="sapMLnk sapMLnkMaxWidth zExtLinkIcn">FAQs</a>
+                                                                                        </div>
+                                                                                        <div id="__data40"
+                                                                                             class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem"
+                                                                                             style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                                                            <a id="__xmlview1--idContactUs"
+                                                                                               data-sap-ui="__xmlview1--idContactUs"
+                                                                                               tabindex="0" href=""
+                                                                                               class="sapMLnk sapMLnkMaxWidth zExtLinkIcn">Contact
+                                                                                                Us</a></div>
+                                                                                        <div id="__data41"
+                                                                                             class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem sapUiHiddenPlaceholder"
+                                                                                             style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                                                            <span id="sap-ui-invisible-__link5"
+                                                                                                  data-sap-ui="sap-ui-invisible-__link5"
+                                                                                                  aria-hidden="true"
+                                                                                                  class="sapUiHiddenPlaceholder"></span>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </section>
+                                                                                <div id="__splitter0-splitbar-2"
+                                                                                     role="separator"
+                                                                                     title="Press ARROW keys to move"
+                                                                                     class="sapUiLoSplitterBar"
+                                                                                     aria-orientation="vertical"
+                                                                                     tabindex="0"
+                                                                                     style="height: 190px;">
+                                                                                    <div class="sapUiLoSplitterBarDecorationBefore"></div>
+                                                                                    <div class="sapUiLoSplitterBarGrip">
+                                                                                        <span data-sap-ui-icon-content=""
+                                                                                              role="presentation"
+                                                                                              id="id-1740739663743-19"
+                                                                                              aria-label="vertical-grip"
+                                                                                              class="sapUiLoSplitterBarGripIcon sapUiIcon sapUiIconMirrorInRTL"
+                                                                                              style="font-family: 'SAP\2dicons';"></span>
+                                                                                    </div>
+                                                                                    <div class="sapUiLoSplitterBarDecorationAfter"></div>
+                                                                                </div>
+                                                                                <section id="__splitter0-content-3"
+                                                                                         style="width: 383px;"
+                                                                                         class="sapUiLoSplitterContent">
+                                                                                    <div id="__vbox9"
+                                                                                         data-sap-ui="__vbox9"
+                                                                                         class="sapMFlexBox sapMVBox sapMFlexBoxJustifyStart sapMFlexBoxAlignItemsStretch sapMFlexBoxWrapNoWrap sapMFlexBoxAlignContentStretch sapMFlexBoxBGTransparent">
+                                                                                        <div id="__data42"
+                                                                                             class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem"
+                                                                                             style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                                                            <div id="__title2"
+                                                                                                 data-sap-ui="__title2"
+                                                                                                 role="heading"
+                                                                                                 aria-level="2"
+                                                                                                 class="sapMTitle sapMTitleStyleAuto sapMTitleNoWrap sapUiSelectable sapMTitleMaxWidth">
+                                                                                                <span id="__title2-inner">OUR LOCATION</span>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                        <div id="__hbox12"
+                                                                                             data-sap-ui="__hbox12"
+                                                                                             class="sapMFlexBox sapMHBox sapMFlexBoxJustifyStart sapMFlexBoxAlignItemsStretch sapMFlexBoxWrapNoWrap sapMFlexBoxAlignContentStretch sapMFlexBoxBGTransparent sapUiTinyMarginTop sapMFlexItem">
+                                                                                            <div id="__data43"
+                                                                                                 class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem"
+                                                                                                 style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                                                                <span id="__icon2"
+                                                                                                      data-sap-ui="__icon2"
+                                                                                                      role="presentation"
+                                                                                                      aria-hidden="true"
+                                                                                                      aria-label="map"
+                                                                                                      data-sap-ui-icon-content=""
+                                                                                                      class="sapUiIcon sapUiIconMirrorInRTL"
+                                                                                                      style="font-family: 'SAP\2dicons'; color: #AB8240;"></span>
+                                                                                            </div>
+                                                                                            <div id="__data44"
+                                                                                                 class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem"
+                                                                                                 style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                                                                <span id="__text14"
+                                                                                                      data-sap-ui="__text14"
+                                                                                                      class="sapMText sapUiSelectable sapMTextMaxWidth zGoldText"
+                                                                                                      style="text-align: left;">Emirates Property Investment Company Building, P.O. Box 2440, Abu Dhabi, U.A.E</span>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                        <div id="__hbox13"
+                                                                                             data-sap-ui="__hbox13"
+                                                                                             class="sapMFlexBox sapMHBox sapMFlexBoxJustifyStart sapMFlexBoxAlignItemsStretch sapMFlexBoxWrapNoWrap sapMFlexBoxAlignContentStretch sapMFlexBoxBGTransparent sapUiTinyMarginTop sapMFlexItem">
+                                                                                            <div id="__data45"
+                                                                                                 class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem"
+                                                                                                 style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                                                                <span id="__icon3"
+                                                                                                      data-sap-ui="__icon3"
+                                                                                                      role="presentation"
+                                                                                                      aria-hidden="true"
+                                                                                                      aria-label="map"
+                                                                                                      data-sap-ui-icon-content=""
+                                                                                                      class="sapUiIcon sapUiIconMirrorInRTL"
+                                                                                                      style="font-family: 'SAP\2dicons'; color: #AB8240;"></span>
+                                                                                            </div>
+                                                                                            <div id="__data46"
+                                                                                                 class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem"
+                                                                                                 style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                                                                <span id="__text15"
+                                                                                                      data-sap-ui="__text15"
+                                                                                                      class="sapMText sapUiSelectable sapMTextMaxWidth zGoldText"
+                                                                                                      style="text-align: left;">Central Park Business Towers – DIFC, P.O. Box 2440, Dubai, U.A.E</span>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                        <div id="__hbox14"
+                                                                                             data-sap-ui="__hbox14"
+                                                                                             class="sapMFlexBox sapMHBox sapMFlexBoxJustifyStart sapMFlexBoxAlignItemsStretch sapMFlexBoxWrapNoWrap sapMFlexBoxAlignContentStretch sapMFlexBoxBGTransparent sapUiTinyMarginTop sapMFlexItem">
+                                                                                            <div id="__data47"
+                                                                                                 class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem"
+                                                                                                 style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                                                                <span id="__icon4"
+                                                                                                      data-sap-ui="__icon4"
+                                                                                                      role="presentation"
+                                                                                                      aria-hidden="true"
+                                                                                                      aria-label="call"
+                                                                                                      data-sap-ui-icon-content=""
+                                                                                                      class="sapUiIcon sapUiIconMirrorInRTL"
+                                                                                                      style="font-family: 'SAP\2dicons'; color: #AB8240;"></span>
+                                                                                            </div>
+                                                                                            <div id="__data48"
+                                                                                                 class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem"
+                                                                                                 style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                                                                <span id="__text16"
+                                                                                                      data-sap-ui="__text16"
+                                                                                                      class="sapMText sapUiSelectable sapMTextMaxWidth zGoldText"
+                                                                                                      style="text-align: left;">800 82923</span>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                        <div id="__hbox15"
+                                                                                             data-sap-ui="__hbox15"
+                                                                                             class="sapMFlexBox sapMHBox sapMFlexBoxJustifyStart sapMFlexBoxAlignItemsStretch sapMFlexBoxWrapNoWrap sapMFlexBoxAlignContentStretch sapMFlexBoxBGTransparent sapUiTinyMarginTop sapMFlexItem">
+                                                                                            <div id="__data49"
+                                                                                                 class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem"
+                                                                                                 style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                                                                <span id="__icon5"
+                                                                                                      data-sap-ui="__icon5"
+                                                                                                      role="presentation"
+                                                                                                      aria-hidden="true"
+                                                                                                      aria-label="email"
+                                                                                                      data-sap-ui-icon-content=""
+                                                                                                      class="sapUiIcon sapUiIconMirrorInRTL"
+                                                                                                      style="font-family: 'SAP\2dicons'; color: #AB8240;"></span>
+                                                                                            </div>
+                                                                                            <div id="__data50"
+                                                                                                 class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem"
+                                                                                                 style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                                                                <span id="__text17"
+                                                                                                      data-sap-ui="__text17"
+                                                                                                      class="sapMText sapUiSelectable sapMTextBreakWord sapMTextMaxWidth zGoldText"
+                                                                                                      style="text-align: left;">info@tax.gov.ae</span>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </section>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div id="__hbox16" data-sap-ui="__hbox16"
+                                                                             class="sapMFlexBox sapMHBox sapMFlexBoxJustifyStart sapMFlexBoxAlignItemsStretch sapMFlexBoxWrapNoWrap sapMFlexBoxAlignContentStretch sapMFlexBoxBGTransparent zFooterIcon sapMFlexItem">
+                                                                            <div id="__data51"
+                                                                                 class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem"
+                                                                                 style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                                                <img id="__image6"
+                                                                                     data-sap-ui="__image6"
+                                                                                     src="https://eservices.tax.gov.ae/sap/public/bc/ui2/zmcf_fmca_public/user_management/img/UAE-02.png"
+                                                                                     role="presentation"
+                                                                                     aria-hidden="true" alt=""
+                                                                                     class="sapMImg"></div>
+                                                                            <div id="__data52"
+                                                                                 class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem"
+                                                                                 style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                                                <img id="__image7"
+                                                                                     data-sap-ui="__image7"
+                                                                                     src="https://eservices.tax.gov.ae/sap/public/bc/ui2/zmcf_fmca_public/user_management/img/UAE-01.png"
+                                                                                     role="presentation"
+                                                                                     aria-hidden="true" alt=""
+                                                                                     class="sapMImg"></div>
+                                                                        </div>
+                                                                        <div id="__hbox17" data-sap-ui="__hbox17"
+                                                                             class="sapMFlexBox sapMHBox sapMFlexBoxJustifyStart sapMFlexBoxAlignItemsStretch sapMFlexBoxWrapNoWrap sapMFlexBoxAlignContentStretch sapMFlexBoxBGTransparent zFooterHBox sapMFlexItem">
+                                                                            <div id="__vbox10" data-sap-ui="__vbox10"
+                                                                                 class="sapMFlexBox sapMVBox sapMFlexBoxJustifyStart sapMFlexBoxAlignItemsStretch sapMFlexBoxWrapNoWrap sapMFlexBoxAlignContentStretch sapMFlexBoxBGTransparent sapMFlexItem">
+                                                                                <div id="__data53"
+                                                                                     class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem"
+                                                                                     style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                                                    <span id="__text18"
+                                                                                          data-sap-ui="__text18"
+                                                                                          class="sapMText sapUiSelectable sapMTextMaxWidth sapUiMediumMarginBegin sapUiSmallMarginTop"
+                                                                                          style="text-align: left;">This site is best viewed in Screen Resolution 1024 x 764 Supports Microsoft Edge, Firefox 92+, Chrome 93+</span>
+                                                                                </div>
+                                                                                <div id="__data54"
+                                                                                     class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem"
+                                                                                     style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                                                    <span id="__text19"
+                                                                                          data-sap-ui="__text19"
+                                                                                          class="sapMText sapUiSelectable sapMTextMaxWidth sapUiMediumMarginBegin sapUiSmallMarginTop"
+                                                                                          style="text-align: left;">� 2023 Federal Tax Authority. All rights reserved.</span>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div id="__data55"
+                                                                                 class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem sapUiHiddenPlaceholder"
+                                                                                 style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                                                <span id="sap-ui-invisible-__xmlview1--idDisclaimer"
+                                                                                      data-sap-ui="sap-ui-invisible-__xmlview1--idDisclaimer"
+                                                                                      aria-hidden="true"
+                                                                                      class="sapUiHiddenPlaceholder"></span>
+                                                                            </div>
+                                                                            <div id="__data56"
+                                                                                 class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem sapUiHiddenPlaceholder"
+                                                                                 style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                                                <span id="sap-ui-invisible-__text20"
+                                                                                      data-sap-ui="sap-ui-invisible-__text20"
+                                                                                      aria-hidden="true"
+                                                                                      class="sapUiHiddenPlaceholder"></span>
+                                                                            </div>
+                                                                            <div id="__data57"
+                                                                                 class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem sapUiHiddenPlaceholder"
+                                                                                 style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                                                <span id="sap-ui-invisible-__xmlview1--idTnC"
+                                                                                      data-sap-ui="sap-ui-invisible-__xmlview1--idTnC"
+                                                                                      aria-hidden="true"
+                                                                                      class="sapUiHiddenPlaceholder"></span>
+                                                                            </div>
+                                                                            <div id="__data58"
+                                                                                 class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem sapUiHiddenPlaceholder"
+                                                                                 style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                                                <span id="sap-ui-invisible-__text21"
+                                                                                      data-sap-ui="sap-ui-invisible-__text21"
+                                                                                      aria-hidden="true"
+                                                                                      class="sapUiHiddenPlaceholder"></span>
+                                                                            </div>
+                                                                            <div id="__data59"
+                                                                                 class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem sapUiHiddenPlaceholder"
+                                                                                 style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                                                <span id="sap-ui-invisible-__xmlview1--idAccess"
+                                                                                      data-sap-ui="sap-ui-invisible-__xmlview1--idAccess"
+                                                                                      aria-hidden="true"
+                                                                                      class="sapUiHiddenPlaceholder"></span>
+                                                                            </div>
+                                                                            <div id="__data60"
+                                                                                 class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem sapUiHiddenPlaceholder"
+                                                                                 style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                                                <span id="sap-ui-invisible-__text22"
+                                                                                      data-sap-ui="sap-ui-invisible-__text22"
+                                                                                      aria-hidden="true"
+                                                                                      class="sapUiHiddenPlaceholder"></span>
+                                                                            </div>
+                                                                            <div id="__data61"
+                                                                                 class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem sapUiHiddenPlaceholder"
+                                                                                 style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                                                <span id="sap-ui-invisible-__xmlview1--idPrivacy"
+                                                                                      data-sap-ui="sap-ui-invisible-__xmlview1--idPrivacy"
+                                                                                      aria-hidden="true"
+                                                                                      class="sapUiHiddenPlaceholder"></span>
+                                                                            </div>
+                                                                            <div id="__data62"
+                                                                                 class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem sapUiHiddenPlaceholder"
+                                                                                 style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                                                <span id="sap-ui-invisible-__text23"
+                                                                                      data-sap-ui="sap-ui-invisible-__text23"
+                                                                                      aria-hidden="true"
+                                                                                      class="sapUiHiddenPlaceholder"></span>
+                                                                            </div>
+                                                                            <div id="__data63"
+                                                                                 class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem sapUiHiddenPlaceholder"
+                                                                                 style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                                                <span id="sap-ui-invisible-__xmlview1--idSiteMap"
+                                                                                      data-sap-ui="sap-ui-invisible-__xmlview1--idSiteMap"
+                                                                                      aria-hidden="true"
+                                                                                      class="sapUiHiddenPlaceholder"></span>
+                                                                            </div>
+                                                                            <div id="__data64"
+                                                                                 class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem sapUiHiddenPlaceholder"
+                                                                                 style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                                                <span id="sap-ui-invisible-__text24"
+                                                                                      data-sap-ui="sap-ui-invisible-__text24"
+                                                                                      aria-hidden="true"
+                                                                                      class="sapUiHiddenPlaceholder"></span>
+                                                                            </div>
+                                                                            <div id="__data65"
+                                                                                 class="sapMFlexItemAlignAuto sapMFlexBoxBGTransparent sapMFlexItem sapUiHiddenPlaceholder"
+                                                                                 style="order: 0; flex-grow: 0; flex-shrink: 1; flex-basis: auto; min-height: auto; min-width: auto;">
+                                                                                <span id="sap-ui-invisible-__xmlview1--idCustomCharter"
+                                                                                      data-sap-ui="sap-ui-invisible-__xmlview1--idCustomCharter"
+                                                                                      aria-hidden="true"
+                                                                                      class="sapUiHiddenPlaceholder"></span>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+    var sCurrentLocale = sap.ui.getCore().getConfiguration().getLanguage();
+    if (sCurrentLocale.includes("en") || sCurrentLocale.includes("EN"))
+        var nuanceData = {
+            "lang": "en" // this should be “ar” for Arabic
+        };
+    if (sCurrentLocale.includes("ar") || sCurrentLocale.includes("AR"))
+        var nuanceData = {
+            "lang": "ar" // this should be “ar” for Arabic
+        };
+</script>
+<script type="text/javascript" charset="utf-8"
+        src="https://fta.digital.nuance.com/chatskins/launch/inqChatLaunch10006574.js">
+</script>
+<script src="https://media-uk1.digital.nuance.com/media/launch/chatLoader.min.js?codeVersion=1738800238218"
+        type="text/javascript" charset="utf-8"></script>
+<script src="https://survey.customerpulse.gov.ae/destination/index.js"></script>
+
+
+<div id="nuanMessagingFrame" class="nuance-chat-floating-container">
+    <iframe id="inqChatStage" title="Chat Window" name="10006574"
+            src="https://eservices.tax.gov.ae/sap/public/bc/ui2/zmcf_fmca_public/nuance/fta-nuance.html?IFRAME&amp;nuance-frame-ac=0"
+            style="z-index:9999999; display: none;overflow: hidden; position: absolute; height: 1px; width: 1px; left: 0px; top: 0px; border-style: none; border-width: 0px;"></iframe>
+    <div id="nuance-fab-container" style="position: fixed;" class="enter">
+        <button tabindex="0" title="Chat with us" class="nuance-fab-main fab-init">Chat with us</button>
+        <div class="aria-reader onDisplay" role="alert" aria-live="polite">Chat available, press ALT plus 1 to open
+        </div>
+    </div>
+</div>
+<div id="inqDivResizeCorner"
+     style="border-width: 0px; position: absolute; z-index: 9999999; left: 424px; top: 284px; cursor: se-resize; height: 16px; width: 16px; display: none;"></div>
+<div id="inqResizeBox"
+     style="border-width: 0px; position: absolute; z-index: 9999999; left: 0px; top: 0px; display:none; height: 0px; width: 0px;"></div>
+<div id="inqTitleBar"
+     style="border-width: 0px; position: absolute; z-index: 9999999; left: 0px; top: 0px; cursor: move; height: 55px; width: 410px; display: none;"></div>
+<div aria-hidden="true" id="sap-ui-preserve" class="sapUiHidden sapUiForcedHidden"
+     style="width: 0px; height: 0px; overflow: hidden;"></div>
+<div id="Nuance-chat-anchored" style="position: fixed; bottom:0;right:0;z-index:9999"></div>
+<div id="injectTargetScreenReader"
+     style="overflow: hidden; height: 1px; width: 1px; left: -1000px; top: 0px; position: absolute;" role="alert"
+     aria-live="polite" aria-relevant="additions text" aria-atomic="false"></div>
+</body>
+</html>

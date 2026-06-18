@@ -1,0 +1,50 @@
+RewriteEngine On
+
+# Redirect non-www to www
+RewriteCond %{HTTP_HOST} ^special40\.com$ [NC]
+RewriteRule ^(.*)$ https://www.special40.com/$1 [L,R=301]
+
+
+ # Permanently remove PDF (410 Gone)
+ RewriteRule ^images/AFM-GULF\.pdf$ - [G,L]
+ RewriteRule ^images/AFM-INDIA\.pdf$ - [G,L]
+
+# Uncomment the following line if your public folder isn't the web server's root
+# RewriteBase /
+
+# PDF noindex rule
+<IfModule mod_headers.c>
+  <Files "AFM-Gulf-Online-Brochure-2025.pdf">
+    Header set X-Robots-Tag "noindex, nofollow"
+  </Files>
+  <Files "AFM-GULF.pdf">
+    Header set X-Robots-Tag "noindex, nofollow"
+  </Files>
+  <Files "AFM-INDIA.pdf">
+      Header set X-Robots-Tag "noindex, nofollow"
+    </Files>
+</IfModule>
+
+#RewriteRule ^course/afm_gulf_online/?$ /contact [R=302,L]
+
+RewriteRule ^afm-gulf/?$ /contact [R=302,L]
+RewriteRule ^entrepreneurship-challenge/?$ /contact [R=302,L]
+RewriteRule ^free-webinar-afm-india/?$ /contact [R=302,L]
+RewriteRule ^free-webinar-afm-gulf/?$ /contact [R=302,L]
+RewriteRule ^tickets/?$ /contact [R=302,L]
+RewriteRule ^courses/?$ /course/afm_india [R=302,L]
+RewriteRule ^afm/?$ /course/afm_india [R=302,L]
+RewriteRule ^afm-india/?$ /course/afm_india [R=302,L]
+
+
+# Remove the question mark from the request but maintain the query string
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php?$1 [L,QSA]
+
+# php -- BEGIN cPanel-generated handler, do not edit
+# Set the “ea-php81” package as the default “PHP” programming language.
+<IfModule mime_module>
+  AddHandler application/x-httpd-ea-php81___lsphp .php .php8 .phtml
+</IfModule>
+# php -- END cPanel-generated handler, do not edit

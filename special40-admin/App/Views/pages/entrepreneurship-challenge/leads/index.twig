@@ -1,0 +1,412 @@
+{% extends "/pages/dashboard-base.twig" %}
+{% set baseurl="/entrepreneurship-leads" %}
+    {% set changeStatusURL="/entrepreneurship-leads/changeStatus" %}
+{% block dashboard %}
+    <header class="header">
+        <a page_go_back_button class="backBtn"><i class="fi fi-rr-angle-small-left"></i></a>
+        <h2 class="title">Entrepreneurship Leads</h2>
+        <nav class="menu">
+            {#{% if "add" in common.user.privileges['entrepreneurship-challenge'] %}
+                <a href="/entrepreneurship-leads/add" class="filledBtn lgBtn">
+                    Add Lead</a>
+            {% endif %}#}
+            {% if "download" in common.user.privileges["entrepreneurship-challenge"] %}
+                <a id="printExcel" data-tooltip="Print as Excel" click="{
+                            action: show_modal,
+                            target: [export_data_section] ,
+                            speed: 500,
+                }" class="filledBtn lgBtn"><i class="m0 fi fi-rr-download"></i></a>
+            {% endif %}
+        </nav>
+    </header>
+    <section class="dataSection">
+        <nav class="dataNavSection">
+            <!--Data Filter-->
+            <form class="dataFilter">
+                <div class="popupWindow">
+                    <div class="searchDiv">
+                        <div class="searchBar">
+                            <selector id="searchKey" search_key placeholder="Select">
+                                <selected>
+                                    <items>
+                                        <item></item>
+                                    </items>
+                                </selected>
+                                <options>
+                                    <item selected_item value="college_name">College Name</item>
+                                    <item value="participants.participant_1.name"> Team Lead Name</item>
+
+                                </options>
+                            </selector>
+                            <input type="search" id="searchValue" search_value placeholder="Search..."
+                                   aria-controls="dataTable">
+                            <button id="searchButton" search_button>
+                                <i class="fi fi-rr-search"></i>
+                            </button>
+                        </div>
+                        <div class="searchResult" data-label="Recent Searches"></div>
+                    </div>
+                    <div class="filterPopup">
+                        <div class="inputDiv">
+                            <label for="StatusFilter">Status</label>
+                            <selector name="StatusFilter" id="StatusFilter" filter="status" placeholder="Select Status">
+                                <selected>
+                                    <items></items>
+                                </selected>
+                                <options>
+                                    {% for status,code in statusList %}
+                                        <item value="{{ status }}">{{ status|title }}</item>
+                                    {% endfor %}
+                                </options>
+                            </selector>
+                            <p class="messageBox"></p>
+                        </div>
+                        <div class="inputDiv">
+                            <label for="handler"> Date</label>
+                            <selector filter="created_at" custom_date_popup_header_data=" Date"
+                                      placeholder="Select Date Period" date_filter>
+                                <selected>
+                                    <items></items>
+                                </selected>
+                                <options>
+                                    <item value="today">Today</item>
+                                    <item value="yesterday">Yesterday</item>
+                                    <item value="current_week">Current Week</item>
+                                    <item value="previous_week">Previous Week</item>
+                                    <item value="current_month">Current Month</item>
+                                    <item value="previous_month">Previous Month</item>
+                                    <item value="previous_3_months">Previous 3 Months</item>
+                                    <item value="previous_6_months">Previous 6 Months</item>
+                                    <item value="current_year">Current Year</item>
+                                    <item value="previous_year">Previous Year</item>
+                                    <item value="current_financial_year">Current Financial Year</item>
+                                    <item value="previous_financial_year">Previous Financial Year</item>
+                                    <item value="custom">Custom</item>
+                                </options>
+                            </selector>
+                        </div>
+                        <div class="btnDiv">
+                            <a id="cancelFilterBtn">Cancel</a>
+                            <a id="applyFilterBtn" apply_filter_button>Apply</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="popupWindowClose"></div>
+            </form>
+            <!--Sort Section-->
+            <div class="sortSection">
+                <a href="/entrepreneurship-leads" class="activeSortMenu">All</a>
+                <a href="/entrepreneurship-leads" m_filter="status" m_filter_value="registered">Registered</a>
+                <a href="/entrepreneurship-leads" m_filter="status" m_filter_value="contacted">Contacted</a>
+                <a href="/entrepreneurship-leads" m_filter="status" m_filter_value="unresponsive">Unresponsive</a>
+                <a href="/entrepreneurship-leads" m_filter="status" m_filter_value="finalist">Finalist</a>
+                <a href="/entrepreneurship-leads" m_filter="status" m_filter_value="winner">Winner</a>
+                <a href="/entrepreneurship-leads" m_filter="status" m_filter_value="deleted">Deleted</a>
+            </div>
+            <!--Data Tab Menu-->
+            <div class="dataTabMenu">
+                <div class="filterBtn"><i class="icon fi fi-rr-settings-sliders"></i></div>
+                <div class="switchViewBtn">
+                    <i class="icon fi fi-rr-eye"></i>
+                    <section class="moreOptionView">
+                        <div class="popupWindow">
+                            <a view_switch="table">
+                                <i class="fi fi-rr-radio-button"></i>
+                                Table View
+                            </a>
+                            <a view_switch="card">
+                                <i class="fi fi-rr-cards-blank"></i>
+                                Card View
+                            </a>
+                        </div>
+                        <div class="popupWindowClose" view_popup_close></div>
+                    </section>
+                </div>
+            </div>
+        </nav>
+        <div class="dataListDiv">
+            <div id="searchAndFilterApplied"></div>
+            <div class="tableDiv" view_section="table" drag_scroll>
+                <table id="commonTables">
+                    <tr>
+                        {#                        <th class="hidden"></th> #}
+                        <th class="checkBoxTD tableMenu">
+                            <p>No</p>
+                            <input id="allSelector" type="checkbox" class="selectAllCheckBox">
+                            <div class="moreBtn">
+                                <i class="moreIcon fi fi-rr-list-check"></i>
+                                <div class="btnMenuDiv">
+                                    <div class="btnMenu">
+                                        <label> <input type="checkbox" column_show_hide_checkBox checked="checked"
+                                                       index="2">
+                                            Date</label>
+                                        <label><input type="checkbox" column_show_hide_checkBox checked="checked"
+                                                      index="3">
+                                           College Name</label>
+                                        <label><input type="checkbox" column_show_hide_checkBox checked="checked"
+                                                      index="4">
+                                           Team Lead</label>
+                                        <label><input type="checkbox" column_show_hide_checkBox checked="checked"
+                                                      index="5">
+                                            Business Plan</label>
+                                        <label><input type="checkbox" column_show_hide_checkBox checked="checked"
+                                                      index="6">
+                                            Handler</label>
+                                        <label><input type="checkbox" column_show_hide_checkBox checked="checked"
+                                                      index="7">
+                                            Status</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </th>
+                        <th width="sm">Date</th>
+                        <th width="lg">CollegeName</th>
+                        <th width="lg">Team Lead</th>
+                        <th width="lg">Business Plan</th>
+                        <th width="lg">Handler</th>
+                        <th width="md">Status</th>
+                    </tr>
+                    {% set i = 1 %}
+                    {% for item in data %}
+                        <tr row="{{ item._id }}">
+                            {#   <td class="viewBtn"> </td> #}
+                            <td class="tableMenu">
+                                <p>{{ i }}</p>
+                                <input id="" type="checkbox" class="rowCheckBox">
+                                <div class="moreBtn">
+                                    <i class="moreIcon fi fi-rr-menu-dots-vertical"></i>
+                                    <div class="btnMenuDiv">
+                                        <div class="btnMenu">
+                                            <a href="/entrepreneurship-leads/view?id={{ item._id }}" target="_blank">
+                                                <i class="fi fi-rr-comment"></i>View Details</a>
+                                            {% if "edit" in common.user.privileges['entrepreneurship-challenge'] %}
+                                                <a class="showChangeStatusModal" click="{
+                                                        action: show_modal,
+                                                        target: #changeStatusModal ,
+                                                        init_data: { item_id:{{ item._id }},title: {{ item.college_name }},active_status:{{ item.status_text }}},
+                                                        speed: 500,
+                                                }"><i class="fi fi-rr-label"></i>Change Status</a>
+                                                {% set handler = common.usersList[item.handler] %}
+                                                <a class="assignHandlerBtn" click="{
+                                               action: show_modal,
+                                               target: #assignHandler,
+                                               init_data: { item_id:{{ item._id }},  user_name: {{ item.college_name }}, current_handler: {{ handler.name }}, current_handler_image: {{ handler.avatar }},
+                                               speed: 500,
+                                        }">
+                                                    <i class="fi fi-rr-user-add"></i>
+                                                    Assign Handler</a>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <p class="dateText">{{ item.created_at }}</p>
+                            </td>
+                            <td>
+                                <p class="name">{{ item.college_name }}</p>
+                            </td>
+                            <td class="contactActionList">
+                                <p class="name">{{ item.participants.participant_1.name }}</p>
+                                <div class="contactList">
+                                    <a href="tel:{{ item.participants.participant_1.phone }}" class="phone">{{ item.participants.participant_1.phone }}</a>
+                                    <a class="contactCopy" data_copy="{{ item.participants.participant_1.phone }}">
+                                        <i class="fi fi-rr-copy-alt"></i>
+                                    </a>
+                                </div>
+                            </td>
+                            <td>
+                                <a class="outlinedBtn smBtn m0" href="{{ item.participants_documents.business_plan }}" target="_blank">
+                                    View
+                                    <i class="fi fi-rr-eye"></i>
+                                </a>
+                            </td>
+                            <td>
+                                {% set handler = common.usersList[item.handler] %}
+                                <div class="profileMinimal" click="{
+                                 action: show_modal,
+                                 target: #assignHandler,
+                                 init_data: { item_id:{{ item._id }},  user_name: {{ item.college_name }}, current_handler: {{ handler.name }}, current_handler_image: {{ handler.avatar }},
+                                 speed: 500,
+                            }">
+                                    <img class="avatar" src="{{ handler.avatar }}" alt="">
+                                    <h5 class="name" data-label="Assign Handler">{{ handler.name }}</h5>
+                                    <p>{{ handler.department }}</p>
+                                </div>
+                            </td>
+
+                            <td>
+                                <a class="showChangeStatusModal" click="{
+                                        action: show_modal,
+                                        target: #changeStatusModal ,
+                                        init_data: { item_id:{{ item._id }},title: {{ item.college_name }},active_status:{{ item.status_text }}},
+                                        speed: 500,
+                                }" status="{{ item.status_text }}"
+                                   status_color="{{ statusColorCodes[item.status_text] }}"> {{ item.status_text|replace({'_':" "}) }}</a>
+                            </td>
+                        </tr>
+                        {% set i = i+1 %}
+                    {% endfor %}
+                </table>
+            </div>
+            <div class="dataCardSection" view_section="card">
+                {% for item in data %}
+                    <div class="dataCard">
+                        <div class="cardMenu">
+                            <input type="checkbox" class="rowCheckBox"/>
+                            <a class="showChangeStatusModal" click="{
+                                    action: show_modal,
+                                    target: #changeStatusModal ,
+                                    init_data: { item_id:{{ item._id }},title: {{ item.college_name }},active_status:{{ item.status_text }}},
+                                    speed: 500,
+                            }" status="{{ item.status_text }}"
+                               status_color="{{ statusColorCodes[item.status_text] }}"> {{ item.status_text|replace({'_':" "}) }}</a>
+                            <nav class="moreOptions">
+                                <i class="cardMenuMoreIcon fi fi-rr-menu-dots"></i>
+                                <i class="cardMenuCloseIcon fi-rr-cross-small"></i>
+                                <div class="optionsDiv">
+                                    <div class="options">
+                                        <a href="/entrepreneurship-leads/view?id={{ item._id }}" target="_blank">
+                                            <i class="fi fi-rr-comment"></i>View Details</a>
+                                        {% if "edit" in common.user.privileges['entrepreneurship-challenge'] %}
+                                            <a class="showChangeStatusModal" click="{
+                                                    action: show_modal,
+                                                    target: #changeStatusModal ,
+                                                    init_data: { item_id:{{ item._id }},title: {{ item.college_name }},active_status:{{ item.status_text }}},
+                                                    speed: 500,
+                                            }"><i class="fi fi-rr-label"></i>Change Status</a>
+                                            {% set handler = common.usersList[item.handler] %}
+                                            <a class="assignHandlerBtn" click="{
+                                               action: show_modal,
+                                               target: #assignHandler,
+                                               init_data: { item_id:{{ item._id }},  user_name: {{ item.college_name }}, current_handler: {{ handler.name }}, current_handler_image: {{ handler.avatar }},
+                                               speed: 500,
+                                        }">
+                                                <i class="fi fi-rr-user-add"></i>
+                                                Assign Handler</a>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </nav>
+                        </div>
+                        <div class="content">
+                            <p class="dateText">{{ item.created_at }}</p>
+                            <h4 class="name">{{ item.college_name }}</h4>
+
+                            <h5 class="label">Team Lead :</h5>
+                            <div class="contactActionList">
+                                <p class="name">{{ item.participants.participant_1.name }}</p>
+                                <div class="contactList">
+                                    <a href="tel:{{ item.participants.participant_1.phone }}" class="phone">{{ item.participants.participant_1.phone }}</a>
+                                    <a class="contactCopy" data_copy="{{ item.participants.participant_1.phone }}">
+                                        <i class="fi fi-rr-copy-alt"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="btnDiv">
+                                <a href="{{ item.participants_documents.business_plan }}" target="_blank" class="outlinedBtn xsBtn">
+                                    View Business Plan <i class="fi fi-rr-eye"></i> </a>
+                            </div>
+                            <div class="detailsDiv">
+                                <div class="details">
+                                    {% set handler = common.usersList[item.handler] %}
+                                    <div class="profileMinimal" click="{
+                                        action: show_modal,
+                                        target: #assignHandler,
+                                        init_data: { item_id:{{ item._id }},  user_name: {{ item.college_name }}, current_handler: {{ handler.name }}, current_handler_image: {{ handler.avatar }},
+                                        speed: 500,
+                                    }">
+                                        <img class="avatar" src="{{ handler.avatar }}" alt="">
+                                        <h5 class="name" data-label="Assign Handler">{{ handler.name }}</h5>
+                                        <p>{{ handler.department }}</p>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+            {% include 'components/module/data-empty-message.twig' %}
+        </div>
+        {% include '/components/module/pagination.twig' %}
+    </section>
+    {% if "edit" in common.user.privileges['entrepreneurship-challenge'] %}
+        {% include '/components/popup/change-status.twig' %}
+        <section id="assignHandler" class="partialDataUpdatePopup" assign_handler>
+            <form class="popupWindow">
+                <div class="popupClose popupCloseIcon" click="{
+                    action: hide_modal,
+                    target: #assignHandler ,
+                    speed:500,
+                }">
+                    <i class="fi fi-rr-cross"></i>
+                </div>
+                <div class="titleDiv">
+                    <p class="label" modal_data="main_title"> Assign Handler</p>
+                    <h3 class="name" modal_data="user_name"></h3>
+                </div>
+                <div class="formDiv">
+                    <div class="avatarCenterView" data-label="Current Handler">
+                        <img class="avatar" update_input="current_handler_image" src="{{ user.avatar }}"
+                             alt="">
+                        <h5 class="name" update_input="current_handler">{{ user.name }}</h5>
+                    </div>
+
+                    <div class="inputDiv xlDiv">
+                        <selector class="profileInput" update_input="handler"
+                                  placeholder="Select Handler">
+                            <selected>
+                                <items>
+                                    <item>Select Handler</item>
+                                </items>
+                            </selected>
+                            <options>
+                                {% for user in common.usersList %}
+                                    <item value="{{ user.id }}"><img src="{{ user.avatar }}" alt="{{ user.name }}">
+                                        <h5 class="name">{{ user.name }}</h5>
+                                    </item>
+                                {% endfor %}
+                            </options>
+                        </selector>
+                        <p class="messageBox"></p>
+                    </div>
+                    <div class="inputDiv xlDiv">
+                        <label for="assignHandlerDialogNote">Additional Information (Optional)</label>
+                        <textarea id="assignHandlerDialogNote" update_input="note"
+                                  placeholder="Describe the reason behind changing the person.."></textarea>
+                        <span class="messageBox"></span>
+                    </div>
+                </div>
+                <div class="btnSection" click="{
+                    action: hide_modal,
+                    target: #assignHandler ,
+                    speed:500,
+                }">
+                    <button class="outlinedBtn xlBtn popupClose" onclick="popupClose()">
+                        Cancel
+                    </button>
+                    <button class="filledBtn xlBtn " modal_data="item_id"
+                            click="{
+                                action: ajax_action,
+                                method: update,
+                                url:/entrepreneurship-leads/assignHandler,
+                                input_fields_identifier: update_input,
+                                form_container #assignHandler,
+                                success_function: reloadPage,
+                                success_message: Handler assigned successfully
+                            }">
+                        Save
+                    </button>
+                </div>
+            </form>
+            <span class="popupClose popupCloseBg" click="{
+                action: hide_modal,
+                target: #assignHandler ,
+                speed:500,
+        }"></span>
+        </section>
+
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,510 @@
+@use "../../base/common/variables"as *;
+@use "../../base/function/functions"as *;
+@use "../../base/function/breakpoints"as *;
+@use "../../base/common/form"as *;
+@use "../../base/common/table"as *;
+@use "../../base/common/authentication"as *;
+@use "../../base/common/popup"as *;
+@use "../../base/common/components"as *;
+@use "../components/dashboard-components"as *;
+
+//Resume Section//
+#resumeSection {
+ display: flex;
+ flex-wrap: wrap;
+
+ .resumeDiv {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: $xsSpacing;
+
+  .heading {
+   display: block;
+   margin-bottom: $baseline;
+  }
+ }
+
+ .heading {
+  margin: 0;
+  width: 100%;
+  display: block;
+
+ }
+
+ .card {
+  width: 250px;
+  min-width: 250px;
+  margin-right: $baseline;
+
+  @include media-lg {
+   margin-right: $xsSpacing;
+  }
+ }
+
+ .resumeDiv {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  padding: $font-4 0;
+  overflow-x: auto;
+
+  @include media-lg {
+   flex-wrap: wrap;
+  }
+ }
+
+ .createResumeCard {
+  height: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin-bottom: $baseline;
+  border: 2px dashed $visibleGray;
+  border-radius: $inputRadius;
+  color: $color3;
+  transition: all .3s;
+
+  &:hover {
+   border: 2px dashed $color3;
+  }
+
+  .title {
+   margin-top: $baseline;
+  }
+ }
+
+ .resumeCard {
+  display: inline-block;
+  margin-bottom: $baseline;
+
+  &:hover {
+   .resumeThumb {
+    box-shadow: rgba(0, 15, 29, 0.021) 0px 10px 15px -3px, rgba(0, 12, 29, 0.05) 0px 4px 6px -2px;
+   }
+  }
+
+  .resumeThumbDiv {
+   width: 100%;
+
+   .resumeThumb {
+    width: 100%;
+    height: 300px;
+    display: block;
+    background-color: $white;
+    border: 1px solid $borderGray;
+    border-radius: $inputRadius;
+    transition: all .3s;
+
+    img {
+     width: 250px;
+     height: 300px;
+     object-fit: cover;
+     overflow: hidden;
+     border-radius: $inputRadius;
+
+    }
+   }
+
+   .moreBtn {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+
+    &:hover {}
+
+    .moreIcon {
+     padding: $baseline .5rem;
+     background-color: $white;
+    }
+
+    .btnMenuDiv {
+     top: unset !important;
+     bottom: 100% !important;
+     padding: 0 !important;
+     padding-bottom: 1rem !important;
+
+     .btnMenu {
+      border-radius: $radius 0 0 $radius;
+     }
+    }
+   }
+  }
+
+  .title {}
+
+  p {
+   margin-top: .5rem;
+   color: $textGray;
+   font-size: $fontMob-2;
+   font-weight: 400;
+  }
+ }
+}
+
+//Resume Editor Section//
+#resumeEditorSection {
+ #resumeEditorContainer {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+
+  #resumeEditor {
+   width: 100%;
+
+   @include media-lg {
+    width: 50%;
+   }
+  }
+
+  #preview {}
+ }
+}
+
+#resumeBuilder {
+ @include section;
+ @include sectionPadding;
+
+ .dropDownDiv {
+  .dropList {
+   .dropBox {
+    .title {
+     color: $black;
+     font-size: $font-5-4;
+     font-weight: 600;
+    }
+   }
+  }
+ }
+}
+
+//Resume Print//
+#resumePrint {
+ width: 210mm;
+ height: 297mm;
+ margin: 0 auto;
+ border-top: 5px solid $color2;
+ border-bottom: 5px solid $color2;
+ padding: 14.32mm;
+
+ .main {
+  overflow: hidden;
+ }
+
+ a {}
+
+ h1,
+ h2,
+ h3,
+ h4,
+ h5 {
+  margin: 0;
+ }
+
+ h1 {
+  font-size: 21.62px;
+ }
+
+ h2 {
+  font-size: 19.22x;
+ }
+
+ h3 {
+  font-size: 17.9px;
+ }
+
+ h4 {
+  font-size: 15.19px;
+ }
+
+ h5 {
+  font-size: 13.5px;
+ }
+
+ p,
+ li,
+ a {
+  font-size: 12px;
+ }
+
+ .label {
+  display: block;
+  color: $gray;
+  font-size: $fontMob-4;
+  font-weight: 400;
+  margin-bottom: .25rem;
+ }
+
+ .title {
+  color: $textGray;
+  font-weight: 300;
+ }
+
+ .subTitle {
+  border-left: 3px solid $color3;
+  padding-left: .5rem;
+  margin-bottom: 12px;
+ }
+
+ .personalDetails {
+  display: flex;
+  overflow: hidden;
+  margin-bottom: 21.62px;
+  border-bottom: 1px solid $borderGray;
+
+  .profilePhoto {
+   width: 40mm;
+   height: 50mm;
+
+   img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+   }
+  }
+
+  article {
+   padding-left: 2rem;
+
+   h1 {
+    margin: 0;
+    color: $color2;
+    font-weight: 600;
+   }
+
+   .profileDetails {
+    display: flex;
+    margin-top: $baseline;
+
+    li {
+     margin-right: $baseline;
+
+     p {
+      margin: 0;
+      font-weight: 500;
+     }
+    }
+   }
+
+   .contact {
+    margin-top: 12px;
+
+    a {
+     display: flex;
+     align-items: center;
+     margin-bottom: 12px;
+
+     img {
+      width: 13px;
+      margin-right: $baseline;
+     }
+    }
+   }
+  }
+ }
+
+ .contentDiv {
+  display: flex;
+  border-bottom: 1px solid $borderGray;
+  padding: 12px 0;
+
+  .title {
+   width: 50mm;
+   min-width: 50mm;
+  }
+
+  .content {
+   ul {
+    display: block;
+    padding: 0 12px;
+
+    li {
+     margin-bottom: 12px;
+
+     p {
+      margin: 0;
+      font-weight: 500;
+
+     }
+    }
+   }
+  }
+
+ }
+
+
+ header {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 12px;
+
+  p {
+   margin: 0 auto;
+   display: inline-block;
+
+   span {
+    padding: .5rem .75rem;
+    background-color: $white;
+    z-index: 1;
+   }
+
+   &::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    right: 0;
+    width: 300%;
+    height: 1px;
+    background-color: $borderGray;
+   }
+
+   &::after {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 0;
+    width: 300%;
+    height: 1px;
+    background-color: $borderGray;
+   }
+  }
+ }
+
+ footer {
+  margin-top: auto;
+  text-align: center;
+  margin-top: $baseline;
+
+  p {
+
+   margin: 0;
+   display: block;
+   color: $textGray;
+   font-size: $fontMob-2;
+  }
+
+  a {
+   display: block;
+   width: 40mm;
+   margin: 0 auto;
+
+
+   &::before {
+    content: '';
+    position: absolute;
+    top: 18px;
+    right: 0;
+    width: 300%;
+    height: 1px;
+    background-color: $borderGray;
+   }
+
+   &::after {
+    content: '';
+    position: absolute;
+    top: 18px;
+    left: 0;
+    width: 300%;
+    height: 1px;
+    background-color: $borderGray;
+   }
+
+   img {
+    padding: .5rem $baseline;
+    background-color: $white;
+    z-index: 1;
+   }
+  }
+ }
+}
+
+//Download List//
+.downloadDataListSection {
+ background-color: $lightGray;
+ background: $gradient4;
+ border: 1px solid $inputColor1;
+ border-radius: $radius;
+ padding: $baseline;
+
+ .title {
+  display: block;
+  margin-bottom: $baseline;
+  color: $color2;
+  font-weight: 600;
+ }
+}
+
+.downloadDataList {
+ display: flex;
+ flex-direction: column;
+ border-bottom: 1px solid $lightGray;
+ padding-bottom: .5rem;
+
+ &:nth-last-child(1) {
+  border-bottom: none;
+ }
+
+ .multipleDocumentList {
+  background-color: $white;
+  border-radius: $radius;
+  padding: $baseline;
+
+  .title {
+   display: block;
+   color: $black;
+   margin-top: 0;
+  }
+
+  .documentList {
+   width: 100%;
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   padding: .5rem 0;
+   border-bottom: 1px solid $borderGray;
+
+   .label {
+    font-weight: 400;
+   }
+
+   .btnSection {
+    .btn {
+     margin-top: 0;
+     margin-left: .5rem;
+    }
+   }
+  }
+
+  .uploadDocumentInput {
+   margin-top: $xsSpacing;
+   margin-bottom: $baseline;
+
+   .inputDiv {
+    margin-bottom: 0;
+   }
+  }
+ }
+
+ .downloadList {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .5rem 0;
+
+  .label {
+   font-weight: 500;
+  }
+
+  .btnSection {
+   .btn {
+    margin: 0;
+    margin-left: .5rem;
+   }
+  }
+
+ }
+
+}

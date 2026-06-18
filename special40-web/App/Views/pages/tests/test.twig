@@ -1,0 +1,199 @@
+{% extends '/base.twig' %}
+
+{% block meta %}
+
+
+{% endblock %}
+
+{% block css %}
+    <link rel="stylesheet" href="/css/style.css?ver={{ ver }}"/>
+    <link rel="stylesheet" href="/css/main.css?ver={{ ver }}"/>
+    <link rel="stylesheet" href="/css/form.css?ver={{ ver }}"/>
+    <link rel="stylesheet" href="/css/index.css?ver={{ ver }}"/>
+    <link rel="stylesheet" href="/images/common/iconset/css/regular_rounded.css"/>
+{% endblock %}
+{% block body %}
+<style>
+    header,footer,.bannerSection{
+        display: none !important;
+    }
+   .formDiv{
+       margin: 0 auto;
+       max-width: 800px;
+       display: flex;
+       flex-wrap: wrap;
+       border-left: 1px solid var(--borderGray);
+       border-right: 1px solid var(--borderGray);
+   }
+
+
+   .surveyForm {
+
+       width: 100%;
+       height: auto;
+       clear: both;
+border-top: 1px solid var(--borderGray);
+padding-top: 2rem;
+       margin-top:2rem;
+   }
+
+   .surveyForm .heading {
+       width: 100%;
+       margin: .7075rem 0;
+       text-align:center;
+   }
+
+   .surveyForm .heading:nth-child(1) {
+       margin-top: 0
+   }
+
+   .surveyForm .inputDiv {
+       width: 100%;
+       padding: 1rem 0;
+       padding-left: 1rem;
+       margin: 0;
+       border-bottom: 1px solid var(--borderGray);
+       counter-increment: titleCounter 1
+   }
+
+   @media(min-width: 568px) {
+       .surveyForm .inputDiv {
+           padding-left: .7075rem
+       }
+   }
+
+   @media(min-width: 1024px) {
+       .surveyForm .inputDiv {
+           padding-left: 2rem
+       }
+   }
+
+   .surveyForm .inputDiv::before {
+       content: counter(titleCounter) ". ";
+       position: absolute;
+       top: 1rem;
+       left: -13px !important;
+       color: var(--textGray)
+   }
+
+   .surveyForm .inputDiv:nth-last-child(1) {
+       border-bottom: none
+   }
+
+   .surveyForm .inputDiv label {
+       font-size: 16px;
+       white-space: wrap;
+   }
+
+   .surveyForm .inputDiv .options {
+       margin-top: 0;
+       justify-content: flex-start
+   }
+   .options{
+
+       margin: 0;
+       color: inherit;
+       width: 100%;
+       display: flex;
+       flex-direction: row;
+       align-items: unset;
+       justify-content: flex-start;
+       flex-wrap: wrap;
+       overflow: auto;
+       margin: 0;
+       color: inherit;
+       gap: 5px;
+   }
+   .options label{
+
+       display: flex;
+       align-items: center;
+       gap:0 10px;
+       color: var(--gray);
+       font-family: var(--font-family);
+       font-size: .889rem;
+       white-space: nowrap;
+       text-overflow: ellipsis;
+       margin-bottom: .25rem;
+       letter-spacing: 0 !important;
+       text-transform: capitalize !important;
+       width:100%;
+       font-weight: 600;
+       padding: 1rem;
+       background-color: var(--white);
+       border-radius: var(--radius);
+       border: 1px solid var(--borderGray);
+   }
+</style>
+    <form id="contactForm" class="formDiv section sectionPadding" method="post" create_test_result>
+        <h2 style="margin-bottom: 1rem;text-align: center" class="heading xlDiv">{{ title }}</h2>
+        <input type="hidden" create_input="test_id" value="{{ _id }}">
+        <input type="hidden" create_input="title" value="{{ title }}">
+        <div class="inputDiv xlDiv">
+            <label for="name">Full name<sup>*</sup> </label>
+            <input type="text" id="name" name="name" placeholder="" required="" class="inputElem" create_input="name">
+            <span class="messageBox"></span>
+        </div>
+        <div class="inputDiv xlDiv">
+            <label for="mobile">Phone Number<sup>*</sup></label>
+            <input type="text" id="mobile" name="mobile" placeholder="" required="" class="inputElem mobile-valid" create_input="contact_number" >
+            <span class="messageBox"></span>
+        </div>
+        <div class="inputDiv xlDiv">
+            <label for="email">Email Id<sup>*</sup> </label>
+            <input type="email" id="email" name="email" placeholder="" required=""  class="inputElem" create_input="email">
+            <span class="messageBox"></span>
+        </div>
+        <p class="note">* mandatory fields</p>
+
+        <div class="surveyForm">
+            <h4 class="heading">Questions</h4>
+            {% for index,item in test %}
+                <div class="inputDiv">
+                    <label for="question_{{ index }}"> {{ item.question }}</label>
+                    <input type="hidden" create_input="question" value="{{ item.id }}" array_of_objects="test">
+                    {% if item.mcq == "no" %}
+                        <!-- Long Answer Input -->
+                        <textarea id="question_{{ loop.index }}"  create_input="answer" name="answer_{{ index }}" array_of_objects="test"></textarea>
+                        <p class="messageBox"></p>
+                    {% else %}
+                        <!-- MCQ Options -->
+                        <div class="options">
+                            {% for option in item.options|shuffle %}
+                                <label for="option_{{ loop.index }}_{{ forloop.index }}">
+                                    <input type="radio" id="option_{{ index }}_{{ forloop.index }}"
+                                         create_input="answer"  name="answer_{{ index }}" value="{{ option.id }}" array_of_objects="test">
+                                    {{ option.option }}
+                                </label>
+                            {% endfor %}
+                        </div>
+                        <p class="messageBox"></p>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="btnDiv xlDiv" style="flex-wrap:nowrap;">
+
+            <button type="submit" id="contactSubmit" class="btn2 xlDiv xlBtn" style="background: #09636e;color: white;" click="{
+                        action: ajax_action,
+                        method: create,
+                        url:/tests/submit,
+                        input_fields_identifier: create_input,
+                        form_container: [create_test_result],
+                        success_function: goBack,
+                        success_message:  Submitted Successfully,
+                }">Submit
+            </button>
+        </div>
+
+
+        <p class="formSubmitText" style="font-size:1.2rem;text-align:center;color:#d35a2a;display:none;">Thanks..!<span>
+            We will get
+            back to you soon</span></p>
+    </form>
+
+{% endblock %}
+{% block script %}
+
+{% endblock %}

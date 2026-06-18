@@ -1,0 +1,812 @@
+{% extends "/base.twig" %}
+{% block meta %}
+    <!-- Open Graph (OG) for social media sharing -->
+    <title>AFM India | Special40</title>
+    <meta name="description"
+          content="Master business accounting, GST, TDS, tax filing, Excel, Tally, and financial reporting. Includes MIS, Business English, aptitude, and interview skills.">
+    <meta property="og:title" content="Special40 - Learn & Get Upskilled">
+    <meta property="og:description"
+          content="The perfect course to help you get on the fast track to becoming a Finance Manager!">
+    <meta property="og:description"
+          content="Live 2-month course covering Accounting, GST, TDS, Income Tax, Financial Statements, Excel, Tally, Business English, Aptitude, MIS Reporting & more. Tailored for future Finance Managers.">
+    <meta property="og:url" content="https://special40.com/course/afm_india">
+    <meta property="og:image" content="https://www.special40.com/images/afm-india-new.jpeg">
+
+{% endblock %}
+{% block css %}
+    <style>
+        .courseDetailsMainContainer {
+            /* padding-left: 2rem;
+             padding-right: 2rem;*/
+        }
+
+        .courseDetailsMainContainer .detailsWallSection {
+            display: flex;
+            background-color: var(--color1) !important;
+            border-bottom-left-radius: 1.5rem;
+            border-bottom-right-radius: 1.5rem;
+            padding-bottom: 2rem;
+            gap: 1rem
+        }
+
+        .courseDetailsMainContainer .detailsWallSection .content {
+            width: 50%;
+        }
+
+        .courseDetailsMainContainer .detailsWallSection .highlightDiv {
+            width: 50%;
+            padding: 1rem;
+        }
+
+        .courseDetailsMainContainer .detailsWallSection .highlightDiv .highlight {
+            width: 50%;
+            padding: 1.413rem;
+            border-bottom: 1px solid #efefef;
+            border-right: none !important;
+        }
+        .highlight-icon-section{
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            color:var(--color1);
+        }
+        .highlight-icon-section span{
+            background-color: var(--color2);
+        }
+        .highlight-icon-section img{
+            width:24px;
+            height:24px;
+        }
+        @media (max-width: 1000px) {
+            .courseDetailsMainContainer {
+                /*  padding-left: 1rem;
+                  padding-right: 1rem;*/
+            }
+            .courseDetailsMainContainer .detailsWallSection .highlightDiv .highlight {
+                width: 100% !important;
+                padding: .7075rem !important;
+                border-right: none;
+                border-bottom: none;
+            }
+        }
+        @media (max-width: 1024px) {
+            .courseDetailsMainContainer .detailsWallSection {
+                flex-direction: column;
+            }
+
+            .courseDetailsMainContainer .detailsWallSection .highlightDiv {
+                width: 100% !important;
+            }
+            .courseDetailsMainContainer .detailsWallSection .highlightDiv .highlight {
+                border-right: none !important;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .courseDetailsMainContainer .detailsWallSection .highlightDiv .highlight {
+                width: 50% !important;
+                padding: 1.413rem !important;
+                border-bottom:none;
+                flex: unset !important;
+            }
+            .courseDetailsMainContainer .detailsWallSection .highlightDiv .highlight:nth-child(1){
+                border-right:1px solid var(--color1) !important;
+            }
+            .courseDetailsMainContainer .detailsWallSection .highlightDiv .highlight:nth-child(3){
+                border-right:1px solid var(--color1) !important;
+            }
+            .courseDetailsMainContainer .detailsWallSection .highlightDiv .highlight:nth-child(4)::before{
+                content:"";
+                height:10px;
+                width:10px;
+                border-radius:50%;
+                background-color:var(--color1);
+                position: absolute;
+                top:0;
+                left:0;
+                margin-top:-5px;
+                margin-left:-5px;
+            }
+        }
+
+        .courseDetailsMainContainer .detailsWallSection, .courseDetailsMainContainer .additionalInfoSection {
+            /* padding-left: 2rem !important;
+             padding-right: 2rem !important;*/
+        }
+
+        .courseDetailsMainContainer .detailsWallSection .btnDiv .filledBtn {
+            background-color: var(--color2) !important;
+            border: 2px solid var(--color2);
+            color: black;
+        }
+
+        .courseDetailsMainContainer .detailsWallSection::before {
+            display: none;
+        }
+
+        .font-semibold {
+            font-weight: 600;
+        }
+
+        .leading-normal {
+            line-height: 1.3 !important;
+        }
+
+        .courseDetailsMainContainer .additionalInfoSection .additionalInfo .tabBarWrapper .tabBarSlide ul li span, .courseDetailsMainContainer .additionalInfoSection .additionalInfo .tabBarWrapper .tabBarSlide p span {
+            word-break: break-word !important;
+        }
+
+        .courseDetailsMainContainer .additionalInfoSection .additionalInfo .tabBarWrapper .tabBarSlide ul li, .courseDetailsMainContainer .additionalInfoSection .additionalInfo .tabBarWrapper .tabBarSlide p {
+            word-break: break-word !important;
+        }
+
+        .courseDetailsMainContainer .additionalInfoSection .additionalInfo .tabBarWrapper .tabBarSlide ul {
+            padding-left: 0 !important;
+        }
+
+        .pipe-list {
+            font-weight: 400;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .pipe-list span {
+            background: #F3FEFF;
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            transition: all 0.2s ease;
+        }
+
+        .pipe-list span:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .pipe-list span::before {
+            content: "";
+            height: 2px !important;
+            width: 2px !important;
+            background-color: #09636E;
+            padding: 1px;
+            border-radius: 50%;
+            margin-right: 10px;
+            display: block;
+        }
+
+        .courseDetailsMainContainer .additionalInfoSection .additionalInfo .tabBarWrapper .programHighlights ul {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px
+        }
+
+        .courseDetailsMainContainer .additionalInfoSection .additionalInfo .tabBarWrapper .programHighlights ul li {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 1rem !important;
+            border: 1px solid #efefef;
+
+            max-width: 300px !important;
+        }
+
+        .programHighlights .dropContent ul li {
+            margin: .5rem 0;
+            padding: 1rem;
+            border-radius: var(--radius);
+            background-color: #fff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 16px;
+            flex-shrink: 0;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+        .profileCarouselSection{
+            /*padding-left: unset !important;
+            padding-right:unset !important;*/
+        }
+
+    </style>
+{% endblock %}
+{% block body %}
+    <main class="courseDetailsMainContainer" >
+        <section class="detailsWallSection">
+            <div class="content">
+
+                <div class="titleDiv">
+                    {#                    <img style="width: auto;height: 50px" src="/images/AFM-INDIA.svg" alt=""> #}
+                    <h1 class="title">SPECIAL40</h1>
+                    <h2 class="title">Ascent to Finance Manager</h2>
+                    <p class="subTitle leading-normal">Gain Real Office Experience Guided by Big 4 Experts & Get
+                        Job-Ready</p>
+                </div>
+                <p>Everybody wants to grow in their careers and for that what you really need are skills. And here’s
+                    that
+                    perfect
+                    course which helps you get on the fast track to becoming a Finance Manager!</p>
+                <p>Learn practical skills in Accounting, Taxation and Business that employers look for, with the
+                    guidance of
+                    practicing Chartered Accountants & qualified professionals.
+                </p>
+                <div class="btnDiv">
+                    <a href="#registerForm" class="filledBtn xlBtn">Enquire Now {# <i
+                                class="fi fi-rr-angle-double-small-right"></i> #}</a>
+                    {# <a target="_blank" href="/brochure/AFM-India-Online-2025-Brochure.pdf"
+                       class="outlinedBtn white xlBtn">Download AFM India Online Brochure<i
+                                class="fi fi-rr-angle-square-down"></i></a> #}
+                    <a target="_blank" href="/brochure/S40-Brochure-2026.pdf"
+                       class="outlinedBtn white xlBtn"
+                       style="background-color: transparent;border: 1px solid white;color: white;">Download
+                        Special40 Brochure{# <i
+                                class="fi fi-rr-angle-square-down"></i> #}</a>
+                </div>
+            </div>
+            <div class="highlightDiv">
+                <div class="highlight" style="border-bottom:1px solid var(--color1) !important;">
+                    <div class="label highlight-icon-section"><span class="feature-icon">
+                        <img src="/images/latest/course/highlight-1.png"/>
+                    </span>Duration</div>
+                    <p class="value">4.5 Months
+                        ( 2.5 Months Offline Class +
+                        2 Months Recorded Class )
+                    </p>
+                </div>
+                <div class="highlight" style="border-bottom:1px solid var(--color1) !important;">
+                    <div class="label highlight-icon-section"><span class="feature-icon">
+                        <img src="/images/latest/course/highlight-2.png"/>
+                    </span>Best suited for </div>
+                    <p class="value"> Commerce Freshers & Professionals
+                    </p>
+                </div>
+                <div class="highlight" style="">
+                    <div class="label highlight-icon-section"><span class="feature-icon">
+                        <img src="/images/latest/course/highlight-3.png"/>
+                    </span>Led By </div>
+                    <p class="value"> Expert Faculty from Big 4
+                    </p>
+                </div>
+                <div class="highlight">
+                    <div class="label highlight-icon-section"><span class="feature-icon">
+                        <img src="/images/latest/course/highlight-4.png"/>
+                    </span>Location </div>
+                    <p class="value"> Special 40 Office, Kochi</p>
+                </div>
+            </div>
+        </section>
+        <section class="additionalInfoSection">
+
+            <div class="additionalInfo">
+                {#                <nav class="tabMenuSection"> #}
+                {#                    <div class="tabMneuDiv"> #}
+                {#                        <a href="#overview" class="tabMenu activeTabMenu">Overview</a> #}
+                {#                        <a href="#outcomes" class="tabMenu">Outcomes</a> #}
+                {#                        <a href="#skills" class="tabMenu">Skills</a> #}
+                {#                        <a href="#testimonials" class="tabMenu">Testimonials</a> #}
+
+                {#                    </div> #}
+                {#                </nav> #}
+                <div class="tabBarWrapper">
+                    <div id="overview" class="tabBarSlide">
+                        <h2 class="title"> What you’ll learn </h2>
+                        <ul>
+                            <li><span class="font-semibold">Get trained</span> by senior professionals from the <span
+                                        class="font-semibold">Big 4 in a real office environment.</span></li>
+                            <li>Acquire <span class="font-semibold">practical job-oriented skills</span> to succeed as a
+                                finance professional.
+                            </li>
+                            <li>Gain independent work experience with a <span class="font-semibold">10-day industry internship.</span>
+                            </li>
+                            <li>Master critical <span class="font-semibold">accounting and taxation skills </span> with
+                                real-world insights.
+                            </li>
+                            <li>Develop expertise in <span class="font-semibold">data management, reporting, and accounting software (TALLY & ZOHO).</span>
+                            </li>
+                            <li>Learn to prepare and present <span class="font-semibold">investor pitches</span> for
+                                business ideas.
+                            </li>
+                            <li>Practice filing on mock <span
+                                        class="font-semibold">GST, VAT, ZATCA, and tax portals</span> for real-world
+                                experience.
+                            </li>
+                            <li>Work on practical assignments that mirror real-world accounting scenarios.</li>
+                            <li>Polish your communication,presentation, and interview skills to confidently face job
+                                interviews.
+                            </li>
+                        </ul>
+                    </div>
+                    <style>
+
+                        /*.pipe-list span {
+                            white-space: nowrap;
+                        }
+
+                        .pipe-list span:not(:last-child)::after {
+                            content: " | ";
+                            white-space: normal;
+                            color: #faa73d;
+                            margin: 0 5px;
+                        }*/
+
+                    </style>
+                    <div id="skills" class="tabBarSlide">
+                        <h2 class="title">Skills You’ll Gain</h2>
+                        <p class="pipe-list">
+                            <span>Accounting</span>
+                            <span>Business Transactions</span>
+                            <span>GST Filing</span>
+                            <span>TDS Filing</span>
+                            <span>Income Tax</span>
+                            <span>Financial Statements</span>
+                            <span>MIS Reporting</span>
+                            <span>Microsoft Excel</span>
+                            <span>Tally</span>
+                            <span>Business English</span>
+                            <span>Interview</span>
+                            <span>Aptitude</span>
+                            <span>Presentation</span>
+                            <span>Corporate Tax</span>
+                            <span>UAE VAT</span>
+                            <span>Zakat</span>
+                            <span>UAE Banking</span>
+                            <span>Customs & Excise</span>
+                            <span>IFRS Reporting</span>
+                            <span>Zoho Books</span>
+
+                    </div>
+                    <div id="outcomes" class="tabBarSlide programHighlights">
+                        <h2 class="title">Details to Know</h2>
+                        <ul>
+                            <li>
+                                <div class="feature-icon" style="background-color:#F7EBDC;color:#BE7D29">
+                                    <i class="fi fi-rr-briefcase"></i>
+                                </div>
+                                <div>Course is structured and operated based on the trending finance skills that are in
+                                    demand in the organisations. The business consulting background helps to gain direct
+                                    access to business leaders, helping us mould students to be a perfect fit for the
+                                    market.
+                                </div>
+                            </li>
+                            <li>
+                                <div class="feature-icon" style="background-color:#F0FFF6;color:#5FAF7F">
+                                    <i class="fi fi-rr-award"></i>
+                                </div>
+                                <div>Course Completion Certificate issued by CAPITAIRE and the Regional Skill
+                                    Development and
+                                    Certification Authority (RSDCA).
+                                </div>
+                            </li>
+                            <li>
+                                <div class="feature-icon" style="background-color:#FAF3FF;color:#9A6FB9">
+                                    <i class="fi fi-rr-language"></i>
+                                </div>
+                                <div>Mode of Communication: Sessions will be conducted in Malayalam and English for
+                                    better
+                                    understanding and engagement.
+                                </div>
+                            </li>
+                            <li>
+                                <div class="feature-icon" style="background-color:#FFF5F7;color:#8C3B4B">
+                                    <i class="fi fi-rr-clock"></i>
+                                </div>
+                                <div>Upon completion of the initial <span class="font-semibold">two months of offline training</span>,
+                                    participants will be <span class="font-semibold">equipped to pursue job opportunities in India</span>.
+                                    Simultaneously, the program will <span class="font-semibold">continue with online sessions over the next two months</span>,
+                                    enabling readiness for <span
+                                            class="font-semibold">employment in GCC Countries</span>.
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+
+                </div>
+            </div>
+            <form action="" id="registerForm" method="post" register_form>
+                <div class="formDiv">
+                    <h4 class="title">Enquire Now</h4>
+                    <div class="inputDiv xlDiv" input_container="">
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Full name<sup>*</sup>
+                        </label>
+                        <input type="text" id="{{ id }}" name="Name" placeholder="" required="" class="inputElem"
+                               create_input="name">
+                        <span class="messageBox"></span>
+                    </div>
+                    <div class="inputDiv xlDiv" input_container="">
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Phone Number<sup>*</sup></label>
+                        <input type="text" id="{{ id }}" name="Mobile" placeholder="" required=""
+                               onkeyup="mobileValidation(event)"
+                               class="inputElem mobile-valid" create_input="contact_number">
+                        <span class="messageBox"></span>
+                    </div>
+                    <div class="inputDiv xlDiv" input_container="">
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Email Id<sup>*</sup> </label>
+                        <input type="email" id="{{ id }}" name="Email" placeholder="" required=""
+                               onkeyup="emailValidation(event)"
+                               class="inputElem" create_input="email">
+                        <span class="messageBox"></span>
+                    </div>
+                    {# <div class="inputDiv xlDiv" input_container="">
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Date of Birth<sup>*</sup></label>
+                        <input type="date" id="{{ id }}" name="DOB" placeholder="" required="" class="inputElem"
+                               create_input="dob">
+                        <span class="messageBox"></span>
+                    </div>
+                    <div class="inputDiv xlDiv" input_container="">
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Gender<sup>*</sup></label>
+                        <select name="Gender" id="{{ id }}" required="" class="inputElem" create_input="gender"
+                                style="color: black !important;">
+                            <option value="">Select</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <span class="messageBox"></span>
+                    </div> #}
+                    <div class="inputDiv xlDiv" input_container="">
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Location<sup>*</sup>
+                        </label>
+                        <input type="text" id="{{ id }}" name="Location" placeholder="" required="" class="inputElem"
+                               create_input="location">
+                        <span class="messageBox"></span>
+                    </div>
+                    <div class="inputDiv xlDiv" input_container="" bis_skin_checked="1">
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Qualification<sup>*</sup></label>
+
+                        <input type="text" id="{{ id }}" name="qualification"
+                               create_input="qualification" placeholder="" required="">
+                        <p class="messageBox" mode="error"></p>
+                    </div>
+                    <div class="inputDiv xlDiv" input_container="" bis_skin_checked="1">
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Year of Graduation<sup>*</sup></label>
+
+                        <input type="text" id="{{ id }}" name="graduation_year"
+                               create_input="graduation_year" placeholder="" required="">
+                        <p class="messageBox" mode="error"></p>
+                    </div>
+                    <input type="hidden" create_input="course" value="afm_india">
+                    <input type="hidden" create_input="source" value="afm_india_registration_form">
+                    <div class="btnDiv xlDiv">
+                        <button id="registerSubmit" type="submit" class="filledBtn xlBtn xlDiv" click="{
+                        action: ajax_action,
+                        method: create,
+                        url:/leads/create,
+                        input_fields_identifier: create_input,
+                        form_container: [register_form],
+                         data_optimize_function: validatePhoneFieldForContactForm,
+                         success_function: redirectTo,
+                                redirection_url: /thank-you,
+                       {# success_function: reloadPage,
+                        success_message: Thank You! We will contact you soon..., #}
+                    }">Apply
+                            <span class="loader1"></span>
+                        </button>
+                    </div>
+                    <p class="note">* mandatory fields</p>
+                </div>
+            </form>
+        </section>
+        <section id="testimonials" class="profileCarouselSection">
+            <div class="titleDiv">
+                <h2 class="title"> Carving new career pathways!</h2>
+                <p>Below are our champs who have found their career goals.</p>
+                <p></p>
+            </div>
+            <div class="rating"><img src="/images/Google-reviews.png"></div>
+            <div class="profileWrapper">
+                <div class="profileSlide">
+                    <div class="profile">
+                        <img class="profileImage" src="/images/placement/Shifana-Asharaf.png" alt="">
+                        <h5 class="name">Shifana Asharaf</h5>
+                        <div class="logo"><img class="logo" src="/images/placement/EY.webp" alt=""></div>
+                    </div>
+                    <div class="profile">
+                        <img class="profileImage" src="/images/placement/Padma-Deepak.png" alt="">
+                        <h5 class="name"> Padma Deepak </h5>
+                        <div class="logo"><img class="logo" src="/images/placement/Tasty Nibbles.webp" alt=""></div>
+                    </div>
+                    <div class="profile">
+                        <img class="profileImage" src="/images/placement/Amritha.png" alt="">
+                        <h5 class="name">Amritha</h5>
+                        <div class="logo"><img class="logo" src="/images/placement/Saju Jinsho.webp" alt=""></div>
+                    </div>
+                    <div class="profile">
+                        <img class="profileImage" src="/images/placement/Archana.png" alt="">
+                        <h5 class="name">Archana</h5>
+                        <div class="logo"><img class="logo" src="/images/placement/Ameya.webp" alt=""></div>
+                    </div>
+                    <div class="profile">
+                        <img class="profileImage" src="/images/placement/Azif-Shaji.png" alt="">
+                        <h5 class="name">Azif Shaji</h5>
+                        <div class="logo"><img class="logo" src="/images/placement/Musafir.webp" alt=""></div>
+                    </div>
+                    <div class="profile">
+                        <img class="profileImage" src="/images/placement/Paul-Sebastian.png" alt="">
+                        <h5 class="name">Paul Sebastian</h5>
+                        <div class="logo"><img class="logo" src="/images/placement/Sajive Associates.webp" alt=""></div>
+                    </div>
+                    <div class="profile">
+                        <img class="profileImage" src="/images/placement/Roshan-Thomas-Varghese.png" alt="">
+                        <h5 class="name">Roshan Varghese</h5>
+                        <div class="logo"><img class="logo" src="/images/placement/Mantle.webp" alt=""></div>
+                    </div>
+                    <div class="profile">
+                        <img class="profileImage" src="/images/placement/Shifna.png" alt="">
+                        <h5 class="name">Shifna K K</h5>
+                        <div class="logo"><img class="logo" src="/images/placement/Deugro.webp" alt=""></div>
+                    </div>
+                    <div class="profile">
+                        <img class="profileImage" src="/images/placement/Yameema-Jose.png" alt="">
+                        <h5 class="name">Yameema Jose</h5>
+                        <div class="logo"><img class="logo" src="/images/placement/Mound Zion.webp" alt=""></div>
+                    </div>
+                    <div class="profile">
+                        <img class="profileImage" src="/images/placement/Mariya-Benny.png" alt="">
+                        <h5 class="name">Mariya Benny</h5>
+                        <div class="logo"><img class="logo" src="/images/placement/Abhijith Preman.webp" alt=""></div>
+                    </div>
+                    <div class="profile">
+                        <img class="profileImage" src="/images/placement/Joshua-Julies.png" alt="">
+                        <h5 class="name">Joshua Julies</h5>
+                        <div class="logo"><img class="logo" src="/images/placement/Ather.webp" alt=""></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="cardSliderSection">
+            {# <div class="titleDiv">
+            <h2 class="title">Complementary Programs & Team Building Activities</h2>
+            <p>SPECIAL 40's complementary programs and team-building activities help our students go the extra mile to
+                become proactive team players and problem solvers.</p>
+        </div> #}
+            <div id="instaCardDiv" class="cardSlider">
+
+
+                <div class="instaCard">
+                    <div class="imageDiv">
+                        <blockquote class="instagram-media"
+                                    data-instgrm-permalink="https://www.instagram.com/reel/DGYAvCcJ-ud/"
+                                    data-instgrm-version="14"></blockquote>
+
+                    </div>
+                </div>
+                <div class="instaCard">
+                    <div class="imageDiv">
+                        <blockquote class="instagram-media"
+                                    data-instgrm-permalink="https://www.instagram.com/reel/DGDWDPFMSdd/"
+                                    data-instgrm-version="14"></blockquote>
+
+                    </div>
+
+                </div>
+
+
+                <div class="instaCard">
+                    <div class="imageDiv">
+                        <blockquote class="instagram-media"
+                                    data-instgrm-permalink="https://www.instagram.com/reel/DExL4sRy6y3/"
+                                    data-instgrm-version="14">
+
+                        </blockquote>
+                    </div>
+
+                </div>
+                <div class="instaCard">
+                    <div class="imageDiv">
+                        <blockquote class="instagram-media"
+                                    data-instgrm-permalink="https://www.instagram.com/reel/DGk_TiqBUZX/"
+                                    data-instgrm-version="14">
+                        </blockquote>
+
+                    </div>
+
+                </div>
+                <div class="instaCard">
+                    <div class="imageDiv">
+                        <blockquote class="instagram-media"
+                                    data-instgrm-permalink="https://www.instagram.com/reel/DIBhX0fSUbT/"
+                                    data-instgrm-version="14">
+                        </blockquote>
+                    </div>
+
+                </div>
+
+
+                <div class="instaCard">
+                    <div class="imageDiv">
+                        <blockquote class="instagram-media"
+                                    data-instgrm-permalink="https://www.instagram.com/reel/DFfW3_jAEzY/"
+                                    data-instgrm-version="14">
+
+                        </blockquote>
+
+                    </div>
+
+                </div>
+                <div class="instaCard">
+                    <div class="imageDiv">
+                        <blockquote class="instagram-media"
+                                    data-instgrm-permalink="https://www.instagram.com/reel/DFc359Oi3GX"
+                                    data-instgrm-version="14">
+
+                        </blockquote>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="slideControler">
+                <div onclick="sideScrollCards('instaCardDiv','instaCard','prev',1);"><i
+                            class="fi fi-rr-arrow-small-left"></i></div>
+                <div onclick="sideScrollCards('instaCardDiv','instaCard','next',1);"><i
+                            class="fi fi-rr-arrow-small-right"></i></div>
+            </div>
+        </section>
+    </main>
+    <section class="faqSection">
+        <div class="titleDiv">
+            <h2 class="title">FAQ's</h2>
+        </div>
+
+        <ul class="dropDownDiv">
+            <li class="dropList">
+                <div class="dropBox">
+                    <h5 class="title">What is the fee for the program?</h5>
+                    <div class="dropIcon">
+                        <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                        <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                    </div>
+                </div>
+                <div class="dropContent">
+                    <p>All of SPECIAL 40's the programs have been created with reasonable fees, structured to make this
+                        opportunity accessible to all deserving candidates.</p>
+                    <p>Applicants can apply for CAPITAIRE's scholarship program by mentioning it in the application
+                        form and submitting the required documents.</p>
+                    <p>To know more, contact us at:</p>
+                    <p style="margin-top:.5rem">
+                        <a href="tel:+919946271580" style="margin-right: 1rem;line-height:1"><i
+                                    class="fi fi-rr-phone-call"></i>&nbsp;+91 9946271580</a>
+                        <a href="mailto:info@special40.com" style="line-height: 1"><i class="fi fi-rr-envelope"></i>&nbsp;
+                            info@special40.com</a>
+                    </p>
+
+                </div>
+            </li>
+            <li class="dropList">
+                <div class="dropBox">
+                    <h5 class="title">Who will be teaching the students?</h5>
+                    <div class="dropIcon">
+                        <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                        <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                    </div>
+                </div>
+                <div class="dropContent">
+                    <p>The training will be conducted by our core consulting team, made up of qualified CA/CMA/ACCA
+                        professionals.</p>
+                </div>
+            </li>
+            <li class="dropList">
+                <div class="dropBox">
+                    <h5 class="title">What happens after the completion of the program?</h5>
+                    <div class="dropIcon">
+                        <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                        <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                    </div>
+                </div>
+                <div class="dropContent">
+                    <p>Graduates will be equipped to support a company from scratch and help it grow into a
+                        100-crore enterprise.</p>
+                    <p>CAPITAIRE provides a bridge to help individuals from Special 40 find their roles in our
+                        extensive clientele.</p>
+                    <p>Participants will also have ongoing support and guidance from CAPITAIRE’s core team for any
+                        practical challenges faced during their careers.</p>
+                </div>
+            </li>
+            {# <li class="dropList">
+                <div class="dropBox">
+                    <h5 class="title">Is CAPITAIRE a coaching centre?</h5>
+                    <div class="dropIcon">
+                        <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                        <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                    </div>
+                </div>
+                <div class="dropContent">
+                    <p>No. CAPITAIRE is a business consulting firm providing Tax, Accounting, and Business Advisory
+                        services, with offices in Kochi, Kuwait, Qatar, Dubai and Saudi Arabia.</p>
+                </div>
+            </li> #}
+            <li class="dropList">
+                <div class="dropBox">
+                    <h5 class="title">Where will the offline classes be conducted?</h5>
+                    <div class="dropIcon">
+                        <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                        <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                    </div>
+                </div>
+                <div class="dropContent">
+                    <p>The offline classes will be conducted at CAPITAIRE’s corporate office in Vytilla, Ernakulam.</p>
+                </div>
+            </li>
+            <li class="dropList">
+                <div class="dropBox">
+                    <h5 class="title">How will this course help me in my career in commerce?</h5>
+                    <div class="dropIcon">
+                        <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                        <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                    </div>
+                </div>
+                <div class="dropContent">
+                    <p>Special 40 provides practical knowledge taught by professionals with real-world experience,
+                        ensuring candidates are prepared to excel in interviews and on the job.</p>
+                    <p>The program bridges the gap between theoretical learning and practical application, offering
+                        a significant advantage in career growth.</p>
+                </div>
+            </li>
+        </ul>
+    </section>
+    <style>
+        @media (max-width: 720px) {
+            #instaCardDiv {
+                overflow: auto;
+            }
+
+            .slideControler {
+                display: none !important;
+            }
+        }
+
+        .cardSliderSection .cardSlider .instaCard .imageDiv img, .cardSliderSection .cardSlider .instaCard .imageDiv blockquote, .cardSliderSection .cardSlider .instaCard .imageDiv iframe {
+            height: 500px;
+        }
+
+        .cardSliderSection .cardSlider .instaCard .imageDiv::before {
+            display: none
+        }
+
+        .cardSliderSection:has(.instaCard) .cardSlider {
+            gap: unset;
+        }
+
+        .cardSliderSection .cardSlider .instaCard {
+            min-width: 326px !important;
+            margin-right: 10px;
+        }
+
+        .cardSliderSection {
+            margin-left: clamp(var(--section-space-x), (clamp(100%, 100%, var(--container-max-width)) - var(--section-max-width)) / 2, 100%);
+            margin-right: clamp(var(--section-space-x), (clamp(100%, 100%, var(--container-max-width)) - var(--section-max-width)) / 2, 100%);
+        }
+
+        .cardSliderSection .titleDiv, .cardSliderSection .cardSlider {
+            padding-left: unset;
+            padding-right: unset;
+        }
+
+        .courseDetailsMainContainer .additionalInfoSection form {
+            border: 1px solid var(--color2);
+        }
+    </style>
+{% endblock %}
+{% block script %}
+{% endblock %}

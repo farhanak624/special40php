@@ -1,0 +1,370 @@
+@use "../../base/common/variables"as *;
+@use "../../base/function/functions"as *;
+@use "../../base/function/breakpoints"as *;
+@use "../../base/common/form"as *;
+@use "../../base/common/table"as *;
+@use "../../base/common/authentication"as *;
+@use "../../base/common/popup"as *;
+@use "../components/data-view"as *;
+@use "../components/dashboard-components"as *;
+
+.inventoryCard {
+ @include dataCard;
+
+ .cardMenu {
+  .stockLabel {
+   margin: 0;
+   margin-right: auto;
+   color: $green;
+   font-size: $fontSmall;
+   font-weight: 600;
+
+  }
+ }
+}
+
+#dataSection {
+ .tableDiv {
+  table {
+   tr {
+    .product {
+     &:hover {
+
+
+      .productView {
+       position: absolute;
+       top: -1px;
+       left: -1px;
+       z-index: 3;
+       width: 180px;
+       padding: .5rem;
+       background-color: $white;
+       border: 1px solid var(--borderGray);
+       border-radius: 0 0 var(--inputRadius) var(--inputRadius);
+       box-shadow: rgba(0, 0, 0, 0.1) 0px 10px 15px -3px, rgba(0, 0, 0, 0.05) 0px 4px 6px -2px;
+
+       img {
+        display: block;
+        border-radius: var(--inputRadius);
+       }
+      }
+     }
+
+     .productView {
+      cursor: pointer;
+
+      img {
+       display: none;
+       margin-top: $baseline;
+       cursor: pointer;
+      }
+
+      p {
+       cursor: pointer;
+      }
+
+      .productId {
+       display: block;
+       margin-top: 5px;
+       color: var(--black);
+       font-size: $fontMob-2;
+       font-weight: 500;
+       white-space: noWrap;
+       cursor: pointer;
+      }
+     }
+
+    }
+   }
+  }
+ }
+}
+
+
+#inventoryDetailsSection {
+ width: 100%;
+ max-width: 1000px;
+ margin: 0 auto;
+ background-color: $white;
+ overflow: hidden;
+
+ #inventoryNav {
+  width: 100%;
+  overflow-x: auto;
+  $number-of-tabs: 5;
+
+  .slideNavTab {
+   display: flex;
+   text-align: center;
+   border-bottom: 1px solid $borderGray;
+   width: 100%;
+   min-width: calc(130px * $number-of-tabs);
+
+   &:hover {
+    .tabMenu {
+     &::before {
+      background-color: transparent;
+     }
+    }
+
+    .tabMenuBorder {
+     background-color: $color1;
+    }
+   }
+
+   .tabMenu {
+    width: calc(100% /$number-of-tabs);
+    color: var(--textGray);
+    white-space: nowrap;
+    padding: $s3 $baseline;
+    border-radius: $s3;
+    cursor: pointer;
+    transition: $transition1;
+
+    &::before {
+     content: '';
+     position: absolute;
+     bottom: 0;
+     left: 0;
+     width: 100%;
+     height: 3px;
+     border-radius: $baseline;
+     background-color: transparent;
+     transition: $transition1;
+    }
+
+    &:hover {
+     color: var(--color1);
+
+     ~.tabMenuBorder {
+      background: $color2;
+      transition: transform 250ms cubic-bezier(0, .5, .5, 1.1), background 250ms ease-out;
+     }
+    }
+
+    &:active {
+     ~.tabMenuBorder {
+      background: $blue;
+      transition: all 250ms ease-out;
+     }
+    }
+
+    @for $i from 1 through 20 {
+     &:nth-child(#{$i}) {
+      &.active {
+       ~.tabMenuBorder {
+        transform: translateX(#{($i - 1) * 100%});
+       }
+      }
+
+      &:hover,
+      &:focus,
+      &:active {
+
+       ~.tabMenuBorder,
+       ~.active~.tabMenuBorder {
+        transform: translateX(#{($i - 1) * 100%});
+       }
+      }
+     }
+    }
+   }
+
+   .activeTabMenu {
+    color: $color1;
+    font-weight: 600;
+
+    &::before {
+     background-color: $color1;
+    }
+   }
+
+   .tabMenuBorder {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    width: calc(100% / $number-of-tabs);
+    margin: 0;
+    border: 0;
+    border-radius: $baseline;
+    background-color: transparent;
+    transform: translateX(-50%);
+    transition: all 375ms ease-out;
+    will-change: transform, background;
+   }
+  }
+ }
+
+
+ .tabBarWrapper {
+  .tabBarSlide {
+   background-color: $white;
+   padding: $baseline;
+   overflow: hidden;
+
+   @include media-md {
+    padding: $s4;
+   }
+  }
+ }
+
+
+ #inventoryMedia {
+  overflow: hidden;
+
+
+  #mediaWrapper {
+   width: 100%;
+   display: flex;
+   flex-wrap: wrap;
+   //flex-wrap: nowrap;
+
+   .mediaCard {
+    width: 250px;
+    min-width: 250px;
+    padding-top: calc(var(--card-ratio) * 250px);
+    border-radius: var(--inputRadius);
+    overflow: hidden;
+    margin-right: $baseline;
+    margin-bottom: $baseline;
+    background-color: transparent;
+    cursor: pointer;
+    transition: $transition1;
+
+    &:hover {
+     transform: translateY(-5px);
+
+     &::before {
+      color: $color1;
+      border: 2px dashed $textGray;
+     }
+    }
+
+    &::before {
+     content: 'Click to upload Image';
+     position: absolute;
+     top: -2px;
+     left: -2px;
+     width: 100%;
+     height: 100%;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     border: 2px dashed var(--inputColor4);
+     border-radius: var(--inputRadius);
+     color: $textGray;
+     font-size: $font-5-5;
+     font-weight: 500;
+     transform: scale(.97);
+     cursor: pointer;
+     transition: $transition1;
+    }
+
+    img {
+     position: absolute;
+     top: 0;
+     left: 0;
+     width: 100%;
+     height: 100%;
+     object-fit: cover;
+     object-position: center;
+    }
+
+    img[src=""] {
+     display: none;
+    }
+
+    img[src=""]+.imageDeleteBtn {
+     display: none;
+    }
+
+    input[type=file] {
+     position: absolute;
+     top: 0;
+     left: 0;
+     z-index: 1;
+     width: 100%;
+     height: 100%;
+     opacity: 0;
+     cursor: pointer;
+     transition: $transition1;
+    }
+
+    .imageDeleteBtn {
+     position: absolute;
+     right: $baseline;
+     bottom: $baseline;
+     z-index: 3;
+     background-color: $white;
+     padding: $baseline;
+     border-radius: var(--radius);
+     color: $red;
+     font-size: $font-3-5;
+     border: 1px solid $borderGray;
+     cursor: pointer;
+     transition: $transition1;
+
+     &:hover {
+      color: var(--white);
+      background-color: $red;
+      border: 1px solid var(--inputColor4);
+     }
+
+     i {
+      cursor: pointer;
+      transition: $transition1;
+     }
+    }
+   }
+  }
+
+  .arrow {
+   position: absolute;
+   top: 50%;
+   z-index: 100;
+   width: 35px;
+   height: 50px;
+   display: none;
+   color: var(--textGray);
+   font-size: $font-1-5;
+   background-color: var(--black);
+   cursor: pointer;
+   transition: $transition1;
+
+   &:hover {
+    color: $white;
+    background-color: var(--darkGray);
+
+    i {
+     transform: scale(1.1);
+    }
+   }
+
+   &:nth-child(1) {
+    left: 0;
+    border-radius: 0 .5rem .5rem 0;
+   }
+
+   &:nth-child(2) {
+    right: 0;
+    border-radius: .5rem 0 0 .5rem;
+   }
+
+   i {
+    margin: auto;
+    cursor: pointer;
+    transition: $transition1;
+   }
+  }
+ }
+
+ .btnSection {
+  width: 100%;
+  text-align: center;
+
+  button {
+   min-width: 200px;
+  }
+ }
+}

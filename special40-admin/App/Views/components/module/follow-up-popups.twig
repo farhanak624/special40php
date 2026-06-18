@@ -1,0 +1,152 @@
+<section id="cancelFollowupPopup" class="partialDataUpdatePopup" cancel_followup_section>
+    <div class="popupWindow">
+        <div class="popupCloseIcon popupClose" click="{
+          action:hide_modal,
+          target:#cancelFollowupPopup,
+    }">
+            <i class="fi fi-rr-cross"></i>
+        </div>
+        <h2 class="heading" modal_data="main_title"></h2>
+        <div class="formDiv">
+            <div class="inputDiv xlDiv">
+                <label for="cancelNote">Reason</label>
+                <textarea placeholder="Write Reason for Cancelling Meeting" required id="cancelNote" class="cancelNote"
+                          name="" update_input="note"></textarea>
+                <p class="messageBox"></p>
+            </div>
+        </div>
+        <div class="btnSection">
+            <button class="outlinedBtn xlBtn popupClose" click="{
+          action:hide_modal,
+          target:#cancelFollowupPopup,
+    }">Cancel</button>
+            <button class="filledBtn xlBtn " type="button" modal_data="item_id" click="{
+                        action: ajax_action,
+                        method: update,
+                        url:/followups/cancel,
+                        input_fields_identifier: update_input,
+                        form_container:[cancel_followup_section],
+                        success_function: refreshArea,
+                        refresh_area_selector:[followup_summary_section],
+                        success_message: Followup Cancelled,
+                    }"
+            >Save
+            </button>
+        </div>
+    </div>
+    <div class="popupWindowClose"></div>
+</section>
+
+<!--Add Followup Note Popup-->
+<section id="followupDonePopup" class="partialDataUpdatePopup" completed_followup_section>
+    <div class="popupWindow">
+        <div class="popupCloseIcon popupClose" click="{
+          action:hide_modal,
+          target:#followupDonePopup,
+    }">
+            <i class="fi fi-rr-cross"></i>
+        </div>
+        <h2 class="heading" modal_data="main_title"></h2>
+        <div class="formDiv">
+            <div class="inputDiv xlDiv">
+                <label for="addCallLogMode">Mode of contact</label>
+                <select name="" id="addCallLogMode" update_input="mode" required modal_data="mode">
+                    <option value="mobile">Mobile</option>
+                    <option value="email">Email</option>
+                    <option value="whatsapp">Whatsapp</option>
+                    <option value="in person">In-Person</option>
+                </select>
+                <p class="messageBox"></p>
+            </div>
+            <div class="inputDiv xlDiv">
+                <label for="followupDate">Date and Time</label>
+                <input type="datetime-local" id="followupDate" required update_input="on" modal_data="on">
+                <p class="messageBox"></p>
+            </div>
+
+            <div class="inputDiv xlDiv">
+                <label for="followupNote">Meeting Note</label>
+                <textarea placeholder="Write Meeting Summary" required id="followupNote" class="followupNote"
+                          name="" update_input="note"></textarea>
+                <p class="messageBox"></p>
+            </div>
+        </div>
+        <div class="btnSection">
+            <button class="outlinedBtn lgBtn popupClose" click="{
+          action:hide_modal,
+          target:#followupDonePopup,
+    }">Cancel</button>
+            <button class="filledBtn lgBtn " type="button" modal_data="item_id" click="{
+                        action: ajax_action,
+                        method: update,
+                        url:/followups/done,
+                        input_fields_identifier: update_input,
+                        form_container:[completed_followup_section],
+                        success_function: refreshArea,
+                        refresh_area_selector:[followup_summary_section],
+                        success_message: Followup Done,
+                    }"
+            >Save
+            </button>
+        </div>
+    </div>
+    <div class="popupWindowClose"></div>
+</section>
+
+<section id="followupReschedulePopup" class="partialDataUpdatePopup" reschedule_followup_section>
+    <div class="popupWindow">
+        <div class="popupCloseIcon popupClose" click="{
+            action:hide_modal,
+            target:#followupReschedulePopup,
+        }">
+            <i class="fi fi-rr-cross"></i>
+        </div>
+        <h2 class="heading" modal_data="main_title"></h2>
+        <div class="formDiv">
+            <div class="inputDiv xlDiv">
+                <label for="addCallLogMode">Mode of contact</label>
+                <select name="" id="addCallLogMode" required modal_data="mode" update_input="mode">
+                    <option value="mobile">Mobile</option>
+                    <option value="email">Email</option>
+                    <option value="whatsapp">Whatsapp</option>
+                    <option value="in person">In-Person</option>
+                </select>
+                <p class="messageBox"></p>
+            </div>
+            <div class="inputDiv xlDiv">
+                <label for="rescheduleDate">Reschedule To</label>
+                <input type="datetime-local" id="rescheduleDate" required modal_data="on" update_input="on">
+                <p class="messageBox"></p>
+            </div>
+            <div class="inputDiv xlDiv">
+                <label for="addCallLogNote">Reason</label>
+                <textarea placeholder="Write Reason for Reschedule" required id="rescheduleNote" class="rescheduleNote"
+                          name="" update_input="note"></textarea>
+                <p class="messageBox"></p>
+            </div>
+        </div>
+        <div class="btnSection">
+            <button class="outlinedBtn xlBtn popupClose" click="{
+                action:hide_modal,
+                target:#followupReschedulePopup,
+            }">Cancel
+            </button>
+            <button class="filledBtn xlBtn " type="button" modal_data="item_id" click="{
+                        action: ajax_action,
+                        method: update,
+                        url:/followups/reschedule,
+                        input_fields_identifier: update_input,
+                        form_container:[reschedule_followup_section],
+                        success_function: refreshArea,
+                        refresh_area_selector:[followup_summary_section],
+                        success_message: Followup Rescheduled,
+                    }"
+            >Save
+            </button>
+        </div>
+    </div>
+    <div class="popupWindowClose" click="{
+          action:hide_modal,
+          target:#followupReschedulePopup,
+    }"></div>
+</section>

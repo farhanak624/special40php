@@ -1,0 +1,33 @@
+<section class="changeStatusPopup" id="changeStatusModal">
+    <form class="popupWindow">
+        <div class="popupClose  popupCloseIcon">
+            <i class="fi fi-rr-cross"></i>
+        </div>
+        <h2 class="heading">Change Status</h2>
+        <h5 class="name subHeading" title></h5>
+        <span status="" active_status></span>
+        <div class="inputDiv lgDiv">
+            <label for="changeStatusDialogStatus">Change Status to</label>
+            <select id="changeStatusDialogStatus" status_update_data="status" required status_input>
+                {% for status,code in statusList %}
+                    <option value="{{ status }}">{{ status|title }}</option>
+                {% endfor %}
+            </select>
+            <p class="messageBox"></p>
+        </div>
+        <div class="inputDiv lgDiv">
+            <label for="changeStatusDialogNote">Reason</label>
+            <textarea id="changeStatusDialogNote" status_update_data="note"></textarea>
+            <p class="messageBox"></p>
+        </div>
+        <div class="btnDiv">
+            <a class="popupClose btn4 lgBtn" style="margin-right: 1rem">Cancel</a>
+            <button class="popupClose btn1 lgBtn" id="changeStatusSubmitButton"
+                    upload_url="{{ changeStatusURL }}"
+                    success_function="reloadPage"
+            >Update
+            </button>
+        </div>
+    </form>
+    <span class="popupWindowClose"></span>
+</section>

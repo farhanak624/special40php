@@ -1,0 +1,157 @@
+@use "../../base/common/variables"as *;
+@use "../../base/function/functions"as *;
+@use "../../base/function/breakpoints"as *;
+@use "../../base/common/form"as *;
+@use "../../base/common/table"as *;
+@use "../../base/common/authentication"as *;
+@use "../../base/common/popup"as *;
+@use "../components/data-view"as *;
+@use "../components/dashboard-components"as *;
+
+.viewWorkUpdatePopup {
+ position: fixed;
+ left: 50%;
+ bottom: 50px;
+ z-index: 110;
+ min-width: 150px;
+ @include btn1;
+ @include lgBtn;
+ border: 3px solid var(--white);
+ border-radius: $xsSpacing;
+ transform: translateX(-50%);
+ box-shadow: rgba(50, 50, 93, 0.25) 0px 50px 100px -20px, rgba(0, 0, 0, 0.3) 0px 30px 60px -30px;
+
+ @include media-lg {
+  left: calc(50% + var(--menuBarWidth));
+ }
+
+ &:hover {}
+}
+
+.workUpdatePopup {
+ @include popup;
+ top: unset;
+ bottom: -100%;
+ right: 50%;
+ height: auto;
+ min-height: 50vh;
+ text-align: left;
+ background-color: var(--white);
+ border-top: 1px solid $borderGray;
+ border-radius: var(--radius) var(--radius) 0 0;
+ box-shadow: rgba(0, 0, 0, 0.075) 0px -25px 50px -12px;
+ overflow-y: auto;
+ overflow-x: hidden;
+ transform: translateX(50%);
+ opacity: 0;
+ transition: $transition1;
+
+ @include media-sm {
+  max-width: 450px;
+  border: 1px solid $borderGray;
+  border-bottom: none;
+ }
+
+ .sidePopupSection {
+  z-index: 1;
+  background-color: var(--white);
+
+
+  .taskMainDetails {
+   width: 100%;
+   padding: $s3;
+
+   @include media-md {
+    padding: $xsSpacing;
+   }
+
+
+
+   .detailsDiv {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    background-color: var(--lightGray);
+    border: 1px solid var(--borderGray);
+    border-radius: var(--radius);
+    @include checkbox-radio;
+    @include inputHover;
+    margin-bottom: 5px;
+    transition: $transition1;
+
+    #workingTime {
+     flex: 1;
+     color: var(--black);
+     font-weight: 600;
+     padding: .75rem 0;
+     border: none;
+     font-size: $baseline;
+     text-align: center;
+     background-color: transparent;
+     border-bottom: 1px solid transparent;
+     border-top: none;
+     border-left: none;
+     border-right: 1px solid var(--borderGray);
+     margin-right: $baseline;
+
+     @include media-md {
+      font-size: $font-5-5;
+     }
+
+
+     &::placeholder {
+      color: inherit;
+      font-size: inherit;
+      font-weight: inherit;
+      opacity: 1;
+      letter-spacing: 0px;
+      transition: $transition2;
+     }
+    }
+
+    #billingType {
+     margin-right: 120px;
+
+     &::before {
+      content: 'Non Billable';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      width: 120px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      padding-left: 30px;
+      white-space: noWrap;
+      transform: translateY(-50%);
+     }
+
+     &:checked {
+      &::before {
+       content: 'Billable';
+      }
+
+     }
+    }
+   }
+
+   .description {
+    width: 100%;
+    @include floatingLabel
+   }
+
+   #updateWorkBtn {
+    width: 100%;
+    @include btn1;
+    @include lgBtn;
+   }
+  }
+ }
+}
+
+.workUpdatePopupShow {
+ opacity: 1;
+ z-index: 200;
+ bottom: 0;
+}

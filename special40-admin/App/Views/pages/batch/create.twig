@@ -1,0 +1,173 @@
+{% extends "/pages/dashboard-base.twig" %}
+{% block dashboard %}
+    <!--Create Lead Popup-->
+    <section class="createDataPage" create_batch>
+        <nav class="viewDataNavSection">
+            <div class="popupClose popupCloseIcon" page_go_back_button>
+                <i class="fi fi-rr-angle-left"></i>
+            </div>
+            <div class="btnDiv">
+                <a page_go_back_button class="btn2 xlBtn">Cancel</a>
+                <button type="button" class="btn1 xlBtn" click="{
+                        action: ajax_action,
+                        method: create,
+                        url:/batch/create,
+                        input_fields_identifier: create_input,
+                        form_container: [create_batch],
+                        success_function: goBack,
+                        success_message: Batch Created Successfully,
+                }">Create
+                    <div class="loader"></div>
+                </button>
+            </div>
+            <div class="detailsDiv">
+            </div>
+        </nav>
+        <div class="viewDataDetailsSection">
+            <form class="mainDetails">
+                {# <div class="titleDiv">
+                <div class="title" input_container>
+                    <input type="text" id="{{ ""|uniqueId() }}" placeholder="Write Batch Name" required
+                           create_input="batch_name">
+                    <p class="messageBox"></p>
+                </div>
+            </div> #}
+                <div class="horizontalInputDiv">
+                    <div class="formDiv">
+                        <div class="inputDiv mdDiv" input_container>
+                            {% set id = uniqueId() %}
+                            <label for="{{ id }}">Course</label>
+                            <input type="hidden" value="{{ course.course_name }}" create_input="course"/>
+                            <selector name="course" id="{{ id }}" create_input="course_id" required hover_drop_down=""
+                                      value="{{ course.id }}">
+                                <selected>
+                                    <items>
+                                        <item value="">Select Course</item>
+                                    </items>
+                                </selected>
+                                <options>
+                                    {% for item in all_courses %}
+                                        <item value="{{ item.id }}">{{ item.course_name }}</item>
+                                    {% endfor %}
+                                </options>
+                            </selector>
+                            <p class="messageBox"></p>
+                        </div>
+                        <div class="inputDiv xlDiv" input_container>
+                            {% set id = uniqueId() %}
+                            <label for="{{ id }}">Batch Name</label>
+                            <input type="text" id="{{ id }}" name="batch_name" placeholder="Batch Name" required
+                                   create_input="batch_name">
+                            <p class="messageBox"></p>
+                        </div>
+                        <div class="inputDiv xlDiv" input_container>
+                            {% set Lid = uniqueId() %}
+                            <label for="{{ Lid }}">Batch ID</label>
+                            <input type="text" id="{{ Lid }}" name="batch_id" placeholder="Batch ID" required
+                                   create_input="id">
+                            <p class="messageBox"></p>
+                        </div>
+                        {% if course.mode == 'online' and course.type == "live" %}
+                            <div class="inputDiv xlDiv" input_container online_live_courses>
+                                {% set id = uniqueId() %}
+                                <label for="{{ id }}">Zoom Link</label>
+                                <input type="text" id="{{ id }}" name="zoom_link" placeholder="" required
+                                       create_input="zoom_link">
+                                <p class="messageBox"></p>
+                            </div>
+                            <input type="hidden" create_input="course_template" value="afm_gulf_online">
+                        {% endif %}
+                        <div class="inputDiv xlDiv" input_container>
+                            {% set id = uniqueId() %}
+                            <label for="{{ id }}">Start Date</label>
+                            <input type="date" id="{{ id }}" name="start_date" placeholder="" required
+                                   create_input="start_date">
+                            <p class="messageBox"></p>
+                        </div>
+                        <div class="inputDiv xlDiv" input_container>
+                            {% set id = uniqueId() %}
+                            <label for="{{ id }}">End Date</label>
+                            <input type="date" id="{{ id }}" name="end_date" placeholder="" required
+                                   create_input="end_date">
+                            <p class="messageBox"></p>
+                        </div>
+                        {% if course.mode == 'online' and course.type == "live" %}
+                            <div class="inputDiv xlDiv" input_container online_live_courses>
+                                {% set id = uniqueId() %}
+                                <label for="{{ id }}"> Start Time</label>
+                                <input type="text" id="{{ id }}" name="start_time" placeholder="" required
+                                       create_input="start_time">
+                                <p class="messageBox"></p>
+                            </div>
+                            <div class="inputDiv xlDiv" input_container online_live_courses>
+                                {% set id = uniqueId() %}
+                                <label for="{{ id }}"> End Time</label>
+                                <input type="text" id="{{ id }}" name="end_time" placeholder="" required
+                                       create_input="end_time">
+                                <p class="messageBox"></p>
+                            </div>
+                        {% endif %}
+                        <h4 style="width: 100%">Payment Schedule</h4>
+                        {% for index,installment_amount in course.installment_schedule %}
+                            {% if installment_amount|trim != "0" %}
+                                <p>{{ index }}</p>
+                                <div class="inputDiv xlDiv" input_container>
+                                    {% set id = uniqueId() %}
+                                    <label class="mainDetailsLabel" for="{{ id }}">Last Date</label>
+                                    <input type="date" id="{{ id }}" name="last_date"
+                                           array_of_objects="payment_schedule"
+                                           create_input="last_date">
+                                    <p class="messageBox"></p>
+                                </div>
+                                <div class="inputDiv xlDiv" input_container>
+                                    {% set id = uniqueId() %}
+                                    <label class="mainDetailsLabel" for="{{ id }}">Amount</label>
+                                    <input type="text" id="{{ id }}" name="amount" array_of_objects="payment_schedule"
+                                           create_input="amount" value="{{ installment_amount }}" disabled="disabled">
+                                    <p class="messageBox"></p>
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+                        {% if course.mode == 'online' and course.type == "live" %}
+                            <h4 style="width: 100%;" online_live_courses>Course Schedule</h4>
+
+                            {% for item in course.modules %}
+                                <p online_live_courses>{{ item.name }}</p>
+                                <div class="inputDiv xlDiv" input_container online_live_courses>
+                                    {% set id = uniqueId() %}
+                                    <label class="mainDetailsLabel" for="{{ id }}">Date</label>
+                                    <input type="hidden" name="c_date_{{ id }}" array_of_objects="course_schedule"
+                                           create_input="module" value="{{ item.id }}">
+                                    <input type="date" id="{{ id }}" name="c_date" array_of_objects="course_schedule"
+                                           create_input="date">
+                                    <p class="messageBox"></p>
+                                </div>
+                                {#<div class="inputDiv xlDiv" input_container online_live_courses>
+                                    {% set id = uniqueId() %}
+                                    <label class="mainDetailsLabel" for="{{ id }}">Video Link</label>
+                                    <input type="text" id="{{ id }}" name="video_url" array_of_objects="course_schedule"
+                                           create_input="video_url">
+                                    <p class="messageBox"></p>
+                                </div>#}
+                            {% endfor %}
+
+                        {% endif %}
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="popupClose popupCloseBg"></div>
+    </section>
+{% endblock %}
+{% block script %}
+    <script>
+        $('[create_input="course_id"]').on('change', function () {
+            let course = $(this).value();
+            let url = new URL(window.location.href);
+            url.searchParams.set('course', course);
+            window.location.href = url.toString();
+        });
+
+    </script>
+{% endblock %}
+

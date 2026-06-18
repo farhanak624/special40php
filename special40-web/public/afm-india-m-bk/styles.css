@@ -1,0 +1,232 @@
+* {
+  font-family: "Poppins", sans-serif !important;
+}
+html {
+  scroll-behavior: smooth;
+}
+.mal {
+  font-family: "Anek Malayalam", sans-serif !important;
+}
+
+.container {
+  padding: 0 7%;
+  margin: 0 auto;
+  max-width: 100%;
+}
+@media (max-width: 576px) {
+  .container {
+    padding: 0 16px;
+  }
+  h1 br {
+    display: none;
+  }
+  form input::placeholder{
+    font-size: 14px;
+  }
+}
+header {
+  transition: 0.6s;
+  z-index: 1000000;
+}
+header.scrolled {
+  background-color: #190b31;
+  background-color: #ffffff;
+  padding: 28px 0;
+}
+.banner {
+  background-position: 100% 40%;
+}
+
+@media (min-width: 1024px) and (max-width: 1282px) {
+  .hero-img-xl {
+    max-width: 500px;
+  }
+  .main-head1 {
+    font-size: 34px;
+    line-height: 42px;
+  }
+  .main-head2 {
+    font-size: 36px;
+    line-height: 46px;
+  }
+}
+
+.register-btn-main{
+  transition: 0.3s !important;
+}
+
+@media (min-width: 1500px) {
+  .logo {
+    width: 220px;
+  }
+  .banner {
+    padding-top: 130px;
+  }
+  .main-head1 {
+    font-size: 38px;
+    line-height: 48px;
+    max-width: 800px;
+  }
+  .afm-logo {
+    max-width: 250px;
+  }
+  .main-head2 {
+     font-size: 50px;
+    line-height: 58px;
+    max-width: 800px;
+  }
+  .register-btn-main {
+    font-size: 24px;
+    padding: 13px 36px;
+  }
+  .hero-img-xl {
+    max-width: 610px;
+  }
+}
+@media (min-width: 1800px) {
+  .logo {
+    width: 240px;
+  }
+  .banner {
+    padding-top: 180px;
+  }
+  .main-head2 {
+    font-size: 54px;
+    line-height: 62px;
+    max-width: 830px;
+  }
+  .afm-logo {
+    max-width: 260px;
+  }
+  .register-btn-main {
+    font-size: 30px;
+    padding: 16px 36px;
+  }
+  .hero-img-xl {
+    max-width: 690px;
+  }
+  .led-area {
+    justify-content: center;
+  }
+  form input {
+    font-size: 18px;
+    padding-block: 24px;
+    padding-inline: 28px;
+  }
+  form button {
+    padding-block: 23px;
+  }
+}
+@media (min-width: 2100px) {
+  .logo {
+    width: 260px;
+  }
+  .banner {
+    padding-top: 220px;
+  }
+  .main-head1 {
+    font-size: 44px;
+    line-height: 56px;
+    max-width: 1040px;
+  }
+  .afm-img {
+    width: 420px;
+  }
+  .main-head2 {
+    font-size: 58px;
+    line-height: 68px;
+  }
+  .register-btn-main {
+    font-size: 32px;
+    padding: 18px 36px;
+    margin-top: 48px;
+  }
+  .hero-img-xl {
+    max-width: 820px;
+  }
+  .form-container {
+    padding: 120px 200px 160px 200px;
+  }
+  form label {
+    font-size: 18px;
+  }
+}
+@media (min-width: 2200px) {
+  .logo {
+    width: 280px;
+  }
+  .banner {
+    padding-top: 240px;
+  }
+  .main-head1 {
+    font-size: 80px;
+    line-height: 86px;
+    max-width: 1130px;
+  }
+  .afm-logo {
+    max-width: 280px;
+  }
+
+  .main-head2 {
+    font-size: 62px;
+    line-height: 72px;
+  }
+  .hero-img-xl {
+    max-width: 880px;
+  }
+  .register-btn-main {
+    padding: 20px 30px;
+    margin-top: 48px;
+  }
+}
+
+form label {
+  font-family: "Switzer-regular", sans-serif;
+}
+
+[data-aos="fade-up"] {
+  transform: translateY(20px);
+}
+[data-aos="fade-up"].aos-animate {
+  transform: translateY(0);
+}
+
+.fade-up-banner[data-aos="fade-up"],
+.limited-seats[data-aos="fade-up"] {
+  opacity: 1 !important;
+}
+
+[data-aos="fade-right"] {
+  transform: translateX(-20px);
+  opacity: 1 !important;
+}
+[data-aos="fade-right"].aos-animate {
+  transform: translateX(0);
+}
+
+
+
+/* Thanks screen */
+.thanks-wrapper {
+  box-shadow: 0 5px 14px #00000015;
+}
+@media(min-width: 1800px) {
+  .thanks-wrapper {
+    width: 880px;
+    padding-top: 100px;
+    padding-bottom: 120px;
+  }
+  .thanks-wrapper img {
+    width: 100px;
+    height: 100px;
+  }
+  .thanks-wrapper h2 {
+    font-size: 60px;
+    line-height: 70px;
+  }
+  .thanks-wrapper p {
+    font-size: 18px;
+    line-height: 28px;
+    max-width: 740px;
+  }
+}

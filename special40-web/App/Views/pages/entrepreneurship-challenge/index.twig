@@ -1,0 +1,482 @@
+{% extends "pages/entrepreneurship-challenge/base.twig" %}
+{% block meta %}
+{% endblock %}
+{% block css %}
+{% endblock %}
+{% block body %}
+    <div class="heroSection">
+        <div class="content">
+            <a href="/entrepreneurship-challenge" class="logo " area-label="Logo">
+                <img src="/images/logo-white.png" alt="">
+            </a>
+            <div class="titleDiv">
+
+                <h1 class="title">Entrepreneurship
+                    <br> Challenge </h1>
+                <h3 class="subTitle">Win prizes upto <span>₹2 Lakhs!</span></h3>
+                <p class="text">Are you ready to turn your business idea into reality? </p>
+                <p class="text">Do you want to know what it’s like pitching ideas to investors?
+                </p>
+                <p class="text">Here’s your chance to pitch your dream concept and win prizes!
+                </p>
+            </div>
+            <ul class="listDiv">
+                <li>
+                    <p class="label">1st Prize</p>
+                    <div class="value">₹2 Lakhs</div>
+                </li>
+                <li>
+                    <p class="label">2nd Prize</p>
+                    <div class="value">₹1 Lakh</div>
+                </li>
+                <li>
+                    <p class="label">3rd Prize</p>
+                    <div class="value">₹50,000</div>
+                </li>
+
+
+            </ul>
+
+        </div>
+        <div class="media">
+            <img class="image" src="/images/entrepreneurship/1.avif" alt="">
+            <img class="object" src="/images/entrepreneurship/element1.png" alt="">
+            <img id="challenge" class="object" src="/images/entrepreneurship/element1.png" alt="">
+
+        </div>
+
+    </div>
+
+    <section id="challenge" class="challengeSection">
+        <div class="card">
+            <div class="content">
+                <h2 class="title">What’s the Challenge? </h2>
+                <h5>Commerce students are welcome to pitch their <span>realistic and scalable business ideas</span> to a
+                    panel
+                    of
+                    industry experts. The best pitch will take home the prize!
+                </h5>
+                <div class="btnDiv">
+                    {% if common.user.id %}
+                        <a class="registerAction button"  href="/entrepreneurship-challenge/register" target="_blank">
+                            <div class="bg"></div>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 342 208" height="208"
+                                 width="342"
+                                 class="splash">
+                                <path stroke-linecap="round" stroke-width="3"
+                                      d="M54.1054 99.7837C54.1054 99.7837 40.0984 90.7874 26.6893 97.6362C13.2802 104.485 1.5 97.6362 1.5 97.6362">
+                                </path>
+                                <path stroke-linecap="round" stroke-width="3"
+                                      d="M285.273 99.7841C285.273 99.7841 299.28 90.7879 312.689 97.6367C326.098 104.486 340.105 95.4893 340.105 95.4893">
+                                </path>
+                                <path stroke-linecap="round" stroke-width="3" stroke-opacity="0.3"
+                                      d="M281.133 64.9917C281.133 64.9917 287.96 49.8089 302.934 48.2295C317.908 46.6501 319.712 36.5272 319.712 36.5272">
+                                </path>
+                                <path stroke-linecap="round" stroke-width="3" stroke-opacity="0.3"
+                                      d="M281.133 138.984C281.133 138.984 287.96 154.167 302.934 155.746C317.908 157.326 319.712 167.449 319.712 167.449">
+                                </path>
+                                <path stroke-linecap="round" stroke-width="3"
+                                      d="M230.578 57.4476C230.578 57.4476 225.785 41.5051 236.061 30.4998C246.337 19.4945 244.686 12.9998 244.686 12.9998">
+                                </path>
+                                <path stroke-linecap="round" stroke-width="3"
+                                      d="M230.578 150.528C230.578 150.528 225.785 166.471 236.061 177.476C246.337 188.481 244.686 194.976 244.686 194.976">
+                                </path>
+                                <path stroke-linecap="round" stroke-width="3" stroke-opacity="0.3"
+                                      d="M170.392 57.0278C170.392 57.0278 173.89 42.1322 169.571 29.54C165.252 16.9478 168.751 2.05227 168.751 2.05227">
+                                </path>
+                                <path stroke-linecap="round" stroke-width="3" stroke-opacity="0.3"
+                                      d="M170.392 150.948C170.392 150.948 173.89 165.844 169.571 178.436C165.252 191.028 168.751 205.924 168.751 205.924">
+                                </path>
+                                <path stroke-linecap="round" stroke-width="3"
+                                      d="M112.609 57.4476C112.609 57.4476 117.401 41.5051 107.125 30.4998C96.8492 19.4945 98.5 12.9998 98.5 12.9998">
+                                </path>
+                                <path stroke-linecap="round" stroke-width="3"
+                                      d="M112.609 150.528C112.609 150.528 117.401 166.471 107.125 177.476C96.8492 188.481 98.5 194.976 98.5 194.976">
+                                </path>
+                                <path stroke-linecap="round" stroke-width="3" stroke-opacity="0.3"
+                                      d="M62.2941 64.9917C62.2941 64.9917 55.4671 49.8089 40.4932 48.2295C25.5194 46.6501 23.7159 36.5272 23.7159 36.5272">
+                                </path>
+                                <path stroke-linecap="round" stroke-width="3" stroke-opacity="0.3"
+                                      d="M62.2941 145.984C62.2941 145.984 55.4671 161.167 40.4932 162.746C25.5194 164.326 23.7159 174.449 23.7159 174.449">
+                                </path>
+                            </svg>
+
+                            <div class="wrap">
+
+
+                                <div class="outline"></div>
+                                <div class="content">
+                  <span class="char state-1">
+                    <span data-label="G" style="--i: 1">G</span>
+                    <span data-label="e" style="--i: 2">e</span>
+                    <span data-label="t" style="--i: 3">t</span>
+                    <span data-label="S" style="--i: 4">S</span>
+                    <span data-label="t" style="--i: 5">t</span>
+                    <span data-label="a" style="--i: 6">a</span>
+                    <span data-label="r" style="--i: 7">r</span>
+                    <span data-label="t" style="--i: 8">t</span>
+                    <span data-label="e" style="--i: 9">e</span>
+                    <span data-label="d" style="--i: 10">d</span>
+                  </span>
+
+                                    <div class="icon">
+                                        <div></div>
+                                    </div>
+
+
+                                </div>
+                            </div>
+                        </a>
+                    {% else %}
+                        <button class="registerAction button" click="{
+                    action: show_modal,
+                    target: [authentication_popup],
+                    speed:500,
+                }">
+                            <div class="bg"></div>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 342 208" height="208"
+                                 width="342"
+                                 class="splash">
+                                <path stroke-linecap="round" stroke-width="3"
+                                      d="M54.1054 99.7837C54.1054 99.7837 40.0984 90.7874 26.6893 97.6362C13.2802 104.485 1.5 97.6362 1.5 97.6362">
+                                </path>
+                                <path stroke-linecap="round" stroke-width="3"
+                                      d="M285.273 99.7841C285.273 99.7841 299.28 90.7879 312.689 97.6367C326.098 104.486 340.105 95.4893 340.105 95.4893">
+                                </path>
+                                <path stroke-linecap="round" stroke-width="3" stroke-opacity="0.3"
+                                      d="M281.133 64.9917C281.133 64.9917 287.96 49.8089 302.934 48.2295C317.908 46.6501 319.712 36.5272 319.712 36.5272">
+                                </path>
+                                <path stroke-linecap="round" stroke-width="3" stroke-opacity="0.3"
+                                      d="M281.133 138.984C281.133 138.984 287.96 154.167 302.934 155.746C317.908 157.326 319.712 167.449 319.712 167.449">
+                                </path>
+                                <path stroke-linecap="round" stroke-width="3"
+                                      d="M230.578 57.4476C230.578 57.4476 225.785 41.5051 236.061 30.4998C246.337 19.4945 244.686 12.9998 244.686 12.9998">
+                                </path>
+                                <path stroke-linecap="round" stroke-width="3"
+                                      d="M230.578 150.528C230.578 150.528 225.785 166.471 236.061 177.476C246.337 188.481 244.686 194.976 244.686 194.976">
+                                </path>
+                                <path stroke-linecap="round" stroke-width="3" stroke-opacity="0.3"
+                                      d="M170.392 57.0278C170.392 57.0278 173.89 42.1322 169.571 29.54C165.252 16.9478 168.751 2.05227 168.751 2.05227">
+                                </path>
+                                <path stroke-linecap="round" stroke-width="3" stroke-opacity="0.3"
+                                      d="M170.392 150.948C170.392 150.948 173.89 165.844 169.571 178.436C165.252 191.028 168.751 205.924 168.751 205.924">
+                                </path>
+                                <path stroke-linecap="round" stroke-width="3"
+                                      d="M112.609 57.4476C112.609 57.4476 117.401 41.5051 107.125 30.4998C96.8492 19.4945 98.5 12.9998 98.5 12.9998">
+                                </path>
+                                <path stroke-linecap="round" stroke-width="3"
+                                      d="M112.609 150.528C112.609 150.528 117.401 166.471 107.125 177.476C96.8492 188.481 98.5 194.976 98.5 194.976">
+                                </path>
+                                <path stroke-linecap="round" stroke-width="3" stroke-opacity="0.3"
+                                      d="M62.2941 64.9917C62.2941 64.9917 55.4671 49.8089 40.4932 48.2295C25.5194 46.6501 23.7159 36.5272 23.7159 36.5272">
+                                </path>
+                                <path stroke-linecap="round" stroke-width="3" stroke-opacity="0.3"
+                                      d="M62.2941 145.984C62.2941 145.984 55.4671 161.167 40.4932 162.746C25.5194 164.326 23.7159 174.449 23.7159 174.449">
+                                </path>
+                            </svg>
+
+                            <div class="wrap">
+
+
+                                <div class="outline"></div>
+                                <div class="content">
+                  <span class="char state-1">
+                    <span data-label="G" style="--i: 1">G</span>
+                    <span data-label="e" style="--i: 2">e</span>
+                    <span data-label="t" style="--i: 3">t</span>
+                    <span data-label="S" style="--i: 4">S</span>
+                    <span data-label="t" style="--i: 5">t</span>
+                    <span data-label="a" style="--i: 6">a</span>
+                    <span data-label="r" style="--i: 7">r</span>
+                    <span data-label="t" style="--i: 8">t</span>
+                    <span data-label="e" style="--i: 9">e</span>
+                    <span data-label="d" style="--i: 10">d</span>
+                  </span>
+
+                                    <div class="icon">
+                                        <div></div>
+                                    </div>
+
+
+                                </div>
+                            </div>
+                        </button>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="media"></div>
+        </div>
+    </section>
+
+
+
+    <section class="participateSection">
+
+        <div id="criteria" class="card">
+            <div class="content">
+                <h3 class="title"> Who Can Participate? </h3>
+                <ul>
+                    <li>Open to all B.com students with an entrepreneurial mindset, who have <span>attempted/passed final year-final semester exams in March/April/May 2025</span>.
+                    </li>
+                    <li>Team participation (5 to 8 members) representing a college. Multiple teams from one college are
+                        allowed.
+                    </li>
+                    <li>No solo participation</li>
+                    <li>Your idea must be <span> feasible, and scalable.</span></li>
+                </ul>
+            </div>
+            <div class="media">
+                <img class="image" src="/images/entrepreneurship/2.avif" alt="">
+                <img class="object" src="/images/entrepreneurship/element1.png" alt="">
+
+            </div>
+        </div>
+        <div id="process" class="smallCard">
+            <div class="note">
+                <h5>Registration Closes on <span>May 15, 2025</span>
+                </h5>
+                <p class="fee">Registration Fee: <span> ₹499 </span></p>
+                <h5>Submit your Business Plan/Pitch Deck in this same portal by <span>May 30</span>.
+                   </h5>
+
+            </div>
+            <div class="btnDiv">
+                <a target="_blank" href="/images/entrepreneurship/guidelines-and-process.pdf?v=1" class="filledBtn xlBtn">Process
+                    & Guidelines
+                    <i class="fi fi-rr-download"></i></a>
+                <a target="_blank" href="/images/entrepreneurship/competition-timeline.pdf?v=1" class="filledBtn xlBtn">Competition
+                    Timeline
+                    <i class="fi fi-rr-download"></i></a>
+            </div>
+        </div>
+    </section>
+    <section id="FAQs" class="faqSection">
+
+        <div class="titleDiv">
+            <h2 class="title">FAQs</h2>
+        </div>
+        <ul class="dropDownDiv">
+            <li class="dropList">
+                <div class="dropBox">
+                    <h5 class="title">Who can participate in the challenge?</h5>
+                    <div class="dropIcon">
+                        <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                        <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                    </div>
+                </div>
+                <div class="dropContent">
+                    <p>B.com students who have attempted/passed final year-final semester exams in March/April/May 2025.</p>
+                </div>
+            </li>
+
+            <li class="dropList">
+                <div class="dropBox">
+                    <h5 class="title">Is it mandatory to participate as a team?</h5>
+                    <div class="dropIcon">
+                        <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                        <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                    </div>
+                </div>
+                <div class="dropContent">
+                    <p>Yes, it is mandatory to form a team of 5 to 8 members to participate.</p>
+                </div>
+            </li>
+
+            <li class="dropList">
+                <div class="dropBox">
+                    <h5 class="title">What type of ideas are accepted?</h5>
+                    <div class="dropIcon">
+                        <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                        <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                    </div>
+                </div>
+                <div class="dropContent">
+                    <p>Original, scalable, and impactful business ideas from any sector—tech, social, environmental,
+                        etc.</p>
+                </div>
+            </li>
+
+            <li class="dropList">
+                <div class="dropBox">
+                    <h5 class="title">Do I need a working prototype?</h5>
+                    <div class="dropIcon">
+                        <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                        <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                    </div>
+                </div>
+                <div class="dropContent">
+                    <p>No, but you must clearly explain how the idea will work and how you plan to implement it.</p>
+                </div>
+            </li>
+
+            <li class="dropList">
+                <div class="dropBox">
+                    <h5 class="title">What’s the registration deadline?</h5>
+                    <div class="dropIcon">
+                        <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                        <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                    </div>
+                </div>
+                <div class="dropContent">
+                    <p>The last date to register is May 15, 2025.</p>
+                </div>
+            </li>
+
+            <li class="dropList">
+                <div class="dropBox">
+                    <h5 class="title">Is there any registration fee?</h5>
+                    <div class="dropIcon">
+                        <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                        <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                    </div>
+                </div>
+                <div class="dropContent">
+                    <p>Yes, there is a nominal registration fee of INR 499 per team.</p>
+                </div>
+            </li>
+
+            <li class="dropList">
+                <div class="dropBox">
+                    <h5 class="title">What are the prizes?</h5>
+                    <div class="dropIcon">
+                        <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                        <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                    </div>
+                </div>
+                <div class="dropContent">
+                    <p>At the end of the final round, three teams shall be chosen as winners.
+                    </p>
+                    <p> 1st Prize : INR 2,00,000</p>
+                    <p>2nd Prize : INR 1,00,000</p>
+                    <p>3rd Prize : INR 50,000 </p>
+                </div>
+            </li>
+
+            <li class="dropList">
+                <div class="dropBox">
+                    <h5 class="title">How will entries be evaluated?</h5>
+                    <div class="dropIcon">
+                        <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                        <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                    </div>
+                </div>
+                <div class="dropContent">
+                    <p>Ideas will be judged on originality, feasibility, scalability, and team capability by a panel of
+                        experts.
+                    </p>
+                    <p>Judging Criteria:</p>
+                    <p>Innovation & Uniqueness – How original is your idea? </p>
+                    <p>Market Potential – Does it solve a real-world problem?</p>
+                    <p>Business Model & Revenue Strategy – Is it profitable?</p>
+                    <p>Feasibility & Scalability – Can it be implemented and expanded?</p>
+                    <p>Presentation & Communication – How well do you pitch it?</p>
+
+                </div>
+            </li>
+
+            <li class="dropList">
+                <div class="dropBox">
+                    <h5 class="title">Can we submit more than one idea?</h5>
+                    <div class="dropIcon">
+                        <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                        <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                    </div>
+                </div>
+                <div class="dropContent">
+                    <p>No, each team can submit only one idea.</p>
+                </div>
+            </li>
+            <li class="dropList">
+                <div class="dropBox">
+                    <h5 class="title">What is the competition timeline?</h5>
+                    <div class="dropIcon">
+                        <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                        <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                    </div>
+                </div>
+                <div class="dropContent">
+                    <h5>Estimated Timeline of Competition
+                    </h5>
+                  <table>
+                      <thead>
+                      <tr>
+                          <th>Date</th>
+                          <th>Task</th>
+                      </tr>
+                      </thead>
+                      <tbody>
+                      <tr>
+                          <td>15 May 2025</td>
+                          <td>Registration Deadline</td>
+                      </tr>
+                      <tr>
+                          <td>16 May 2025</td>
+                          <td>Orientation & Guidance Meet (Online)
+                              Led by CA. Sreejith Kuniyil, Managing Partner, CAPITAIRE</td>
+                      </tr>
+                      <tr>
+                          <td>30 May 2025</td>
+                          <td>Pitch Deck Submission Deadline</td>
+                      </tr>
+                      <tr>
+                          <td>05 June 2025</td>
+                          <td>Announcement of Selected Teams based on Pitch Deck Assessment</td>
+                      </tr>
+                      <tr>
+                          <td>16,17 & 18 June 2025</td>
+                          <td><span>First Round</span> of Presentation at CAPITAIRE Business Centre, Kochi (Offline)</td>
+                      </tr>
+                      <tr>
+                          <td>Date to be Decided</td>
+                          <td><span>Final Round</span> of Presentation for Shortlisted Teams at CAPITAIRE Business Centre, Kochi (Offline)
+                              &
+                              Declaration of Winners</td>
+                      </tr>
+                      </tbody>
+                  </table>
+                </div>
+            </li>
+            <li class="dropList">
+                <div class="dropBox">
+                    <h5 class="title">Do we need to register all team members? </h5>
+                    <div class="dropIcon">
+                        <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                        <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                    </div>
+                </div>
+                <div class="dropContent">
+                    <p>Yes, you need to register all team members individually. Only registered participants are allowed to take part in the presentation. Last minute replacements are not allowed.</p>
+                </div>
+            </li>
+           
+            <li class="dropList">
+                <div class="dropBox">
+                    <h5 class="title">How can I get guidance on preparing the pitch deck? </h5>
+                    <div class="dropIcon">
+                        <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                        <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                    </div>
+                </div>
+                <div class="dropContent">
+                    <p> All registered teams will have an Orientation & Guidance Meet (Online) on May 16, 2025 where you will receive inputs and tips on the framework to be followed and competition expectations.</p>
+                </div>
+            </li>
+        </ul>
+
+    </section>
+
+{% endblock %}
+{% block script %}
+<script>
+    $(document).ready(function () {
+        let hash = window.location.hash;
+        if (hash) {
+            console.log(hash);
+            if (hash === "#login") {
+                $("[authentication_popup]").addClass('popupIntro');
+                $('body').addClass('bodyIntro');
+            }
+        }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,109 @@
+{% extends "/base.twig" %}
+{% block meta %}
+{% endblock %}
+{% block css %}
+{% endblock %}
+{% block body %}
+    <style>
+        .pageBannerSection::before {
+            height: 100%;
+            background: linear-gradient(195deg, rgba(255, 255, 255, 0) 0%, rgb(0, 0, 0) 100%);
+        }
+        .aboutWallSection .mainContent p{
+            color:black;
+        }
+        .pageBannerSection p:not(.mainLabel){
+            opacity:1;
+            font-weight:400
+        }
+        @media (max-width: 1024px) {
+            .serciceCardBoxSection .card .content {
+                border-top-left-radius: unset;
+                border-top-right-radius: unset;
+            }
+            .serciceCardBoxSection .card .media{
+                border-bottom-left-radius: unset;
+                border-bottom-right-radius: unset;
+            }
+        }
+    </style>
+    <section class="pageBannerSection" style="background-image: url(https://res.cloudinary.com/capitaire/image/upload/f_auto,q_auto:best/v1741344974/special40/1_a7nzvb.jpg);">
+        <div class="content">
+            <p class="mainLabel">About Special40</p>
+            <h1 class="title">What is Special 40?</h1>
+            <p> Special 40 is a service of FINSPIRE Consulting Solutions LLP under the CAPITAIRE brand, a business consulting firm. With CAPITAIRE’s expertise in Accounting, Taxation, and Business Advisory, Special 40 students gain practical insights from seasoned finance professionals.</p>
+        </div>
+    </section>
+    <section class="aboutWallSection">
+        <div class="titleDiv">
+            <h2 class="title" style="color: #545454;">Chasing typical commerce career options?
+                <span>Be Different!</span></h2>
+        </div>
+        <div class="mainContent">
+            <p>Over the years, we have observed an abundance of demand for efficient
+                <span>finance professionals</span>
+                , which walks hand in hand with a surplus outflow of graduates each year. Interestingly, they do not serve
+                each other. This is because the available talent pool lacks the appropriate training and guidance that is
+                expected of them.</p>
+            <p><span>Our desire to bridge this gap is what inspired us to create Special 40.</span></p>
+        </div>
+        <div class="content" style="display: none">
+            <div class="details">
+                <p class="label">SINCE</p>
+                <div class="value">2020</div>
+            </div>
+            <div class="details">
+                <p class="label">Students</p>
+                <div class="value">10K+</div>
+            </div>
+
+        </div>
+
+
+    </section>
+    <section class="serciceCardBoxSection ">
+        <div class="card">
+            <div class="content">
+                <h2 class="title" style="font-weight: 400">Special 40 - A Practical Upskilling Program for Commerce Students</h2>
+                <p>Special 40 is the brainchild of CA. Sreejith Kuniyil. who, besides being an entrepreneur with more than 24 years of experience in business consulting, is also a mentor and a career expert. After recognising the lack of skilled resources for finance profiles despite the surplus outflow of commerce graduates in the country, he came up with Special 40.</p>
+
+                <div class="btnDiv">
+                    {#                    <a href="/images/Special40.pdf" class="filledBtn secondary lgBtn">Download Brochure</a>#}
+                </div>
+            </div>
+            <div class="media">
+                <img src="/images/images/18.jpg" alt="">
+            </div>
+        </div>
+    </section>
+    <section class="boxCardBannerSection">
+        <div class="bg">
+            <img style="object-position: top" src="/images/images/banner2.jpg" alt="">
+        </div>
+
+        <div class="content">
+
+            {#   <h2 class="title">Why CAPITAIRE ?</h2>
+            <p>Capitaire is a leading business consulting firm engaged in providing Tax, Accounting and Business Advisory
+                services. We have a strong team of qualified CA / CMA / ACCA
+                and Finance professionals in core roles across our offices in India, Kuwait & Qatar.</p>#}
+
+        </div>
+        <div class="boxCard">
+
+            <h3 class="title">Our Syllabus</h3>
+            <p>The access to robust clientele which gives the course developers and trainers fresh, varied perspectives as to what the corporates are looking for in candidates. Based on their insights and our experience, we have designed a syllabus that will sculpt each person in the program to become a prime fit for any organisation. Through this program we can ensure a bright career for commerce students. </p>
+
+        </div>
+        <div class="boxCard">
+
+            <h3 class="title">Our Experience</h3>
+            <p>Special40 team is led by able leaders and professionals with a collective experience of more than 60 years in the consulting domain. The trainers have previously worked for Big4 consulting firms and global giants like KPMG, EY, Deloitte, IBM, Reliance, HCL and Grant Thornton.</p>
+
+
+        </div>
+
+    </section>
+{% endblock %}
+{% block script %}
+{% endblock %}

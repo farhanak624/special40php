@@ -1,0 +1,22 @@
+<ul  id="logContainer" logContainer>
+    {% for log in logs %}
+        <li>
+            <h5 class="title">{{ log.title|title }}</h5>
+            {% if log.logData %}
+                <p class="description">{{ log.logData }}</p>
+            {% endif %}
+          <div class="details">
+              <div class="profileMinimal">
+                  <div class="avatar"><img
+                              src="{{ common.usersList[log.user].avatar }}"
+                              alt=""></div>
+                  <div class="profile">
+                      <h5 class="name">{{ common.usersList[log.user].name|title }}</h5>
+                      <p>{{ common.usersList[note.by].department|title }}</p>
+                  </div>
+              </div>
+              <p class="dateText">{{ log.on|date("d M y h:i a") }}</p>
+          </div>
+        </li>
+    {% endfor %}
+</ul>

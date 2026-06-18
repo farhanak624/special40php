@@ -1,0 +1,892 @@
+{% extends "/base.twig" %}
+{% block meta %}
+
+{#    <title>AFM Gulf | Special40</title>
+    <meta name="description"
+          content="Live 2-month course covering Gulf accounting, VAT, tax, Zakat, Zoho Books & Excel with job-focused training.">
+    <meta property="og:title" content="Special40 – Learn AFM Gulf & Upskill for Gulf Finance Jobs">
+    <meta property="og:description" content="Live 2-month course with job-focused training. Covers Gulf Accounting, Corporate Tax, UAE VAT, Zakat, UAE Banking, Customs & Excise, IFRS Reporting, MIS Reporting, Microsoft Excel, and Zoho Books.">
+    <meta property="og:url" content="https://special40.com/course/afm_gulf_online">
+    <meta property="og:image" content="https://www.special40.com/images/afm-gulf-new.webp">#}
+    <meta name="robots" content="noindex, nofollow">
+
+
+{% endblock %}
+{% block css %}
+    <style>
+        .leading-normal {
+            line-height: 1.3 !important;
+        }
+    </style>
+
+{% endblock %}
+{% block body %}
+
+    <main class="courseDetailsMainContainer">
+        <section class="detailsWallSection">
+            <div class="content">
+
+                <div class="titleDiv">
+                    <img style="width: auto;height: 50px" src="/images/AFMGulf-Online-Logo.svg" alt="">
+                    <h2 class="title">Gulf Business, Accounting, and Taxation
+                    </h2>
+                    <p class="subTitle leading-normal">Learn Gulf-Focused Finance Training </p>
+                </div>
+                <p>Dreaming of a Finance Career in the Gulf?<br/>Your knowledge of the Indian system alone won’t get you
+                    there.
+                </p>
+                <p>Gain hands-on skills in Gulf accounting practices, Corporate Tax, VAT, Zakat, Zoho Books, and more —
+                    all under the mentorship of experienced Chartered Accountants and qualified finance
+                    professionals.</p>
+                <div class="btnDiv">
+
+                    <a target="_blank" href="/brochure/AFM-Gulf-Online-Brochure-2025.pdf"
+                       class="outlinedBtn white xlBtn" style="background-color: var(--color2);border: 1px solid var(--color2);color: black;">Download AFM Gulf Brochure<i
+                                class="fi fi-rr-angle-square-down"></i></a>
+                </div>
+            </div>
+            <div class="highlightDiv">
+                <div class="highlight">
+                    <p class="label">Duration</p>
+                    <p class="value">2 months
+                    </p>
+                </div>
+                <div class="highlight">
+                    <p class="label">Best suited for </p>
+                    <p class="value">Anyone looking to build a finance career in the Gulf.</p>
+                </div>
+                <div class="highlight">
+                    <p class="label">Must Attend before </p>
+                    <p class="value">Taking up a finance profession in the Gulf.
+                    </p>
+                </div>
+                <div class="highlight">
+                    <p class="label">Mode </p>
+                    <p class="value"> Live - Online
+                    </p>
+                </div>
+            </div>
+        </section>
+        <style>
+            .additionalInfoSection {
+                justify-content: space-between;
+            }
+
+            #courseInfoSection {
+                width: 55%;
+                padding: 1rem;
+                padding-left: 0;
+            }
+
+            .additionalInfoSection .dropContent ul li {
+                list-style-type: disc;
+                list-style-position: outside;
+                margin-bottom: 1rem;
+                margin-left: 12px
+            }
+
+            .additionalInfoSection .dropContent ul li::marker {
+                color: var(--color2);
+
+            }
+
+            #purchaseSection {
+                width: 40%;
+                padding: unset;
+                margin: unset;
+            }
+
+            #purchaseSectionFloatingButton {
+                display: none;
+                position: fixed;
+                bottom: 20px;
+                z-index: 100;
+                width: 90%;
+                right: 0;
+                left: 0;
+                margin: 0 auto;
+                height: 50px;
+                border-radius: var(--radius);
+                background-color: var(--color2);
+                justify-content: center;
+                align-items: center;
+                color: white;
+                font-size: 1.2rem;
+                box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.06) 0px 2px 4px -1px;
+            }
+
+            @media (min-width: 1024px) {
+                [purchase_button] {
+                    width: 100%
+                }
+            }
+
+
+            @media (max-width: 1024px) {
+                #courseInfoSection {
+                    width: 100%;
+                    order: 1 !important;
+                }
+
+                #mainContainer {
+                    padding-bottom: 0 !important;
+                }
+
+                #purchaseSection {
+                    width: 100%;
+                    display: none;
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    height: 100vh;
+                    z-index: 100;
+                    background-color: rgba(0, 0, 0, 0.8);
+                    padding: 1rem;
+                    overflow-y: hidden;
+                }
+
+                #purchaseSection .actionDiv {
+                    width: calc(100% - 2rem);
+                    position: absolute;
+                    margin: 0 auto;
+                    left: 0;
+                    right: 0;
+                    display: block;
+                    height: 90vh;
+                    overflow-y: scroll;
+                    padding-bottom: 1rem;
+                }
+
+                #purchaseSectionFloatingButton {
+                    display: flex;
+                }
+
+
+                [purchase_section_popup_close] {
+                    display: flex !important;
+                }
+
+                [common_floating_buttons_in_base] {
+                    display: none !important;
+                }
+
+            }
+
+            .pipe-list {
+                font-weight: 400;
+            }
+
+            .pipe-list span {
+                white-space: nowrap;
+            }
+
+            .pipe-list span:not(:last-child)::after {
+                content: " | ";
+                white-space: normal;
+                color: #faa73d;
+                margin: 0 5px;
+                font-weight: 500
+            }
+
+            .additionalInfoContent h2 {
+                color: #545454;
+            }
+
+            .dropDownDiv .dropList .dropBox {
+                padding: 2.5rem 0 1rem 0
+            }
+
+        </style>
+
+        <section class="additionalInfoSection">
+            <div class="additionalInfo" style="order:unset" id="courseInfoSection">
+                <ul class="dropDownDiv">
+                    <li id="overview" class="dropList additionalInfoContent">
+                        <div class="dropBox">
+                            <h2 class="title">What’s in it for you?</h2>
+                            <div class="dropIcon">
+                                <i class="fi fi-rr-angle-small-up dropRemove" style="display: inline;"></i>
+                                <i class="fi fi-rr-angle-small-down dropAdd" style="display: none;"></i>
+                            </div>
+                        </div>
+                        <div class="dropContent" style="display: block">
+                            <ul>
+                                <li>Gain practical job-oriented training to succeed as an Accountant in the Gulf,
+                                    developing skills that
+                                    accelerate career growth beyond entry-level roles.
+                                </li>
+                                <li>Learn Gulf Accounting, Taxation, and more while gaining deeper insights on business
+                                    transactions, core
+                                    processes & practical scenarios applicable for the Gulf region.
+                                </li>
+                                <li>Develop expertise in Data Management, Reporting, and Accounting software.</li>
+                                <li>Enhance your Communication and Presentation skills through specialized workshops,
+                                    building the confidence
+                                    needed to succeed in interviews.
+                                </li>
+                                <li>Practice filing on mock VAT, ZATCA, and tax portals for real-world experience.</li>
+                                <li>Get hands-on training with Zoho Books to build core accounting skills transferable
+                                    to any software.
+                                </li>
+                                <li>Sharpen your Excel skills for budgeting, financial modeling, and data management.
+                                </li>
+                                <li>Work on practical assignments that mirror real-world accounting scenarios.</li>
+                                <li>Polish your communication, presentation, and interview skills to confidently ace job
+                                    interviews.
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li id="skills" class="dropList additionalInfoContent">
+                        <div class="dropBox">
+                            <h2 class="title">Success skills you will acquire</h2>
+                            <div class="dropIcon">
+                                <i class="fi fi-rr-angle-small-up dropRemove" style="display: inline;"></i>
+                                <i class="fi fi-rr-angle-small-down dropAdd" style="display: none;"></i>
+                            </div>
+                        </div>
+                        <div class="dropContent " style="display: block">
+                            <p class="pipe-list">
+                                <span>Accounting</span>
+                                <span>Corporate Tax</span>
+                                <span>UAE VAT</span>
+                                <span>Zakat</span>
+                                <span>UAE Banking</span>
+                                <span>Customs & Excise</span>
+                                <span>IFRS Reporting</span>
+                                <span>MIS Reporting</span>
+                                <span>Microsoft Excel</span>
+                                <span>Zoho Books</span>
+                                <span>Business English</span>
+                                <span>Interview</span>
+                                <span>Aptitude</span>
+                            </p>
+                        </div>
+                    </li>
+                    <li id="outcomes" class="dropList additionalInfoContent">
+                        <div class="dropBox">
+                            <h2 class="title">Program Highlights</h2>
+                            <div class="dropIcon">
+                                <i class="fi fi-rr-angle-small-up dropRemove" style="display: inline;"></i>
+                                <i class="fi fi-rr-angle-small-down dropAdd" style="display: none;"></i>
+                            </div>
+                        </div>
+                        <div class="dropContent" style="display: block">
+                            <ul>
+                                <li>AFM Gulf Online is designed exclusively for commerce professionals and aspirants to
+                                    take their careers a step further—aligned with the demands of the Gulf market.
+                                </li>
+                                <li>Course Completion Certificate issued by CAPITAIRE and the Regional Skill Development
+                                    and Certification Authority (RSDCA).
+                                </li>
+                                <li>Mode of Communication: Sessions will be conducted in Malayalam and English for
+                                    better understanding and engagement.
+                                </li>
+                                <li>The video recording of each session will be available for the next 90 days.</li>
+                            </ul>
+                        </div>
+                    </li>
+
+
+                </ul>
+            </div>
+            <div id="purchaseSection" class="onlineCourseHeroView">
+                <div id="" class="actionDiv">
+                    <img class="banner"
+                         src="{{ thumbnail_url.url }}" alt="">
+                    <div class="highlightDiv">
+                        <div class="highlight">
+                            <p class="label">Duration</p>
+                            <p class="value">{{ duration }} </p>
+                        </div>
+                        <div class="highlight">
+                            <p class="label" style="text-align:right">Session Type</p>
+                            <p class="value" style="text-align:right">{{ type|upper }}</p>
+                        </div>
+
+                    </div>
+
+                    <div class="priceDiv">
+                        <div class="couponSection">
+                            {#<input type="hidden" class="couponInput" value="PREBOOKAFMGULFONLINE" coupon_code_input>#}
+                            {# <div class="applyCoupon">
+                                <p class="label">Coupon Code</p>
+                                <div class="couponInputDiv">
+                                    <input type="text" class="couponInput" placeholder="Enter Coupon Code"
+                                           value="" coupon_code_input>
+                                    <button class="applyCouponBtn btn1 outlinedBtn mdBtn" apply_coupon_code>Apply
+                                    </button>
+                                </div>
+                            </div> #}
+                            {# <div class="availableCoupons">
+                                <p class="label">Available Coupons</p>
+                                <ul class="couponList">
+                                    {% for coupon in coupons %}
+
+                                        <li class="couponItem" coupon_code="{{ coupon.code }}">
+                                            {% set discount_string = "Rs. " ~ coupon.discount ~ "/- OFF " %}
+                                            {% if coupon.discount_type == "percentage" %}
+                                                {% set discount_string = coupon.discount ~ "% OFF " %}
+                                            {% endif %}
+                                            <p class="couponCode">{{ coupon.code }}
+                                                - {{ coupon.discount_type|title }} {{ discount_string }}</p>
+                                            <button class="btn1 outlinedBtn smBtn" select_coupon_code
+                                                    coupon="{{ coupon._id }}" amount="{{ pricing.price }}">Select
+                                            </button>
+                                        </li>
+
+                                    {% endfor %}
+                                </ul>
+                            </div> #}
+                        </div>
+
+                        <div class="buyingOptions" style="display:none">
+                            <p class="label">Buying Options</p>
+                            <div class="options">
+                                <div class="option">
+                                    <input type="radio" name="buyingOption" id="buyingOption1" value="one_time"
+                                           OneTimePayment
+                                    >
+                                    <label for="buyingOption1">One Time — Get an additional 10% Off</label>
+
+                                </div>
+                                <div class="option">
+                                    <input type="radio" name="buyingOption" id="buyingOption2" value="installment"
+                                           checked="checked"
+                                    >
+                                    <label for="buyingOption2">
+                                        Installment – Pay {{ installment_schedule.one }} now to book a
+                                        seat, {{ installment_schedule.two }} before the class starts, and the final
+                                        payment
+                                        of {{ installment_schedule.three }} after one month.
+                                    </label>
+                                </div>
+
+                            </div>
+                        </div>
+                        {# <p class="price" final_price></p> #}
+                    </div>
+                    {# <div class="priceBox" style="display: flex;justify-content: space-between;padding: 1rem;">
+                        <div>Course Fee<p class="price" price_before_coupon><strike>{{ display_price }}</strike></p>{{ price }}</div>
+                        <div style="color:var(--color1);text-align: right">Pay Now <p class="price" price_after_pay_type_selection >{{ installment_schedule.one }}</p>
+                        </div>
+                    </div> #}
+                    <div class="priceBox"
+                         style="display: flex;justify-content: space-between;padding: 1rem;background-color: #EBF1F0;border-radius: var(--radius);align-items: center;margin-top: 1rem;">
+                        <div style="padding: 1rem;background: #99c3d9;text-align: center;border-radius: var(--radius);">
+                            Pay Now <p class="price"
+                                       price_after_pay_type_selection="">{{ installment_schedule.one }}</p>
+                        </div>
+                        <div style="text-align: right;">Course Fee
+                            <div style="display: flex;gap: 10px;align-items: center;justify-content: flex-end;">
+                                <p class="price" price_before_coupon=""
+                                   style="font-size: 1rem;font-weight: 300;margin-bottom: 0 !important;">
+                                    <strike>{{ display_price }}</strike></p>
+                                <p style="font-weight: 500;margin-top: 0;font-size: 1.3rem;order: 2;">{{ price }}</p>
+                            </div>
+                            <p style="margin-top: .15rem;font-weight: 300;color: #3f735b;font-size: 13px;">
+                                #pre_booking_offer</p>
+                        </div>
+
+                    </div>
+                    <style>
+                        .course-fee-batch-highlights {
+                            padding: 1rem
+                        }
+
+                        .course-fee-batch-highlights li {
+                            margin-bottom: 1rem;
+                            list-style: disclosure-closed;
+                            list-style-position: outside;
+                            margin-left: .35rem;
+                            line-height: 1.5;
+                            font-size: .9rem;
+                        }
+
+                        .course-fee-batch-highlights li::marker {
+                            color: var(--color1);
+                        }
+
+                        .onlineCourseHeroView .actionDiv .highlightDiv .highlight .label {
+                            margin-bottom: 6px;
+                        }
+                    </style>
+                    <ul class="course-fee-batch-highlights">
+                        <li>Secure your seat by paying just ₹2,000 now and pay the rest later.</li>
+                        <li style="color:var(--color1);"><b>Get ₹5,000 Off Instantly on Pre-Booking.</b> Pay only
+                            ₹20,000 instead of ₹25,000!
+                        </li>
+                        <li>Limited Time Offer</li>
+                        <li>Next batch starts on {{ batch.start_date|date('d M Y') }}</li>
+                        {#                        <li>Next batch starts on {{ batch.start_date|date('d M Y') }}</li>#}
+                    </ul>
+                    {# <ul class="course-fee-batch-highlights">
+                        <li><strong>Reserve your spot with just ₹5,000 — pay the rest later!</strong></li>
+                        <li><strong>Instant ₹5,000 discount on pre-booking.</strong> Pay only ₹20,000 instead of ₹25,000!</li>
+                        <li><span style="color: red;">Limited Time Offer — Don't Miss Out!</span></li>
+                        <li>Next batch begins on <strong>{{ batch.start_date|date('d M Y') }}</strong></li>
+                    </ul> #}
+                    <div class="btnDiv" style="display: flex;justify-content: center;gap:10px">
+                        <a class="outlinedBtn mdBtn smDiv" purchase_section_popup_close
+                           href="#" style="display: none"
+                        >Close</a>
+                        <a class="filledBtn mdBtn smDiv"
+                           href="/courses/purchase/start?course={{ batch.course_id }}"
+                           purchase_button>Book Your Seat</a>
+                    </div>
+
+                </div>
+            </div>
+            <button id="purchaseSectionFloatingButton" type="button">
+                Pre-Book Now with Just ₹2,000!
+            </button>
+        </section>
+        {# <section id="#testimonials" class="profileCarouselSection">
+            <div class="titleDiv">
+                <h2 class="title"> Carving new career pathways!</h2>
+                <p>Below are our champs who have found their career goals.</p>
+                <p></p>
+            </div>
+        #}{# <div class="rating"><img src="/images/Google-reviews.png"></div> #}{#
+        <div class="profileWrapper">
+            <div class="profileSlide">
+                <div class="profile">
+                    <img class="profileImage" src="/images/placement/Shifana-Asharaf.png" alt="">
+                    <h5 class="name">Shifana Asharaf</h5>
+                    <div class="logo"><img class="logo" src="/images/placement/EY_logo.png" alt=""></div>
+                </div>
+                <div class="profile">
+                    <img class="profileImage" src="/images/placement/Padma-Deepak.png" alt="">
+                    <h5 class="name"> Padma Deepak </h5>
+                    <div class="logo"><img class="logo" src="/images/placement/images.jpg" alt=""></div>
+                </div>
+                <div class="profile">
+                    <img class="profileImage" src="/images/placement/Amritha.png" alt="">
+                    <h5 class="name">Amritha</h5>
+                    <div class="logo"><img class="logo" src="/images/placement/saju_logo.png" alt=""></div>
+                </div>
+                <div class="profile">
+                    <img class="profileImage" src="/images/placement/Archana.png" alt="">
+                    <h5 class="name">Archana</h5>
+                    <div class="logo"><img class="logo" src="/images/placement/ameya_logo.png" alt=""></div>
+                </div>
+                <div class="profile">
+                    <img class="profileImage" src="/images/placement/Azif-Shaji.png" alt="">
+                    <h5 class="name">Azif Shaji</h5>
+                    <div class="logo"><img class="logo" src="/images/placement/musafir.com-logo.webp" alt=""></div>
+                </div>
+                <div class="profile">
+                    <img class="profileImage" src="/images/placement/Paul-Sebastian.png" alt="">
+                    <h5 class="name">Paul Sebastian</h5>
+                    <div class="logo"><img class="logo" src="/images/placement/sajive_logo.png" alt=""></div>
+                </div>
+                <div class="profile">
+                    <img class="profileImage" src="/images/placement/Roshan-Thomas-Varghese.png" alt="">
+                    <h5 class="name">Roshan Varghese</h5>
+                    <div class="logo"><img class="logo" src="/images/placement/mantle_logo.png" alt=""></div>
+                </div>
+                <div class="profile">
+                    <img class="profileImage" src="/images/placement/Shifna.png" alt="">
+                    <h5 class="name">Shifna K K</h5>
+                    <div class="logo"><img class="logo" src="/images/placement/deugro_logo.svg" alt=""></div>
+                </div>
+                <div class="profile">
+                    <img class="profileImage" src="/images/placement/Yameema-Jose.png" alt="">
+                    <h5 class="name">Yameema Jose</h5>
+                    <div class="logo"><img class="logo" src="/images/placement/mount_logo.png" alt=""></div>
+                </div>
+                <div class="profile">
+                    <img class="profileImage" src="/images/placement/Mariya-Benny.png" alt="">
+                    <h5 class="name">Mariya Benny</h5>
+                    <div class="logo"><img class="logo" src="/images/placement/apcallp_logo.svg" alt=""></div>
+                </div>
+                <div class="profile">
+                    <img class="profileImage" src="/images/placement/Joshua-Julies.png" alt="">
+                    <h5 class="name">Joshua Julies</h5>
+                    <div class="logo"><img class="logo" src="/images/placement/Ather.webp" alt=""></div>
+                </div>
+            </div>
+        </div>
+    </section> #}
+        <section class="cardSliderSection">
+            {# <div class="titleDiv">
+            <h2 class="title">Complementary Programs & Team Building Activities</h2>
+            <p>SPECIAL 40's complementary programs and team-building activities help our students go the extra mile to
+                become proactive team players and problem solvers.</p>
+        </div> #}
+            <div id="instaCardDiv" class="cardSlider">
+
+
+                <div class="instaCard">
+                    <div class="imageDiv">
+                        <blockquote class="instagram-media"
+                                    data-instgrm-permalink="https://www.instagram.com/reel/DGYAvCcJ-ud/"
+                                    data-instgrm-version="14"></blockquote>
+
+                    </div>
+                </div>
+                <div class="instaCard">
+                    <div class="imageDiv">
+                        <blockquote class="instagram-media"
+                                    data-instgrm-permalink="https://www.instagram.com/reel/DGDWDPFMSdd/"
+                                    data-instgrm-version="14"></blockquote>
+
+                    </div>
+
+                </div>
+
+
+                <div class="instaCard">
+                    <div class="imageDiv">
+                        <blockquote class="instagram-media"
+                                    data-instgrm-permalink="https://www.instagram.com/reel/DExL4sRy6y3/"
+                                    data-instgrm-version="14">
+
+                        </blockquote>
+                    </div>
+
+                </div>
+                <div class="instaCard">
+                    <div class="imageDiv">
+                        <blockquote class="instagram-media"
+                                    data-instgrm-permalink="https://www.instagram.com/reel/DGk_TiqBUZX/"
+                                    data-instgrm-version="14">
+                        </blockquote>
+
+                    </div>
+
+                </div>
+                <div class="instaCard">
+                    <div class="imageDiv">
+                        <blockquote class="instagram-media"
+                                    data-instgrm-permalink="https://www.instagram.com/reel/DIBhX0fSUbT/"
+                                    data-instgrm-version="14">
+                        </blockquote>
+                    </div>
+
+                </div>
+
+
+                <div class="instaCard">
+                    <div class="imageDiv">
+                        <blockquote class="instagram-media"
+                                    data-instgrm-permalink="https://www.instagram.com/reel/DFfW3_jAEzY/"
+                                    data-instgrm-version="14">
+
+                        </blockquote>
+
+                    </div>
+
+                </div>
+                <div class="instaCard">
+                    <div class="imageDiv">
+                        <blockquote class="instagram-media"
+                                    data-instgrm-permalink="https://www.instagram.com/reel/DFc359Oi3GX"
+                                    data-instgrm-version="14">
+
+                        </blockquote>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="slideControler">
+                <div onclick="sideScrollCards('instaCardDiv','instaCard','prev',1);"><i
+                            class="fi fi-rr-arrow-small-left"></i></div>
+                <div onclick="sideScrollCards('instaCardDiv','instaCard','next',1);"><i
+                            class="fi fi-rr-arrow-small-right"></i></div>
+            </div>
+        </section>
+    </main>
+    <section class="faqSection">
+        <div class="titleDiv">
+            <h2 class="title">FAQ's</h2>
+        </div>
+
+        <ul class="dropDownDiv">
+            <li class="dropList">
+                <div class="dropBox">
+                    <h5 class="title">What is the fee for the program?</h5>
+                    <div class="dropIcon">
+                        <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                        <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                    </div>
+                </div>
+                <div class="dropContent">
+                    <p>All of SPECIAL 40's the programs have been created with reasonable fees, structured to make this
+                        opportunity accessible to all deserving candidates.</p>
+                    <p>Applicants can apply for CAPITAIRE's scholarship program by mentioning it in the application
+                        form and submitting the required documents.</p>
+                    <p>To know more, contact us at:</p>
+                    <p style="margin-top:.5rem">
+                        <a href="tel:+919946271580" style="margin-right: 1rem;line-height:1"><i
+                                    class="fi fi-rr-phone-call"></i>&nbsp;+91 9946271580</a>
+                        <a href="mailto:info@special40.com" style="line-height: 1"><i class="fi fi-rr-envelope"></i>&nbsp;
+                            info@special40.com</a>
+                    </p>
+
+                </div>
+            </li>
+            <li class="dropList">
+                <div class="dropBox">
+                    <h5 class="title">Who will be teaching the students?</h5>
+                    <div class="dropIcon">
+                        <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                        <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                    </div>
+                </div>
+                <div class="dropContent">
+                    <p>The training will be conducted by our core consulting team, made up of qualified CA/CMA/ACCA
+                        professionals.</p>
+                </div>
+            </li>
+            {#     <li class="dropList">
+                <div class="dropBox">
+                    <h5 class="title">What happens after the completion of the program?</h5>
+                    <div class="dropIcon">
+                        <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                        <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                    </div>
+                </div>
+                <div class="dropContent">
+                    <p>Graduates will be equipped to support a company from scratch and help it grow into a
+                        100-crore enterprise.</p>
+                    <p>CAPITAIRE provides a bridge to help individuals from Special 40 find their roles in our
+                        extensive clientele.</p>
+                    <p>Participants will also have ongoing support and guidance from CAPITAIRE’s core team for any
+                        practical challenges faced during their careers.</p>
+                </div>
+            </li>
+               <li class="dropList">
+                <div class="dropBox">
+                    <h5 class="title">Is CAPITAIRE a coaching centre?</h5>
+                    <div class="dropIcon">
+                        <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                        <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                    </div>
+                </div>
+                <div class="dropContent">
+                    <p>No. CAPITAIRE is a business consulting firm providing Tax, Accounting, and Business Advisory
+                        services, with offices in Kochi, Kuwait, Qatar, Dubai and Saudi Arabia.</p>
+                </div>
+            </li>
+            <li class="dropList">
+                <div class="dropBox">
+                    <h5 class="title">Where will the classes be conducted?</h5>
+                    <div class="dropIcon">
+                        <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                        <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                    </div>
+                </div>
+                <div class="dropContent">
+                    <p>The classes will be conducted at CAPITAIRE’s corporate office in Vytilla, Ernakulam.</p>
+                </div>
+            </li>#}
+            <li class="dropList">
+                <div class="dropBox">
+                    <h5 class="title">How will this course help me in my career in commerce?</h5>
+                    <div class="dropIcon">
+                        <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                        <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                    </div>
+                </div>
+                <div class="dropContent">
+                    <p>Special 40 provides practical knowledge taught by professionals with real-world experience,
+                        ensuring candidates are prepared to excel in interviews and on the job.</p>
+                    <p>The program bridges the gap between theoretical learning and practical application, offering
+                        a significant advantage in career growth.</p>
+                </div>
+            </li>
+        </ul>
+    </section>
+    <style>
+        @media (max-width: 720px) {
+            #instaCardDiv {
+                overflow: auto;
+            }
+
+            .slideControler {
+                display: none !important;
+            }
+        }
+
+        .cardSliderSection .cardSlider .instaCard .imageDiv img, .cardSliderSection .cardSlider .instaCard .imageDiv blockquote, .cardSliderSection .cardSlider .instaCard .imageDiv iframe {
+            height: 500px;
+        }
+
+        .cardSliderSection .cardSlider .instaCard .imageDiv::before {
+            display: none
+        }
+
+        .cardSliderSection:has(.instaCard) .cardSlider {
+            gap: unset;
+        }
+
+        .cardSliderSection .cardSlider .instaCard {
+            min-width: 326px !important;
+            margin-right: 10px;
+        }
+
+        .cardSliderSection {
+            margin-left: clamp(var(--section-space-x), (clamp(100%, 100%, var(--container-max-width)) - var(--section-max-width)) / 2, 100%);
+            margin-right: clamp(var(--section-space-x), (clamp(100%, 100%, var(--container-max-width)) - var(--section-max-width)) / 2, 100%);
+        }
+
+        .cardSliderSection .titleDiv, .cardSliderSection .cardSlider {
+            padding-left: unset;
+            padding-right: unset;
+        }
+
+        .courseDetailsMainContainer .additionalInfoSection form {
+            border: 1px solid var(--color2);
+        }
+    </style>
+{% endblock %}
+{% block script %}
+    <script>
+
+        $("#purchaseSectionFloatingButton").on('click', function (e) {
+            e.preventDefault();
+
+            $("#purchaseSection").css('display', 'flex');
+            $("body").css('overflow', 'hidden');
+            $("#purchaseSectionFloatingButton").hide();
+        });
+
+        $("[purchase_section_popup_close]").on('click', function (e) {
+            e.preventDefault();
+            $("#purchaseSection").css('display', 'none');
+            $("body").css('overflow', 'unset');
+            $("#purchaseSectionFloatingButton").show();
+        });
+
+
+        $(document).on('click', '[purchase_button]', function (e) {
+            e.preventDefault();
+            let button = $(this);
+            button.fadeOut('fast');
+            let href = $(this).attr('href');
+            let couponCode = $('[coupon_code_input]').val();
+
+            if (couponCode != null && couponCode !== '') {
+                href += '&coupon=' + couponCode;
+            }
+            let buyingOption = $('[name="buyingOption"]:checked').val();
+            if (buyingOption === null || buyingOption === undefined || buyingOption === '') {
+                notify('error', 'Error!', 'Please select a buying option');
+                return false;
+            }
+            href += '&pay_type=' + buyingOption;
+            get({
+                url: '/authentication/checkLoginStatus',
+                success: function (response) {
+                    console.log(response);
+                    if (response.data === true) {
+                        window.location.href = href;
+                    } else {
+                        $('.authenticationPopup').addClass('popupIntro');
+                        button.fadeIn('fast');
+                    }
+                }
+            })
+        });
+
+        $(document).on('change', '[name="buyingOption"]', function (e) {
+            e.preventDefault();
+            let couponCode = $('[coupon_code_input]').val();
+            let amount = $('[price_after_coupon]').text().trim();
+            amount = parseInt(amount);
+            if (amount === null || amount === undefined || amount === 0 || isNaN(amount)) {
+                amount = {{ display_price }};
+            }
+            let amountToPay = 0;
+            if ($('[name="buyingOption"]:checked').val() === 'one_time') {
+                let discountPercentage = {{ one_time_payment }};
+                let discountAmount = (amount * discountPercentage) / 100;
+                amountToPay = amount - discountAmount;
+            } else {
+                amountToPay = {{ installment_schedule.one }};
+            }
+            $('[price_after_pay_type_selection]').text(amountToPay);
+            $('[price_after_pay_type_selection]').closest('div').show();
+        });
+
+        $(document).on('click', '[select_coupon_code]', function (e) {
+            e.preventDefault();
+            let row = $(this).closest('.couponItem');
+            let couponCode = row.attr('coupon_code');
+            console.log(couponCode);
+            $("[coupon_code_input]").val(couponCode);
+        });
+
+        $(document).on('click', '[apply_coupon_code]', function (e) {
+            e.preventDefault();
+            let couponCode = $('[coupon_code_input]').val();
+            let amount = {{ price }};
+            if (couponCode === null || couponCode === undefined || couponCode === '') {
+                return false;
+            }
+            get({
+                url: '/courses/applyCoupon',
+                data: {
+                    coupon: couponCode,
+                    amount: amount
+                },
+                success: function (response) {
+                    if (response.response === '200') {
+                        $('[price_after_coupon]').text(response.data.final_price);
+                        $('[price_after_coupon]').closest('div').show();
+                        $('[price_before_coupon]').css({
+                            'text-decoration': 'line-through',
+                            'color': '#999'
+                        });
+                        if ($('[name="buyingOption"]:checked').length) {
+                            $('[name="buyingOption"]').trigger('change');
+                            console.log('change');
+                        }
+                    } else {
+                        alert(response.message);
+                    }
+                }
+            });
+        });
+
+
+        function coursesDetails(index, event) {
+            event.preventDefault();
+
+            Array.prototype.slice.call(document.querySelectorAll('.detailsMenu')).forEach(function (searchSuggestionTitle) {
+                searchSuggestionTitle.classList.remove('activeDetails');
+            });
+            if (event.target.classList.contains('detailsMenu')) {
+                event.target.classList.add('activeDetails');
+            } else {
+                event.target.parentElement.classList.add('activeDetails');
+            }
+
+            var scrollValue = parseInt(index) * 100;
+            if (scrollValue > 0) {
+                scrollValue = '-' + scrollValue;
+            }
+            let coursesDetailsWrapper = document.getElementById('detailsWrapper');
+            coursesDetailsWrapper.style.transition = 'all .5s';
+            coursesDetailsWrapper.style.transform = 'translateX(' + scrollValue + '%)';
+            Array.prototype.slice.call(document.querySelectorAll('.dropList')).forEach(function (section) {
+                section.style.height = '0';
+            });
+            Array.prototype.slice.call(document.querySelectorAll('.dropList')).forEach(function (section) {
+                section.style.opacity = '0';
+            });
+            document.querySelector('.dropList:nth-of-type(' + (
+                parseInt(index) + 1
+            ) + ')').style.height = 'auto';
+            document.querySelector('.dropList:nth-of-type(' + (
+                parseInt(index) + 1
+            ) + ')').style.opacity = '1';
+        }
+
+
+    </script>
+{% endblock %}

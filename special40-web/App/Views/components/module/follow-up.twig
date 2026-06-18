@@ -1,0 +1,60 @@
+<div id="callSummarySection">
+    <div class="callSummaryNoteList">
+        <div class="callSummaryNote">
+            <div class="noteDiv">
+                <div class="detailsDiv">
+                    <div class="profileMinimal">
+                        <div class="avatar"><img src="https://res.cloudinary.com/dkutgxwmb/image/upload/v1674473305/user/avatar/rdx24jr7zwabw9rqn8hz.jpg" alt=""></div>
+                        <div class="profile">
+                            <h5 class="name">Super Admin</h5>
+                            <p>Admin</p>
+                        </div>
+                    </div>
+                   <div class="details">
+                       <p class="mode">Call</p>
+                       <p class="dateText">15-08-2023</p>
+                   </div>
+                </div>
+               <div class="note">
+                   <p class="label">Lorem ipsum dolor sit amet consectetur adipisicing elit</p>
+                   <p class="text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Unde quidem quis optio
+                       incidunt
+                       officia
+                       eius illo, tenetur quas saepe omnis ad dicta dignissimos architecto, consequatur tempora,
+                       molestias id cupiditate sunt!</p>
+               </div>
+            </div>
+            <div class="callSummaryAction">
+
+
+
+                <a class="postponeReminderBtn"
+                   show_partial_update_model="#followupReschedulePopup"
+                   model_data='{"main_title":"sadweqweqw"}'
+                   item_id="{{ _id }}"
+                >Reschedule</a>
+                <a class="completeReminderBtn" show_partial_update_model="#followupDonePopup"  model_data='{"main_title":"sadweqweqw"}'
+                   item_id="{{ _id }}">Done</a>
+                <button class="cancelReminderBtn">Cancel</button>
+            </div>
+
+        </div>
+    </div>
+    <div class="contactSummaryForm">
+                  <textarea placeholder="Write contact summary" required id="addCallLogNote" class="contactSummaryNote"
+                            name="" callMode="note"></textarea>
+        <div class="contactOptions">
+            <select name="" id="addCallLogMode" callMode="mode">
+                <option value="">Mode of contact</option>
+                <option value="mobile">Mobile</option>
+                <option value="email">Email</option>
+                <option value="whatsapp">Whatsapp</option>
+                <option value="in person">In-Person</option>
+            </select>
+            <input type="datetime-local" id="addReminderDate" reminderMode="date">
+            <label for="switch"><input id="switch" type="checkbox" class="switch" checked="">Reminder</label>
+            <button id="addCallLogButton" type="button"><i class="fi fi-rr-paper-plane"></i></button>
+        </div>
+    </div>
+
+</div>

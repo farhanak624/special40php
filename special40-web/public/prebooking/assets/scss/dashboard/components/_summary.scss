@@ -1,0 +1,1036 @@
+@use "../../base/common/variables"as *;
+@use "../../base/function/functions"as *;
+@use "../../base/function/breakpoints"as *;
+@use "../../base/common/form"as *;
+@use "../../base/common/components"as *;
+@use "dashboard-components"as *;
+
+#dahboardHome {
+ @include section;
+ @include sectionPadding;
+ width: 100%;
+ display: flex;
+ align-items: flex-start;
+ flex-wrap: wrap;
+
+ @mixin dashboard-grid {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+ }
+
+ .xsGrid {
+  @include dashboard-grid;
+  width: 25%;
+ }
+
+ .smGrid {
+  @include dashboard-grid;
+  width: 50%;
+ }
+
+ .mdGrid60 {
+  @include dashboard-grid;
+  width: 100%;
+
+  @include media-md {
+   width: 60%;
+  }
+ }
+
+ .mdGrid {
+  @include dashboard-grid;
+  width: 100%;
+
+  @include media-md {
+   width: 75%;
+  }
+ }
+
+ .lgGrid {
+  @include dashboard-grid;
+  width: 100%;
+ }
+
+
+
+ .summaryGridDiv {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: $baseline;
+
+  .summaryGrid {
+   width: 48%;
+   color: $black;
+   background-color: $white;
+   padding: $baseline;
+   border-radius: var(--radius);
+   border: 1px solid transparent;
+   margin-right: 3%;
+   margin-bottom: $baseline;
+   box-shadow: rgba(50, 50, 93, 0.041) 0px 50px 100px -20px, rgba(0, 8, 77, 0.062) 0px 30px 60px -30px;
+   transition: $transition1;
+   cursor: pointer;
+
+   @include media-sm {
+    width: 31%;
+   }
+
+   @include media-md {
+    width: 200px;
+    margin-right: $baseline;
+   }
+
+   &:hover {
+    border: 1px solid $color1;
+
+    &::before {
+     width: 100%;
+     height: 100%;
+     border-radius: $radius;
+
+    }
+   }
+
+   &::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 0;
+    height: 0;
+    transform: translate(-50%, -50%);
+    background-color: $lightGray;
+    border-radius: 100%;
+    cursor: pointer;
+    transition: $transition1;
+   }
+
+   &:nth-child(2n) {
+    margin-right: 0;
+
+    @include media-sm {
+     margin-right: 3%;
+    }
+
+    @include media-md {
+     margin-right: $baseline;
+    }
+   }
+
+   &:nth-child(3n) {
+
+    @include media-sm {
+     margin-right: 0;
+    }
+
+    @include media-md {
+     margin-right: $baseline;
+    }
+   }
+
+   &:nth-child(1) {
+    color: $black;
+    background-color: #ffffff;
+    border: 1px solid $borderGray;
+
+    &:hover {
+     border: 1px solid #b8c5ff;
+    }
+
+    .icon {
+     background-color: #6f83db;
+
+    }
+
+    .label {
+     color: $gray;
+    }
+
+    .value {
+     color: inherit;
+    }
+   }
+
+   &:nth-child(2) {
+    color: $black;
+    background-color: #ffffff;
+    border: 1px solid $borderGray;
+
+    &:hover {
+     border: 1px solid #ddb8ff;
+    }
+
+    &::before {
+     background-color: #faf5ff;
+    }
+
+    .icon {
+     background-color: #a16fdb;
+
+    }
+
+    .label {
+     color: $gray;
+    }
+
+    .value {
+     color: inherit;
+    }
+   }
+
+   &:nth-child(3) {
+    color: $black;
+    background-color: #ffffff;
+    border: 1px solid $borderGray;
+
+    &:hover {
+     border: 1px solid #ffcfb8;
+    }
+
+    &::before {
+     background-color: #fff8f5;
+    }
+
+    .icon {
+     background-color: #ff9271;
+
+    }
+
+    .label {
+     color: $gray;
+    }
+
+    .value {
+     color: inherit;
+    }
+   }
+
+   &:nth-child(4) {
+    color: $black;
+    background-color: #ffffff;
+    border: 1px solid $borderGray;
+
+    &:hover {
+     border: 1px solid #c4e293;
+    }
+
+    &::before {
+     background-color: #fafff5;
+    }
+
+    .icon {
+     background-color: #a0db6f;
+
+    }
+
+    .label {
+     color: $gray;
+    }
+
+    .value {
+     color: inherit;
+    }
+   }
+
+   &:nth-child(5) {
+    color: $black;
+    background-color: #ffffff;
+    border: 1px solid $borderGray;
+
+    &:hover {
+     border: 1px solid #94e6d4;
+    }
+
+    &::before {
+     background-color: #f5fffe;
+    }
+
+    .icon {
+     background-color: #3fddc3;
+
+    }
+
+    .label {
+     color: $gray;
+    }
+
+    .value {
+     color: inherit;
+    }
+   }
+
+   &:nth-child(6) {
+    color: $black;
+    background-color: #ffffff;
+    border: 1px solid $borderGray;
+
+    &:hover {
+     border: 1px solid #c2cdff;
+    }
+
+    &::before {
+     background-color: #f5f9ff;
+    }
+
+    .icon {
+     background-color: #3f76dd;
+
+    }
+
+    .label {
+     color: $gray;
+    }
+
+    .value {
+     color: inherit;
+    }
+   }
+
+   &:nth-child(7) {
+    color: $black;
+    background-color: #ffffff;
+    border: 1px solid $borderGray;
+
+    &:hover {
+     border: 1px solid #ffd3d3;
+    }
+
+    &::before {
+     background-color: #fff5f5;
+    }
+
+    .icon {
+     background-color: #cf3939;
+
+    }
+
+    .label {
+     color: $gray;
+    }
+
+    .value {
+     color: inherit;
+    }
+   }
+
+   .icon {
+    display: block;
+    width: 50px;
+    height: 50px;
+    padding: .75rem;
+    margin-bottom: $xsSpacing;
+    border-radius: var(--radius);
+    cursor: pointer;
+
+    img {
+     cursor: pointer;
+    }
+   }
+
+   .label {
+    font-size: $fontMob-3;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: .5rem;
+    cursor: pointer;
+   }
+
+   .value {
+    margin: 0;
+    display: inline-block;
+    font-size: $xsSpacing;
+    font-weight: 500;
+    cursor: pointer;
+
+
+
+    &:empty {
+     &::before {
+      content: '0';
+      color: $black;
+      display: inline-block;
+     }
+    }
+   }
+  }
+ }
+
+ .summaryGridDiv1 {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: $baseline;
+
+  .summaryGrid {
+   width: 100%;
+   color: $black;
+   background-color: $white;
+   padding: $baseline;
+   border-radius: var(--radius);
+   border: 1px solid transparent;
+   margin-right: 3%;
+   margin-bottom: $baseline;
+   box-shadow: rgba(50, 50, 93, 0.041) 0px 50px 100px -20px, rgba(0, 8, 77, 0.062) 0px 30px 60px -30px;
+   transition: $transition1;
+   overflow: hidden;
+   cursor: pointer;
+
+   @include media-sm {
+    width: 48%;
+    max-width: 280px;
+   }
+
+   @include media-md {
+    width: 280px;
+    margin-right: $baseline;
+   }
+
+   &:hover {
+    border: 1px solid $color1;
+
+    &::before {
+     width: 100%;
+     height: 100%;
+     border-radius: var(--radius);
+
+    }
+   }
+
+   &::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 0;
+    height: 0;
+    transform: translate(-50%, -50%);
+    background-color: $lightGray;
+    border-radius: 100%;
+    cursor: pointer;
+    transition: $transition1;
+   }
+
+   &:nth-child(2n) {
+    margin-right: 0;
+
+    @include media-sm {
+     margin-right: 3%;
+    }
+
+    @include media-md {
+     margin-right: $baseline;
+    }
+   }
+
+   &:nth-child(3n) {
+
+    @include media-sm {
+     margin-right: 0;
+    }
+
+    @include media-md {
+     margin-right: $baseline;
+    }
+   }
+
+   &:nth-child(1) {
+    color: $black;
+    background-color: #ffffff;
+    border: 1px solid $borderGray;
+
+    &:hover {
+     border: 1px solid #b8c5ff;
+    }
+
+    .icon {
+     background-color: #6f83db;
+
+    }
+
+    .label {
+     color: $gray;
+    }
+
+    .value {
+     color: inherit;
+    }
+   }
+
+   &:nth-child(2) {
+    color: $black;
+    background-color: #ffffff;
+    border: 1px solid $borderGray;
+
+    &:hover {
+     border: 1px solid #ddb8ff;
+    }
+
+    &::before {
+     background-color: #faf5ff;
+    }
+
+    .icon {
+     background-color: #a16fdb;
+
+    }
+
+    .label {
+     color: $gray;
+    }
+
+    .value {
+     color: inherit;
+    }
+   }
+
+   &:nth-child(3) {
+    color: $black;
+    background-color: #ffffff;
+    border: 1px solid $borderGray;
+
+    &:hover {
+     border: 1px solid #ffcfb8;
+    }
+
+    &::before {
+     background-color: #fff8f5;
+    }
+
+    .icon {
+     background-color: #ff9271;
+
+    }
+
+    .label {
+     color: $gray;
+    }
+
+    .value {
+     color: inherit;
+    }
+   }
+
+   &:nth-child(4) {
+    color: $black;
+    background-color: #ffffff;
+    border: 1px solid $borderGray;
+
+    &:hover {
+     border: 1px solid #c4e293;
+    }
+
+    &::before {
+     background-color: #fafff5;
+    }
+
+    .icon {
+     background-color: #a0db6f;
+
+    }
+
+    .label {
+     color: $gray;
+    }
+
+    .value {
+     color: inherit;
+    }
+   }
+
+   &:nth-child(5) {
+    color: $black;
+    background-color: #ffffff;
+    border: 1px solid $borderGray;
+
+    &:hover {
+     border: 1px solid #94e6d4;
+    }
+
+    &::before {
+     background-color: #f5fffe;
+    }
+
+    .icon {
+     background-color: #3fddc3;
+
+    }
+
+    .label {
+     color: $gray;
+    }
+
+    .value {
+     color: inherit;
+    }
+   }
+
+   &:nth-child(6) {
+    color: $black;
+    background-color: #ffffff;
+    border: 1px solid $borderGray;
+
+    &:hover {
+     border: 1px solid #c2cdff;
+    }
+
+    &::before {
+     background-color: #f5f9ff;
+    }
+
+    .icon {
+     background-color: #3f76dd;
+
+    }
+
+    .label {
+     color: $gray;
+    }
+
+    .value {
+     color: inherit;
+    }
+   }
+
+   &:nth-child(7) {
+    color: $black;
+    background-color: #ffffff;
+    border: 1px solid $borderGray;
+
+    &:hover {
+     border: 1px solid #ffd3d3;
+    }
+
+    &::before {
+     background-color: #fff5f5;
+    }
+
+    .icon {
+     background-color: #cf3939;
+
+    }
+
+    .label {
+     color: $gray;
+    }
+
+    .value {
+     color: inherit;
+    }
+   }
+
+   .titleDiv {
+    min-height: 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center !important;
+    align-items: flex-start;
+    border-bottom: 1px solid $borderGray;
+    padding-bottom: $baseline;
+    padding-left: 50px;
+    margin-bottom: 10px;
+
+    .icon {
+     position: absolute;
+     top: 0;
+     left: 0;
+     display: block;
+     width: 38px;
+     height: 38px;
+     padding: 10px;
+     border-radius: var(--radius);
+     margin-right: $baseline;
+     cursor: pointer;
+
+     img {
+      cursor: pointer;
+     }
+    }
+
+    .title {
+     color: $textGray !important;
+     font-size: $fontMob-1;
+     font-weight: 400;
+     text-transform: uppercase;
+     letter-spacing: 2px;
+    }
+
+    .heading {
+     margin-top: 8px;
+     font-weight: 500;
+     line-height: 1;
+    }
+   }
+
+   .summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: .35rem 0;
+
+    &:nth-last-child(1) {
+     padding-bottom: 0;
+    }
+
+    .label {
+     margin: 0;
+     cursor: pointer;
+    }
+
+    .value {
+     margin: 0;
+     display: inline-block;
+     font-size: $font-5;
+     font-weight: 500;
+     cursor: pointer;
+
+     &:empty {
+      &::before {
+       content: '0';
+       color: $black;
+       display: inline-block;
+      }
+     }
+    }
+   }
+
+  }
+ }
+
+ .rowSummarySection {
+  width: 100%;
+  border-radius: var(--radius);
+  border: 1px solid $borderGray;
+  overflow: hidden;
+  margin-bottom: $baseline;
+
+  @include media-md {
+   width: 415px;
+   margin-right: $baseline;
+  }
+
+  .rowSummaryTitleDiv {
+   width: 100%;
+   display: flex;
+   border-bottom: 1px solid $borderGray;
+   box-shadow: rgba(0, 0, 0, 0.034) 0px 10px 15px -3px, rgba(0, 0, 0, 0.05) 0px 4px 6px -2px;
+
+   .activeRowSummaryTitle {
+    color: $color1 !important;
+    border-bottom: 2px solid $color1 !important;
+   }
+
+   .rowSummaryTitle {
+    flex: 1;
+    padding: $s3;
+    text-align: center;
+    color: $gray;
+    font-weight: 600;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    transition: $transition1;
+
+    &:hover {
+     color: $color1;
+    }
+   }
+  }
+
+  .rowSummaryWrapper {
+   width: 100%;
+   display: flex;
+
+   .rowSummary {
+    width: 100%;
+    min-width: 100%;
+    height: 400px;
+    overflow: auto;
+    margin: 0;
+
+    .rowSummaryTitleList {
+     display: flex;
+     align-items: center;
+     justify-content: space-between;
+     padding: $baseline $s3;
+     border-bottom: 1px solid $borderGray;
+
+     select {
+      margin-right: $xsSpacing;
+      font-size: $font-4;
+      border: none;
+      padding: $baseline 0;
+      background-color: transparent;
+     }
+
+     .value {
+      margin: 0;
+      color: $color1;
+      font-size: $font-5;
+      font-weight: 700;
+     }
+    }
+
+    .rowSummaryList {
+     display: flex;
+     align-items: center;
+     justify-content: space-between;
+     padding: $baseline $s3;
+     border-bottom: 1px solid $lightGray;
+     transition: $transition1;
+     cursor: pointer;
+
+     &::after {
+      content: "\f11c";
+      position: absolute;
+      right: 0;
+      top: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 0;
+      height: 100%;
+      color: $color1;
+      background-color: $white;
+      font-family: uicons-regular-rounded !important;
+      font-size: $font-3;
+      font-style: normal;
+      font-weight: normal !important;
+      font-variant: normal;
+      text-transform: none;
+      line-height: 1;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow: hidden;
+      transition: $transition1;
+      cursor: pointer;
+     }
+
+     &:hover {
+      background-color: $lightGray;
+      padding-right: 60px;
+
+      &::after {
+       width: 50px;
+      }
+
+      .label {
+       color: $color1;
+      }
+     }
+
+     .label {
+      margin: 0;
+     }
+
+     .value {
+      display: inline-block;
+      margin: 0;
+      font-size: $font-5-5;
+      font-weight: 600;
+
+      &:empty {
+       &::before {
+        content: '0';
+        color: $black;
+        display: inline-block;
+       }
+      }
+
+     }
+    }
+   }
+  }
+ }
+
+ .revenuAndEvent {
+  width: 100%;
+
+  @include media-md {
+   flex: 1;
+   max-width: 630px;
+  }
+ }
+
+ .revenueSummarySection {
+  width: 100%;
+  border-radius: $radius;
+  border: 1px solid $borderGray;
+  overflow: hidden;
+  margin-bottom: $baseline;
+
+
+
+  .titleDiv {
+   margin: 0 !important;
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   padding: $baseline $s3;
+   border-bottom: 1px solid $borderGray;
+
+   .title {
+    margin: 0;
+    color: $gray !important;
+    font-size: $fontSmall;
+    font-weight: 600;
+    padding-bottom: 0;
+    text-transform: uppercase;
+    letter-spacing: 2px
+   }
+
+   select {
+    width: 100px;
+   }
+  }
+
+
+  .revenueListDiv {
+   @include drop-down;
+   padding: 0;
+
+   .dropList {
+    border-bottom: 1px solid $lightGray;
+
+    &:nth-child(even) {
+     background-color: $lightGray;
+    }
+
+    .dropBox {
+     padding: $baseline $s3;
+
+     .title {
+      padding: 0;
+     }
+
+     .valueDiv {
+      display: flex;
+      margin-left: auto;
+
+      .value {
+       margin: 0;
+       padding: 0 $baseline;
+       color: $darkGray;
+       font-size: $font-5;
+       font-weight: 700;
+
+       &:nth-child(1) {
+        border-right: 1px solid $borderGray;
+       }
+
+       span {
+        font-size: $fontMob-2;
+        font-weight: 300;
+       }
+      }
+     }
+
+
+     .dropIcon {
+      i {
+       color: $color1;
+      }
+     }
+    }
+   }
+  }
+ }
+
+ .eventSummarySection {
+  width: 100%;
+  border-radius: $radius;
+  border: 1px solid $borderGray;
+  overflow: hidden;
+  margin-bottom: $baseline;
+
+
+
+  .titleDiv {
+   margin: 0 !important;
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   padding: $baseline $s3;
+   border-bottom: 1px solid $borderGray;
+
+   .title {
+    margin: 0;
+    color: $gray !important;
+    font-size: $fontSmall;
+    font-weight: 600;
+    padding-bottom: 0;
+    text-transform: uppercase;
+    letter-spacing: 2px
+   }
+
+   select {
+    width: 100px;
+   }
+  }
+
+
+  .eventListDiv {
+   @include drop-down;
+   padding: 0;
+
+   .eventList {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid $lightGray;
+    padding: $baseline $s3;
+
+    &:nth-child(even) {
+     background-color: $lightGray;
+    }
+
+    .details {
+     .title {
+      margin: 0;
+      font-weight: 600;
+      padding: 0;
+     }
+
+     .date {
+      color: $gray;
+      font-size: $fontSmall;
+      margin-top: .25rem;
+     }
+
+     .location {
+      color: $gray;
+      font-size: $fontSmall;
+      font-weight: 400;
+      margin-top: .25rem;
+     }
+    }
+
+    .valueDiv {
+     margin-left: auto;
+     text-align: right;
+
+     .value {
+      margin: 0;
+      margin-bottom: 5px;
+      color: $darkGray;
+      font-weight: 400;
+
+      &:empty {
+       &::before {
+        content: '0';
+        color: $black;
+        display: inline-block;
+       }
+      }
+
+      span {
+       font-weight: 600;
+      }
+     }
+    }
+
+   }
+  }
+ }
+}

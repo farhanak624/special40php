@@ -1,0 +1,550 @@
+{% extends "/pages/dashboard-base.twig" %}
+{% set baseurl="/orders" %}
+    {% set changeStatusURL="/orders/changeStatus" %}
+{% block dashboard %}
+    <header class="header">
+        <a page_go_back_button class="backBtn"><i class="fi fi-rr-angle-small-left"></i></a>
+        <h2 class="title">Orders</h2>
+        <nav class="navMenu" style="--tab-width-mobile: 33.3333%;--tab-width-web: 160px">
+            <div class="tabMenuDiv">
+                <a href="/orders" class="activeTabMenu tabMenu">Orders </a>
+                <a href="/online-students" class=" tabMenu">Online Students </a>
+                <span class="tabMenuBorder"></span>
+            </div>
+        </nav>
+    </header>
+    <section class="dataSection">
+        <nav class="dataNavSection">
+            <!--Data Filter-->
+            <form class="dataFilter">
+                <div class="popupWindow">
+                    <div class="searchDiv">
+                        <div class="searchBar">
+                            <selector id="searchKey" search_key placeholder="Select">
+                                <selected>
+                                    <items>
+                                        <item></item>
+                                    </items>
+                                </selected>
+                                <options>
+                                    <item value="id"> Order ID</item>
+                                </options>
+                            </selector>
+                            <input type="search" id="searchValue" search_value placeholder="Search..."
+                                   aria-controls="dataTable">
+                            <button id="searchButton" search_button>
+                                <i class="fi fi-rr-search"></i>
+                            </button>
+                        </div>
+                        <div class="searchResult" data-label="Recent Searches"></div>
+                    </div>
+                    <div class="filterPopup">
+                        <div class="inputDiv">
+                            <label for="StatusFilter">Status</label>
+                            <selector name="StatusFilter" id="StatusFilter" filter="status" placeholder="Select Status">
+                                <selected>
+                                    <items></items>
+                                </selected>
+                                <options>
+                                    {% for status,code in statusList %}
+                                        <item value="{{ status }}">{{ status|replace({'_': ' '})|title }}</item>
+                                    {% endfor %}
+                                </options>
+                            </selector>
+                            <p class="messageBox"></p>
+                        </div>
+                        <div class="inputDiv">
+                            <label for="CourseFilter">Course</label>
+                            <selector name="CourseFilter" id="CourseFilter" filter="course" placeholder="Select Course">
+                                <selected>
+                                    <items></items>
+                                </selected>
+                                <options>
+                                    {% for course in courses %}
+                                        <item value="{{ course }}">{{ course|replace({'_': ' '})|title }}</item>
+                                    {% endfor %}
+                                </options>
+                            </selector>
+                            <p class="messageBox"></p>
+                        </div>
+                        <div class="inputDiv">
+                            <label for="BatchFilter">Batch</label>
+                            <selector name="BatchFilter" id="BatchFilter" filter="batch" placeholder="Select Batch">
+                                <selected>
+                                    <items></items>
+                                </selected>
+                                <options>
+                                    {% for batch in batches %}
+                                        <item value="{{ batch }}">{{ batch|replace({'_': ' '})|title }}</item>
+                                    {% endfor %}
+                                </options>
+                            </selector>
+                            <p class="messageBox"></p>
+                        </div>
+
+                        <div class="inputDiv">
+                            <label for="handler"> Date</label>
+                            <selector filter="created_at" custom_date_popup_header_data=" Date"
+                                      placeholder="Select Date Period" date_filter>
+                                <selected>
+                                    <items></items>
+                                </selected>
+                                <options>
+                                    <item value="today">Today</item>
+                                    <item value="yesterday">Yesterday</item>
+                                    <item value="current_week">Current Week</item>
+                                    <item value="previous_week">Previous Week</item>
+                                    <item value="current_month">Current Month</item>
+                                    <item value="previous_month">Previous Month</item>
+                                    <item value="previous_3_months">Previous 3 Months</item>
+                                    <item value="previous_6_months">Previous 6 Months</item>
+                                    <item value="current_year">Current Year</item>
+                                    <item value="previous_year">Previous Year</item>
+                                    <item value="current_financial_year">Current Financial Year</item>
+                                    <item value="previous_financial_year">Previous Financial Year</item>
+                                    <item value="custom">Custom</item>
+                                </options>
+                            </selector>
+                        </div>
+                        <div class="btnDiv">
+                            <a id="cancelFilterBtn">Cancel</a>
+                            <a id="applyFilterBtn" apply_filter_button>Apply</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="popupWindowClose"></div>
+            </form>
+            <!--Sort Section-->
+            <div class="sortSection">
+                <a href="/orders" class="activeSortMenu">All</a>
+                <a href="/orders" m_filter="status" m_filter_value="payment-started">Started</a>
+                <a href="/orders" m_filter="status" m_filter_value="active">Active</a>
+                <a href="/orders" m_filter="status" m_filter_value="blocked-due-to-non-payment"> Blocked</a>
+                <a href="/orders" m_filter="status" m_filter_value="backout-refunded"> Backout & Refunded</a>
+                <a href="/orders" m_filter="status" m_filter_value="deleted">Deleted</a>
+            </div>
+            <!--Data Tab Menu-->
+            <div class="dataTabMenu">
+                <div class="filterBtn"><i class="icon fi fi-rr-settings-sliders"></i></div>
+                <div class="switchViewBtn">
+                    <i class="icon fi fi-rr-eye"></i>
+                    <section class="moreOptionView">
+                        <div class="popupWindow">
+                            <a view_switch="table">
+                                <i class="fi fi-rr-radio-button"></i>
+                                Table View
+                            </a>
+                            <a view_switch="card">
+                                <i class="fi fi-rr-cards-blank"></i>
+                                Card View
+                            </a>
+                        </div>
+                        <div class="popupWindowClose" view_popup_close></div>
+                    </section>
+                </div>
+            </div>
+        </nav>
+        <div class="dataListDiv">
+            <div id="searchAndFilterApplied"></div>
+            <div class="tableDiv" view_section="table" drag_scroll>
+                <table id="commonTables">
+                    <tr>
+                        {#                        <th class="hidden"></th> #}
+                        <th class="checkBoxTD tableMenu">
+                            <p>No</p>
+                            <input id="allSelector" type="checkbox" class="selectAllCheckBox">
+                            <div class="moreBtn">
+                                <i class="moreIcon fi fi-rr-list-check"></i>
+                                <div class="btnMenuDiv">
+                                    <div class="btnMenu">
+                                        <label> <input type="checkbox" column_show_hide_checkBox checked="checked"
+                                                       index="2">
+                                            Date</label>
+                                        <label><input type="checkbox" column_show_hide_checkBox checked="checked"
+                                                      index="3">
+                                            Order ID</label>
+                                        <label><input type="checkbox" column_show_hide_checkBox checked="checked"
+                                                      index="4">
+                                            Course Details</label>
+                                        <label><input type="checkbox" column_show_hide_checkBox checked="checked"
+                                                      index="5">
+                                            User Details</label>
+                                        <label><input type="checkbox" column_show_hide_checkBox checked="checked"
+                                                      index="6">
+                                            Certificate</label>
+                                        <label><input type="checkbox" column_show_hide_checkBox checked="checked"
+                                                      index="7">
+                                            Amount Paid </label>
+
+                                        <label><input type="checkbox" column_show_hide_checkBox checked="checked"
+                                                      index="8">
+                                            Course Price </label>
+                                        {# <label><input type="checkbox" column_show_hide_checkBox checked="checked"
+                                                      index="8">
+                                            Coupon & Discount</label> #}
+                                        <label><input type="checkbox" column_show_hide_checkBox checked="checked"
+                                                      index="9">
+                                            Status</label>
+
+
+                                    </div>
+                                </div>
+                            </div>
+                        </th>
+                        <th width="sm">Date</th>
+                        <th width="sm">Order ID</th>
+                        <th width="sm">Course Details</th>
+                        <th width="sm">User Details</th>
+                        <th width="sm">Certificate</th>
+                        <th width="sm">Amount Paid</th>
+                        <th width="sm">Course Price</th>
+                        {#                        <th width="sm">Coupon & Discount</th> #}
+                        <th width="sm">Status</th>
+                    </tr>
+                    {% set i = 1 %}
+                    {% if currentPage > 1 %}
+                        {% set i = (currentPage - 1) * limit + 1 %}
+                    {% endif %}
+                    {% for item in data %}
+                        <tr row="{{ item._id }}">
+                            {#   <td class="viewBtn"> </td> #}
+                            <td class="tableMenu">
+                                <p>{{ i }}</p>
+                                <input id="" type="checkbox" class="rowCheckBox">
+                                {% if item.course_type == "live" %}
+                                    <div class="moreBtn">
+                                        <i class="moreIcon fi fi-rr-menu-dots-vertical"></i>
+                                        <div class="btnMenuDiv">
+                                            <div class="btnMenu">
+                                                <a href="{{ baseurl }}/view?id={{ item._id }}">
+                                                    <i class="fi fi-rr-eye"></i>View</a>
+                                                {% if "edit" in common.user.privileges['orders'] %}
+                                                    <a class="showChangeStatusModal" click="{
+                                                        action: show_modal,
+                                                        target: #changeStatusModal ,
+                                                        init_data: { item_id:{{ item._id }},title: {{ students[item.auth_id].name }},active_status:{{ item.status_text }}},
+                                                        speed: 500,
+                                                }"><i class="fi fi-rr-label"></i>Change Status</a>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                    </div>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <p class="dateText">{{ item.created_at }}</p>
+                            </td>
+
+                            <td class="contactActionList">
+                                <div class="contactList">
+                                    <a>{{ item.id }}</a>
+                                    <a class="contactCopy" data_copy="{{ item.id }}">
+                                        <i class="fi fi-rr-copy-alt"></i>
+                                    </a>
+                                </div>
+
+                            </td>
+                            <td>
+                                <p>{{ item.course_name }} - {{ item.course_type|upper }}</p>
+                                <style>
+                                    [label="green"]::after {
+                                        border-color: #d3e2e4 rgba(0, 0, 0, 0) #d3e2e4 #d3e2e4;
+                                        border-right-color: rgba(0, 0, 0, 0);
+                                    }
+                                </style>
+                                <p><a class="reminder" label="green"
+                                      style="font-weight: 800;font-size: 0.829rem;background: #d3e2e4;color:#0b626e;">{{ item.batch }}</a>
+                                </p>
+
+                            </td>
+
+                            <td class="contactActionList">
+
+                                {% set student = students[item.auth_id]|default(item) %}
+                                <p>{{ student.name }}</p>
+                                <div class="contactList">
+                                    <a>{{ student.email }}</a>
+                                    <a class="contactCopy" data_copy="{{ student.email }}">
+                                        <i class="fi fi-rr-copy-alt"></i>
+                                    </a>
+                                </div>
+                                <p>{{ student.contact_number }}</p>
+
+                            </td>
+
+                            <td>
+                                {% if item.course_name != "AFM India Offline" %}
+                                    <div class="documentsUploadBox xlDiv">
+                                        {% if item.certificate %}
+                                            <ul class="documentsListDiv">
+                                                <li class="documentList">
+                                                    <a class="downloadDocumentBtn"
+                                                       href="{{ item.certificate.url }}"
+                                                       target="_blank" style="color: grey;font-size: .8rem;margin-right:10px">
+                                                        <i class="fi fi-rr-download"  style="margin-right: 2px"
+                                                        ></i>
+                                                        Download
+                                                    </a>
+                                                    <a class="deleteDocumentBtn"
+                                                       data-student="{{ item._id }}"
+                                                       data-file="{{ file.id }}"
+                                                       style="color: red;font-size: .8rem"
+                                                    >
+                                                        <i class="fi fi-rr-trash" style="margin-right: 2px"
+                                                        ></i>Delete
+                                                    </a>
+                                                </li>
+
+                                            </ul>
+                                        {% else %}
+                                            <div class="documentupload xlDiv">
+                                                <div class="inputDiv xlDiv" input_container>
+                                                    {% set id = uniqueId() %}
+                                                    <a href="#" upload_certificate_button onclick="document.getElementById('{{ id }}').click()" style="text-align: center; color: var(--black); border: 2px dashed var(--inputColor2) !important;font-size:15px; padding:.25rem .5rem">Upload Certificate</a>
+                                                    <input type="file"
+                                                           id="{{ id }}"
+                                                           documentUploadFileInput
+                                                           data-student="{{ item._id }}"
+                                                           style="display: none;"
+                                                    >
+                                                    <p class="messageBox"></p>
+                                                </div>
+                                            </div>
+                                        {% endif %}
+
+
+                                    </div>
+                                {% else %}
+                                    <p>
+
+                                    </p>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <p>{{ item.amount_paid_till_now }}</p>
+                            </td>
+
+
+                            <td>
+                                {#                                <p><strike>{{ item.course_price }}</strike></p> #}
+                                <p>{{ item.amount }}</p>
+                            </td>
+                            {# <td>
+                                <p>{{ item.coupon }} - {{ item.discount_amount }}rs</p>
+                            </td> #}
+
+                            <td>
+                                {% if item.course_name != "AFM India Offline" %}
+                                    <a class="showChangeStatusModal" click="{
+                                        action: show_modal,
+                                        target: #changeStatusModal ,
+                                        init_data: { item_id:{{ item._id }},title: {{ students[item.auth_id].name }},active_status:{{ item.status_text }}},
+                                        speed: 500,
+                                }" status="{{ item.status_text }}"
+                                       status_color="{{ statusColorCodes[item.status_text] }}"> {{ item.status_text|replace({'_':" "}) }}</a>
+                                {% else %}
+                                    <a class="showChangeStatusModal" status="{{ item.status_text }}"
+                                       status_color="{{ statusColorCodes[item.status_text] }}"> {{ item.status_text|replace({'_':" "}) }}</a>
+                                {% endif %}
+                            </td>
+
+                        </tr>
+                        {% set i = i+1 %}
+                    {% endfor %}
+                </table>
+            </div>
+            <div class="dataCardSection" view_section="card">
+                {% for item in data %}
+                    <div class="dataCard">
+                        <div class="cardMenu">
+                            <input type="checkbox" class="rowCheckBox"/>
+                            {% if item.type == "live" %}
+                                <a class="showChangeStatusModal" click="{
+                                    action: show_modal,
+                                    target: #changeStatusModal ,
+                                    init_data: { item_id:{{ item._id }},title: {{ students[item.auth_id].name }},active_status:{{ item.status_text }}},
+                                    speed: 500,
+                            }" status="{{ item.status_text }}"
+                                   status_color="{{ statusColorCodes[item.status_text] }}"> {{ item.status_text|replace({'_':" "}) }}
+                                    </a>
+                                <nav class="moreOptions">
+                                    <i class="cardMenuMoreIcon fi fi-rr-menu-dots"></i>
+                                    <i class="cardMenuCloseIcon fi-rr-cross-small"></i>
+                                    <div class="optionsDiv">
+                                        <div class="options">
+                                            <a href="{{ baseurl }}/view?id={{ item._id }}">
+                                                <i class="fi fi-rr-eye"></i>View</a>
+                                            {% if "edit" in common.user.privileges['orders'] %}
+                                                <a class="showChangeStatusModal" click="{
+                                                    action: show_modal,
+                                                    target: #changeStatusModal ,
+                                                    init_data: { item_id:{{ item._id }},title: {{ students[item.auth_id].name }},active_status:{{ item.status_text }}},
+                                                    speed: 500,
+                                            }"><i class="fi fi-rr-label"></i>Change Status</a>
+
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </nav>
+                            {% else %}
+                                <a class="showChangeStatusModal" status="{{ item.status_text }}"
+                                   status_color="{{ statusColorCodes[item.status_text] }}"> {{ item.status_text|replace({'_':" "}) }}
+                                     </a> 
+                            {% endif %}
+
+                        </div>
+                        <div class="content">
+                            <p class="dateText">{{ item.created_at }}</p>
+                            <div class="contactActionList">
+                                <div class="contactList">
+                                    <a>{{ item.id }}</a>
+                                    <a class="contactCopy" data_copy="{{ item.id }}">
+                                        <i class="fi fi-rr-copy-alt"></i>
+                                    </a>
+                                </div>
+
+                            </div>
+
+                            <div class="detailsDiv">
+
+                                <div class="details">
+                                    <p class="label">Course Details</p>
+                                    <p class="value">{{ item.course_name }} - {{ item.course_type|upper }}</p>
+                                    <style>
+                                        [label="green"]::after {
+                                            border-color: #d3e2e4 rgba(0, 0, 0, 0) #d3e2e4 #d3e2e4;
+                                            border-right-color: rgba(0, 0, 0, 0);
+                                        }
+                                    </style>
+                                    <p><a class="reminder" label="green"
+                                          style="font-weight: 800;font-size: 0.829rem;background: #d3e2e4;color:#0b626e;">{{ item.batch }}</a>
+                                    </p>
+                                    <p class="label">Amount Paid</p>
+                                    <p class="value">{{ item.amount_paid_till_now }}</p>
+                                    <p class="label">Course Price</p>
+                                    {#                                    <p class="value"><strike>{{ item.course_price }}</strike></p> #}
+                                    <p class="value">{{ item.amount }}</p>
+                                    {#                                    <p class="label">Coupon & Discount</p> #}
+                                    {#                                    <p class="value">{{ item.coupon }} - {{ item.discount_amount }}rs</p> #}
+
+                                    <p class="label">User Details</p>
+                                    <p class="value">{{ item.name }}</p>
+                                    <p class="value">{{ item.email }}</p>
+                                    <p class="value">{{ item.candidate }}</p>
+                                    <p class="value">{{ item.auth_id }}</p>
+                                </div>
+                                {% if item.course_name != "AFM India Offline" %}
+                                    <div class="details">
+                                        <p>Certificate : </p>
+                                        <div class="documentsUploadBox xlDiv">
+                                            {% if item.certificate %}
+                                                <ul class="documentsListDiv">
+                                                    <li class="documentList">
+                                                        <a class="downloadDocumentBtn"
+                                                           href="{{ item.certificate.url }}"
+                                                           target="_blank" style="color: grey;font-size: .8rem;margin-right:10px">
+                                                            <i class="fi fi-rr-download"  style="margin-right: 2px"
+                                                            ></i>
+                                                            Download
+                                                        </a>
+                                                        <a class="deleteDocumentBtn"
+                                                           data-student="{{ item._id }}"
+                                                           data-file="{{ file.id }}"
+                                                           style="color: red;font-size: .8rem"
+                                                        >
+                                                            <i class="fi fi-rr-trash" style="margin-right: 2px"
+                                                            ></i>Delete
+                                                        </a>
+                                                    </li>
+
+                                                </ul>
+                                            {% else %}
+                                                <div class="documentupload xlDiv">
+                                                    <div class="inputDiv xlDiv" input_container>
+                                                        {% set id = uniqueId() %}
+                                                        <a href="#" upload_certificate_button onclick="document.getElementById('{{ id }}').click()" style="text-align: center; color: var(--black); border: 2px dashed var(--inputColor2) !important;font-size:15px; padding:.25rem .5rem">Upload Certificate</a>
+                                                        <input type="file"
+                                                               id="{{ id }}"
+                                                               documentUploadFileInput
+                                                               data-student="{{ item._id }}"
+                                                               style="display: none;"
+                                                        >
+                                                        <p class="messageBox"></p>
+                                                    </div>
+                                                </div>
+                                            {% endif %}
+
+
+                                        </div>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+            {% include 'components/module/data-empty-message.twig' %}
+        </div>
+        {% include '/components/module/pagination.twig' %}
+    </section>
+    {% if "edit" in common.user.privileges['orders'] %}
+        {% include '/components/popup/change-status.twig' %}
+    {% endif %}
+{% endblock %}
+{% block script %}
+    <script>
+        $(document).on("change", "[documentUploadFileInput]", function (e) {
+            e.preventDefault();
+            let elem = $(this);
+            let studentId = elem.data("student");
+            console.log("st", studentId);
+            let file = elem[0].files[0];
+            if (!file) {
+                notify("Error", "Error", "No file selected!");
+                return;
+            }
+            let formData = new FormData();
+            formData.append("file", file);
+            formData.append("student", studentId);
+            axios.post(baseURL + "/uploadCertificate", formData, {
+                headers: {'Content-Type': 'multipart/form-data'}
+            }).then(response => {
+                processAjaxReturnData(response.data, {
+                    success() {
+                        notify("success", "Success", "File Uploaded!");
+                        setTimeout(function () {
+                            location.reload();
+                        }, 1000)
+                    }
+                });
+            }).catch(error => {
+                console.error(error);
+                notify("error", "Error", "Upload failed!");
+            });
+        });
+
+
+        $(document).on("click", ".deleteDocumentBtn", function (e) {
+            e.preventDefault();
+            let elem = $(this);
+            let studentId = elem.data("student");
+            axios.post(baseURL + "/deleteCertificate", {
+                student: studentId
+            }).then(response => {
+                processAjaxReturnData(response.data, {
+                    success() {
+                        notify("Success", "Deleted", "File Deleted!");
+                        setTimeout(function () {
+                            location.reload();
+                        }, 1000)
+                    }
+                });
+            }).catch(error => {
+                console.error(error);
+                notify("Error", "Error", "Deletion failed!");
+            });
+        });
+
+    </script>
+{% endblock %}

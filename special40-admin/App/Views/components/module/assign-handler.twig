@@ -1,0 +1,39 @@
+<section id="assignHandler" class="changeUserPopup">
+    <form class="popupWindow">
+        <div class="popupClose popupCloseIcon">
+            <i class="fi fi-rr-cross"></i>
+        </div>
+        <h2 class="heading" update_partial_data_data="main_title"></h2>
+        <h5 class="name" id="assignHandlerDialogName" update_partial_data_data="user_name"></h5>
+        <div class="multiSelect inputDiv xlDiv">
+            <label for="assignHandlerDialogCounsellor">Select Handler</label>
+            <div class="inputBox">
+                <select class="select2WithImage" select2WithImage id="assignHandlerDialogCounsellor"
+                        update_partial_data_input="handler">
+                    {% for user in common.usersList %}
+                        <option value="{{ user.id }}" avatar="{{ user.avatar }}">{{ user.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <span class="messageBox"></span>
+        </div>
+        <div class="inputDiv xlDiv">
+            <label for="assignHandlerDialogNote">Notes</label>
+            <textarea id="assignHandlerDialogNote" update_partial_data_input="note"></textarea>
+            <span class="messageBox"></span>
+        </div>
+        <div class="btnSection">
+            <button class="btn btn3 lgBtn popupClose" onclick="popupClose()">
+                <span>Cancel</span>
+            </button>
+            <button class="btn btn1 lgBtn " update_partial_data_button
+                    upload_url="/leads/assignHandler"
+                    success_function="reloadPage"
+                    success_message="Handler assigned successfully">
+
+                <span>Save</span>
+            </button>
+        </div>
+    </form>
+    <span class="popupClose popupCloseBg"></span>
+</section>

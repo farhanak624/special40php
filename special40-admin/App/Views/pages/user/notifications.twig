@@ -1,0 +1,75 @@
+{% extends "/pages/dashboard-base.twig" %}
+{% block title %}
+    <meta name="description" content="">
+    <title>Notifications</title>
+{% endblock %}
+{% block dashboard %}
+    <main id="dashboardSection">
+        <!--Header-->
+        <header id="header">
+            <h4 class="title">Notifications</h4>
+            <nav class="menu">
+                {% include "/components/elements/profile-menu.twig" %}
+            </nav>
+        </header>
+        <section id="" class="dashboard section">
+            <div class="dataSection">
+                <nav class="dataNavSection sectionSpace">
+                    <!--Menu-->
+                    <div class="navDiv lgDiv">
+                        <div class="search inputDiv navList">
+
+                        </div>
+                    </div>
+                    <!--Menu-->
+                    <div class="navDiv">
+                        <div class="switchView">
+                            <a class="cardSwitch">
+                                 <i class="fi fi-rr-cards-blank"></i>
+                            </a>
+                            <a class="activeSwitch tableSwitch">
+                             <i class="fi fi-rr-radio-button"></i>
+                            </a>
+                        </div>
+                    </div>
+                </nav>
+                <div class="tableDiv" style="padding-bottom: 8rem">
+                    <table>
+                        <tr>
+                            <th width="xxs">No</th>
+                            <th width="lg">Date</th>
+                            <th width="xxl">Notification</th>
+                        </tr>
+                       {# {% set i = 0 %}
+                        {% for notification in notification %}
+                            {% set i = i+1 %}
+                            <tr notification="{{ notification._id }}">
+                                <td>{{ i }}</td>
+                                <td>
+                                    <span class="sText m0">{{ notification.created_date|date('d M y') }}</span>
+                                </td>
+                                <td>
+                                    <p class="bText m0">{{ notification.description }}</p>
+                                </td>
+                            </tr>
+                        {% endfor %}#}
+                    </table>
+                </div>
+                <div class="dataCardSection sectionSpace">
+                    {% for notification in notification %}
+                        <div class="dataCard"  notification="{{ notification._id }}">
+                            <div class="titleDiv">
+                                <p class="bText m0">{{ notification.description }}</p>
+                                <span class="sText m0">{{ notification.created_date|date('d M y') }}</span>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+{% endblock %}{% block script %}
+    <script>
+    </script>{% endblock %}

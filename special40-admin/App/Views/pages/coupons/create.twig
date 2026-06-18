@@ -1,0 +1,99 @@
+{% extends "/pages/dashboard-base.twig" %}
+
+{% block dashboard %}
+    <!--Create Lead Popup-->
+    <section  class="createDataPage" create_coupon>
+        <nav class="viewDataNavSection">
+
+            <div class="popupClose popupCloseIcon" page_go_back_button>
+               <i class="fi fi-rr-angle-left"></i>
+            </div>
+            <div class="detailsDiv">
+                <h4 class="title">Create Coupon</h4>
+            </div>
+
+            <div class="btnDiv">
+                <a page_go_back_button class="btn2 xlBtn">Cancel</a>
+                <button type="button" class="btn1 xlBtn" click="{
+                        action: ajax_action,
+                        method: create,
+                        url:/coupons/create,
+                        input_fields_identifier: create_input,
+                        form_container: [create_coupon],
+                        success_function: goBack,
+                        success_message: Coupon Created Successfully,
+                    }">
+                    Create
+                    <div class="loader"></div>
+                </button>
+            </div>
+            <div class="detailsDiv">
+            </div>
+        </nav>
+
+        <div class="viewDataDetailsSection">
+            <form class="mainDetails">
+                <div class="titleDiv">
+
+                </div>
+
+                <div class="horizontalInputDiv" >
+                    <div class="formDiv">
+                        <div class="inputDiv mdDiv" input_container>
+                            {% set id = uniqueId() %}
+                            <label for="{{ id }}">Coupon Code</label>
+                            <input type="text" id="{{ id }}" name="code" create_input="code" required>
+                            <p class="messageBox"></p>
+                        </div>
+                        <div class="inputDiv mdDiv" input_container>
+                            {% set id = uniqueId() %}
+                            <label for="{{ id }}">Discount Type</label>
+                            <selector name="discount_type" id="{{ id }}" create_input="discount_type" required  hover_drop_down="" >
+                                <selected>
+                                    <items>
+                                        <item value="">Select Type</item>
+                                    </items>
+                                </selected>
+                                <options>
+                                    <item value="percentage">Percentage</item>
+                                    <item value="fixed">Fixed</item>
+                                </options>
+                            </selector>
+                            <p class="messageBox"></p>
+                        </div>
+                        <div class="inputDiv mdDiv" input_container>
+                            {% set id = uniqueId() %}
+                            <label for="{{ id }}">Discount Value</label>
+                            <input type="number" id="{{ id }}" name="discount"  create_input="discount" required>
+                            <p class="messageBox"></p>
+                        </div>
+                        <div class="inputDiv mdDiv" input_container>
+                            {% set id = uniqueId() %}
+                            <label for="{{ id }}">Minimum Purchase Amount</label>
+                            <input type="text" name="minimum_purchase_amount" id="{{ id }}" create_input="minimum_purchase_amount" required>
+                            <p class="messageBox"></p>
+                        </div>
+                        <div class="inputDiv mdDiv" input_container>
+                            {% set id = uniqueId() %}
+                            <label for="{{ id }}">Start Date</label>
+                            <input type="date" name="start_date" id="{{ id }}" create_input="start_date" required  >
+                            <p class="messageBox"></p>
+                        </div>
+                        <div class="inputDiv mdDiv" input_container>
+                            {% set id = uniqueId() %}
+                            <label for="{{ id }}">Expiry Date</label>
+                            <input type="date" name="expiry_date" id="{{ id }}" create_input="expiry_date" required  >
+                            <p class="messageBox"></p>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+    </section>
+
+
+{% endblock %}
+{% block script %}
+{% endblock %}
+

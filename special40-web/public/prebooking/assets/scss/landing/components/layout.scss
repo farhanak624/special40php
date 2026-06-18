@@ -1,0 +1,66 @@
+@use "../../theme/website/etropicalfish"as *;
+@use "../../base/function/functions"as *;
+@use "../../base/function/breakpoints"as *;
+@use "../../base/common/form"as *;
+@use "../../base/common/table"as *;
+@use "../../base/common/authentication"as *;
+@use "../../base/common/popup"as *;
+
+body {
+ height: 100vh;
+ overflow: hidden;
+}
+
+@mixin layout-style {}
+
+.layout-style-1 {
+ width: 100vw;
+ display: flex;
+ flex-wrap: wrap;
+
+ @include media-lg {
+  flex-wrap: nowrap;
+ }
+
+ #contact-form {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 10;
+  width: 100%;
+  height: 100vh;
+
+  @include media-lg {
+   width: 450px;
+   order: 2;
+  }
+
+  #contact-form-wrapper {
+   width: 100%;
+   height: 100%;
+   display: flex;
+
+   .form-div {
+    width: 100%;
+    height: 100%;
+    padding: $s3;
+    background: $gradient2;
+
+    @include media-lg {
+     padding: $xsSpacing
+    }
+   }
+  }
+ }
+
+ #layout {
+  @include section;
+  width: 100vw;
+  background: $gradient1;
+
+  @include media-lg {
+   padding-right: 450px;
+   order: 1;
+  }
+ }
+}

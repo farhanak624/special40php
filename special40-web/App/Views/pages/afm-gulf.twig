@@ -1,0 +1,661 @@
+{% extends "/base.twig" %}
+{% block meta %}
+    <meta name="robots" content="noindex, nofollow">
+{% endblock %}
+{% block css %}
+    <style>
+        .leading-normal {
+            line-height: 1.3 !important;
+        }
+    </style>
+{% endblock %}
+{% block body %}
+    <main class="courseDetailsMainContainer">
+        <section class="detailsWallSection">
+            <div class="content">
+
+                <div class="titleDiv">
+                    <img style="width: auto;height: 50px" src="/images/AFMGulf-Online-Logo.svg" alt="">
+                    <h2 class="title">Gulf Business, Accounting, and Taxation
+                    </h2>
+                    <p class="subTitle leading-normal">Learn Gulf-Focused Finance Training </p>
+                </div>
+                <p>Dreaming of a Finance Career in the Gulf?<br/>Your knowledge of the Indian system alone won’t get you
+                    there.
+                </p>
+                <p>Gain hands-on skills in Gulf accounting practices, Corporate Tax, VAT, Zakat, Zoho Books, and more —
+                    all under the mentorship of experienced Chartered Accountants and qualified finance
+                    professionals.</p>
+                <div class="btnDiv">
+
+                    <a target="_blank" href="/brochure/AFM-Gulf-Online-Brochure-2025.pdf" class="outlinedBtn white xlBtn">Download AFM Gulf Online Brochure<i class="fi fi-rr-angle-square-down"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="highlightDiv">
+                <div class="highlight">
+                    <p class="label">Duration</p>
+                    <p class="value">2 months
+                    </p>
+                </div>
+                <div class="highlight">
+                    <p class="label">Best suited for
+                    </p>
+                    <p class="value">Anyone looking to build a finance career in the Gulf.</p>
+                </div>
+
+                <div class="highlight">
+                    <p class="label">Must Attend before
+                    </p>
+                    <p class="value">Taking up a finance profession in the Gulf.
+                    </p>
+                </div>
+                <div class="highlight">
+                    <p class="label">Mode </p>
+                    <p class="value"> Live - Online
+                    </p>
+                </div>
+            </div>
+        </section>
+        <style>
+            .additionalInfoSection {
+                justify-content: space-between;
+            }
+
+            #courseInfoSection {
+                width: 55%;
+                padding: 1rem 1rem 1rem 0;
+            }
+
+            .additionalInfoSection .dropContent ul li {
+                list-style-type: disc;
+                list-style-position: outside;
+                margin-bottom: 1rem;
+                margin-left: 12px
+            }
+
+            .additionalInfoSection .dropContent ul li::marker {
+                color: var(--color2);
+
+            }
+
+            #purchaseSection {
+                width: 40%;
+                padding: unset;
+                margin: unset;
+            }
+
+            #purchaseSectionFloatingButton {
+                display: none;
+                position: fixed;
+                bottom: 20px;
+                z-index: 100;
+                width: 90%;
+                right: 0;
+                left: 0;
+                margin: 0 auto;
+                height: 50px;
+                border-radius: var(--radius);
+                background-color: var(--color2);
+                justify-content: center;
+                align-items: center;
+                color: white;
+                font-size: 1.2rem;
+                box-shadow: rgba(0, 0, 0, 0.1) 0 4px 6px -1px, rgba(0, 0, 0, 0.06) 0 2px 4px -1px;
+            }
+
+            @media(min-width: 1024px) {
+                [purchase_button] {
+                    width: 100%
+                }
+            }
+
+
+            @media(max-width: 1024px) {
+                #courseInfoSection {
+                    width: 100%;
+                    order: 1 !important;
+                }
+
+                #mainContainer {
+                    padding-bottom: 0 !important;
+                }
+
+                #purchaseSection {
+                    width: 100%;
+                    display: none;
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    height: 100vh;
+                    z-index: 100;
+                    background-color: rgba(0, 0, 0, 0.8);
+                    padding: 1rem;
+                    overflow-y: hidden;
+                }
+
+                #purchaseSection .actionDiv {
+                    width: calc(100% - 2rem);
+                    position: absolute;
+                    margin: 0 auto;
+                    left: 0;
+                    right: 0;
+                    display: block;
+                    height: 90vh;
+                    overflow-y: scroll;
+                    padding-bottom: 1rem;
+                }
+
+                #purchaseSectionFloatingButton {
+                    display: flex;
+                }
+
+
+                [purchase_section_popup_close] {
+                    display: flex !important;
+                }
+
+                [common_floating_buttons_in_base] {
+                    display: none !important;
+                }
+
+            }
+
+            .pipe-list {
+                font-weight: 400;
+            }
+
+            .pipe-list span {
+                white-space: nowrap;
+            }
+
+            .pipe-list span:not(:last-child)::after {
+                content: " | ";
+                white-space: normal;
+                color: #faa73d;
+                margin: 0 5px;
+                font-weight: 500
+            }
+
+            .additionalInfoContent h2 {
+                color: #545454;
+            }
+
+            .dropDownDiv .dropList .dropBox {
+                padding: 2.5rem 0 1rem
+            }
+        </style>
+
+        <section class="additionalInfoSection">
+            <div class="additionalInfo" style="order:unset" id="courseInfoSection">
+                <ul class="dropDownDiv">
+                    <li id="overview" class="dropList additionalInfoContent">
+                        <div class="dropBox">
+                            <h2 class="title">What’s in it for you?</h2>
+                            <div class="dropIcon">
+                                <i class="fi fi-rr-angle-small-up dropRemove" style="display: inline;"></i>
+                                <i class="fi fi-rr-angle-small-down dropAdd" style="display: none;"></i>
+                            </div>
+                        </div>
+                        <div class="dropContent" style="display: block">
+                            <ul>
+                                <li>Gain practical job-oriented training to succeed as an Accountant in the Gulf,
+                                    developing skills that
+                                    accelerate career growth beyond entry-level roles.
+                                </li>
+                                <li>Learn Gulf Accounting, Taxation, and more while gaining deeper insights on business
+                                    transactions, core
+                                    processes & practical scenarios applicable for the Gulf region.
+                                </li>
+                                <li>Develop expertise in Data Management, Reporting, and Accounting software.</li>
+                                <li>Enhance your Communication and Presentation skills through specialized workshops,
+                                    building the confidence
+                                    needed to succeed in interviews.
+                                </li>
+                                <li>Practice filing on mock VAT, ZATCA, and tax portals for real-world experience.</li>
+                                <li>Get hands-on training with Zoho Books to build core accounting skills transferable
+                                    to any software.
+                                </li>
+                                <li>Sharpen your Excel skills for budgeting, financial modeling, and data management.
+                                </li>
+                                <li>Work on practical assignments that mirror real-world accounting scenarios.</li>
+                                <li>Polish your communication, presentation, and interview skills to confidently face job
+                                    interviews.
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li id="skills" class="dropList additionalInfoContent">
+                        <div class="dropBox">
+                            <h2 class="title">Success skills you will acquire</h2>
+                            <div class="dropIcon">
+                                <i class="fi fi-rr-angle-small-up dropRemove" style="display: inline;"></i>
+                                <i class="fi fi-rr-angle-small-down dropAdd" style="display: none;"></i>
+                            </div>
+                        </div>
+                        <div class="dropContent " style="display: block">
+                            <p class="pipe-list">
+                                <span>Accounting</span>
+                                <span>Corporate Tax</span>
+                                <span>UAE VAT</span>
+                                <span>Zakat</span>
+                                <span>UAE Banking</span>
+                                <span>Customs & Excise</span>
+                                <span>IFRS Reporting</span>
+                                <span>MIS Reporting</span>
+                                <span>Microsoft Excel</span>
+                                <span>Zoho Books</span>
+                                <span>Business English</span>
+                                <span>Interview</span>
+                                <span>Aptitude</span>
+                            </p>
+                        </div>
+                    </li>
+                    <li id="outcomes" class="dropList additionalInfoContent">
+                        <div class="dropBox">
+                            <h2 class="title">Program Highlights</h2>
+                            <div class="dropIcon">
+                                <i class="fi fi-rr-angle-small-up dropRemove" style="display: inline;"></i>
+                                <i class="fi fi-rr-angle-small-down dropAdd" style="display: none;"></i>
+                            </div>
+                        </div>
+                        <div class="dropContent" style="display: block">
+                            <ul>
+                                <li>AFM Gulf Online is designed exclusively for commerce professionals and aspirants to
+                                    take their careers a step further—aligned with the demands of the Gulf market.
+                                </li>
+                                <li>Course Completion Certificate issued by CAPITAIRE and the Regional Skill Development
+                                    and Certification Authority (RSDCA).
+                                </li>
+                                <li>Mode of Communication: Sessions will be conducted in Malayalam and English for
+                                    better understanding and engagement.
+                                </li>
+                                <li>The video recording of each session will be available for the next 90 days.</li>
+                            </ul>
+                        </div>
+                    </li>
+
+
+                </ul>
+            </div>
+            <form action="" id="registerForm" method="post" register_form>
+                <div class="formDiv">
+                    <h4 class="title">Enquire Now
+                    </h4>
+                    <div class="inputDiv xlDiv" input_container="">
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Full name<sup>*</sup>
+                        </label>
+                        <input type="text" id="{{ id }}" name="Name" placeholder="" required="" class="inputElem" create_input="name">
+                        <span class="messageBox"></span>
+                    </div>
+                    <div class="inputDiv xlDiv" input_container="">
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Phone Number<sup>*</sup>
+                        </label>
+                        <input type="text" id="{{ id }}" name="Mobile" placeholder="" required="" onkeyup="mobileValidation(event)" class="inputElem mobile-valid" create_input="contact_number">
+                        <span class="messageBox"></span>
+                    </div>
+                    <div class="inputDiv xlDiv" input_container="">
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Email Id<sup>*</sup>
+                        </label>
+                        <input type="email" id="{{ id }}" name="Email" placeholder="" required="" onkeyup="emailValidation(event)" class="inputElem" create_input="email">
+                        <span class="messageBox"></span>
+                    </div>
+                  {#  <div class="inputDiv xlDiv" input_container="">
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Date of Birth<sup>*</sup>
+                        </label>
+                        <input type="date" id="{{ id }}" name="DOB" placeholder="" required="" class="inputElem" create_input="dob">
+                        <span class="messageBox"></span>
+                    </div>
+                    <div class="inputDiv xlDiv" input_container="">
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Gender<sup>*</sup>
+                        </label>
+                        <select name="Gender" id="{{ id }}" required="" class="inputElem" create_input="gender" style="color: black !important;">
+                            <option value="">Select</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <span class="messageBox"></span>
+                    </div>#}
+                    <div class="inputDiv xlDiv" input_container="">
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Location<sup>*</sup>
+                        </label>
+                        <input type="text" id="{{ id }}" name="Location" placeholder="" required="" class="inputElem" create_input="location">
+                        <span class="messageBox"></span>
+                    </div>
+                    <div class="inputDiv xlDiv" input_container="" bis_skin_checked="1">
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Qualification<sup>*</sup>
+                        </label>
+
+                        <input type="text" id="{{ id }}" name="qualification" create_input="qualification" placeholder="" required="">
+                        <p class="messageBox" mode="error"></p>
+                    </div>
+                    <div class="inputDiv xlDiv" input_container="" bis_skin_checked="1">
+                        {% set id = uniqueId() %}
+                        <label for="{{ id }}">Year of Graduation<sup>*</sup>
+                        </label>
+
+                        <input type="text" id="{{ id }}" name="graduation_year" create_input="graduation_year" placeholder="" required="">
+                        <p class="messageBox" mode="error"></p>
+                    </div>
+                    <input type="hidden" create_input="source" value="afm_gulf_registration_form">
+                    <input type="hidden" create_input="course" value="afm_gulf_online">
+                    <div class="btnDiv xlDiv">
+                        <button id="registerSubmit" type="submit" class="filledBtn xlBtn xlDiv" click="{
+							                        action: ajax_action,
+							                        method: create,
+							                        url:/leads/create,
+							                        input_fields_identifier: create_input,
+							                        form_container: [register_form],
+							                         data_optimize_function: validatePhoneFieldForContactForm,
+							                         success_function: redirectTo,
+							                                redirection_url: /thank-you,
+
+							                        {#success_function: reloadPage,
+							                        success_message: Thank You! We will contact you soon...,#}
+							                    }">Apply
+                            <span class="loader1"></span>
+                        </button>
+                    </div>
+                    <p class="note">* mandatory fields</p>
+                </div>
+            </form>
+        </section>
+        <section id="#testimonials" class="profileCarouselSection">
+            <div class="titleDiv">
+                <h2 class="title">
+                    Carving new career pathways!</h2>
+                <p>Below are our champs who have found their career goals.</p>
+                <p></p>
+            </div>
+            {#            <div class="rating"><img src="/images/Google-reviews.png"></div>#}
+            <div class="profileWrapper">
+                <div class="profileSlide">
+                    <div class="profile">
+                        <img class="profileImage" src="/images/placement/Shifana-Asharaf.png" alt="">
+                        <h5 class="name">Shifana Asharaf</h5>
+                        <div class="logo"><img class="logo" src="/images/placement/EY.webp" alt=""></div>
+                    </div>
+                    <div class="profile">
+                        <img class="profileImage" src="/images/placement/Padma-Deepak.png" alt="">
+                        <h5 class="name">
+                            Padma Deepak
+                        </h5>
+                        <div class="logo"><img class="logo" src="/images/placement/Tasty Nibbles.webp" alt=""></div>
+                    </div>
+                    <div class="profile">
+                        <img class="profileImage" src="/images/placement/Amritha.png" alt="">
+                        <h5 class="name">Amritha</h5>
+                        <div class="logo"><img class="logo" src="/images/placement/Saju Jinsho.webp" alt=""></div>
+                    </div>
+                    <div class="profile">
+                        <img class="profileImage" src="/images/placement/Archana.png" alt="">
+                        <h5 class="name">Archana</h5>
+                        <div class="logo"><img class="logo" src="/images/placement/Ameya.webp" alt=""></div>
+                    </div>
+                    <div class="profile">
+                        <img class="profileImage" src="/images/placement/Azif-Shaji.png" alt="">
+                        <h5 class="name">Azif Shaji</h5>
+                        <div class="logo"><img class="logo" src="/images/placement/Musafir.webp" alt=""></div>
+                    </div>
+                    <div class="profile">
+                        <img class="profileImage" src="/images/placement/Paul-Sebastian.png" alt="">
+                        <h5 class="name">Paul Sebastian</h5>
+                        <div class="logo"><img class="logo" src="/images/placement/Sajive Associates.webp" alt=""></div>
+                    </div>
+                    <div class="profile">
+                        <img class="profileImage" src="/images/placement/Roshan-Thomas-Varghese.png" alt="">
+                        <h5 class="name">Roshan Varghese</h5>
+                        <div class="logo"><img class="logo" src="/images/placement/Mantle.webp" alt=""></div>
+                    </div>
+                    <div class="profile">
+                        <img class="profileImage" src="/images/placement/Shifna.png" alt="">
+                        <h5 class="name">Shifna K K</h5>
+                        <div class="logo"><img class="logo" src="/images/placement/Deugro.webp" alt=""></div>
+                    </div>
+                    <div class="profile">
+                        <img class="profileImage" src="/images/placement/Yameema-Jose.png" alt="">
+                        <h5 class="name">Yameema Jose</h5>
+                        <div class="logo"><img class="logo" src="/images/placement/Mound Zion.webp" alt=""></div>
+                    </div>
+                    <div class="profile">
+                        <img class="profileImage" src="/images/placement/Mariya-Benny.png" alt="">
+                        <h5 class="name">Mariya Benny</h5>
+                        <div class="logo"><img class="logo" src="/images/placement/Abhijith Preman.webp" alt=""></div>
+                    </div>
+                    <div class="profile">
+                        <img class="profileImage" src="/images/placement/Aparna.png" alt="">
+                        <h5 class="name">Aparna</h5>
+                        <div class="logo"><img class="logo" src="/images/placement/Lulu.webp" alt=""></div>
+                    </div>
+                    <div class="profile">
+                        <img class="profileImage" src="/images/placement/Joshua-Julies.png" alt="">
+                        <h5 class="name">Joshua Julies</h5>
+                        <div class="logo"><img class="logo" src="/images/placement/Ather.webp" alt=""></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section
+                class="cardSliderSection">
+            {#<div class="titleDiv">
+			            <h2 class="title">Complementary Programs & Team Building Activities</h2>
+			            <p>SPECIAL 40's complementary programs and team-building activities help our students go the extra mile to
+			                become proactive team players and problem solvers.</p>
+			        </div>#}
+            <div id="instaCardDiv" class="cardSlider">
+
+
+                <div class="instaCard">
+                    <div class="imageDiv">
+                        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DGYAvCcJ-ud/" data-instgrm-version="14"></blockquote>
+
+                    </div>
+                </div>
+                <div class="instaCard">
+                    <div class="imageDiv">
+                        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DGDWDPFMSdd/" data-instgrm-version="14"></blockquote>
+
+                    </div>
+
+                </div>
+
+
+                <div class="instaCard">
+                    <div class="imageDiv">
+                        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DExL4sRy6y3/" data-instgrm-version="14"></blockquote>
+                    </div>
+
+                </div>
+                <div class="instaCard">
+                    <div class="imageDiv">
+                        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DGk_TiqBUZX/" data-instgrm-version="14"></blockquote>
+
+                    </div>
+
+                </div>
+                <div class="instaCard">
+                    <div class="imageDiv">
+                        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DIBhX0fSUbT/" data-instgrm-version="14"></blockquote>
+                    </div>
+
+                </div>
+
+
+                <div class="instaCard">
+                    <div class="imageDiv">
+                        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DFfW3_jAEzY/" data-instgrm-version="14"></blockquote>
+
+                    </div>
+
+                </div>
+                <div class="instaCard">
+                    <div class="imageDiv">
+                        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DFc359Oi3GX" data-instgrm-version="14"></blockquote>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="slideControler">
+                <div onclick="sideScrollCards('instaCardDiv','instaCard','prev',1);">
+                    <i class="fi fi-rr-arrow-small-left"></i>
+                </div>
+                <div onclick="sideScrollCards('instaCardDiv','instaCard','next',1);">
+                    <i class="fi fi-rr-arrow-small-right"></i>
+                </div>
+            </div>
+        </section>
+    </main>
+    <section class="faqSection">
+        <div class="titleDiv">
+            <h2 class="title">FAQ's</h2>
+        </div>
+
+        <ul class="dropDownDiv">
+            <li class="dropList">
+                <div class="dropBox">
+                    <h5 class="title">What is the fee for the program?</h5>
+                    <div class="dropIcon">
+                        <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                        <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                    </div>
+                </div>
+                <div class="dropContent">
+                    <p>All of SPECIAL 40's programs have been created with reasonable fees, structured to make this
+                        opportunity accessible to all deserving candidates.</p>
+                    <p>Applicants can apply for CAPITAIRE's scholarship program by mentioning it in the application
+                        form and submitting the required documents.</p>
+                    <p>To know more, contact us at:</p>
+                    <a href="tel:+919946271580">
+                        <i class="fi fi-rr-phone-call"></i>
+                        +91 9946271580</a>
+                    <a href="mailto:info@special40.com">
+                        <i class="fi fi-rr-envelope"></i>
+                        info@special40.com</a>
+                </div>
+            </li>
+            <li class="dropList">
+                <div class="dropBox">
+                    <h5 class="title">Who will be teaching the students?</h5>
+                    <div class="dropIcon">
+                        <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                        <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                    </div>
+                </div>
+                <div class="dropContent">
+                    <p>The training will be conducted by our core consulting team, made up of qualified CA/CMA/ACCA
+                        professionals.</p>
+                </div>
+            </li>
+            {#     <li class="dropList">
+			                <div class="dropBox">
+			                    <h5 class="title">What happens after the completion of the program?</h5>
+			                    <div class="dropIcon">
+			                        <i class="fi fi-rr-angle-small-up dropRemove"></i>
+			                        <i class="fi fi-rr-angle-small-down dropAdd"></i>
+			                    </div>
+			                </div>
+			                <div class="dropContent">
+			                    <p>Graduates will be equipped to support a company from scratch and help it grow into a
+			                        100-crore enterprise.</p>
+			                    <p>CAPITAIRE provides a bridge to help individuals from Special 40 find their roles in our
+			                        extensive clientele.</p>
+			                    <p>Participants will also have ongoing support and guidance from CAPITAIRE’s core team for any
+			                        practical challenges faced during their careers.</p>
+			                </div>
+			            </li>
+			               <li class="dropList">
+			                <div class="dropBox">
+			                    <h5 class="title">Is CAPITAIRE a coaching centre?</h5>
+			                    <div class="dropIcon">
+			                        <i class="fi fi-rr-angle-small-up dropRemove"></i>
+			                        <i class="fi fi-rr-angle-small-down dropAdd"></i>
+			                    </div>
+			                </div>
+			                <div class="dropContent">
+			                    <p>No. CAPITAIRE is a business consulting firm providing Tax, Accounting, and Business Advisory
+			                        services, with offices in Kochi, Kuwait, Qatar, Dubai and Saudi Arabia.</p>
+			                </div>
+			            </li>
+			            <li class="dropList">
+			                <div class="dropBox">
+			                    <h5 class="title">Where will the classes be conducted?</h5>
+			                    <div class="dropIcon">
+			                        <i class="fi fi-rr-angle-small-up dropRemove"></i>
+			                        <i class="fi fi-rr-angle-small-down dropAdd"></i>
+			                    </div>
+			                </div>
+			                <div class="dropContent">
+			                    <p>The classes will be conducted at CAPITAIRE’s corporate office in Vytilla, Ernakulam.</p>
+			                </div>
+			            </li>#}
+            <li class="dropList">
+                <div class="dropBox">
+                    <h5 class="title">How will this course help me in my career in commerce?</h5>
+                    <div class="dropIcon">
+                        <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                        <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                    </div>
+                </div>
+                <div class="dropContent">
+                    <p>Special 40 provides practical knowledge taught by professionals with real-world experience,
+                        ensuring candidates are prepared to excel in interviews and on the job.</p>
+                    <p>The program bridges the gap between theoretical learning and practical application, offering
+                        a significant advantage in career growth.</p>
+                </div>
+            </li>
+        </ul>
+    </section>
+    <style>
+        @media(max-width:720px) {
+            #instaCardDiv {
+                overflow: auto;
+            }
+            .slideControler {
+                display: none !important;
+            }
+        }
+        .cardSliderSection .cardSlider .instaCard .imageDiv img,
+        .cardSliderSection .cardSlider .instaCard .imageDiv blockquote,
+        .cardSliderSection .cardSlider .instaCard .imageDiv iframe {
+            height: 500px;
+        }
+        .cardSliderSection .cardSlider .instaCard .imageDiv::before {
+            display: none
+        }
+
+        .cardSliderSection:has(.instaCard) .cardSlider {
+            gap: unset;
+        }
+
+        .cardSliderSection .cardSlider .instaCard {
+            min-width: 326px !important;
+            margin-right: 10px;
+        }
+
+        .cardSliderSection {
+            margin-left: clamp(var(--section-space-x), (clamp(100%, 100%, var(--container-max-width)) - var(--section-max-width)) / 2, 100%);
+            margin-right: clamp(var(--section-space-x), (clamp(100%, 100%, var(--container-max-width)) - var(--section-max-width)) / 2, 100%);
+        }
+
+        .cardSliderSection .titleDiv,
+        .cardSliderSection .cardSlider {
+            padding-left: unset;
+            padding-right: unset;
+        }
+        .courseDetailsMainContainer .additionalInfoSection form {
+            border: 1px solid var(--color2);
+        }
+    </style>
+{% endblock %}
+{% block script %}{% endblock %}

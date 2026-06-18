@@ -1,0 +1,92 @@
+{% extends "pages/entrepreneurship-challenge/base.twig" %}
+{% block meta %}
+{% endblock %}
+{% block css %}
+{% endblock %}
+{% block body %}
+    <style>
+        .headerSection {
+            display: none !important;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+            background-color: #fff;
+            height: 50px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .header .logo img {
+            width: 180px;
+            height: auto;
+        }
+        /*reduce the size of the logo under 800px*/
+        @media (max-width: 800px) {
+            .header .logo img {
+                width: 120px;
+            }
+            .header .button-section  span{
+                display: none;
+            }
+            .header .button-section a i{
+                font-size:15px !important;
+            }
+        }
+        .header .button-section {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 0.2rem;
+        }
+        .header .button-section a{
+            margin-left:1px;
+            font-size: 14px !important;
+        }
+        .header .button-section a span{
+            margin-left: 5px;
+            margin-right: 5px;
+        }
+        .header .button-section a i{
+            font-size:11px !important;
+        }
+    </style>
+    <div class="header">
+
+        <div class="logo">
+            <img src="https://res.cloudinary.com/capitaire/image/upload/v1737542443/realtors/website/Asset_1_1_khqxi2.png"
+                 alt="">
+        </div>
+        <div class="button-section">
+            <a href="/entrepreneurship-challenge" class="outlinedBtn smBtn"><i class="icon fi fi-rr-home"></i><span>Home</span> </a>
+            <a href="/authentication/log-out" class="outlinedBtn smBtn"><span>Log Out</span><i class="icon fi fi-rr-sign-out-alt"></i></a>
+        </div>
+
+    </div>
+
+    <section class="messageSection">
+
+
+
+        <h1 class="title">Registration Successful!</h1>
+        <h5>Please Note: </h5>
+        <h5>Kindly login before May 30 to submit the Pitch Deck/Business Plan and scan or photo of College ID
+            cards of participants. This is mandatory for participating in the competition.</h5>
+        <h5>Looking forward to your presentation!</h5>
+        <h5>For More Details, Contact: </h5>
+        <div style="justify-content: center" class="btnDiv">
+            <a href="tel:+919946271580" class="filledBtn xlBtn"> +91 9946271580</a>
+            <a href="tel:+918590940353" class="filledBtn xlBtn"> +91 8590940353</a>
+        </div>
+        <div style="justify-content: center" class="btnDiv">
+            <a href="/entrepreneurship-challenge/register" class="outlinedBtn xlBtn"> Upload Investor Pitch Deck & ID
+                Cards</a>
+        </div>
+    </section>
+
+{% endblock %}
+{% block script %}
+
+{% endblock %}

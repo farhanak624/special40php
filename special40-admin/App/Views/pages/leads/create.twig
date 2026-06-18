@@ -1,0 +1,174 @@
+{% extends "/pages/dashboard-base.twig" %}
+{% block dashboard %}
+    <!--Create Lead Popup-->
+    <section class="createDataPage" create_lead>
+        <nav class="viewDataNavSection">
+            <div class="popupClose popupCloseIcon" page_go_back_button>
+                <i class="fi fi-rr-angle-left"></i>
+            </div>
+            <div class="btnDiv">
+                <a page_go_back_button class="btn2 xlBtn">Cancel</a>
+                <button type="button" class="btn1 xlBtn" click="{
+                        action: ajax_action,
+                        method: create,
+                        url:/leads/create,
+                        input_fields_identifier: create_input,
+                        form_container: [create_lead],
+                        success_function: goBack,
+                        success_message: Lead Created Successfully,
+                }">Create
+                    <div class="loader"></div>
+                </button>
+            </div>
+            <div class="detailsDiv">
+            </div>
+        </nav>
+        <div class="viewDataDetailsSection">
+            <form class="mainDetails">
+                <div class="titleDiv">
+                    <div class="title" input_container>
+                        <input type="text" id="{{ ""|uniqueId() }}" placeholder="Write Lead Name" required
+                               create_input="name">
+                        <p class="messageBox"></p>
+                    </div>
+                    <input type="hidden" id="{{ ""|uniqueId() }}"  required
+                           create_input="course" value="afm_india">
+                </div>
+                <div class="horizontalInputDiv">
+                    <div class="formDiv">
+                        <div class="inputDiv xlDiv" input_container>
+                            {% set id = uniqueId() %}
+                            <label for="{{ id }}">Email</label>
+                            <input type="email" id="{{ id }}" name="email" placeholder="Email Address" required create_input="email">
+                            <p class="messageBox"></p>
+                        </div>
+                        <div class="inputDiv xlDiv" input_container>
+                            {% set id = uniqueId() %}
+                            <label for="{{ id }}">Mobile</label>
+                            <input type="text" id="{{ id }}" name="contact_number" placeholder="Phone Number" required create_input="contact_number">
+                            <p class="messageBox"></p>
+                        </div>
+                        <div class="inputDiv xlDiv" input_container>
+                            {% set id = uniqueId() %}
+                            <label for="{{ id }}">Gender</label>
+                            <selector id="{{ id }}" create_input="gender">
+                                <selected>
+                                    <items>
+                                        <item>Choose</item>
+                                    </items>
+                                </selected>
+                                <options>
+                                    <item value="male">Male</item>
+                                    <item value="female">Female</item>
+                                    <item value="other">Other</item>
+                                </options>
+                            </selector>
+                                <p class="messageBox"></p>
+                        </div>
+                        <div class="inputDiv xlDiv" input_container>
+                            {% set id = uniqueId() %}
+                            <label for="{{ id }}">Date of Birth</label>
+                            <input type="date" id="{{ id }}" name="dob" placeholder="Date of Birth"  create_input="dob">
+                            <p class="messageBox"></p>
+                        </div>
+                        <div class="inputDiv xlDiv" input_container>
+                            {% set id = uniqueId() %}
+                            <label for="{{ id }}">City</label>
+                            <input type="text" id="{{ id }}" name="city" placeholder="City" required create_input="city">
+                            <p class="messageBox"></p>
+                        </div>
+                        <div class="inputDiv xlDiv" input_container>
+                            {% set id = uniqueId() %}
+                            <label for="{{ id }}">Location</label>
+                            <input type="text" id="{{ id }}" name="location" placeholder="Location"  create_input="location">
+                            <p class="messageBox"></p>
+                        </div>
+                        <div class="inputDiv xlDiv" input_container>
+                            {% set id = uniqueId() %}
+                            <label for="{{ id }}">Qualification</label>
+                            <input type="text" id="{{ id }}" name="qualification" placeholder="Qualification" required create_input="qualification">
+                            <p class="messageBox"></p>
+                        </div>
+                        <div class="inputDiv xlDiv" input_container>
+                            {% set id = uniqueId() %}
+                            <label for="{{ id }}">Year of Graduation</label>
+                            <input type="text" id="{{ id }}" name="graduation_year" placeholder="Year of Graduation"  create_input="graduation_year">
+                            <p class="messageBox"></p>
+                        </div>
+                        <div class="inputDiv xlDiv" input_container>
+                            {% set id = uniqueId() %}
+                            <label class="mainDetailsLabel" for="{{ id }}">Lead Source</label>
+                            <selector id="{{ id }}" create_input="primary" object="origin" placeholder="Select Source" required>
+                                <selected>
+                                    <items>
+                                        <item>Choose</item>
+                                    </items>
+                                </selected>
+                                <options>
+                                    <search>
+                                        <input type="text" placeholder="Search" class="searchInput"
+                                               selector_search_input>
+                                        <span class="icon"><i class="fas fa-search"></i></span>
+                                    </search>
+                                    <item value="call">Call</item>
+                                    <item value="WhatsApp">WhatsApp</item>
+                                    <item value="ad">AD</item>
+                                    <item value="refer">Refer</item>
+                                    <item value="website">Website</item>
+                                    <item value="google_form">Google Form</item>
+                                    <item value="sales">Sales</item>
+                                    <item value="workshop">Workshop</item>
+                                    <item value="others">Others</item>
+                                </options>
+                            </selector>
+                            <p class="messageBox"></p>
+                        </div>
+
+                        <div class="inputDiv xlDiv" input_container>
+                            {% set id = uniqueId() %}
+                            <label class="mainDetailsLabel" for="{{ id }}">Source Details</label>
+                            <input type="text" id="{{ id }}" placeholder="" create_input="secondary" object="origin">
+                            <p class="messageBox"></p>
+                        </div>
+                        <div class="inputDiv xlDiv" input_container sales_primary>
+                            {% set id = uniqueId() %}
+                            <label for="sales_person">Sales Person</label>
+                            <selector class="profileInput" id="handler" create_input="sales_person"
+                                      placeholder="Select Sales Person"
+                                      hover_drop_down>
+                                <selected>
+                                    <items></items>
+                                </selected>
+                                <options>
+                                  <item value="">Choose</item>
+                                    {% for user in common.usersList %}
+                                        <item value="{{ user.id }}"><img src="{{ user.avatar }}"> {{ user.name }}
+                                        </item>
+                                    {% endfor %}
+                                </options>
+                            </selector>
+                            <p class="messageBox"></p>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="popupClose popupCloseBg"></div>
+    </section>
+{% endblock %}
+{% block script %}
+    <script>
+        $(document).ready(function () {
+            $('[sales_primary]').hide();
+            $('[create_input="primary"]').on('change', function () {
+                var val = $(this).attr('value') || $(this).value();
+                if (val === 'sales' || val === 'workshop') {
+                    $('[sales_primary]').slideDown(200);
+                } else {
+                    $('[sales_primary]').slideUp(200);
+                }
+            });
+        });
+    </script>
+{% endblock %}
+

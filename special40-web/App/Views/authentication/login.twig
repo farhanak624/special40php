@@ -1,0 +1,172 @@
+{% extends "/base.twig" %}
+{% block meta %}
+{% endblock %}
+{% block css %}
+{% endblock %}
+{% block body %}
+    <style>
+        #mainContainer {
+            padding-top: 0 !important;
+        }
+
+        .headerSection {
+            display: none !important;
+        }
+
+        footer {
+            display: none !important;
+        }
+    </style>
+    <section class="authenticationSection" style="background-image: url(/images/home/2.jpg);">
+        <div id="authentication" class="authenticationDiv">
+            <div class="slideNavTab">
+                <a onclick="tabBar('#authentication', 0, event)" class="activeTabMenu tabMenu">Clients</a>
+                <a href="https://admin.calicleanqueens.com" target="_blank"
+                   class="tabMenu">Staff</a>
+            </div>
+            <div class="authenticationContainer">
+                <div class="tabBarWrapper">
+                    <div class="tabBarSlide">
+                        <h4 class="heading">Sign in!</h4>
+                        <form id="loginForm" method="post" action="">
+                            <div class="inputDiv xlDiv">
+                                <label for="">Login</label>
+                                <input type="email" id="client-authentication-form-email"
+                                       name="client-authentication-form-email"
+                                       placeholder="Email or phone" required="" signinfield="">
+                                <p class="messageBox"></p>
+                            </div>
+                            <div class="inputDiv xlDiv">
+                                <label for="authentication-form-password">Password</label>
+                                <div class="inputBox">
+                                    <input style="text-align: left" type="password" id="client-authentication-form-password"
+                                           name="client-authentication-form-password"
+                                           placeholder="Enter Your Password">
+                                    <div class="passwordShowIconDiv"
+                                         onclick="passwordTextShow('#client-authentication-form-password','.show','.hide','showIcon')">
+                                        <i class="hide fi fi-rr-eye-crossed"></i>
+                                        <i class="show showIcon fi fi-rr-eye"></i>
+                                    </div>
+                                </div>
+                                <p class="messageBox"></p>
+                            </div>
+                            <button style="margin: 0 auto" id="client-authentication-form-submit"
+                                    class="filledBtn xlBtn">SIGN IN
+                                <span class="loader"></span></button>
+                            <a style="margin: 5px 0;margin-top: 10px" href="/sign-up" class="bottomLink"><span> Sign up<i
+                                            class="fi fi-rr-arrow-small-right"></i></span></a>
+                            <a style="margin: 5px 0" href="/forgot-password" class="bottomLink"><span>Forgot your password?<i
+                                            class="fi fi-rr-arrow-small-right"></i></span></a>
+                            <a style="margin: 5px 0" href="" class="bottomLink"><span>Didn't receive confirmation instructions?<i
+                                            class="fi fi-rr-arrow-small-right"></i></span></a>
+                        </form>
+                    </div>
+                    {#<div class="tabBarSlide">
+                        <h4 class="heading">Sign in!</h4>
+                        <div class="note">
+                            <p>We are excited to announce our new website, If you are having trouble logging into your
+                                account,
+                                don’t
+                                worry!
+                                please reset your password by <a href="">clicking here</a> and that should solve your
+                                issue 🙂
+                                Thank you for you patience!</p>
+                        </div>
+                        <div class="inputDiv xlDiv">
+                            <label for="">Login</label>
+                            <input type="email" id="staff-authentication-form-email"
+                                   name="staff-authentication-form-email"
+                                   placeholder="Email or phone" required="" signinfield="">
+                            <p class="messageBox"></p>
+                        </div>
+                        <div class="inputDiv xlDiv">
+                            <label for="authentication-form-password">Password</label>
+                            <div class="inputBox">
+                                <input type="password" id="staff-authentication-form-password"
+                                       name="staff-authentication-form-password"
+                                       placeholder="Enter Your Password">
+                                <div class="passwordShowIconDiv"
+                                     onclick="passwordTextShow('#authentication-form-password','.show','.hide','showIcon')">
+                                    <i class="hide fi fi-rr-eye-crossed"></i>
+                                    <i class="show showIcon fi fi-rr-eye"></i>
+                                </div>
+                            </div>
+                            <p class="messageBox"></p>
+                        </div>
+                        <a href="/sign-up" class="bottomLink">New user? <span>Click Here</span></a>
+                        <button id="staff-authentication-form-submit" class="filledBtn xlBtn">SIGN IN
+                            <span class="loader"></span></button>
+                        <a href="/forgot-password" class="bottomLink"><span>Forgot Password<i
+                                        class="fi fi-rr-arrow-small-right"></i></span></a>
+                    </div>#}
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+{% endblock %}
+{% block script %}
+    <script>
+        $("#client-authentication-form-submit").on("click", function (e) {
+            e.preventDefault();
+            let elem = $(this);
+            elem.removeClass("buttonShake");
+            let loadingGif = $(this).find(".loader");
+            if (loadingGif.is(":visible")) {
+                return false;
+            }
+            loadingGif.show();
+            let data = {
+                password: $("#client-authentication-form-password").val(),
+                email: $("#client-authentication-form-email").val()
+            }
+            $.post("/authentication/loginFormSubmit", data).done(function (returnData) {
+                loadingGif.hide();
+                $("#client-authentication-form-submit").addClass("buttonShake");
+                processAjaxReturnData(returnData, {
+                    loginFailure: function () {
+                        elem.closest('form').find(".formMessage").text("email and password not matching");
+                    },
+                    error: function () {
+                        elem.closest('form').find(".formMessage").text("An error occurred");
+                    },
+                    success: function () {
+                        location.href="/";
+                    }
+                });
+            });
+        });
+        $("#staff-authentication-form-submit").on("click", function (e) {
+            e.preventDefault();
+            let elem = $(this);
+            elem.removeClass("buttonShake");
+            let loadingGif = $(this).find(".loader");
+            if (loadingGif.is(":visible")) {
+                return false;
+            }
+            loadingGif.show();
+            let data = {
+                password: $("#staff-authentication-form-password").val(),
+                email: $("#staff-authentication-form-email").val()
+            }
+            $.post("/authentication/login", data).done(function (returnData) {
+                loadingGif.hide();
+                $("#staff-authentication-form-submit").addClass("buttonShake");
+                processAjaxReturnData(returnData, {
+                    loginFailure: function () {
+                        elem.closest('form').find(".formMessage").text("email and password not matching");
+                    },
+                    error: function () {
+                        elem.closest('form').find(".formMessage").text("An error occurred");
+                    },
+                    success: function () {
+                        location.reload();
+                    }
+                });
+            });
+        });
+
+
+    </script>
+{% endblock %}

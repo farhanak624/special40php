@@ -1,0 +1,1500 @@
+{% extends "/base.twig" %}
+{% block meta %}
+
+    <title>Zoho and UAE Accounting | Special40</title>
+
+    <meta name="description"
+          content="Advance your accounting career in GCC countries with Special40’s recorded Zoho & UAE Accounting Course. Learn practical concepts in VAT, Corporate Tax, Banking, and ERP modules through 30 comprehensive sessions.">
+
+    <meta property="og:title" content="Special40 – Zoho & UAE Accounting Course">
+    <meta property="og:description"
+          content="Build real-world accounting skills with Special40’s recorded Zoho & UAE Accounting Course. Gain practical knowledge in VAT, Corporate Tax, and financial reporting tailored for GCC professionals.">
+    <meta property="og:url" content="https://special40.com/course/uae_zoho_accounting">
+    <meta property="og:image" content="https://www.special40.com/images/courses/zoho-banner-og.png">
+
+    <meta property="og:type" content="website">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Special40 – Zoho & UAE Accounting Course">
+    <meta name="twitter:description" content="Advance your GCC accounting career with Special40’s recorded Zoho & UAE Accounting Course. Practical VAT, Corporate Tax, and ERP training in 30 sessions.">
+    <meta name="twitter:image" content="https://www.special40.com/images/courses/zoho-banner-og.png">
+    <meta name="robots" content="noindex, nofollow">
+
+{% endblock %}
+{% block css %}
+    <style>
+        .additionalInfoSection {
+            justify-content: space-between;
+        }
+
+        #courseInfoSection {
+            width: 55%;
+            padding: 1rem;
+            padding-left: 0;
+        }
+
+        .additionalInfoSection .dropContent ul li {
+            list-style-type: disc;
+            list-style-position: outside;
+            margin-bottom: 1rem;
+            margin-left: 12px
+        }
+
+        .additionalInfoSection .dropContent ul li::marker {
+            color: var(--color2);
+
+        }
+
+        #purchaseSection {
+            width: 40%;
+            padding: unset;
+            margin: unset;
+            max-width: 400px;
+        }
+
+        #purchaseSectionFloatingButton {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            z-index: 100;
+            width: 90%;
+            right: 0;
+            left: 0;
+            margin: 0 auto;
+            height: 50px;
+            border-radius: var(--radius);
+            background-color: var(--color2);
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 1.2rem;
+            box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.06) 0px 2px 4px -1px;
+        }
+
+        @media (min-width: 1024px) {
+            [purchase_button] {
+                width: 100% !important;
+            }
+        }
+
+
+        @media (max-width: 1024px) {
+            #courseInfoSection {
+                width: 100%;
+                order: 1 !important;
+            }
+
+            #mainContainer {
+                padding-bottom: 0 !important;
+            }
+
+            #purchaseSection {
+                width: 100%;
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                height: 100vh;
+                z-index: 100;
+                background-color: rgba(0, 0, 0, 0.8);
+                padding: 1rem;
+                overflow-y: hidden;
+            }
+
+            #purchaseSection .actionDiv {
+                width: calc(100% - 2rem);
+                position: absolute;
+                margin: 0 auto;
+                left: 0;
+                right: 0;
+                display: block;
+                height: 90vh;
+                overflow-y: scroll;
+                padding-bottom: 1rem;
+            }
+
+            #purchaseSectionFloatingButton {
+                display: flex;
+            }
+
+
+            [purchase_section_popup_close] {
+                display: flex !important;
+            }
+
+            [common_floating_buttons_in_base] {
+                display: none !important;
+            }
+
+        }
+
+        .pipe-list {
+            font-weight: 400;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .pipe-list span {
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            transition: all 0.2s ease;
+            border-left: 4px solid #C0E7B6;
+        }
+
+        .pipe-list span:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-left-color: #5ed1a4;
+        }
+
+
+        .additionalInfoContent h2 {
+            color: #545454;
+        }
+
+        .dropDownDiv .dropList .dropBox {
+            padding: 2.5rem 0 1rem 0;
+
+        }
+        .faqSection .dropDownDiv .dropList .dropBox,
+        .faqSection .dropDownDiv .dropList .dropContent {
+            background: #EBF1F0 !important;
+        }
+
+
+            .stickyPurchaseSection {
+                position: sticky;
+                top: 60px;
+                z-index: 100;
+            }
+
+            @media (max-width: 580px) {
+                .titleDiv img {
+                    width: 90%;
+                    height: auto !important;
+                }
+            }
+        .programHighlights ul li{
+            display: flex;
+            align-items: center;
+        }
+        .programHighlights .dropContent ul li {
+            margin: .5rem 0;
+            padding: 1rem;
+            border-radius: var(--radius);
+            background-color: #fff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 16px;
+            flex-shrink: 0;
+            color: #625e5e;
+            font-size: 1.2rem;
+            background-color: #FFDFB7;
+        }
+
+    </style>
+
+{% endblock %}
+{% block body %}
+
+    <main class="courseDetailsMainContainer">
+        <section class="detailsWallSection">
+            <div class="content">
+
+                <div class="titleDiv">
+                    <img style="width: auto;height: 50px" src="/images/courses/zoho-uae-accounting.svg" alt="">
+                    {# <h1 class="title">{{ course_name }}</h1>
+                    <p class="subTitle">UAE Zoho Accounting</p> #}
+                </div>
+                <p style="font-size: 0.99rem">Dreaming a finance career in gcc countries or stuck in career due to lack
+                    of knowledge in ERP Systems ?
+                </p>
+                <p>Your theoretical knowledge of accounting and compliance's only doesn't get you there</p>
+                <p>Get Hands on experience in Accounting in Zoho books under the mentorship of chartered accountants and
+                    experienced finance professionals.</p>
+                <div class="btnDiv">
+                    <li style="color:var(--color2);list-style:none;"><i class="fi fi-rr-play-alt" style="left: 0.1rem;"></i><a href="#courseContentSection" style="left: 0.4rem;bottom: 0.1rem;">See Demo</a></li>
+
+
+                </div>
+            </div>
+            <div class="highlightDiv">
+                <div class="highlight">
+                    <p class="label">Duration</p>
+                    <p class="value">{{ duration }}
+                    </p>
+                </div>
+                <div class="highlight">
+                    <p class="label">Best suited for </p>
+                    <p class="value">Anyone looking to build finance career in GCC countries</p>
+                </div>
+                <div class="highlight">
+                    <p class="label">Must Attend before </p>
+                    <p class="value">Taking up finance profession in GCC countries
+                    </p>
+                </div>
+                <div class="highlight">
+                    <p class="label">Mode </p>
+                    <p class="value"> Recorded
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="additionalInfoSection">
+            <div class="additionalInfo" style="order:unset" id="courseInfoSection">
+                <ul class="dropDownDiv">
+                    <li id="overview" class="dropList additionalInfoContent">
+                        <div class="dropBox">
+                            <h2 class="title">What’s in it for you?</h2>
+                            <div class="dropIcon">
+                                <i class="fi fi-rr-angle-small-up dropRemove" style="display: inline;"></i>
+                                <i class="fi fi-rr-angle-small-down dropAdd" style="display: none;"></i>
+                            </div>
+                        </div>
+                        <div class="dropContent" style="display: block">
+                            <ul>
+
+                                <li>
+                                    <h5>Job-Ready, Practical Training</h5>
+                                    <p>
+                                        Receive hands-on, job-oriented training designed specifically for aspiring
+                                        accountants in the Gulf region. This course equips you with real-world skills
+                                        that
+                                        go beyond theoretical knowledge, preparing you for immediate workplace impact
+                                        and
+                                        career advancement.
+                                    </p>
+                                </li>
+
+                                <li><h5>Master Zoho ERP Accounting Modules</h5>
+                                   <p> Gain a strong command of Zoho’s ERP ecosystem, with a focus on key accounting
+                                    processes such as:<br>
+
+                                    <span style="font-weight: 500"> Procure-to-Pay (P2P)</span> – From purchase
+                                    requisition to vendor payment.<br>
+
+                                    <span style="font-weight: 500">Order-to-Cash (O2C)</span> – Managing customer orders
+                                    through to payment collection.<br>
+
+                                    <span style="font-weight: 500">Record-to-Report (R2R)</span> – Recording
+                                    transactions and preparing financial reports. </p>
+                                </li>
+                                <li>
+                                    <h5> Deep Understanding of Gulf-Specific Business Scenarios</h5>
+                                    <p>Learn how to manage business transactions and financial processes tailored to the
+                                    regulatory and operational environment of the GCC countries. Practice with examples
+                                    and case studies relevant to local business contexts.</p>
+                                </li>
+                                <li>
+
+                                    <h5>Develop Core Accounting Software Expertise</h5>
+                                    <p>    Build proficiency in Zoho Books, enhancing your ability to work with financial data,
+                                    manage ledgers, and generate compliance-ready reports—skills that are easily
+                                    transferable across accounting platforms.</p>
+
+                                </li>
+                                <li>
+
+                                    <h5>Advanced Data Management & Financial Reporting Skills</h5>
+                                    <p>   Strengthen your ability to handle large volumes of accounting data, generate
+                                    accurate financial reports, and make data-driven decisions—all within the Zoho
+                                    environment.
+                                    </p>
+                                </li>
+                                <li>
+
+                                    <h5>Real-World Application Through Practical Scenarios</h5>
+                                    <p>  Work on actual accounting entries and case-based exercises that reflect real
+                                    business situations, helping you develop the confidence to manage day-to-day
+                                    accounting operations independently.</p>
+
+                                </li>
+                                <li>
+
+                                    <h5>Career Growth Beyond Entry-Level Roles</h5>
+                                    <p> Position yourself for mid-level and senior accounting roles in the Gulf by mastering
+                                    tools and processes that are in demand across industries using Zoho ERP</p>
+                                </li>
+
+                            </ul>
+                        </div>
+                    </li>
+                    <li id="skills" class="dropList additionalInfoContent">
+                        <div class="dropBox">
+                            <h2 class="title">Success skills you will acquire</h2>
+                            <div class="dropIcon">
+                                <i class="fi fi-rr-angle-small-up dropRemove" style="display: inline;"></i>
+                                <i class="fi fi-rr-angle-small-down dropAdd" style="display: none;"></i>
+                            </div>
+                        </div>
+                        <div class="dropContent " style="display: block">
+                            <p class="pipe-list">
+                                <span>Accounting</span>
+                                <span>Reports Module  in ERP</span>
+                                <span>VAT module in ERP</span>
+                                <span>Classification</span>
+                                <span>Corporate tax module in ERP</span>
+                                <span>Banking Module in ERP</span>
+                                <span>Recording</span>
+                                <span>Inventory Management in ERP</span>
+                                <span>Sales and Accounting Process  in ERP</span>
+                                <span>Procurement and Accounting Process in ERP</span>
+                            </p>
+                        </div>
+                    </li>
+                    <li id="outcomes" class="dropList additionalInfoContent programHighlights">
+                        <div class="dropBox">
+                            <h2 class="title">Program Highlights</h2>
+                            <div class="dropIcon">
+                                <i class="fi fi-rr-angle-small-up dropRemove" style="display: inline;"></i>
+                                <i class="fi fi-rr-angle-small-down dropAdd" style="display: none;"></i>
+                            </div>
+                        </div>
+                        <div class="dropContent" style="display: block">
+                            <ul>
+                                <li><div class="feature-icon">
+                                        <i class="fi fi-rr-briefcase"></i>
+                                    </div><div>This module is designed exclusively for commerce professionals and aspirants to take
+                                        their careers a step further—aligned with the demands of the GCC market.</div>
+                                </li>
+                                <li><div class="feature-icon">
+                                        <i class="fi fi-rr-award"></i>
+                                    </div><div>Course Completion Certificate issued by CAPITAIRE.</div></li>
+                                <li><div class="feature-icon">
+                                        <i class="fi fi-rr-language"></i>
+                                    </div><div>Mode of Communication: Sessions will be conducted in Malayalam and English for
+                                        better understanding and engagement.</div>
+                                </li>
+                                <li><div class="feature-icon">
+                                        <i class="fi fi-rr-clock"></i>
+                                    </div><div>The class will be available for the next six months from the date of purchase (180
+                                        Days).</div>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+                </ul>
+                <section class="faqSection" id="courseContentSection" style="padding-left:0;padding-right:0">
+                    <div class="titleDiv">
+                        <h2 class="title">Course Content</h2>
+                    </div>
+
+                    <ul class="dropDownDiv">
+                        {#      <li class="dropList">
+                            <div class="dropBox">
+                                <h5 class="title">Introduction to GCC (UAE) and Basics of Accounting</h5>
+                                <div class="dropIcon">
+                                    <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                                    <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                                </div>
+                            </div>
+                            <div class="dropContent">
+                                <p>An introductory session that helps learners understand the business environment in
+                                    the UAE and the importance of accounting. Covers types of business vehicles, the
+                                    concept of business, industry structures, and how value is created and distributed
+                                    across the supply chain.</p>
+                                <p> 60 Min</p>
+                            </div>
+                        </li> #}
+
+                        <li class="dropList" style="display: block;">
+                            <div class="dropBox">
+                                <h5 class="title">Introduction to Zoho Books & Organization Creation </h5>
+                                <div class="dropIcon">
+                                    <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                                    <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                                </div>
+                            </div>
+                            <div class="dropContent" style="display: block;">
+                                <style>
+                                    .video-container {
+                                        position: relative;
+                                        padding-top: 56.25%;
+                                        border-radius: 10px;
+                                        overflow: hidden;
+                                        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+                                    }
+
+                                    .video-container:hover {
+                                        transform: translateY(-5px);
+                                        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+                                    }
+
+                                    .video-container iframe {
+                                        position: absolute;
+                                        top: 0;
+                                        left: 0;
+                                        width: 100%;
+                                        height: 100%;
+                                        border: 0;
+                                    }
+
+                                    .video-info {
+                                        display: flex;
+                                        justify-content: space-between;
+                                        align-items: center;
+                                        padding: 20px 25px;
+                                        background-color: #f8fafc;
+                                        border-top: 1px solid #e2e8f0;
+                                    }
+
+                                    .duration {
+                                        display: flex;
+                                        align-items: center;
+                                        gap: 8px;
+                                        font-weight: 600;
+                                        color: #4f46e5;
+                                    }
+
+                                    .duration i {
+                                        font-size: 1.2rem;
+                                    }
+
+                                    .video-actions {
+                                        display: flex;
+                                        gap: 15px;
+                                    }
+
+                                    .action-btn {
+                                        background: white;
+                                        border: 1px solid #cbd5e1;
+                                        border-radius: 6px;
+                                        padding: 8px 15px;
+                                        display: flex;
+                                        align-items: center;
+                                        gap: 8px;
+                                        font-size: 0.9rem;
+                                        cursor: pointer;
+                                        transition: all 0.2s ease;
+                                    }
+
+                                    .action-btn:hover {
+                                        background: #4f46e5;
+                                        color: white;
+                                        border-color: #4f46e5;
+                                    }
+
+                                    .progress-bar {
+                                        height: 6px;
+                                        background: #e2e8f0;
+                                        border-radius: 3px;
+                                        margin-top: 10px;
+                                        overflow: hidden;
+                                    }
+
+                                    .progress {
+                                        height: 100%;
+                                        width: 65%;
+                                        background: linear-gradient(90deg, #4f46e5, #7c3aed);
+                                        border-radius: 3px;
+                                    }
+
+                                    @media (max-width: 768px) {
+
+                                        .video-info {
+                                            flex-direction: column;
+                                            align-items: flex-start;
+                                            gap: 15px;
+                                        }
+
+                                        .video-actions {
+                                            width: 100%;
+                                            justify-content: space-between;
+                                        }
+                                    }
+                                </style>
+                                <figure class="mediaWrapper">
+                                    <div class="video-container">
+                                        <iframe
+                                                id="video-player-iframe"
+                                                src="https://iframe.mediadelivery.net/embed/514332/0a8c6b14-08d6-4fb7-a90a-a0d78ba78bb1?autoplay=false&loop=false&muted=false&preload=false&responsive=true"
+                                                loading="lazy"
+                                                allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;"
+                                                allowfullscreen>
+                                        </iframe>
+                                    </div>
+                                </figure>
+                                <p>This session introduces Zoho Books as an accounting tool, highlighting how to set up
+                                    a new account, configure organization details, and navigate the home dashboard
+                                    efficiently. </p>
+
+                                <p> 9 Mins</p>
+                            </div>
+                        </li>
+                        <li class="dropList">
+                            <div class="dropBox">
+                                <h5 class="title">Introduction to Modules in Zoho Books </h5>
+                                <div class="dropIcon">
+                                    <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                                    <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                                </div>
+                            </div>
+                            <div class="dropContent">
+                                <p>An overview of all major functional modules in Zoho Books, explaining their purpose,
+                                    interconnections, and relevance in daily accounting operations. </p>
+                                <p>21 Mins</p>
+                            </div>
+                        </li>
+                        <li class="dropList">
+                            <div class="dropBox">
+                                <h5 class="title"> Chart of Accounts</h5>
+                                <div class="dropIcon">
+                                    <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                                    <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                                </div>
+                            </div>
+                            <div class="dropContent">
+                                <p> Provides an in-depth understanding of the Chart of Accounts, including
+                                    categorization into assets, liabilities, income, and expenses, and how to customize
+                                    it based on business needs in Zoho Books.</p>
+                                <p>10 Mins</p>
+                            </div>
+                        </li>
+                        <li class="dropList">
+                            <div class="dropBox">
+                                <h5 class="title">Accounting of Capital Transactions </h5>
+                                <div class="dropIcon">
+                                    <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                                    <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                                </div>
+                            </div>
+                            <div class="dropContent">
+                                <p>Explains the accounting treatment of capital transactions like equity infusion,
+                                    capital withdrawals, and shareholder contributions or loans. </p>
+                                <p>14 Mins</p>
+                            </div>
+                        </li>
+                        <li class="dropList">
+                            <div class="dropBox">
+                                <h5 class="title">Inventory Module - Item Creation</h5>
+                                <div class="dropIcon">
+                                    <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                                    <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                                </div>
+                            </div>
+                            <div class="dropContent">
+                                <p> Focuses on inventory management within Zoho Books, including how to create inventory
+                                    items and adjust quantities for accurate stock tracking.</p>
+                                <p>11 Mins</p>
+                            </div>
+                        </li>
+                        <li class="dropList">
+                            <div class="dropBox">
+                                <h5 class="title"> Purchase Module – Vendor Creation</h5>
+                                <div class="dropIcon">
+                                    <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                                    <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                                </div>
+                            </div>
+                            <div class="dropContent">
+                                <p> Teaches how to manually create vendor records and import bulk data efficiently into
+                                    Zoho Books.</p>
+                                <p>19 Mins</p>
+                            </div>
+                        </li>
+                        <li class="dropList">
+                            <div class="dropBox">
+                                <h5 class="title"> Purchase Module – Expense Accounting</h5>
+                                <div class="dropIcon">
+                                    <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                                    <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                                </div>
+                            </div>
+                            <div class="dropContent">
+                                <p>Covers the process of recording day-to-day business expenses and properly
+                                    categorizing them for reporting and tax compliance. </p>
+                                <p>13 Mins</p>
+                            </div>
+                        </li>
+                        <li class="dropList">
+                            <div class="dropBox">
+                                <h5 class="title"> Purchase Module – Recurring Expenses</h5>
+                                <div class="dropIcon">
+                                    <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                                    <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                                </div>
+                            </div>
+                            <div class="dropContent">
+                                <p>Demonstrates how to set up recurring expenses in Zoho Books, automating regular
+                                    entries like rent or subscriptions. </p>
+                                <p>6 Mins</p>
+                            </div>
+                        </li>
+                        <li class="dropList">
+                            <div class="dropBox">
+                                <h5 class="title">Purchase Module – Bills & VAT </h5>
+                                <div class="dropIcon">
+                                    <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                                    <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                                </div>
+                            </div>
+                            <div class="dropContent">
+                                <p> Delves into bill entry related to fixed assets, VAT-inclusive transactions, reverse
+                                    charge mechanism, and refundable VAT credits in purchase scenarios.</p>
+                                <p>30 Mins</p>
+                            </div>
+                        </li>
+                        <li class="dropList">
+                            <div class="dropBox">
+                                <h5 class="title">Purchase Module – Purchase Order </h5>
+                                <div class="dropIcon">
+                                    <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                                    <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                                </div>
+                            </div>
+                            <div class="dropContent">
+                                <p> Guides users through creating, editing, and managing Purchase Orders and
+                                    understanding their impact on purchase workflows.</p>
+                                <p> 15 Mins</p>
+                            </div>
+                        </li>
+                        <li class="dropList">
+                            <div class="dropBox">
+                                <h5 class="title"> Purchase Module – Inventory Bills</h5>
+                                <div class="dropIcon">
+                                    <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                                    <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                                </div>
+                            </div>
+                            <div class="dropContent">
+                                <p> Explains how to record inventory-related bills and match them with purchase orders
+                                    and stock movements.</p>
+                                <p>18 Mins</p>
+                            </div>
+                        </li>
+                        <li class="dropList">
+                            <div class="dropBox">
+                                <h5 class="title"> Purchase Module – Expense Accounting (As Bills) </h5>
+                                <div class="dropIcon">
+                                    <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                                    <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                                </div>
+                            </div>
+                            <div class="dropContent">
+                                <p>Covers the process of recording day-to-day business expenses by accruing them
+                                    (marking as payable) and properly categorizing them for reporting and tax
+                                    compliance.</p>
+                                <p>6 Mins</p>
+                            </div>
+                        </li>
+                        <li class="dropList">
+                            <div class="dropBox">
+                                <h5 class="title"> Purchase Module – Recurring Bills</h5>
+                                <div class="dropIcon">
+                                    <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                                    <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                                </div>
+                            </div>
+                            <div class="dropContent">
+                                <p>Covers automation of recurring bills entry, enabling smoother tracking of monthly
+                                    obligations. </p>
+                                <p> 6 Mins</p>
+                            </div>
+                        </li>
+                        <li class="dropList">
+                            <div class="dropBox">
+                                <h5 class="title">Purchase Module – Payments Made </h5>
+                                <div class="dropIcon">
+                                    <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                                    <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                                </div>
+                            </div>
+                            <div class="dropContent">
+                                <p> Details the process of recording payments to vendors and matching them with
+                                    respective bills or purchase orders.</p>
+                                <p>4 Mins</p>
+                            </div>
+                        </li>
+                        <li class="dropList">
+                            <div class="dropBox">
+                                <h5 class="title">Purchase Module – Vendor Credits </h5>
+                                <div class="dropIcon">
+                                    <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                                    <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                                </div>
+                            </div>
+                            <div class="dropContent">
+                                <p>Explains the handling of purchase returns through vendor credits and their
+                                    application against future purchases or refunds.</p>
+                                <p>6 Mins</p>
+                            </div>
+                        </li>
+                        <li class="dropList">
+                            <div class="dropBox">
+                                <h5 class="title">Sales Module – Customer Creation </h5>
+                                <div class="dropIcon">
+                                    <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                                    <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                                </div>
+                            </div>
+                            <div class="dropContent">
+                                <p>Shows how to create new customer profiles individually and through bulk data
+                                    import. </p>
+                                <p>9 Mins</p>
+                            </div>
+                        </li>
+                        <li class="dropList">
+                            <div class="dropBox">
+                                <h5 class="title">Sales Module – Quote Creation </h5>
+                                <div class="dropIcon">
+                                    <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                                    <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                                </div>
+                            </div>
+                            <div class="dropContent">
+                                <p>Guides through generating quotations for customers, customizing templates, and
+                                    tracking quote status. </p>
+                                <p>8 Mins</p>
+                            </div>
+                        </li>
+                        <li class="dropList">
+                            <div class="dropBox">
+                                <h5 class="title"> Sales Module – Sales Order Creation</h5>
+                                <div class="dropIcon">
+                                    <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                                    <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                                </div>
+                            </div>
+                            <div class="dropContent">
+                                <p>Demonstrates creation and management of Sales Orders, their conversion to invoices,
+                                    and fulfillment tracking. </p>
+                                <p>7 Mins</p>
+                            </div>
+                        </li>
+                        <li class="dropList">
+                            <div class="dropBox">
+                                <h5 class="title">Sales Module – Delivery Challan </h5>
+                                <div class="dropIcon">
+                                    <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                                    <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                                </div>
+                            </div>
+                            <div class="dropContent">
+                                <p> Covers the preparation of delivery challans to support physical delivery of
+                                    goods.</p>
+                                <p>5 Mins</p>
+                            </div>
+                        </li>
+                        <li class="dropList">
+                            <div class="dropBox">
+                                <h5 class="title">Sales Module – Invoices (One-time with VAT) </h5>
+                                <div class="dropIcon">
+                                    <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                                    <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                                </div>
+                            </div>
+                            <div class="dropContent">
+                                <p>Details invoice creation with VAT considerations under different business cases,
+                                    ensuring compliance and accurate reporting. </p>
+                                <p>33 Mins</p>
+                            </div>
+                        </li>
+                        <li class="dropList">
+                            <div class="dropBox">
+                                <h5 class="title"> Sales Module – Retainer Invoice</h5>
+                                <div class="dropIcon">
+                                    <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                                    <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                                </div>
+                            </div>
+                            <div class="dropContent">
+                                <p>Explains the concept and use of retainer invoices in service-based billing
+                                    scenarios. </p>
+                                <p>6 Mins</p>
+                            </div>
+                        </li>
+                        <li class="dropList">
+                            <div class="dropBox">
+                                <h5 class="title">Sales Module – Recurring Invoices </h5>
+                                <div class="dropIcon">
+                                    <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                                    <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                                </div>
+                            </div>
+                            <div class="dropContent">
+                                <p> Teaches how to automate recurring invoices for subscription-based or repeating
+                                    services.</p>
+                                <p>6 Mins</p>
+                            </div>
+                        </li>
+                        <li class="dropList">
+                            <div class="dropBox">
+                                <h5 class="title"> Sales Module – Payment Receipt</h5>
+                                <div class="dropIcon">
+                                    <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                                    <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                                </div>
+                            </div>
+                            <div class="dropContent">
+                                <p>Covers the process of recording received payments and reconciling them with
+                                    outstanding invoices. </p>
+                                <p>7 Mins</p>
+                            </div>
+                        </li>
+                        <li class="dropList">
+                            <div class="dropBox">
+                                <h5 class="title">Sales Module – Credit Note </h5>
+                                <div class="dropIcon">
+                                    <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                                    <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                                </div>
+                            </div>
+                            <div class="dropContent">
+                                <p>Explains issuing credit notes for sales returns or invoice corrections. </p>
+                                <p>9 Mins</p>
+                            </div>
+                        </li>
+                        <li class="dropList">
+                            <div class="dropBox">
+                                <h5 class="title"> Sales Module – Payment Gateway & Payment Link</h5>
+                                <div class="dropIcon">
+                                    <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                                    <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                                </div>
+                            </div>
+                            <div class="dropContent">
+                                <p>Covers integration with payment gateways and using payment links for faster
+                                    collection. </p>
+                                <p>3 Mins</p>
+                            </div>
+                        </li>
+                        <li class="dropList">
+                            <div class="dropBox">
+                                <h5 class="title">UAE VAT Return Module </h5>
+                                <div class="dropIcon">
+                                    <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                                    <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                                </div>
+                            </div>
+                            <div class="dropContent">
+                                <p> Walkthrough of enabling VAT functionality, configuring tax rates, and preparing VAT
+                                    return filings.</p>
+                                <p> 5 Mins</p>
+                            </div>
+                        </li>
+                        <li class="dropList">
+                            <div class="dropBox">
+                                <h5 class="title"> Corporate Tax Module</h5>
+                                <div class="dropIcon">
+                                    <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                                    <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                                </div>
+                            </div>
+                            <div class="dropContent">
+                                <p>Introduces the new corporate tax module, setup procedures, and compliance reporting
+                                    within Zoho Books. </p>
+                                <p>3 Mins</p>
+                            </div>
+                        </li>
+                        <li class="dropList">
+                            <div class="dropBox">
+                                <h5 class="title">Banking Module </h5>
+                                <div class="dropIcon">
+                                    <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                                    <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                                </div>
+                            </div>
+                            <div class="dropContent">
+                                <p> Covers how to upload bank statements and perform bank reconciliation by matching
+                                    transactions automatically or manually.</p>
+                                <p>16 Mins</p>
+                            </div>
+                        </li>
+                        <li class="dropList">
+                            <div class="dropBox">
+                                <h5 class="title">Zoho Dashboard </h5>
+                                <div class="dropIcon">
+                                    <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                                    <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                                </div>
+                            </div>
+                            <div class="dropContent">
+                                <p>Walkthrough about the Zoho Dashboard after incorporating the transactions discussed
+                                    in the previous modules </p>
+                                <p>3 Mins</p>
+                            </div>
+                        </li>
+                        <li class="dropList">
+                            <div class="dropBox">
+                                <h5 class="title"> Reports Module</h5>
+                                <div class="dropIcon">
+                                    <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                                    <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                                </div>
+                            </div>
+                            <div class="dropContent">
+                                <p> Provides an overview of financial reports in Zoho Books, how to configure them,
+                                    interpret profitability, liquidity, equity movement, and business health.</p>
+                                <p>11 Mins</p>
+                            </div>
+                        </li>
+
+                    </ul>
+                </section>
+            </div>
+            <div id="purchaseSection" class="onlineCourseHeroView">
+                <div id="" class="actionDiv">
+                    <img class="banner"
+                         src="{{ thumbnail_url.url }}" alt="">
+                    <div class="highlightDiv" style="margin-top: 1rem">
+                        <div class="highlight">
+                            <p class="label">Duration</p>
+                            <p class="value">{{ duration }}</p>
+                        </div>
+                        <div class="highlight">
+                            <p class="label" style="text-align:right">Session Type</p>
+                            <p class="value" style="text-align:right">{{ type|upper }}</p>
+                        </div>
+
+                    </div>
+
+                    <div class="priceDiv">
+                        <div class="couponSection">
+                            {# <input type="hidden" class="couponInput" value="PREBOOKAFMGULFONLINE" coupon_code_input> #}
+                            {# <div class="applyCoupon">
+                                <p class="label">Coupon Code</p>
+                                <div class="couponInputDiv">
+                                    <input type="text" class="couponInput" placeholder="Enter Coupon Code"
+                                           value="" coupon_code_input>
+                                    <button class="applyCouponBtn btn1 outlinedBtn mdBtn" apply_coupon_code>Apply
+                                    </button>
+                                </div>
+                            </div> #}
+                            {# <div class="availableCoupons">
+                                <p class="label">Available Coupons</p>
+                                <ul class="couponList">
+                                    {% for coupon in coupons %}
+
+                                        <li class="couponItem" coupon_code="{{ coupon.code }}">
+                                            {% set discount_string = "Rs. " ~ coupon.discount ~ "/- OFF " %}
+                                            {% if coupon.discount_type == "percentage" %}
+                                                {% set discount_string = coupon.discount ~ "% OFF " %}
+                                            {% endif %}
+                                            <p class="couponCode">{{ coupon.code }}
+                                                - {{ coupon.discount_type|title }} {{ discount_string }}</p>
+                                            <button class="btn1 outlinedBtn smBtn" select_coupon_code
+                                                    coupon="{{ coupon._id }}" amount="{{ pricing.price }}">Select
+                                            </button>
+                                        </li>
+
+                                    {% endfor %}
+                                </ul>
+                            </div> #}
+                        </div>
+
+                        <div class="buyingOptions" style="display:none">
+                            <p class="label">Buying Options</p>
+                            <div class="options">
+                                <div class="option">
+                                    <input type="radio" name="buyingOption" id="buyingOption1" value="one_time"
+                                           OneTimePayment checked="checked"
+                                    >
+                                    <label for="buyingOption1">One Time — Get an additional 10% Off</label>
+
+                                </div>
+                                <div class="option">
+                                    <input type="radio" name="buyingOption" id="buyingOption2" value="installment"
+
+                                    >
+                                    <label for="buyingOption2">
+                                        Installment – Pay {{ installment_schedule.one }} now to book a
+                                        seat, {{ installment_schedule.two }} before the class starts, and the final
+                                        payment
+                                        of {{ installment_schedule.three }} after one month.
+                                    </label>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="priceBox"
+                         style="display: flex;justify-content: space-between;padding: 1rem;background-color: #EBF1F0;border-radius: var(--radius);align-items: center;margin-top: 1rem;">
+                        <div style="padding: 1rem;background: #99c3d9;text-align: center;border-radius: var(--radius);">
+                            Pay Now <p class="price"
+                                       price_after_pay_type_selection="">{{ price }}</p>
+                        </div>
+                        <div style="text-align: right;">Course Fee
+                            <div style="display: flex;gap: 10px;align-items: center;justify-content: flex-end;">
+                                <p class="price" price_before_coupon=""
+                                   style="font-size: 1rem;font-weight: 300;margin-bottom: 0 !important;">
+                                    <strike>{{ display_price }}</strike></p>
+                                <p style="font-weight: 500;margin-top: 0;font-size: 1.3rem;order: 2;">{{ price }}</p>
+                            </div>
+                            {# <p style="margin-top: .15rem;font-weight: 300;color: #3f735b;font-size: 13px;">
+                                #pre_booking_offer</p> #}
+                        </div>
+
+                    </div>
+                    <style>
+                        .course-fee-batch-highlights {
+                            padding: 1rem
+                        }
+
+                        .course-fee-batch-highlights li {
+                            margin-bottom: 1rem;
+                            list-style: disclosure-closed;
+                            list-style-position: outside;
+                            margin-left: .35rem;
+                            line-height: 1.5;
+                            font-size: .9rem;
+                        }
+
+                        .course-fee-batch-highlights li::marker {
+                            color: var(--color1);
+                        }
+
+                        .onlineCourseHeroView .actionDiv .highlightDiv .highlight .label {
+                            margin-bottom: 6px;
+                        }
+                    </style>
+                    <ul class="course-fee-batch-highlights">
+                        <li style="color:var(--color1);"><b>Avail this course at a special price of ₹4,500!</b>
+                        </li>
+                        <li style="">Limited Time Offer</li>
+
+                    </ul>
+                    {# <ul class="course-fee-batch-highlights">
+                        <li><strong>Reserve your spot with just ₹5,000 — pay the rest later!</strong></li>
+                        <li><strong>Instant ₹5,000 discount on pre-booking.</strong> Pay only ₹20,000 instead of ₹25,000!</li>
+                        <li><span style="color: red;">Limited Time Offer — Don't Miss Out!</span></li>
+                        <li>Next batch begins on <strong>{{ batch.start_date|date('d M Y') }}</strong></li>
+                    </ul> #}
+                    <div class="btnDiv" style="display: flex;justify-content: center;gap:10px;margin-top:0">
+                        <a class="outlinedBtn mdBtn smDiv" purchase_section_popup_close
+                           href="#" style="display: none"
+                        >Close</a>
+
+                        <a class="filledBtn mdBtn smDiv"
+                           href="/courses/purchase/start?course=uae_zoho_accounting"
+                           purchase_button>Purchase Now</a>
+                    </div>
+
+                </div>
+            </div>
+            <button id="purchaseSectionFloatingButton" type="button">
+                Purchase Now with Just ₹{{ price }}!
+            </button>
+        </section>
+
+        <section class="cardSliderSection">
+
+            <div id="instaCardDiv" class="cardSlider">
+
+
+                <div class="instaCard">
+                    <div class="imageDiv">
+                        <blockquote class="instagram-media"
+                                    data-instgrm-permalink="https://www.instagram.com/reel/DGYAvCcJ-ud/"
+                                    data-instgrm-version="14"></blockquote>
+
+                    </div>
+                </div>
+                <div class="instaCard">
+                    <div class="imageDiv">
+                        <blockquote class="instagram-media"
+                                    data-instgrm-permalink="https://www.instagram.com/reel/DGDWDPFMSdd/"
+                                    data-instgrm-version="14"></blockquote>
+
+                    </div>
+
+                </div>
+
+
+                <div class="instaCard">
+                    <div class="imageDiv">
+                        <blockquote class="instagram-media"
+                                    data-instgrm-permalink="https://www.instagram.com/reel/DExL4sRy6y3/"
+                                    data-instgrm-version="14">
+
+                        </blockquote>
+                    </div>
+
+                </div>
+                <div class="instaCard">
+                    <div class="imageDiv">
+                        <blockquote class="instagram-media"
+                                    data-instgrm-permalink="https://www.instagram.com/reel/DGk_TiqBUZX/"
+                                    data-instgrm-version="14">
+                        </blockquote>
+
+                    </div>
+
+                </div>
+                <div class="instaCard">
+                    <div class="imageDiv">
+                        <blockquote class="instagram-media"
+                                    data-instgrm-permalink="https://www.instagram.com/reel/DIBhX0fSUbT/"
+                                    data-instgrm-version="14">
+                        </blockquote>
+                    </div>
+
+                </div>
+
+
+                <div class="instaCard">
+                    <div class="imageDiv">
+                        <blockquote class="instagram-media"
+                                    data-instgrm-permalink="https://www.instagram.com/reel/DFfW3_jAEzY/"
+                                    data-instgrm-version="14">
+
+                        </blockquote>
+
+                    </div>
+
+                </div>
+                <div class="instaCard">
+                    <div class="imageDiv">
+                        <blockquote class="instagram-media"
+                                    data-instgrm-permalink="https://www.instagram.com/reel/DFc359Oi3GX"
+                                    data-instgrm-version="14">
+
+                        </blockquote>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="slideControler">
+                <div onclick="sideScrollCards('instaCardDiv','instaCard','prev',1);"><i
+                            class="fi fi-rr-arrow-small-left"></i></div>
+                <div onclick="sideScrollCards('instaCardDiv','instaCard','next',1);"><i
+                            class="fi fi-rr-arrow-small-right"></i></div>
+            </div>
+        </section>
+    </main>
+    <section class="faqSection">
+        <div class="titleDiv">
+            <h2 class="title">FAQ's</h2>
+        </div>
+
+        <ul class="dropDownDiv">
+            <li class="dropList">
+                <div class="dropBox">
+                    <h5 class="title">What is the fee for the program?</h5>
+                    <div class="dropIcon">
+                        <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                        <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                    </div>
+                </div>
+                <div class="dropContent">
+                    <p>All of SPECIAL 40's the programs have been created with reasonable fees, structured to make this
+                        opportunity accessible to all deserving candidates.</p>
+                    <p>Applicants can apply for CAPITAIRE's scholarship program by mentioning it in the application
+                        form and submitting the required documents.</p>
+                    <p>To know more, contact us at:</p>
+                    <p style="margin-top:.5rem">
+                        <a href="tel:+919946271580" style="margin-right: 1rem;line-height:1"><i
+                                    class="fi fi-rr-phone-call"></i>&nbsp;+91 9946271580</a>
+                        <a href="mailto:info@special40.com" style="line-height: 1"><i class="fi fi-rr-envelope"></i>&nbsp;
+                            info@special40.com</a>
+                    </p>
+
+                </div>
+            </li>
+            <li class="dropList">
+                <div class="dropBox">
+                    <h5 class="title">Who will be teaching the students?</h5>
+                    <div class="dropIcon">
+                        <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                        <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                    </div>
+                </div>
+                <div class="dropContent">
+                    <p>The training will be conducted by our core consulting team, made up of qualified CA/CMA/ACCA
+                        professionals.</p>
+                </div>
+            </li>
+            {#     <li class="dropList">
+                <div class="dropBox">
+                    <h5 class="title">What happens after the completion of the program?</h5>
+                    <div class="dropIcon">
+                        <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                        <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                    </div>
+                </div>
+                <div class="dropContent">
+                    <p>Graduates will be equipped to support a company from scratch and help it grow into a
+                        100-crore enterprise.</p>
+                    <p>CAPITAIRE provides a bridge to help individuals from Special 40 find their roles in our
+                        extensive clientele.</p>
+                    <p>Participants will also have ongoing support and guidance from CAPITAIRE’s core team for any
+                        practical challenges faced during their careers.</p>
+                </div>
+            </li>
+               <li class="dropList">
+                <div class="dropBox">
+                    <h5 class="title">Is CAPITAIRE a coaching centre?</h5>
+                    <div class="dropIcon">
+                        <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                        <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                    </div>
+                </div>
+                <div class="dropContent">
+                    <p>No. CAPITAIRE is a business consulting firm providing Tax, Accounting, and Business Advisory
+                        services, with offices in Kochi, Kuwait, Qatar, Dubai and Saudi Arabia.</p>
+                </div>
+            </li>
+            <li class="dropList">
+                <div class="dropBox">
+                    <h5 class="title">Where will the classes be conducted?</h5>
+                    <div class="dropIcon">
+                        <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                        <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                    </div>
+                </div>
+                <div class="dropContent">
+                    <p>The classes will be conducted at CAPITAIRE’s corporate office in Vytilla, Ernakulam.</p>
+                </div>
+            </li> #}
+            <li class="dropList">
+                <div class="dropBox">
+                    <h5 class="title">How will this course help me in my career in commerce?</h5>
+                    <div class="dropIcon">
+                        <i class="fi fi-rr-angle-small-up dropRemove"></i>
+                        <i class="fi fi-rr-angle-small-down dropAdd"></i>
+                    </div>
+                </div>
+                <div class="dropContent">
+                    <p>Special 40 provides practical knowledge taught by professionals with real-world experience,
+                        ensuring candidates are prepared to excel in interviews and on the job.</p>
+                    <p>The program bridges the gap between theoretical learning and practical application, offering
+                        a significant advantage in career growth.</p>
+                </div>
+            </li>
+        </ul>
+    </section>
+    <style>
+        @media (max-width: 720px) {
+            #instaCardDiv {
+                overflow: auto;
+            }
+
+            .slideControler {
+                display: none !important;
+            }
+        }
+
+        .cardSliderSection .cardSlider .instaCard .imageDiv img, .cardSliderSection .cardSlider .instaCard .imageDiv blockquote, .cardSliderSection .cardSlider .instaCard .imageDiv iframe {
+            height: 500px;
+        }
+
+        .cardSliderSection .cardSlider .instaCard .imageDiv::before {
+            display: none
+        }
+
+        .cardSliderSection:has(.instaCard) .cardSlider {
+            gap: unset;
+        }
+
+        .cardSliderSection .cardSlider .instaCard {
+            min-width: 326px !important;
+            margin-right: 10px;
+        }
+
+        .cardSliderSection {
+            margin-left: clamp(var(--section-space-x), (clamp(100%, 100%, var(--container-max-width)) - var(--section-max-width)) / 2, 100%);
+            margin-right: clamp(var(--section-space-x), (clamp(100%, 100%, var(--container-max-width)) - var(--section-max-width)) / 2, 100%);
+        }
+
+        .cardSliderSection .titleDiv, .cardSliderSection .cardSlider {
+            padding-left: unset;
+            padding-right: unset;
+        }
+
+        .courseDetailsMainContainer .additionalInfoSection form {
+            border: 1px solid var(--color2);
+        }
+    </style>
+{% endblock %}
+{% block script %}
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const purchaseSection = document.getElementById("purchaseSection");
+            if (!purchaseSection) return;
+
+            const stickyClass = "stickyPurchaseSection";
+            const originalOffset = purchaseSection.offsetTop;
+
+            function handleScroll() {
+                if (window.innerWidth < 1000) {
+                    purchaseSection.classList.remove(stickyClass);
+                    return;
+                }
+
+                if (window.scrollY >= originalOffset) {
+                    purchaseSection.classList.add(stickyClass);
+                } else {
+                    purchaseSection.classList.remove(stickyClass);
+                }
+            }
+
+            function handleResize() {
+                handleScroll(); // recheck position on resize
+            }
+
+            window.addEventListener("scroll", handleScroll);
+            window.addEventListener("resize", handleResize);
+        });
+
+        $("#purchaseSectionFloatingButton").on('click', function (e) {
+            e.preventDefault();
+
+            $("#purchaseSection").css('display', 'flex');
+            $("body").css('overflow', 'hidden');
+            $("#purchaseSectionFloatingButton").hide();
+        });
+
+        $("[purchase_section_popup_close]").on('click', function (e) {
+            e.preventDefault();
+            $("#purchaseSection").css('display', 'none');
+            $("body").css('overflow', 'unset');
+            $("#purchaseSectionFloatingButton").show();
+        });
+
+
+        $(document).on('click', '[purchase_button]', function (e) {
+            e.preventDefault();
+            let button = $(this);
+            button.fadeOut('fast');
+            let href = $(this).attr('href');
+            let couponCode = $('[coupon_code_input]').val();
+
+            if (couponCode != null && couponCode !== '') {
+                href += '&coupon=' + couponCode;
+            }
+            let buyingOption = $('[name="buyingOption"]:checked').val();
+            if (buyingOption === null || buyingOption === undefined || buyingOption === '') {
+                notify('error', 'Error!', 'Please select a buying option');
+                return false;
+            }
+            href += '&pay_type=' + buyingOption;
+            get({
+                url: '/authentication/checkLoginStatus',
+                success: function (response) {
+                    console.log(response);
+                    if (response.data === true) {
+                        window.location.href = href;
+                    } else {
+                        $('.authenticationPopup').addClass('popupIntro');
+                        button.fadeIn('fast');
+                    }
+                }
+            })
+        });
+
+        $(document).on('change', '[name="buyingOption"]', function (e) {
+            e.preventDefault();
+            let couponCode = $('[coupon_code_input]').val();
+            let amount = $('[price_after_coupon]').text().trim();
+            amount = parseInt(amount);
+            if (amount === null || amount === undefined || amount === 0 || isNaN(amount)) {
+                amount = {{ display_price }};
+            }
+            let amountToPay = 0;
+            if ($('[name="buyingOption"]:checked').val() === 'one_time') {
+                let discountPercentage = {{ one_time_payment }};
+                let discountAmount = (amount * discountPercentage) / 100;
+                amountToPay = amount - discountAmount;
+            } else {
+                amountToPay = {{ installment_schedule.one|default(0) }};
+            }
+            $('[price_after_pay_type_selection]').text(amountToPay);
+            $('[price_after_pay_type_selection]').closest('div').show();
+        });
+
+        $(document).on('click', '[select_coupon_code]', function (e) {
+            e.preventDefault();
+            let row = $(this).closest('.couponItem');
+            let couponCode = row.attr('coupon_code');
+            console.log(couponCode);
+            $("[coupon_code_input]").val(couponCode);
+        });
+
+        $(document).on('click', '[apply_coupon_code]', function (e) {
+            e.preventDefault();
+            let couponCode = $('[coupon_code_input]').val();
+            let amount = {{ price }};
+            if (couponCode === null || couponCode === undefined || couponCode === '') {
+                return false;
+            }
+            get({
+                url: '/courses/applyCoupon',
+                data: {
+                    coupon: couponCode,
+                    amount: amount
+                },
+                success: function (response) {
+                    if (response.response === '200') {
+                        $('[price_after_coupon]').text(response.data.final_price);
+                        $('[price_after_coupon]').closest('div').show();
+                        $('[price_before_coupon]').css({
+                            'text-decoration': 'line-through',
+                            'color': '#999'
+                        });
+                        if ($('[name="buyingOption"]:checked').length) {
+                            $('[name="buyingOption"]').trigger('change');
+                            console.log('change');
+                        }
+                    } else {
+                        alert(response.message);
+                    }
+                }
+            });
+        });
+
+
+        function coursesDetails(index, event) {
+            event.preventDefault();
+
+            Array.prototype.slice.call(document.querySelectorAll('.detailsMenu')).forEach(function (searchSuggestionTitle) {
+                searchSuggestionTitle.classList.remove('activeDetails');
+            });
+            if (event.target.classList.contains('detailsMenu')) {
+                event.target.classList.add('activeDetails');
+            } else {
+                event.target.parentElement.classList.add('activeDetails');
+            }
+
+            var scrollValue = parseInt(index) * 100;
+            if (scrollValue > 0) {
+                scrollValue = '-' + scrollValue;
+            }
+            let coursesDetailsWrapper = document.getElementById('detailsWrapper');
+            coursesDetailsWrapper.style.transition = 'all .5s';
+            coursesDetailsWrapper.style.transform = 'translateX(' + scrollValue + '%)';
+            Array.prototype.slice.call(document.querySelectorAll('.dropList')).forEach(function (section) {
+                section.style.height = '0';
+            });
+            Array.prototype.slice.call(document.querySelectorAll('.dropList')).forEach(function (section) {
+                section.style.opacity = '0';
+            });
+            document.querySelector('.dropList:nth-of-type(' + (
+                parseInt(index) + 1
+            ) + ')').style.height = 'auto';
+            document.querySelector('.dropList:nth-of-type(' + (
+                parseInt(index) + 1
+            ) + ')').style.opacity = '1';
+        }
+
+
+    </script>
+{% endblock %}

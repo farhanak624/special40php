@@ -1,0 +1,25 @@
+{
+  "require": {
+    "twig/twig": "^3.0",
+    "aws/aws-sdk-php": "3.368.0.0",
+    "phpmailer/phpmailer": "^6.0",
+    "firebase/php-jwt": "^7.0",
+    "mongodb/mongodb": "^1.9",
+    "curl/curl": "^2.3",
+    "ext-mongodb": "*",
+    "ext-openssl": "*",
+    "ext-pdo": "*",
+    "ext-curl": "*",
+    "ext-memcached": "*",
+    "ext-intl": "*",
+    "ext-gd": "*",
+    "ext-fileinfo": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Core\\": "Core/",
+      "App\\": "App/",
+      "Library\\": "Library/"
+    }
+  }
+}

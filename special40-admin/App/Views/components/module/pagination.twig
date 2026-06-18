@@ -1,0 +1,104 @@
+{% set pages = count/limit %}
+{% set pages = pages|round(0, 'ceil') %}
+{% set start = 1 %}
+{% set end = pages %}
+{% if currentPage == "" or currentPage == null or not currentPage %}
+    {% set currentPage = 1 %}
+{% endif %}
+{% set buttonLimit = 10 %}
+<div class="paginationFooter paginationFooterIntro">
+    {% if pages > 1 %}
+        <div class="pagination">
+            {# <a class="previousPageBtn">
+                <i class="fi fi-rr-angle-small-left"></i>
+            </a> #}
+            <ul class="pageNumber" dragScrollEnable>
+                {% if currentPage > 1 %}
+                    <li class="pageButtonNav" dir="prev" pagination_nav_button>
+                        <i class="fi fi-rr-angle-small-left"></i>
+                    </li>
+                {% endif %}
+                {% if pages  <= buttonLimit %}
+                    {% for i in range(1, pages) %}
+                        <li class="{{ currentPage == i ? 'activePage' :'' }} pageButton"
+                            page="{{ i }}" pagination_page_button>{{ i }}</li>
+                    {% endfor %}
+                    {% if currentPage < pages %}
+                        <li class="nextPageBtn pageButtonNav" dir="next" pagination_nav_button><i class="fi fi-rr-angle-small-right"></i></li>
+                    {% endif %}
+                {% else %}
+                    {% if currentPage > 5 %}
+                        {% set start = currentPage-5 %}
+                    {% else %}
+                        {% set start = 1 %}
+                    {% endif %}
+                    {% if currentPage < 6 %}
+                        {% set end = currentPage+8 %}
+                        {% if end > pages %}
+                            {% set end = pages %}
+                        {% endif %}
+                    {% else %}
+                        {% set end = currentPage+5 %}
+                        {% if end > pages %}
+                            {% set end = pages %}
+                            {% set start = currentPage-10 %}
+                            {% if start <= 0 %}
+                                {% set start = 1 %}
+                            {% endif %}
+                        {% endif %}
+                    {% endif %}
+                    {% if start != 1 %}
+                        <li class="{{ currentPage == 1 ? 'activePage' :'' }} pageButton" page="1" pagination_page_button>1</li>
+                    {% endif %}
+                    {% for i in range(start, end) %}
+                        <li class="{{ currentPage == i ? 'activePage' :'' }} pageButton" page="{{ i }}" pagination_page_button>{{ i }}</li>
+                    {% endfor %}
+                    {% if pages > end %}
+                        <li>......</li>
+                        <li class="{{ currentPage == pages ? 'activePage' :'' }} pageButton"
+                            page="{{ pages }}">{{ pages }}</li>
+                    {% endif %}
+                    {% if currentPage < pages %}
+                        <li class="nextPageBtn pageButtonNav" dir="next" pagination_nav_button><i class="fi fi-rr-angle-small-right"></i></li>
+                    {% endif %}
+                {% endif %}
+            </ul>
+        </div>
+    {% endif %}
+    <div class="paginationDetails">
+        <p class="text">
+            {% set countStart = (currentPage -1)  * limit %}
+            {% set countStart = countStart + 1 %}
+            {% set countEnd = count %}
+            {% if (currentPage * limit ) < count %}
+                {% set countEnd = (currentPage * limit ) %}
+            {% endif %}
+            <span>{{ countStart }}</span>
+            -
+            <span>{{ countEnd }}</span>
+            of
+            <span>{{ count }}</span>
+        </p>
+        <p class="text">
+            Show
+          {#  <selector name="limit_set_select" id="limit_set_select" value="{{ limit }}">
+                <selected>
+                    <items></items>
+                </selected>
+                <options>
+                    <item value="10">10</item>
+                    <item value="25">25</item>
+                    <item value="50">50</item>
+                    <item value="100">100</item>
+                </options>
+            </selector>#}
+            per page
+        </p>
+    </div>
+</div>
+<style>
+    .paginationFooter .pagination .pageNumber .activePage{
+        background: #fff !important;
+        color: #000000 !important;
+    }
+</style>

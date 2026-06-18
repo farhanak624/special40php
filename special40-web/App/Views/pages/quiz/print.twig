@@ -1,0 +1,264 @@
+<html>
+<head>
+    <style>
+        .message {
+            margin: 1rem auto;
+            margin-top: 150px;
+            text-align: center;
+        }
+
+        .messageSection {
+            max-width: 1000px;
+            margin: 0 auto;
+            /* background-color: #f4fbfc;*/
+            border: 1px solid #09636e;
+            padding: 2rem;
+
+          /*  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);*/
+            text-align: left;
+            color: #333;
+        }
+
+        .messageSection h2 {
+            color: #09636e;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .messageSection p {
+            font-size: 1rem;
+            margin-top: 10px;
+            line-height: 1.5;
+        }
+
+
+        .questionBlock {
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #000;
+            background: #fff;
+        }
+
+        header {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .messageSection header .contentDiv {
+            margin-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            background: radial-gradient(circle, rgb(9, 99, 110) 0%, rgb(4, 64, 71) 100%);
+
+        }
+
+        .messageSection header .logo {
+            width: 150px;
+            margin-bottom: 20px;
+        }
+
+        header .contentDiv .content {
+            flex: 1;
+            /*min-width: 380px;*/
+            display: inline-block;
+            color: white;
+            padding: 2rem;
+        }
+
+        .messageSection .icon {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            margin-right: 10px;
+        }
+
+        .messageSection .name {
+            color: white;
+            display: inline-block;
+            margin: 0;
+            font-size: 1.5rem;
+            font-weight: 300;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ffffff27;
+        }
+
+        .messageSection .name span {
+            font-weight: 500;
+        }
+
+        .messageSection header .media {
+            display: inline-block;
+            width: 100%;
+            max-width: 350px;
+            margin: 0 auto;
+        }
+
+        .score-summary {
+            margin: 0;
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+            display: flex;
+            align-items: center;
+        }
+
+
+        .container {
+            padding: 2rem;
+        }
+
+        section.question {
+            padding: 1rem 0;
+            border-radius: 4px;
+        }
+
+        section.question:last-child {
+            border-bottom: none;
+        }
+
+        .question-text {
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+    </style>
+</head>
+<body>
+{% if session.quiz_result %}
+    <section id="resultSection" class="messageSection">
+
+        <header>
+            <img class="logo" width="150"
+                 src="https://res.cloudinary.com/capitaire/image/upload/v1737542443/realtors/website/Asset_1_1_khqxi2.png"
+                 alt="">
+            <div class="contentDiv">
+
+                <div class="content">
+                    <h2 style="color:#818080;font-weight:300;margin-top:-1rem">Interview Readiness Assessment Report</h2>
+                    <h5 class="name">
+                        Name: <span>{{ session.quiz_result.name }}</span>
+                    </h5>
+
+                    {% if session.quiz_result.scored == session.quiz_result.total %}
+                        <h5 class="score-summary">
+                            {{ session.quiz_result.total }} out of {{ session.quiz_result.total }}
+                        </h5>
+                        <h2 style="color:white;line-height:1">Great job — you aced the test!</h2>
+                        <p style="color:white;font-weight: 300;">Now, SPECIAL 40 will guide you with practical knowledge to make you job-ready.</p>
+
+                    {% elseif session.quiz_result.status == 'passed' %}
+                        <h5 class="score-summary">
+                            You scored {{ session.quiz_result.scored }} out of {{ session.quiz_result.total }}.
+                        </h5>
+                        <h2 style="color:white;line-height:1">Congratulations! You passed the assessment!</h2>
+                        <p style="color:white;font-weight: 300;">SPECIAL 40 will now help you fine-tune your practical skills for a successful career in finance.</p>
+
+                    {% else %}
+                        <h5 class="score-summary" style="color:#e16e6e;font-weight:600">
+                            You scored {{ session.quiz_result.scored }} out of {{ session.quiz_result.total }}.
+                        </h5>
+                        <h2 style="color:white;line-height:1">You didn’t clear the assessment this time, but don’t worry.</h2>
+                        <p style="color:white;font-weight: 300;">SPECIAL 40 will help you strengthen both your practical and theoretical knowledge to prepare you for a successful career in finance.</p>
+                    {% endif %}
+                </div>
+
+                <img class="media" src="https://special40.com/images/entrepreneurship/2.png" alt="" style="margin-left:150px">
+            </div>
+        </header>
+        <div class="container">
+            <h2 style="font-weight: 300">Check Your Answers</h2>
+            {% for index,item in session.quiz_result.details %}
+                <div class="questionBlock" style="margin-bottom: 15px;">
+                    <section class="question">
+                        <p class="question-text">{{ loop.index }}.&nbsp; {{ item.question }}
+                        </p>
+                        {% if session.quiz_result.quiz[item.id] != "" %}
+                            <img src="{{ session.quiz_result.quiz[item.id]  }}" alt="Question Image"
+                                 style="max-width: 100%; margin: 20px;max-height: 500px;object-fit: contain;"
+                                 crossorigin="anonymous">
+                        {% endif %}
+                        {% if item.selected_answer == item.answer %}
+                            <table style="border-collapse: collapse;">
+                                <tr>
+                                    <td style="color: #fff;
+                   background-color: #0a834a;
+                   padding: 0;
+                   text-align: center;
+                   vertical-align: middle;
+                   width: 18px;
+                   height: 18px;
+                   font-size: 14px;">
+                                        &#x2714;
+                                    </td>
+                                    <td style="padding-left: 5px; vertical-align: middle;">
+                                        {{ item.answer }}
+                                    </td>
+                                </tr>
+                            </table>
+                        {% else %}
+                            <table style="border-collapse: collapse;">
+                                <tr>
+                                    <td style="color: #fff;
+                   background-color: #ea4332;
+                   padding: 0;
+                   text-align: center;
+                   vertical-align: middle;
+                   width: 18px;
+                   height: 18px;
+                   font-size: 14px;">
+                                        &#10006;
+                                    </td>
+                                    <td style="padding-left: 5px; vertical-align: middle;">
+                                        {{ item.selected_answer }}
+                                    </td>
+                                </tr>
+                            </table>
+                            {#<p class="your-answer" style="padding:0;line-height: 1"><span
+                                        style="color:red">&#10006;</span> {{ item.selected_answer }}
+                            </p>#}
+                            <table style="border-collapse: collapse;margin-top:5px">
+                                <tr>
+                                    <td style="color: #fff;
+                   background-color: #0a834a;
+                   padding: 0;
+                   text-align: center;
+                   vertical-align: middle;
+                   width: 18px;
+                   height: 18px;
+                   font-size: 14px;">
+                                        &#x2714;
+                                    </td>
+                                    <td style="padding-left: 5px; vertical-align: middle;">
+                                        {{ item.answer }}
+                                    </td>
+                                </tr>
+                            </table>
+
+
+
+
+                        {% endif %}
+                    </section>
+                </div>
+            {% endfor %}
+        </div>
+
+    </section>
+{% else %}
+    <div class="message">
+        <h2>No result found!</h2>
+        <p> Please complete the quiz first.</p>
+    </div>
+
+{% endif %}
+
+</body>
+</html>
+

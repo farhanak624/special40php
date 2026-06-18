@@ -1,0 +1,8 @@
+<form id='paymentForm' name='paymentForm' action='{{ url }}' method='post' enctype="application/x-www-form-urlencoded">
+    {% for key,value in data %}
+        <input type="hidden" name="{{ key }}" value="{{ value }}"/>
+    {% endfor %}
+</form>
+<script>
+    document.getElementById('paymentForm').submit();
+</script>

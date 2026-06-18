@@ -1,0 +1,93 @@
+<div id="callSummarySection" followup_summary_section >
+    <div class="callSummaryNoteList">
+        {% for item in followups %}
+            <div class="callSummaryNote">
+                <div class="noteDiv">
+                    <div class="detailsDiv">
+                        <div class="profileMinimal">
+                            <img class="avatar" src="{{ common.usersList[item.creator].avatar }}"  alt="">
+                            <h5 class="name">{{ common.usersList[item.creator].name|title }}</h5>
+                            <p>{{ common.usersList[item.creator].department|title }}</p>
+                        </div>
+                        <div class="details">
+                            <p class="mode">{{ item.mode|title }}</p>
+                            <p class="dateText">{{ item.on|time_diff }} , {{ item.on|date('d M y h:i a') }}</p>
+                        </div>
+                    </div>
+                    {% for note in item.notes %}
+                        <div class="note">
+                            <p class="label">{{ note.type|replace({'_':" "})|title }}</p>
+                            <p class="text">{{ note.note }}</p>
+                        </div>
+                    {% endfor %}
+                </div>
+                <div class="callSummaryAction" >
+                    {% if item.status == 'pending' %}
+                        <a class="postponeReminderBtn" click="{
+                              action: show_modal,
+                              target: #followupReschedulePopup ,
+                              init_data: { item_id:{{ item._id }},main_title:Reschedule Followup,on:{{ item.on|date('Y-m-d H:i') }},mode:{{ item.mode }},},
+                              speed: 500,
+                        }">Reschedule</a>
+                        <a class="completeReminderBtn" click="{
+                              action: show_modal,
+                              target: #followupDonePopup ,
+                              init_data: { item_id:{{ item._id }},main_title:Meeting Report,on:{{ item.on|date('Y-m-d H:i') }},mode:{{ item.mode }},},
+                              speed: 500,
+                        }">Done</a>
+                        <a class="postponeReminderBtn" click="{
+                              action: show_modal,
+                              target: #cancelFollowupPopup ,
+                              init_data: { item_id:{{ item._id }},main_title:Cancel Followup,on:{{ item.on|date('Y-m-d H:i') }},mode:{{ item.mode }},},
+                              speed: 500,
+                        }">Cancel</a>
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+    <div class="contactSummaryForm" communication_log_create_section id="communication_log_create_section" >
+        <input type="hidden" create_input="section" value="{{ sectionName }}">
+        <input type="hidden" create_input="section_id" value="{{ _id }}">
+        <textarea click="{
+             action: show_modal,
+             target: .contactSummaryForm,
+             body_intro: false,
+             intro_class: contactSummaryFormIntro,
+             speed: 500,
+    }" placeholder="Write contact summary" required class="contactSummaryNote" name=""
+                  create_input="note"></textarea>
+        <div class="contactOptions">
+            <select create_input="mode" required>
+                <option value="">Mode of contact</option>
+                <option value="mobile">Mobile</option>
+                <option value="email">Email</option>
+                <option value="whatsapp">Whatsapp</option>
+                <option value="in-person">In-Person</option>
+            </select>
+            <input type="datetime-local" required id="" create_input="on"/>
+            <label class="remiderSwitch" for="switch">
+                <input id="switch" checked type="checkbox" value="true" class="callback_create_switch switch"
+                       create_input="reminder">Reminder
+            </label>
+            <button type="button"   click="{
+                        action: ajax_action,
+                        method: create,
+                        url:/followups/create,
+                        input_fields_identifier: create_input,
+                        form_container:[communication_log_create_section],
+                        success_function: refreshArea,
+                        refresh_area_selector:[followup_summary_section],
+                        success_message: Followup Created Successfully,
+                    }"
+            ><i class="fi fi-rr-paper-plane-top"></i></button>
+        </div>
+        <div class="contactSummaryClose" click="{
+             action: hide_modal,
+             body_intro:false,
+             target: .contactSummaryForm,
+             intro_class: contactSummaryFormIntro,
+             speed: 500,
+    }"></div>
+    </div>
+</div>

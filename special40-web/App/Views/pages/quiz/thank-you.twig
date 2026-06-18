@@ -1,0 +1,522 @@
+{% extends '/base.twig' %}
+{% block meta %}
+{% endblock %}
+{% block css %}
+{% endblock %}
+{% block body %}
+    <style>
+        .message {
+            margin: 1rem auto;
+            margin-top: 150px;
+            text-align: center;
+        }
+
+        .messageSection {
+            max-width: 1000px;
+            margin: 0 auto;
+
+            background-color: #f4fbfc;
+            border: 1px solid #09636e;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            text-align: left;
+            font-family: var(--font-family);
+            color: #333;
+        }
+
+        .messageSection h2 {
+            color: #09636e;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .messageSection p {
+            font-size: 1rem;
+            margin-top: 10px;
+            line-height: 1.5;
+        }
+
+        .messageSection strong {
+            color: #d35a2a;
+        }
+
+        #downloadBtn {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 20px auto;
+        }
+
+        #downloadBtn:hover {
+            background-color: #45a049;
+        }
+
+        .questionBlock {
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+
+
+        @media print {
+            body {
+                margin: 0;
+                padding: 1rem;
+            }
+
+            .questionBlock {
+                page-break-inside: avoid;
+                break-inside: avoid;
+
+            }
+
+            .page-break {
+                page-break-after: always;
+                break-after: page;
+            }
+        }
+
+    </style>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #000;
+            background: #fff;
+            padding: 2rem;
+        }
+
+        header {
+            display: block;
+        }
+
+        .messageSection header .contentDiv {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            background: radial-gradient(circle, rgb(9, 99, 110) 0%, rgb(4, 64, 71) 100%);
+
+        }
+
+        .messageSection header .logo {
+            width: 180px;
+            margin: 2rem auto;
+        }
+
+        header .contentDiv .content {
+            flex: 1;
+            /*min-width: 380px;*/
+            display: inline-block;
+
+            color: white;
+            padding: 2rem;
+        }
+
+        .messageSection .icon {
+            display: inline-block;
+            width: 30px;
+            margin-right: 10px;
+        }
+
+        .messageSection .name {
+            color: white;
+            display: inline-block;
+            margin: 0;
+            font-size: 1.5rem;
+            font-weight: 300;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ffffff27;
+        }
+
+        .messageSection .name span {
+            font-weight: 500;
+        }
+
+        .messageSection header .media {
+            display: inline-block;
+            width: 100%;
+            max-width: 350px;
+            margin: 0 auto;
+        }
+
+        .score-summary {
+            margin: 0;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+            display: flex;
+            align-items: center;
+        }
+
+        .score-summary .pass {
+            color: yellow;
+        }
+
+        .score-summary .fail {
+            color: rgb(0, 255, 98);
+        }
+
+        .container {
+            border-radius: 0 0 1rem 1rem;
+            background: #f3fbfd;
+            padding: 2rem;
+        }
+
+        section.question {
+            border-bottom: 1px solid #dfdfdf;
+            padding: 1rem 0;
+            border-radius: 4px;
+        }
+
+        section.question:last-child {
+            border-bottom: none;
+        }
+
+        .question-text {
+            margin-bottom: 0.5rem;
+            font-weight: 400;
+        }
+
+        .result-icons {
+            height: 14px;
+            width: auto;
+            display: inline-block;
+        }
+
+        .question-text span {
+            color: black;
+            background: white;
+            border: 1px solid #d6e4d6;
+            border-radius: 5px;
+            padding: 5px;
+            display: inline-flex;
+            align-content: center;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            margin-right: 10px
+        }
+
+        .correct-answer span {
+            color: white;
+            background: #86b442;
+            border-radius: 5px;
+            padding: 5px 10px;
+            font-size: .9rem;
+            display: inline-flex;
+            align-content: center;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            margin-right: 10px
+        }
+
+
+        .your-answer span {
+            color: #f63939;
+            background: #df4d4d;
+            border-radius: 5px;
+            padding: 5px;
+            font-size: .9rem;
+            display: inline-flex;
+            align-content: center;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            margin-right: 10px
+        }
+
+        .question table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+
+        .question table tr {
+        }
+
+        .question table tr th {
+            text-align: left;
+        }
+
+        .question table tr th,
+        .question table tr td {
+            border: 1px solid #858585;
+            padding: .5rem 1rem;
+        }
+
+
+        body {
+            padding: 5px;
+        }
+    </style>
+    {% if session.quiz_result %}
+        <div class="message" style="margin-bottom: 2rem">
+            <h2>Thank You!</h2>
+            <h4 style="margin:2rem auto">Interview Readiness Assessment Report</h4>
+            <p style="max-width:900px;padding:10px;font-weight:600;font-size: 1.3rem">Nailed it or not — this is just the start of something bigger.</p>
+            <p style="max-width:900px;padding:10px;padding-top:0;margin-top: 0px"><span style="font-weight: 400">SPECIAL 40</span>
+                is more than a test; it’s your launchpad. With the right training, guidance, and mindset, your future in
+                finance can be everything you’ve dreamed of. Your journey starts here.</p>
+        </div>
+        <section id="resultSection" class="messageSection">
+
+            <header>
+                <img class="logo"
+                     src="https://res.cloudinary.com/capitaire/image/upload/v1737542443/realtors/website/Asset_1_1_khqxi2.png"
+                     alt="">
+                <div class="contentDiv">
+                    <div class="content">
+                        <h5 class="name">
+                            Name: <span>{{ session.quiz_result.name }}</span></h5>
+                        {# {% if session.quiz_result.status == 'passed' %}
+                            <img class="icon"
+                                 src="https://res.cloudinary.com/capitaire/image/upload/v1750142046/correct_lmrpca.png"
+                                 alt="">
+
+                        {% else %}
+                            <img class="icon"
+                                 src="https://res.cloudinary.com/capitaire/image/upload/v1750142046/remove_vtbisa.png"
+                                 alt="">
+
+                        {% endif %} #}
+
+
+
+                        {% if session.quiz_result.scored == session.quiz_result.total %}
+                            <h5 class="score-summary">
+                                <img class="icon"
+                                     src="https://res.cloudinary.com/capitaire/image/upload/v1750142046/correct_lmrpca.png"
+                                     alt=""> 20 out of 20.
+                            </h5>
+                            {#<h2 style="color:white">Great job — you aced the test! Now, SPECIAL 40 will guide you with practical knowledge to make you job-ready.</h2>#}
+                            <h2 style="color:white">Great job — you aced the test!</h2>
+                            <h5 style="color:white;font-weight: 300;">Now, SPECIAL 40 will guide you with practical knowledge to make you job-ready.</h5>
+                        {% elseif session.quiz_result.status == 'passed' %}
+                            <h5 class="score-summary">
+                                <img class="icon"
+                                     src="https://res.cloudinary.com/capitaire/image/upload/v1750142046/correct_lmrpca.png"
+                                     alt=""> You scored {{ session.quiz_result.scored }} out
+                                of {{ session.quiz_result.total }}.
+                            </h5>
+                            {#<h2 style="color:white">Congratulations! You passed the assessment! SPECIAL 40 will now help you fine-tune your practical skills for a successful career in finance.</h2>#}
+                            <h2 style="color:white">Congratulations! You passed the assessment!</h2>
+                            <h5 style="color:white;font-weight: 300;">SPECIAL 40 will now help you fine-tune your practical skills for a successful career in finance.</h5>
+                        {% else %}
+                            <h5 class="score-summary">
+                                <img class="icon"
+                                     src="https://res.cloudinary.com/capitaire/image/upload/v1750142046/remove_vtbisa.png"
+                                     alt=""> You scored {{ session.quiz_result.scored }} out
+                                of {{ session.quiz_result.total }}.
+                            </h5>
+                            {#<h2 style="color:white">You didn’t clear the assessment this time — but don’t worry. SPECIAL 40 will help you strengthen both your practical and theoretical knowledge to prepare you for a successful career in finance.</h2>#}
+                            <h2 style="color:white">You didn’t clear the assessment this time, but don’t worry.</h2>
+                            <h5 style="color:white;font-weight: 300;">SPECIAL 40 will help you strengthen both your practical and theoretical knowledge to prepare you for a successful career in finance.</h5>
+                        {% endif %}
+                    </div>
+                    <img class="media" src="/images/entrepreneurship/2.avif" alt="">
+                </div>
+            </header>
+            <div class="container">
+                <h2 style="font-weight: 300">Check Your Answers</h2>
+                {% for index,item in session.quiz_result.details %}
+                    {% set nos = index + 1 %}
+                    <div class="questionBlock" style="margin-bottom: 15px;">
+                        <section class="question">
+                            <p class="question-text">{{ nos }}.&nbsp;{# <span><img src="/images/icons/question.png"
+                                                                class="result-icons"/></span> #} {{ item.question }}
+                            </p>
+                            {% if item.question_sub_img %}
+                                <img src="{{ item.question_sub_img }}" alt="Question Image"
+                                     style="max-width: 100%; margin: 20px;max-height: 500px;object-fit: contain;"
+                                     crossorigin="anonymous">
+                            {% endif %}
+                            {% if item.is_correct %}
+                                {# <p class="correct-answer"><span>✔ Correct Answer</span> {{ item.correct_answer }}</p> #}
+                                <p class="correct-answer"><span><img src="/images/icons/tick.png"
+                                                                     class="result-icons"/> {# Correct Answer #}</span> {{ item.correct_answer }}
+                                </p>
+                            {% else %}
+
+                                <p class="your-answer"><span><img src="/images/icons/close(1).png"
+                                                                  class="result-icons"/> {# Your Answer #}</span> {{ item.selected_answer }}
+                                </p>
+                                <p class="correct-answer"><span><img src="/images/icons/tick.png"
+                                                                     class="result-icons"/> {# Correct Answer #}</span> {{ item.correct_answer }}
+                                </p>
+                            {% endif %}
+                        </section>
+                    </div>
+                    {% if nos == 1 %}
+                        <p class="page-break"></p>
+                    {% endif %}
+                {% endfor %}
+            </div>
+
+        </section>
+        <div class="message" style="margin-top:1rem">
+            <a href="/quiz/print-report?test={{ test }}" class="xlBtn filledBtn" style="background-color: #02ae02;border: none;">Download Scoresheet (PDF)&nbsp;&nbsp; <i class="fi fi-rr-download"></i></a>
+        </div>
+    {% else %}
+        {#<div class="message">
+            <h2>No result found!</h2>
+            <p> Please complete the quiz first.</p>
+        </div>#}
+        <script>
+            location.href = "/quiz/print-report?test={{ test }}";
+        </script>
+    {% endif %}
+    <section class="offerBanner">
+        <div class="card">
+            <div class="content">
+                <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                    <a class="logo" aria-label="Logo">
+                        <img src="/images/logo.png" alt="Logo" style="width: auto; height: 25px;">
+                    </a>
+                    <h2 class="title" style="margin: 0;">Internship Program</h2>
+                </div>
+
+                <p>The SPECIAL40 Program is your launchpad to a successful career in finance. Designed to bridge the gap
+                    between education and industry expectations, this program equips graduates with the job-ready skills
+                    needed to thrive in the finance market. With 100% placement assistance, it's your chance to claim
+                    the ticket to your successful future in finance. </p>
+                <div class="btnDiv">
+                    <a class="actionBtn filledBtn xlBtn">Enroll now!</a>
+                    {#<a target="_blank" href="/brochure/AFM-India-Online-2025-Brochure.pdf" class="filledBtn  xlBtn"> AFM
+                        India Online </a>#}
+                    <a target="_blank" href="/brochure/AFM-India-Offline-Brochure-2025.pdf" class="outlinedBtn  xlBtn">
+                        AFM India Offline </a>
+
+                    <a target="_blank" href="/brochure/AFM-Gulf-Online-Brochure-2025.pdf" class="outlinedBtn  xlBtn">AFM
+                        Gulf Online </a>
+
+                </div>
+            </div>
+            <div class="media">
+                <img class="object" src="/images/entrepreneurship/element1.png"
+                     alt="">
+                <img class="image" src="/images/entrepreneurship/2.avif" alt="">
+            </div>
+        </div>
+    </section>
+
+{% endblock %}
+{% block script %}
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            const $result = $('#resultSection');
+
+            /*const $downloadBtn = $('#downloadBtn');*/
+
+            async function convertImagesToBase64(container) {
+                const images = container.querySelectorAll('img');
+                const promises = Array.from(images).map(img => {
+                    return new Promise((resolve) => {
+                        const imgElement = new Image();
+                        imgElement.crossOrigin = 'Anonymous';
+                        imgElement.src = img.src;
+
+                        imgElement.onload = function () {
+                            const canvas = document.createElement('canvas');
+                            canvas.width = imgElement.width;
+                            canvas.height = imgElement.height;
+                            const ctx = canvas.getContext('2d');
+                            ctx.drawImage(imgElement, 0, 0);
+                            const dataURL = canvas.toDataURL('image/png');
+                            img.setAttribute('src', dataURL);
+                            resolve();
+                        };
+
+                        imgElement.onerror = function () {
+                            console.warn('Image failed to load:', img.src);
+                            resolve();
+                        };
+                    });
+                });
+
+                await Promise.all(promises);
+            }
+
+            async function downloadStyledPDF() {
+                $result.show();
+
+                const element = document.getElementById('resultSection');
+                const clone = element.cloneNode(true);
+
+                const wrapper = document.createElement('div');
+                /*wrapper.style.border = '2px solid #09636e';*/
+                wrapper.style.padding = '0.5in';
+                wrapper.style.margin = '0';
+                wrapper.style.backgroundColor = '#ffffff';
+                wrapper.style.boxSizing = 'border-box';
+                wrapper.style.fontFamily = 'Arial, sans-serif';
+                wrapper.style.fontSize = '13px';
+                wrapper.style.color = '#333';
+
+                /* wrapper.style.minHeight = '11.5in';*/
+                wrapper.style.minHeight = '0';
+                wrapper.style.maxHeight = 'auto';
+                wrapper.style.overflow = 'hidden';
+
+                wrapper.appendChild(clone);
+
+                const questions = wrapper.querySelectorAll('.questionBlock');
+                questions.forEach(q => {
+                    q.style.pageBreakInside = 'avoid';
+                    q.style.breakInside = 'avoid';
+                    q.style.marginBottom = '15px';
+                });
+
+                await
+                    convertImagesToBase64(wrapper);
+
+                const opt = {
+                    margin: 0,
+                    filename: 'self-assessment-score-card.pdf',
+                    image: {type: 'jpeg', quality: 1},
+                    html2canvas: {
+                        scale: 1,
+                        useCORS: true
+                    },
+                    jsPDF: {
+                        unit: 'in',
+                        format: 'a4',
+                        orientation: 'portrait'
+                    }
+                };
+
+                html2pdf().set(opt).from(wrapper).save();
+
+                /* document.body.appendChild(wrapper)*/
+            }
+
+            {#{% if session.quiz_result is defined %}
+            if (!sessionStorage.getItem('quizPDFDownloaded')) {
+                setTimeout(downloadStyledPDF, 800);
+                sessionStorage.setItem('quizPDFDownloaded', 'true');
+            }
+            {% endif %}#}
+
+            /* $downloadBtn.on('click', function () {
+                  downloadStyledPDF();
+              });*/
+        });
+    </script>
+    {# <script type="text/javascript" src="/js/library/plugins/printThis.js?ver={{ ver }}"></script>
+    <script>
+
+        $("#downloadBtn").on("click", function () {
+            $("#resultSection").printThis({
+                importCSS: true,
+                importStyle: true,
+                pageTitle : "Self Assessment Score Card",
+            });
+        });
+    </script> #}
+
+{% endblock %}

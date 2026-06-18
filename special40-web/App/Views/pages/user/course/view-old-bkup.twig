@@ -1,0 +1,386 @@
+{% extends "/pages/user/base.twig" %}
+{% set baseurl="/user/course" %}
+{% block meta %}
+{% endblock %}
+{% block css %}
+{% endblock %}
+
+{% block dashboard %}
+    {% autoescape false %}
+        <div class="courseManagmentSection">
+        <aside class="courseNavigation">
+            <a class="courseNavigationClose"><i class="fi fi-rr-cross-small"></i></a>
+            <div class="details">
+                <h5 class="title">{{ details.course_name }}</h5>
+                <p class="duration">{{ details.duration }}</p>
+            </div>
+            <ul class="dropDownDiv">
+                {% set moduleNumber = 1 %}
+                {% set lastModule = "" %}
+                {% set lastUnit = "" %}
+                {% for module in details.modules %}
+                    <li class="dropList" {{ module.id in course.progress['modules']|keys ? "style='background-color: #00f8c8'" }}>
+                        <nav class="dropBox">
+                            <h5 class="title">{{ module.name }}</h5>
+                            <div class="icon dropIcon">
+                                <i class="dropRemove fi fi-rr-angle-small-up"></i>
+                                <i class="dropAdd fi fi-rr-angle-small-down"></i>
+                            </div>
+                        </nav>
+                        <!---Content-->
+                        <section class="dropContent">
+                            {% for unit in module.units %}
+                                {% set lastUnit = unit.id %}
+                                {% set unitNumber = 1 %}
+                                {% set href = "#" %}
+                                {# {% if module.id in course.progress['modules']|keys and unit.id in course.progress['modules'][module.id]['units']|keys %} #}
+                                <div>
+                                    <a href="/user/purchased-courses/view?course={{ details._id }}&module={{ module.id }}&unit={{ unit.id }}&id={{ purchased_course }}">{{ unit.title }}</a>
+                                </div>
+                                {# {% else %}
+                                    <div>
+                                        <a href="#" nonActiveLink>{{ unit.title }}</a>
+                                    </div>
+                                {% endif %} #}
+                                {% set unitNumber  = unitNumber + 1 %}
+                            {% endfor %}
+                            <style>
+                                [nonActiveLink] {
+                                    color: #777;
+                                    cursor: not-allowed;
+                                }
+                            </style>
+                        </section>
+                    </li>
+                    {% set lastModule = module.id %}
+                    {% set moduleNumber  = moduleNumber + 1 %}
+                {% endfor %}
+
+            </ul>
+            {% if course.aptitude_test_link and ( course.aptitude_test_date|date("d M Y") > "now"|date("d M Y")) %}
+                <div class="linkButton">
+                    <p>Aptitude Test Final Date : <span>{{ course.aptitude_test_date|date("d M Y") }}</span></p>
+                    <a href="{{ course.aptitude_test_link }}" class="btn3 mdBtn" target="_blank">Click Here To Join</a>
+                </div>
+            {% endif %}
+            {% if course.interview_link and ( course.interview_date|date("d M Y H:i:s a") > "now"|date("d M Y H:i:s a")) %}
+                <div class="linkButton">
+                    <p>Interview Date : <span>{{ course.interview_date|date("d M Y") }}</span></p>
+                    <a href="{{ course.interview_link }}" class="btn3 mdBtn" target="_blank">Click Here Join</a>
+                </div>
+            {% endif %}
+        </aside>
+        <main class="courseContainer">
+        {% if unit != "" and module != "" %}
+            {% if details.type == "recorded" %}
+                <section class="videoSection">
+                <figure class="media">
+                    {{ unitData.video_url|raw }}
+                </figure>
+
+            {% else %}
+                {% if not course.completed_date %}
+                    <a href="{{ unitData.zoom_url }}" class="zoomLink">
+                        <h2 class="date">{{ unitData.session_date_time }}</h2>
+                        <span class="btn2 lgBtn">To join, click here </span>
+                    </a>
+                {% endif %}
+            {% endif %}
+            <div class="content">
+                {% set firstModule = details['modules'][0]['id'] %}
+                {% set firstUnit = details['modules'][0]['units'][0]['id'] %}
+                {% if (module == firstModule and unit != firstUnit) or (module != firstModule) %}
+                    <a style="min-width: 200px;border-radius: 0 !important;" class="btn3 lgBtn"
+                       href="/user/course/go-to-previous-unit?course={{ details._id }}&module={{ module }}&unit={{ unit }}&purchased_course={{ purchased_course }}"
+                    >Previous Unit</a>
+                {% endif %}
+                {% if not course.completed_date %}
+                    {% if progress['modules'][module]['units'][unit]['status'] != 'completed' %}
+                        {% if not unitData.exam or unitData.exam|length == 0 %}
+                            {% if not unitData.assignments or unitData.assignments|length ==0 %}
+                                <a style="min-width: 200px;border-radius: 0 !important;" class="btn3 lgBtn"
+                                   id="progressToNextUnit" purchased_course="{{ purchased_course }}"
+                                   courseId="{{ details._id }}"
+                                   moduleId="{{ module }}"
+                                   unitId="{{ unit }}">Next Unit</a>
+                            {% endif %}
+                        {% endif %}
+                        {% if not course.progress['modules'][module]['units'][unit].exam and unitData.exam and unitData.exam|length != 0 %}
+                            <a style="min-width: 200px;border-radius: 0 !important;" class="btn1 examBtn lgBtn"
+                               id="popupBtn">Take Exam</a>
+                        {% endif %}
+                    {% endif %}
+                {% endif %}
+                {% if module != lastModule and unit != lastUnit %}
+                    {% if course.progress['modules'][module]['units'][unit].completed_date %}
+                        <a style="min-width: 200px;border-radius: 0 !important;" class="btn3 lgBtn"
+                           href="/user/course/go-to-next-unit?course={{ details._id }}&module={{ module }}&unit={{ unit }}&purchased_course={{ purchased_course }}"
+                        >Next Unit</a>
+                    {% endif %}
+                {% endif %}
+                <a href="" class="arrowBtn"><i class="fi fi-rr-angle-small-left"></i><span>Go First Unit</span></a>
+                <a class="examBtn filledBtn xlBtn"><i class="fi fi-rr-list-check"></i>Take Exam </a>
+                <a class="openModulesBtn filledBtn black xlBtn"><i class="fi fi-rr-settings-sliders"></i>Modules </a>
+                <a href="" class="arrowBtn"><span>Next Unit</span><i class="fi fi-rr-angle-small-right"></i></a>
+            </div>
+            <h1 class="title">{{ unitData.title }}</h1>
+            <p module="{{ module }}" unit="{{ unit }}"> Started On
+                : {{ course.progress['modules'][module]['units'][unit].started_date|date("d M y") }}</p>
+            {% if course.progress['modules'][module]['units'][unit]['exam']['on'] %}
+                <p>Exam Passed On
+                    : {{ course.progress['modules'][module]['units'][unit]['exam']['on']|date("d M y") }}</p>
+            {% endif %}
+
+            {% if course.progress['modules'][module]['units'][unit]['completed_date'] %}
+                <p>Completed On
+                    : {{ course.progress['modules'][module]['units'][unit].completed_date|date("d M y") }}</p>
+            {% endif %}
+            </div>
+            </section>
+            <section class="additionalInfoSection">
+                <nav class="tabMenuSection">
+                    <div class="tabMneuDiv">
+                        <div class="tabMenu activeTabMenu">Overview</div>
+                        <div class="tabMenu">Study Materials</div>
+                        <div class="tabMenu">Discussion</div>
+                        <div class="tabMenu">Feedbacks</div>
+                    </div>
+                </nav>
+                <div class="tabBarWrapper">
+                    <div id="overview" class="tabBarSlide">
+                        <p>{{ unitData.description }}</p>
+                    </div>
+                    <div id="overview" class="tabBarSlide">
+                        {% if unitData.downloadable %}
+                            <h4 style="margin-bottom: .5rem">Templates</h4>
+                            {% for file in unitData.downloadable %}
+                                <a href="{{ file.url }}" class="downloadMaterial" target="_blank">{{ file.title }}<i
+                                            class="fi fi-rr-download"></i></a>
+                            {% endfor %}
+                        {% endif %}
+                        {% if unitData.assignments %}
+                            <div class="assignmentsDiv">
+                                {% for file in unitData.assignments %}
+                                    <div class="assignments">
+                                        <h5 class="title">{{ file.title }}</h5>
+                                        <a target="_blank" href="{{ file.url }}" class="downloadBtn">Download
+                                            assignments <i class="fi fi-rr-download"></i></a>
+
+                                        {% if not course.progress['modules'][module]['units'][unit]['assignments'] or file.id not in course.progress['modules'][module]['units'][unit]['assignments']|keys %}
+                                            <div class="uploadInput inputDiv lgDiv">
+                                                <div class="inputBox">
+                                                    <label for="">
+                                                        <i class="fi fi-rr-cloud-upload"></i>Upload Assignment</label>
+                                                    <input type="file" class="uploadAssignment"
+                                                           purchased_course="{{ purchased_course }}"
+                                                           courseId="{{ details._id }}" moduleId="{{ module }}"
+                                                           unitId="{{ unit }}" assignmentId="{{ file.id }}">
+                                                </div>
+                                                <span class="messageBox" mode=""></span>
+                                            </div>
+                                        {% else %}
+                                            <div class="remarksDiv">
+                                                <p class="title">Remarks </p>
+                                                <p>
+                                                    <a href="{{ course.progress['modules'][module]['units'][unit]['assignments'][file.id].file.url }}"
+                                                       target="_blank">Download Submitted Assignment</a></p>
+                                                <p>Submitted
+                                                    On {{ course.progress['modules'][module]['units'][unit]['assignments'][file.id].submitted_on|date('d M y') }}</p>
+                                                {% if course.progress['modules'][module]['units'][unit]['assignments'][file.id].remarks %}
+                                                    <p>{{ course.progress['modules'][module]['units'][unit]['assignments'][file.id].remarks }}</p>
+                                                {% endif %}
+                                            </div>
+                                        {% endif %}
+
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+            </section>
+            <section class="examForm">
+                <div class="examFormClose"><i class="fi fi-rr-cross-small"></i></div>
+                <div class="formContainer">
+                    <form id="popupForm" action="" method="post" class="formWrapper tabBarWrapper">
+
+                        {% set i= 1 %}
+                        {% set noOfQuestions = unitData.exam|length %}
+                        {% for item in unitData.exam %}
+                            <div class="formDiv tabBarSlide">
+                                <div class="content">
+                                    <h5 class="title" question="{{ item.question }}">{{ item.question }}</h5>
+                                    <div class="inputDiv">
+                                        {% for option in item.options %}
+                                            <label for="{{ option }}">
+                                                <input data-name="{{ option }}" id="{{ option }}" type="radio"
+                                                       name="answer-{{ i }}" value="{{ option }}"/>
+                                                {{ option }}
+                                            </label>
+                                        {% endfor %}
+
+                                    </div>
+
+                                    {% if i == noOfQuestions %}
+                                        <div class="btnDiv">
+                                            <a onclick="sideScrollCards('popupForm', 'slide', 'prev');"
+                                               class="outlinedBtn lgBtn" style="border-radius: 0 !important;">Prev</a>
+                                            <a id="submitExam" class="filledBtn lgBtn"
+                                               purchased_course="{{ purchased_course }}" courseId="{{ details._id }}"
+                                               moduleId="{{ module }}" unitId="{{ unit }}"
+                                               style="border-radius: 0 !important;">Submit</a>
+                                        </div>
+                                    {% else %}
+                                        <div class="btnDiv">
+                                            <a onclick="sideScrollCards('popupForm', 'slide', 'prev');"
+                                               class="outlinedBtn  lgBtn" style="border-radius: 0 !important;">Prev</a>
+                                            <a onclick="sideScrollCards('popupForm', 'slide', 'next');"
+                                               class="filledBtn lgBtn" style="border-radius: 0 !important;">Next</a>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            {% set i = i+1 %}
+                        {% endfor %}
+                    </form>
+                </div>
+            </section>
+        {% else %}
+
+
+            </main>
+            </div>
+
+
+
+
+        {% endif %}
+    {% endautoescape %}
+{% endblock %}
+
+{% block script %}
+    <script>
+        const baseURL = "{{ baseurl }}";
+        $(".uploadAssignment").on("change", function (e) {
+            e.preventDefault();
+            let formData = new FormData();
+            let elem = $(this);
+            elem.hide();
+            let file = elem[0].files[0];
+            formData.append("file", file);
+            formData.append("course", elem.attr("courseId"));
+            formData.append("unit", elem.attr("unitId"));
+            formData.append("module", elem.attr("moduleId"));
+            formData.append("assignment", elem.attr("assignmentId"));
+            formData.append("purchased_course", elem.attr("purchased_course"));
+            //formData.append("purchased_course", elem.attr("purchased_course"));
+            console.log(elem.attr("purchased_course"));
+            console.log(formData);
+            $.ajax({
+                url: baseURL + "/uploadAssignment",
+                type: "POST",
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function (response) {
+                    elem.show();
+                    processAjaxReturnData(response, {
+                        success() {
+                            elem.hide();
+                            notify("success", "Success", "Assignment uploaded!");
+                            setTimeout(function () {
+                                location.reload();
+                            }, 2000);
+                        }
+                    });
+                }
+            });
+        });
+
+        $("#progressToNextUnit").on("click", function (e) {
+            e.preventDefault();
+            let elem = $(this);
+            elem.hide();
+            let unit = elem.attr("unitId");
+            let data = {};
+            data['purchased_course'] = elem.attr("purchased_course");
+            data['course'] = elem.attr("courseId");
+            data['module'] = elem.attr("moduleId");
+            data['unit'] = unit;
+            $.ajax({
+                url: baseURL + "/progressToNextUnit",
+                type: "POST",
+                data: data,
+                success: function (response) {
+                    elem.show();
+                    processAjaxReturnData(response, {
+                        success() {
+                            elem.hide();
+                            notify("success", "Success", "Next unit is unlocked!");
+                            setTimeout(function () {
+                                location.reload();
+                            }, 2000);
+                        }
+                    });
+                }
+            });
+        });
+
+        $("#submitExam").on("click", function (e) {
+            e.preventDefault();
+            let elem = $(this);
+            elem.hide();
+            let unit = elem.attr("unitId");
+            let data = {};
+            data['purchased_course'] = elem.attr("purchased_course");
+            data['course'] = elem.attr("courseId");
+            data['module'] = elem.attr("moduleId");
+            data['unit'] = unit;
+            let examData = {};
+            $(".examSlide").each(function () {
+                let question = $(this).find("[question]").attr("question");
+                examData[question] = $(this).find("input:checked").val();
+            });
+            console.log(data);
+            console.log(examData);
+            data['data'] = JSON.stringify(examData);
+
+            post({
+                url: baseURL + "/submitExam",
+                data: data,
+                success: function (response) {
+                    console.log(response);
+                    let returnData = response['data'];
+                    if (returnData['passed'] === true) {
+                        let string = "Congratulations! You passed the exam and scored " + returnData['mark_scored'] + " out of " + returnData['total'] + ".";
+                        notify("success", "Success", string);
+                        alert(string);
+                    } else {
+                        let string = "Sorry! You failed the exam and scored " + returnData['mark_scored'] + " out of " + returnData['total'] + ".";
+                        notify("warning", "Sorry", string);
+                        alert(string);
+                    }
+
+
+                    setTimeout(function () {
+                        location.reload();
+                    }, 3000);
+                }
+            })
+        });
+
+        function uploadDataClick(event) {
+            event.preventDefault();
+            event.stopPropagation();
+            $("#documentUploader").click();
+        }
+
+        $('.examBtn').click(function () {
+            $("#popupFormSection").addClass("popupFormSectionIntro");
+            $("body").addClass("bodyIntro");
+        });
+        $('.popupClose').click(function () {
+            $("#popupFormSection").removeClass("popupFormSectionIntro");
+            $("body").removeClass("bodyIntro");
+        });
+    </script>
+{% endblock %}

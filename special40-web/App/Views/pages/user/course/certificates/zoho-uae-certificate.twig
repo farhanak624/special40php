@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Certificate - SPECIAL40</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style>
+      html {
+        color: #17374b;
+      }
+      body.pdf-mode {
+        overflow: hidden !important;
+      }
+      @font-face {
+        font-family: "CenturyRegular";
+        src: url("/fonts/Century-Regular.ttf");
+        font-weight: normal;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: "AmealniaRegular";
+        src: url("/fonts/Amealnia-Regular.ttf");
+        font-weight: normal;
+        font-style: normal;
+      }
+
+      .font-mont {
+        font-family: "Montserrat", sans-serif;
+      }
+      .font-poppins {
+        font-family: "Poppins", sans-serif;
+      }
+      .font-century {
+        font-family: "CenturyRegular", sans-serif;
+      }
+      .font-amealnia {
+        font-family: "AmealniaRegular", sans-serif;
+      }
+
+      @media screen and (max-width: 1199px) {
+        .certificate-wrapper {
+          zoom: 0.9;
+        }
+      }
+
+      @media screen and (max-width: 992px) {
+        .certificate-wrapper {
+          zoom: 0.8;
+        }
+      }
+
+      @media screen and (max-width: 900px) {
+        .certificate-wrapper {
+          zoom: 0.7;
+        }
+      }
+
+      @media screen and (max-width: 800px) {
+        .certificate-wrapper {
+          zoom: 0.6;
+        }
+      }
+
+      @media screen and (max-width: 640px) {
+        .certificate-wrapper {
+          zoom: 0.5;
+        }
+      }
+
+      @media screen and (max-width: 530px) {
+        .certificate-wrapper {
+          zoom: 0.4;
+        }
+      }
+
+      @media screen and (max-width: 440px) {
+        .certificate-wrapper {
+          zoom: 0.3;
+        }
+      }
+
+      @media screen and (max-width: 340px) {
+        .certificate-wrapper {
+          zoom: 0.25;
+        }
+      }
+
+      @page {
+        size: A4 landscape;
+        margin: 0;
+      }
+
+      body {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      body.pdf-mode .certificate-wrapper {
+        zoom: 1 !important;
+        transform: none !important;
+        width: 297mm !important;
+        height: 210mm !important;
+        max-width: none !important;
+      }
+
+      @media print {
+        .certificate-wrapper {
+          zoom: 1 !important;
+          transform: none !important;
+          width: 297mm !important;
+          height: 210mm !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body
+    class="flex flex-col items-center justify-center w-full min-h-screen px-4 md:px-10 py-10 max-xl:pt-25 max-md:pt-10"
+  >
+    <div
+      class="w-[100vw] !h-screen hidden bg-white flex justify-center items-center z-[100000] fixed top-0 left-0 text-[16px] font-medium font-poppins xl:!hidden"
+      id="overlay"
+    >
+      Downloading...
+    </div>
+    <div
+      class="w-full flex justify-end mb-4 max-xl:absolute max-xl:top-10 max-xl:right-10 max-md:right-4"
+    >
+      <button
+        id="download-btn"
+        class="text-white font-poppins text-[14px] lg:text-[16px] font-medium bg-[#09636e] px-3 py-2 lg:py-2.5 rounded-lg cursor-pointer duration-300 hover:brightness-110"
+      >
+        Download
+      </button>
+    </div>
+    <div
+      class="w-full max-w-[297mm] xl:w-[297mm] xl:h-[210mm] aspect-[297/210] max-w-full relative overflow-hidden certificate-wrapper"
+      id="pdf-container"
+    >
+      <figure class="w-full h-full absolute top-0 left-0">
+        <img
+          src="/images/S40-zoho-certificate.png"
+          alt="S40-zoho-certificate"
+          class="w-full h-full"
+        />
+      </figure>
+
+      <div
+        class="w-full h-full relative z-[10000] flex flex-col justify-between"
+      >
+        <div
+          class="max-w-[660px] flex flex-col items-center mx-auto mt-[14.5%] certificate-content"
+        >
+          <h2 class="text-[38px] leading-11 font-extrabold uppercase font-mont">
+            Special40
+          </h2>
+          <h1
+            class="text-[32px] leading-10 font-normal uppercase mt-2 font-century text-center"
+          >
+            Zoho & UAE Accounting Program
+          </h1>
+
+          <p
+            class="text-[16px] font-normal leading-6 mt-[40px] lg:mt-[50px] font-poppins"
+          > 
+            This certificate is awarded to
+          </p>
+            
+          <h3 class="font-amealnia text-[60px] leading-16 font-medium mb-7">
+            {{ name }}
+          </h3>
+          <span class="text-center block">
+            <p class="text-[16px] leading-8 font-normal font-poppins">
+              for successfully completing the course on Zoho & UAE Accounting
+              with
+            </p>
+            <h4 class="font-bold text-[17px] leading-9 font-poppins">
+              <span class="uppercase">Capitaire</span> Consultants LLP
+            </h4></span
+          >
+        </div>
+
+        <div
+          class="py-4 w-full pl-20 pr-[310px] pb-15 md:pb-[75px] flex justify-between"
+        >
+          <div class="certificate-content-bottom">
+            <h5 class="font-semibold font-poppins text-[18px] leading-6">
+              Sreejith Kuniyil
+            </h5>
+            <p class="text-[18px] leading-6 font-normal font-poppins mt-1">
+              Managing Partner
+            </p>
+            <p class="text-[18px] leading-6 font-normal font-poppins mt-1">
+              <span class="uppercase">Capitaire</span> Consultants LLP
+            </p>
+          </div>
+
+          <div class="certificate-content-bottom">
+            <h5 class="font-semibold font-poppins text-[18px] leading-6">
+              Issue Date
+            </h5>
+            <p class="text-[18px] leading-6 font-normal font-poppins mt-1">
+              {{ certificate_issuing_date|date('d-m-Y') }}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <script>
+      const downloadBtn = document.getElementById("download-btn");
+      const certificate = document.getElementById("pdf-container");
+      const deviceWidth = window.screen.width;
+
+      downloadBtn.addEventListener("click", () => {
+        document.getElementById("overlay").style.display = "flex";
+        document.body.classList.add("pdf-mode");
+        const deviceWidth = window.screen.width;
+        const opt = {
+          margin: 0,
+          filename: "SPECIAL40-Certificate.pdf",
+          image: { type: "jpeg", quality: 1 },
+          html2canvas: {
+            scale: 4,
+            useCORS: true,
+            backgroundColor: null,
+            scrollX: 0,
+            scrollY: 0,
+          },
+          jsPDF: {
+            unit: "mm",
+            format: "a4",
+            orientation: "landscape",
+          },
+          pagebreak: { mode: ["avoid-all"] },
+        };
+
+        // if (deviceWidth >= 1500) {
+        //   opt.html2canvas.scrollX = -6;
+        // }
+
+        html2pdf()
+          .set(opt)
+          .from(certificate)
+          .save()
+          .then(() => {
+            document.body.classList.remove("pdf-mode");
+            document.getElementById("overlay").style.display = "none";
+          })
+          .catch(() => {
+            document.body.classList.remove("pdf-mode");
+            document.getElementById("overlay").style.display = "none";
+          });
+      });
+    </script>
+  </body>
+</html>
